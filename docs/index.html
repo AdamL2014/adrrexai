@@ -1352,15 +1352,15 @@ async function auth(){
   let data,error;
   if(AMODE==="up"){const r=await sb.functions.invoke("signup",{body:{email,password,terms:true,terms_version:TERMS_VER}});
     if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch{}btn.classList.remove("load");return err.textContent=m}
-    ({data,error}=await sb.auth.signInWithPassword({email,password}))}
+    if(r.data?.verify){data={session:null};error=null}else ({data,error}=await sb.auth.signInWithPassword({email,password}))}
   else ({data,error}=await sb.auth.signInWithPassword({email,password,...(CAPTCHA?{options:{captchaToken:CAPTCHA}}:{})}));
   btn.classList.remove("load");if(CAPTCHA&&window.turnstile){turnstile.reset();CAPTCHA=null;HUMAN=false}
-  if(error)return err.textContent=/invalid/i.test(error.message)?"Špatný e-mail nebo heslo.":/registered/i.test(error.message)?"Tenhle e-mail už má účet. Přihlas se.":error.message;
+  if(error)return err.textContent=/not confirmed/i.test(error.message)?"Nejdřív potvrď účet odkazem v e-mailu 📬":/invalid/i.test(error.message)?"Špatný e-mail nebo heslo.":/registered/i.test(error.message)?"Tenhle e-mail už má účet. Přihlas se.":error.message;
   if(AMODE==="up"&&!data.session){const f=$("#authForm");f.querySelectorAll(":scope>*").forEach(x=>x.classList.add("swout"));
-    setTimeout(()=>{const v=document.createElement("div");v.className="mailsent swin";v.innerHTML=`<div class="mico">📬</div><h3>Zkontroluj e-mail</h3><p>Poslali jsme ověřovací odkaz na<br><b>${esc(email)}</b></p><p class="tnote">Klikni na odkaz v e-mailu a pak se přihlas. Nevidíš ho? Mrkni do složky Spam nebo Hromadné.</p><button type="button" class="btn abtn glow" id="mback"><span>Zpět na přihlášení</span></button><button type="button" class="tghost" id="mresend">Poslat znovu</button>`;
+    setTimeout(()=>{const v=document.createElement("div");v.className="mailsent swin";v.innerHTML=`<div class="mico">📬</div><h3>Zkontroluj e-mail</h3><p>Poslali jsme ověřovací odkaz na<br><b>${esc(email)}</b></p><p class="tnote">Klikni na odkaz v e-mailu a pak se přihlas. Nevidíš ho? Mrkni do složky Spam nebo Hromadné.</p><button type="button" class="btn abtn glow" id="mback"><span>Zpět na přihlášení</span></button>`;
       f.querySelectorAll(":scope>*").forEach(x=>x.style.display="none");f.append(v);
       v.querySelector("#mback").onclick=()=>{v.remove();f.querySelectorAll(":scope>*").forEach(x=>{x.style.display="";x.classList.remove("swout")});setAMode("in")};
-      v.querySelector("#mresend").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/"}});b.textContent=error?"Zkus to za chvilku":"Odesláno znovu ✓";setTimeout(()=>{b.disabled=false;b.textContent="Poslat znovu"},30000)}},200)}
+      if(0)v.querySelector("#mresend").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/"}});b.textContent=error?"Zkus to za chvilku":"Odesláno znovu ✓";setTimeout(()=>{b.disabled=false;b.textContent="Poslat znovu"},30000)}},200)}
 }
 $("#authForm").onsubmit=e=>{e.preventDefault();auth()};
 /* animace psaní: záblesk, odskok a jiskry u kurzoru */
