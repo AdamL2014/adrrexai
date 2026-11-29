@@ -1022,6 +1022,7 @@ input,textarea{caret-color:#7fe9ff}
 .anote{transition:opacity .3s,max-height .4s;max-height:40px}.anote.hide{display:block!important;opacity:0;max-height:0;overflow:hidden}
 .mswap .afield,.mswap .human{animation:mpop .5s cubic-bezier(.2,1.3,.4,1) backwards}.mswap .afield+.afield{animation-delay:.05s}.mswap .human{animation-delay:.1s}
 @keyframes mpop{from{transform:scale(.97);opacity:.4}}
+.mailsent{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}.mailsent h3{margin:0;font-size:22px}.mailsent p{margin:0;color:#c4ccd6}.mico{font-size:54px;animation:hop 1.6s ease-in-out infinite}.mailsent .abtn{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1348,10 +1349,14 @@ async function auth(){
   if(AMODE==="up"&&pwScore(password)<2){return err.textContent="Heslo je moc slabé. Použij aspoň 8 znaků, velká i malá písmena a číslo, a nepoužívej řady jako 12345."}
   if(!HUMAN){$("#human")?.classList.add("shake");setTimeout(()=>$("#human")?.classList.remove("shake"),450);return err.textContent="Potvrď, že nejsi robot."}
   const btn=$("#aGo");btn.classList.add("load");
-  const {data,error}=AMODE==="up"?await sb.auth.signUp({email,password,options:{...(CAPTCHA?{captchaToken:CAPTCHA}:{}),data:{terms_version:TERMS_VER,terms_accepted_at:new Date().toISOString(),ai_learning:true}}}):await sb.auth.signInWithPassword({email,password,...(CAPTCHA?{options:{captchaToken:CAPTCHA}}:{})});
+  const {data,error}=AMODE==="up"?await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/",...(CAPTCHA?{captchaToken:CAPTCHA}:{}),data:{terms_version:TERMS_VER,terms_accepted_at:new Date().toISOString(),ai_learning:true}}}):await sb.auth.signInWithPassword({email,password,...(CAPTCHA?{options:{captchaToken:CAPTCHA}}:{})});
   btn.classList.remove("load");if(CAPTCHA&&window.turnstile){turnstile.reset();CAPTCHA=null;HUMAN=false}
   if(error)return err.textContent=/invalid/i.test(error.message)?"Špatný e-mail nebo heslo.":/registered/i.test(error.message)?"Tenhle e-mail už má účet. Přihlas se.":error.message;
-  if(AMODE==="up"&&!data.session){err.classList.add("ok");err.textContent="📬 Poslali jsme ti e-mail. Potvrď účet a přihlas se."}
+  if(AMODE==="up"&&!data.session){const f=$("#authForm");f.querySelectorAll(":scope>*").forEach(x=>x.classList.add("swout"));
+    setTimeout(()=>{const v=document.createElement("div");v.className="mailsent swin";v.innerHTML=`<div class="mico">📬</div><h3>Zkontroluj e-mail</h3><p>Poslali jsme ověřovací odkaz na<br><b>${esc(email)}</b></p><p class="tnote">Klikni na odkaz v e-mailu a pak se přihlas. Nevidíš ho? Mrkni do složky Spam nebo Hromadné.</p><button type="button" class="btn abtn glow" id="mback"><span>Zpět na přihlášení</span></button><button type="button" class="tghost" id="mresend">Poslat znovu</button>`;
+      f.querySelectorAll(":scope>*").forEach(x=>x.style.display="none");f.append(v);
+      v.querySelector("#mback").onclick=()=>{v.remove();f.querySelectorAll(":scope>*").forEach(x=>{x.style.display="";x.classList.remove("swout")});setAMode("in")};
+      v.querySelector("#mresend").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/"}});b.textContent=error?"Zkus to za chvilku":"Odesláno znovu ✓";setTimeout(()=>{b.disabled=false;b.textContent="Poslat znovu"},30000)}},200)}
 }
 $("#authForm").onsubmit=e=>{e.preventDefault();auth()};
 /* animace psaní: záblesk, odskok a jiskry u kurzoru */
