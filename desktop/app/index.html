@@ -1349,7 +1349,11 @@ async function auth(){
   if(AMODE==="up"&&pwScore(password)<2){return err.textContent="Heslo je moc slabé. Použij aspoň 8 znaků, velká i malá písmena a číslo, a nepoužívej řady jako 12345."}
   if(!HUMAN){$("#human")?.classList.add("shake");setTimeout(()=>$("#human")?.classList.remove("shake"),450);return err.textContent="Potvrď, že nejsi robot."}
   const btn=$("#aGo");btn.classList.add("load");
-  const {data,error}=AMODE==="up"?await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/",...(CAPTCHA?{captchaToken:CAPTCHA}:{}),data:{terms_version:TERMS_VER,terms_accepted_at:new Date().toISOString(),ai_learning:true}}}):await sb.auth.signInWithPassword({email,password,...(CAPTCHA?{options:{captchaToken:CAPTCHA}}:{})});
+  let data,error;
+  if(AMODE==="up"){const r=await sb.functions.invoke("signup",{body:{email,password,terms:true,terms_version:TERMS_VER}});
+    if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch{}btn.classList.remove("load");return err.textContent=m}
+    ({data,error}=await sb.auth.signInWithPassword({email,password}))}
+  else ({data,error}=await sb.auth.signInWithPassword({email,password,...(CAPTCHA?{options:{captchaToken:CAPTCHA}}:{})}));
   btn.classList.remove("load");if(CAPTCHA&&window.turnstile){turnstile.reset();CAPTCHA=null;HUMAN=false}
   if(error)return err.textContent=/invalid/i.test(error.message)?"Špatný e-mail nebo heslo.":/registered/i.test(error.message)?"Tenhle e-mail už má účet. Přihlas se.":error.message;
   if(AMODE==="up"&&!data.session){const f=$("#authForm");f.querySelectorAll(":scope>*").forEach(x=>x.classList.add("swout"));
