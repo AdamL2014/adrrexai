@@ -1322,7 +1322,7 @@ function swapText(el,t){if(!el||el.textContent===t)return;if(PREF.motion==="off"
   el.classList.remove("swin");el.classList.add("swout");clearTimeout(el._sw);el._sw=setTimeout(()=>{el.textContent=t;el.classList.remove("swout");void el.offsetWidth;el.classList.add("swin")},180)}
 /* ověření „nejsem robot“: Cloudflare Turnstile (když je vyplněný klíč) jinak vlastní kontrola */
 const TURNSTILE_SITEKEY="";let CAPTCHA=null,HUMAN=false;const HSTART=Date.now();let HMOVES=0;
-addEventListener("pointermove",()=>HMOVES++,{passive:true});addEventListener("keydown",()=>HMOVES++);
+["pointermove","pointerdown","touchstart","touchmove","scroll","focusin","input"].forEach(t=>addEventListener(t,()=>HMOVES++,{passive:true,capture:true}));addEventListener("keydown",()=>HMOVES++);
 if(TURNSTILE_SITEKEY){$("#human").remove();const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__tsl";sc.async=true;
   window.__tsl=()=>turnstile.render("#tsbox",{sitekey:TURNSTILE_SITEKEY,theme:"dark",language:"cs",callback:t=>{CAPTCHA=t;HUMAN=true},"expired-callback":()=>{CAPTCHA=null;HUMAN=false}});document.head.append(sc)}
 else $("#human").onclick=e=>{const b=e.currentTarget;if(HUMAN||b.classList.contains("busy"))return;b.classList.add("busy");
