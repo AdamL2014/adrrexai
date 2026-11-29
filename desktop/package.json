@@ -1,0 +1,62 @@
+{
+  "name": "adrrexai",
+  "productName": "AdrrexAI",
+  "version": "1.0.0",
+  "description": "AdrrexAI – AI asistent od AdrrexStudio",
+  "author": "AdrrexStudio",
+  "main": "main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AdamL2014/adrrexai.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cz.adrrexstudio.adrrexai",
+    "productName": "AdrrexAI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "AdrrexAI"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "AdamL2014",
+        "repo": "adrrexai"
+      }
+    ]
+  }
+}
