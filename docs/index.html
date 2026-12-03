@@ -2090,6 +2090,8 @@ const cfg=n=>{const T=NODE_TYPES[n.data.type]||NODE_TYPES.custom;const c=n.data.
 const counts={};
 function countOf(n){const T=NODE_TYPES[n.data.type];if(T?.table)return counts[T.table]??0;return(n.data.config?.items||[]).length}
 
+const RMV=()=>new Set(user?.user_metadata?.mv_removed||[]);
+async function markRemoved(k,on=true){try{const st=RMV();on?st.add(k):st.delete(k);const {data}=await sb.auth.updateUser({data:{mv_removed:[...st].slice(-300)}});if(data?.user)user=data.user}catch{}}
 async function loadCanvas(){
   let {data:c}=await sb.from("canvases").select("*").order("created_at").limit(1).maybeSingle();
   if(!c)({data:c}=await sb.from("canvases").insert({user_id:user.id}).select().single());
@@ -2100,13 +2102,13 @@ async function loadCanvas(){
   world.querySelectorAll(".node").forEach(n=>n.remove());nodes.clear();(ns||[]).forEach(mountNode);edges=es||[];
   if(![...nodes.values()].some(n=>n.data.type==="core"))await createNode("core",0,0);
   {const BT=new Set([...PROG_ITEMS,...BRAIN_ITEMS].map(i=>i.title));for(const n of nodes.values()){const it=n.data.config?.items;if(it&&it.some(i=>BT.has(i.title)&&!i.builtin)){it.forEach(i=>{if(BT.has(i.title))i.builtin=true});sb.from("nodes").update({config:n.data.config}).eq("id",n.data.id)}}}
-  {const pn=[...nodes.values()].find(n=>n.data.type==="programming");if(pn){const have=new Set((pn.data.config?.items||[]).map(i=>i.title));const add=PROG_ITEMS.filter(i=>!have.has(i.title));
+  {const pn=[...nodes.values()].find(n=>n.data.type==="programming");if(pn){const have=new Set((pn.data.config?.items||[]).map(i=>i.title));const RM=RMV(),add=PROG_ITEMS.filter(i=>!have.has(i.title)&&!RM.has("item:"+i.title));
     if(add.length){pn.data.config={...(pn.data.config||{}),items:[...(pn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:pn.data.config}).eq("id",pn.data.id);renderNode(pn)}}}
   {const core=[...nodes.values()].find(n=>n.data.type==="core");const wn=[...nodes.values()].find(n=>n.data.type==="wisdom");
-    if(wn){const have=new Set((wn.data.config?.items||[]).map(i=>i.title));const add=BRAIN_ITEMS.filter(i=>!have.has(i.title));if(add.length){wn.data.config={...(wn.data.config||{}),items:[...(wn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:wn.data.config}).eq("id",wn.data.id);renderNode(wn)}}
-    else{const {data:w}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"wisdom",label:"Mozek AdrrexAI",pos_x:(core?.data.pos_x||0),pos_y:(core?.data.pos_y||0)-300,config:{items:BRAIN_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Takhle AdrrexAI přemýšlí, píše a pomáhá. Řiď se tím vždy."}}).select().single();
+    if(wn){const have=new Set((wn.data.config?.items||[]).map(i=>i.title));const RM=RMV(),add=BRAIN_ITEMS.filter(i=>!have.has(i.title)&&!RM.has("item:"+i.title));if(add.length){wn.data.config={...(wn.data.config||{}),items:[...(wn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:wn.data.config}).eq("id",wn.data.id);renderNode(wn)}}
+    else if(!RMV().has("node:wisdom")){const {data:w}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"wisdom",label:"Mozek AdrrexAI",pos_x:(core?.data.pos_x||0),pos_y:(core?.data.pos_y||0)-300,config:{items:BRAIN_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Takhle AdrrexAI přemýšlí, píše a pomáhá. Řiď se tím vždy."}}).select().single();
       if(w){mountNode(w);if(core){const {data:e}=await sb.from("edges").insert({canvas_id:canvas.id,user_id:user.id,source_node:w.id,target_node:core.data.id}).select().single();if(e)edges.push(e)}}}}
-  if(![...nodes.values()].some(n=>n.data.type==="programming")){const core=[...nodes.values()].find(n=>n.data.type==="core");
+  if(![...nodes.values()].some(n=>n.data.type==="programming")&&!RMV().has("node:programming")){const core=[...nodes.values()].find(n=>n.data.type==="core");
     const {data:pn}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"programming",label:"Programování",pos_x:(core?.data.pos_x||0)+230,pos_y:(core?.data.pos_y||0)+40,config:{items:PROG_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Když programuješ, řiď se těmito pravidly."}}).select().single();
     if(pn){mountNode(pn);if(core){const {data:e}=await sb.from("edges").insert({canvas_id:canvas.id,user_id:user.id,source_node:pn.id,target_node:core.data.id}).select().single();if(e)edges.push(e)}}}
   fit();
@@ -2117,7 +2119,7 @@ function fit(){const r=mv.getBoundingClientRect();const W=r.width||innerWidth,H=
   cam.z=Math.max(.35,Math.min(1.2,W/bw,(H-200)/bh));cam.x=W/2-(Math.max(...xs)+Math.min(...xs))/2*cam.z;cam.y=H/2-(Math.max(...ys)+Math.min(...ys))/2*cam.z;applyCam()}
 $("#fitBtn").onclick=fit;
 
-async function createNode(type,x,y){
+async function createNode(type,x,y){if(RMV().has("node:"+type))markRemoved("node:"+type,false);
   const T=NODE_TYPES[type];
   const {data,error}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type,label:T.label,pos_x:x,pos_y:y,config:APP_ITEMS[type]?{items:APP_ITEMS[type].map(i=>({id:crypto.randomUUID(),builtin:true,...i}))}:{}}).select().single();
   if(error){toast("Blok se nepodařilo uložit");return}mountNode(data);drawEdges();return nodes.get(data.id);
@@ -2230,7 +2232,7 @@ function openNodeSheet(n){
     else if(b.dataset.a==="done"){close();return select(null)}
     else if(b.dataset.a==="conn"){close();setTimeout(()=>openConnections(n),250);return}
     else if(b.dataset.a==="dup"){close();const {data}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:core?"custom":n.data.type,label:n.data.label+" 2",pos_x:n.data.pos_x+60,pos_y:n.data.pos_y+60,config:conf}).select().single();if(data){mountNode(data);toast("Blok zduplikován")}return}
-    else if(b.dataset.a==="del"){close();const {error}=await sb.from("nodes").delete().eq("id",n.data.id);if(error)return toast("Smazání selhalo");
+    else if(b.dataset.a==="del"){close();const {error}=await sb.from("nodes").delete().eq("id",n.data.id);if(error)return toast("Smazání selhalo");if(["programming","wisdom"].includes(n.data.type))markRemoved("node:"+n.data.type);
       n.el.remove();nodes.delete(n.data.id);edges=edges.filter(x=>x.source_node!==n.data.id&&x.target_node!==n.data.id);selected=null;drawEdges();return toast("Blok smazán")}
     else return;
     n.data.config=conf;commit()});
@@ -2351,7 +2353,7 @@ async function openPanel(n){
     items.unshift(item);p.querySelector("#pt").value="";p.querySelector("#pc").value="";p.querySelector("#psearch").value="";draw("",item.id);await sync();toast("Přidáno do "+n.data.label)};
   const close=()=>{p.classList.add("out");scrim.remove();setTimeout(()=>p.remove(),300);select(null);flyBack(before)};
   p.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.del){const el=b.closest(".ki");el.classList.add("gone");if(table){const {error}=await sb.from(table).delete().eq("id",b.dataset.del);if(error){el.classList.remove("gone");return toast("Smazání selhalo")}}
+    if(b.dataset.del){const it0=items.find(i=>i.id===b.dataset.del);if(it0?.builtin)markRemoved("item:"+it0.title);const el=b.closest(".ki");el.classList.add("gone");if(table){const {error}=await sb.from(table).delete().eq("id",b.dataset.del);if(error){el.classList.remove("gone");return toast("Smazání selhalo")}}
       items=items.filter(i=>i.id!==b.dataset.del);setTimeout(()=>draw(p.querySelector("#psearch").value),300);await sync()}
     if(b.dataset.a==="close")close();
     if(b.dataset.a==="look"){close();setTimeout(()=>openNodeSheet(n),320)}
