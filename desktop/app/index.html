@@ -2009,7 +2009,7 @@ function openSettings(){
      <div class="st-row col"><span>Délka odpovědí</span>${seg("length",[["short","Stručně"],["auto","Automaticky"],["long","Podrobně"]])}</div>
      <div class="st-row col"><span>Výchozí režim</span>${seg("mode",[["chat","Chat"],["code","Code"],["agent","Agent"],["work","Work"]])}</div>
      <button class="st-row link" data-a="voice"><span>${ico("mic")}Hlas a diktování <em>${esc(curVoice().name)}</em></span><i>›</i></button>
-     <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><h4>Asistent v telefonu</h4>
+     <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
      <div class="st-row"><span>${ico("bolt")}„Hey Adrrex“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
