@@ -1079,13 +1079,13 @@ body[data-mode=code] .m.assistant .md{font-feature-settings:"calt"}
 body[data-mode=code] #codefx{opacity:1}
 #codefx b{position:absolute;bottom:-30px;font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:rgba(74,222,128,.28);animation:cfup linear forwards;white-space:nowrap}
 @keyframes cfup{to{transform:translateY(-110vh);opacity:0}}
-#cmet{position:fixed;top:20px;right:76px;z-index:5;display:none;gap:6px;flex-direction:row;font:500 11px ui-monospace,Consolas,monospace;pointer-events:none}
+#cmet{position:fixed;top:80px;right:66px;z-index:5;display:none;gap:6px;flex-direction:row;font:500 11px ui-monospace,Consolas,monospace;pointer-events:none}
 body[data-mode=code] #cmet{display:flex}
 #cmet div{padding:5px 9px;border-radius:9px;background:rgba(10,20,16,.55);border:1px solid rgba(74,222,128,.25);color:#86efac;backdrop-filter:blur(6px);animation:tkin .4s ease-out both}
 #cmet em{font-style:normal;color:#d1fae5;font-weight:700}
-@media (max-width:430px){#cmet{top:16px;right:56px;font-size:10px}#cmet div:not(:first-child){display:none}}
+@media (max-width:430px){#cmet{top:76px;right:54px;font-size:10px}#cmet div:not(:first-child){display:none}}
 /* ---- maskot ---- */
-#mascot{position:fixed;right:18px;top:14px;z-index:30;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1f2a44,#0d1322);border:1px solid rgba(127,160,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.4,1.6,.5,1);animation:mfloat 4s ease-in-out infinite}
+#mascot{position:fixed;right:14px;top:74px;z-index:30;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1f2a44,#0d1322);border:1px solid rgba(127,160,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.4,1.6,.5,1);animation:mfloat 4s ease-in-out infinite}
 #mascot:hover{transform:scale(1.1) rotate(-6deg)}
 #mascot svg{width:30px;height:30px}#mascot .eye{transition:transform .25s;transform-box:fill-box;transform-origin:center}
 #mascot.blink .eye{transform:scaleY(.1)}#mascot .mouth{transition:d .3s}
@@ -1095,7 +1095,7 @@ body[data-mode=code] #cmet{display:flex}
 #mascot.say .bub{opacity:1;transform:none}
 @keyframes mfloat{50%{translate:0 -5px}}@keyframes mwob{50%{rotate:8deg}}@keyframes mjump{40%{transform:translateY(-14px) scale(1.1)}}
 html.light #mascot{background:linear-gradient(145deg,#fff,#e8edf7);border-color:rgba(60,90,200,.2)}
-@media (max-width:430px){#mascot{right:12px;bottom:auto;top:12px;width:36px;height:36px}#mascot .bub{right:auto;left:auto;top:42px;bottom:auto;right:0;border-radius:12px 4px 12px 12px}}
+@media (max-width:430px){#mascot{right:10px;bottom:auto;top:70px;width:36px;height:36px}#mascot .bub{right:auto;left:auto;top:42px;bottom:auto;right:0;border-radius:12px 4px 12px 12px}}
 /* ---- easter eggy ---- */
 @keyframes egg67{0%,100%{transform:none}15%{transform:translateY(-18px) rotate(-2deg)}30%{transform:translateY(14px) rotate(2deg)}45%{transform:translateY(-12px) rotate(-1.5deg)}60%{transform:translateY(10px) rotate(1deg)}75%{transform:translateY(-6px)}}
 .egg67{animation:egg67 1.4s ease-in-out}
@@ -2719,6 +2719,21 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
     if(b.dataset.dev==="a11y"){toast("Najdi „AdrrexAI asistent“ a zapni ho");D.openA11y()}
     if(b.dataset.dev==="wake"){PREF.wake=!PREF.wake;b.classList.toggle("on",PREF.wake);savePrefs();
       try{PREF.wake?(await D.startWake(),toast("Řekni „Hey Adrrex“ 🎙️ (poprvé se stáhne hlasový model)")):await D.stopWake()}catch{PREF.wake=false;b.classList.remove("on");savePrefs();toast("Povol mikrofon a zkus znovu")}}},true)})();
+
+/* ===== Samooprava UI: zaseknuté překryvy, chyby, tlačítko Zpět ===== */
+(()=>{const heal=(why)=>{let fixed=0;
+    document.querySelectorAll(".scrim").forEach(sc=>{const n=sc.nextElementSibling;if(!n||n.classList.contains("scrim")||getComputedStyle(n).display==="none"){sc.remove();fixed++}});
+    document.querySelectorAll(".tour").forEach(t=>{const b=t.querySelector(".tbox");const r=b?.getBoundingClientRect();if(!b||!r||r.bottom<0||r.top>innerHeight||!b.querySelector("button")){t.remove();try{localStorage.setItem("adrrex-tour","1")}catch{};fixed++}});
+    if(fixed&&why)toast("🔧 Něco se zaseklo – opraveno");return fixed};
+  setInterval(()=>heal(false),1500);
+  window.addEventListener("error",e=>{if(!e.message||/ResizeObserver|Script error/.test(e.message))return;console.warn("AdrrexAI chyba:",e.message);heal(true);if(typeof busy!=="undefined"&&busy){busy=false;const b=$("#sendBtn");if(b)b.disabled=false}});
+  window.addEventListener("unhandledrejection",e=>{console.warn("AdrrexAI chyba:",e.reason);heal(false);if(typeof busy!=="undefined"&&busy&&!document.querySelector(".think2")){busy=false;const b=$("#sendBtn");if(b)b.disabled=false}});
+  const back=()=>{const t=document.querySelector(".tour");if(t){t.remove();try{localStorage.setItem("adrrex-tour","1")}catch{}return true}
+    const sc=[...document.querySelectorAll(".scrim")].pop();if(sc){sc.click();if(sc.isConnected){sc.nextElementSibling?.remove();sc.remove()}return true}
+    const lv=document.querySelector(".live");if(lv){lv.querySelector('[data-a="end"]')?.click();return true}
+    if(document.querySelector("nav.tabs .on")?.dataset.tab!=="chat"){setTab("chat");return true}return false};
+  addEventListener("keydown",e=>{if(e.key==="Escape")back()});
+  try{const A=window.Capacitor?.Plugins?.App;if(window.Capacitor?.isNativePlatform?.()&&A)A.addListener("backButton",()=>{if(!back())A.minimizeApp?.()})}catch{}})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
