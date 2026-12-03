@@ -1393,7 +1393,18 @@ async function auth(){
       if(0)v.querySelector("#mresend").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://adaml2014.github.io/adrrexai/"}});b.textContent=error?"Zkus to za chvilku":"Odesláno znovu ✓";setTimeout(()=>{b.disabled=false;b.textContent="Poslat znovu"},30000)}},200)}
 }
 $("#authForm").onsubmit=e=>{e.preventDefault();auth()};
-$("#discordBtn").onclick=async()=>{const back=location.protocol.startsWith("http")&&!/localhost/.test(location.host)?location.origin+location.pathname:"https://adaml2014.github.io/adrrexai/";
+const CAP=window.Capacitor,NATIVE=!!CAP?.isNativePlatform?.(),PAGES="https://adaml2014.github.io/adrrexai/";
+// Mobilní app: Discord přihlášení v opravdovém prohlížeči (Chrome) → zpět do appky přes adrrexai://auth
+if(NATIVE){try{CAP.Plugins.App.addListener("appUrlOpen",async({url})=>{if(!url.startsWith("adrrexai://auth"))return;const q=new URLSearchParams(url.split("?")[1]||"");const at=q.get("at"),rt=q.get("rt");try{CAP.Plugins.Browser.close()}catch{}
+  if(at&&rt){const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)$("#authErr").textContent="Přihlášení se nepovedlo, zkus to znovu."}})}catch{}}
+(async()=>{const P=new URLSearchParams(location.search);
+  if(P.get("applogin")==="discord"&&!NATIVE){sessionStorage.setItem("applogin","1");history.replaceState(null,"",location.pathname);await sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:PAGES}});return}
+  if(sessionStorage.getItem("applogin")&&!NATIVE){for(let i=0;i<40;i++){const {data:{session:s}}=await sb.auth.getSession();if(s){sessionStorage.removeItem("applogin");
+      document.body.innerHTML='<div style="display:grid;place-items:center;height:100vh;font:600 18px system-ui;color:#fff;background:#05080c;text-align:center;padding:24px">✅ Přihlášeno!<br><br><a style="color:#8ab4ff" href="adrrexai://auth?at='+encodeURIComponent(s.access_token)+'&rt='+encodeURIComponent(s.refresh_token)+'">Vrátit se do AdrrexAI</a></div>';
+      location.href="adrrexai://auth?at="+encodeURIComponent(s.access_token)+"&rt="+encodeURIComponent(s.refresh_token);await sb.auth.signOut({scope:"local"});return}
+    await new Promise(r=>setTimeout(r,250))}}})();
+$("#discordBtn").onclick=async()=>{if(NATIVE){try{await CAP.Plugins.Browser.open({url:PAGES+"?applogin=discord"});return}catch{}}
+  const back=location.protocol.startsWith("http")&&!/localhost/.test(location.host)?location.origin+location.pathname:"https://adaml2014.github.io/adrrexai/";
   const {error}=await sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:back}});if(error)$("#authErr").textContent=/not enabled|provider/i.test(error.message)?"Přihlášení přes Discord ještě není zapnuté.":error.message};
 /* animace psaní: záblesk, odskok a jiskry u kurzoru */
 function typeFx(el){const host=el.closest(".afield")||el.closest(".composer");if(!host)return;host.classList.remove("tpop");void host.offsetWidth;host.classList.add("tpop");
