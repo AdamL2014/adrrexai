@@ -1154,6 +1154,26 @@ html.light #nowp{background:rgba(255,255,255,.9);color:#111}html.light #nowp but
 .lb2.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;border-bottom-left-radius:5px}
 .lb2.sys{align-self:center;font-size:13px;color:var(--muted,#8b93a7);background:none;padding:2px}
 .lb2 .lw{opacity:.28;transition:opacity .18s}.lb2 .lw.on{opacity:1}
+
+.roll{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.35}
+.roll>span{display:block;transition:transform .38s cubic-bezier(.65,0,.25,1)}
+.roll>span+span{position:absolute;left:0;top:0;transform:translateY(105%);color:#9fd8ff}
+@media (hover:hover){.chip:hover .roll>span:first-child{transform:translateY(-105%)}.chip:hover .roll>span+span{transform:none}}
+.tk-wave{display:inline-flex;align-items:center;gap:3px;height:20px}
+.tk-wave i{width:4px;height:6px;border-radius:3px;background:linear-gradient(#9fd8ff,#a78bfa);animation:tkwave 1s ease-in-out infinite}
+.tk-wave i:nth-child(2){animation-delay:.12s}.tk-wave i:nth-child(3){animation-delay:.24s}.tk-wave i:nth-child(4){animation-delay:.36s}.tk-wave i:nth-child(5){animation-delay:.48s}
+@keyframes tkwave{0%,100%{height:5px;opacity:.5}50%{height:18px;opacity:1}}
+body[data-mode=code] .tk-wave i{background:linear-gradient(#86efac,#22d3ee)}
+/* výběr modelu */
+.mpick{position:relative}
+.mbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:999px;border:1px solid rgba(127,127,160,.22);background:rgba(127,127,160,.08);color:var(--tx,#fff);font:600 12.5px system-ui;cursor:pointer;transition:background .2s}
+.mbtn:hover{background:rgba(127,127,160,.16)}.mbtn i{font-style:normal;opacity:.6}
+@media (max-width:430px){.mbtn .mlab,.mbtn i{display:none}.mbtn{width:34px;padding:0;justify-content:center}.mmenu{left:auto;right:-120px}}
+.mmenu{position:absolute;bottom:42px;left:0;z-index:60;width:250px;padding:6px;border-radius:16px;background:var(--panel,#121828);border:1px solid rgba(127,127,160,.25);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:tkin .2s ease-out}
+.mmenu button{display:flex;width:100%;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:11px;border:0;background:none;color:var(--tx,#fff);cursor:pointer}
+.mmenu button:hover:not(:disabled){background:rgba(127,127,160,.12)}.mmenu button:disabled{opacity:.5;cursor:not-allowed}
+.mmenu b{display:block;font-size:14px}.mmenu small{color:var(--muted,#8b93a7);font-size:12px}.mmenu .on b::after{content:" ✓";color:#4ade80}
+.mmenu .tag{margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,184,107,.15);color:#ffb86b;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1597,7 +1617,7 @@ function pickHello(M){const h=new Date().getHours(),day=h<10?"Dobré ráno! ":h>
 function bouncy(t){let k=0;return t.split(" ").map(w=>`<span class="hw">${[...w].map(c=>`<span class="hc" style="--k:${k++}">${esc(c)}</span>`).join("")}</span>`).join(" ")}
 async function loadTopic(){if(!user)return;try{const {data}=await sb.from("conversations").select("title").order("created_at",{ascending:false}).limit(1).maybeSingle();
   const t=(data?.title||"").trim();if(t&&t.length<40&&!/^nový chat$/i.test(t)){LAST_TOPIC=t;const h=$(".empty .hello");if(h&&mode==="chat")h.innerHTML=bouncy(pickHello(MODES[mode]))}}catch{}}
-function renderEmpty(){const M=MODES[mode];$("#msgs").innerHTML=`<div class="empty"><div class="hlogo"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><h2 class="hello">${bouncy(pickHello(M))}</h2><div class="chips">${M.chips.map((c,i)=>`<button class="chip glass" data-q="${esc(c)}"><span class="cic">${["✦","✎","➜"][i%3]}</span>${esc(c)}</button>`).join("")}</div></div>`;
+function renderEmpty(){const M=MODES[mode];$("#msgs").innerHTML=`<div class="empty"><div class="hlogo"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><h2 class="hello">${bouncy(pickHello(M))}</h2><div class="chips">${M.chips.map((c,i)=>`<button class="chip glass" data-q="${esc(c)}"><span class="cic">${["✦","✎","➜"][i%3]}</span><span class="roll"><span>${esc(c)}</span><span aria-hidden="true">${esc(c)}</span></span></button>`).join("")}</div></div>`;
   if(document.querySelector("nav.tabs .on")?.dataset.tab==="chat")$("#hTitle").textContent=M.name}
 $("#msgs").addEventListener("click",async e=>{
   const chip=e.target.closest(".chip");if(chip){input.value=chip.dataset.q;$("#composer").requestSubmit();return}
@@ -1671,20 +1691,20 @@ function endGame(manual){if(!GAME)return;const {box,S}=GAME;cancelAnimationFrame
   if(!manual&&S.t>60)toast(`Hotovo! Nasbíral jsi ${S.score} ⭐${nb?" · nový rekord!":""}`);box.classList.add("out");setTimeout(()=>box.remove(),300);GAME=null}
 async function ask(text,opt={}){
   if(!text||busy)return null;
-  busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
+  busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":/audio/.test(a.mime)?"🎵":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const fullText=text+att.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("");
   const files=att.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));
-  const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-orb"><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;
+  const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;
   const TKW=mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
-  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode,files,device:window.Capacitor?.isNativePlatform?.()?"android":"web"}});
+  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode,files,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message;try{msg=(await error.context.json()).error||msg}catch{}throw new Error(msg)}
     convId=data.conversation_id;t.remove();useCredit(mode==="agent"?3:1);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
-  clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");$("#sendBtn").disabled=false;return reply;
+  clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
 $("#composer").onsubmit=e=>{e.preventDefault();let text=input.value.trim();EGG(text);if((!text&&!ATT.length)||busy)return;
   if(!text)text=ATT.some(a=>a.data)?"Podívej se na přílohu a řekni mi, co v ní je.":"Projdi tenhle soubor a shrň ho.";
@@ -2027,7 +2047,8 @@ function openSettings(){
      <div class="st-row col"><span>Délka odpovědí</span>${seg("length",[["short","Stručně"],["auto","Automaticky"],["long","Podrobně"]])}</div>
      <div class="st-row col"><span>Výchozí režim</span>${seg("mode",[["chat","Chat"],["code","Code"],["agent","Agent"],["work","Work"]])}</div>
      <button class="st-row link" data-a="voice"><span>${ico("mic")}Hlas a diktování <em>${esc(curVoice().name)}</em></span><i>›</i></button>
-     <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
+     <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div>
+     <div class="st-row"><span>${ico("bolt")}Zvuky aplikace</span><button class="tgl${PREF.sound!==false?" on":""}" data-t="sound" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
      <div class="st-row"><span>${ico("bolt")}„Hey Adrrex“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
      <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
@@ -2734,6 +2755,22 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
     if(document.querySelector("nav.tabs .on")?.dataset.tab!=="chat"){setTab("chat");return true}return false};
   addEventListener("keydown",e=>{if(e.key==="Escape")back()});
   try{const A=window.Capacitor?.Plugins?.App;if(window.Capacitor?.isNativePlatform?.()&&A)A.addListener("backButton",()=>{if(!back())A.minimizeApp?.()})}catch{}})();
+
+/* ===== Výběr modelu podle tarifu + zvuky ===== */
+const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné věci",plan:"free"},{id:"smart",n:"Adrrex Chytrý",d:"Vyvážený, výchozí",plan:"free"},
+  {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra"}];
+const canUse=m=>m.plan==="free"||(typeof UNL==="function"&&UNL());
+function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t);return m&&canUse(m)?t:"smart"}
+(()=>{const host=$("#modes");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);
+  const b=w.querySelector(".mbtn"),lab=()=>{const m=MODELS.find(x=>x.id===MTIER());b.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span class="mlab">${esc(m.n.replace("Adrrex ",""))}</span><i>▾</i>`;b.title=m.n};lab();
+  b.onclick=e=>{e.stopPropagation();const old=w.querySelector(".mmenu");if(old){old.remove();return}SND("tap");
+    const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><div><b>${m.n}</b><small>${m.d}</small></div>${canUse(m)?"":`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"} · již brzy</span>`}</button>`).join("");
+    mm.onclick=ev=>{const x=ev.target.closest("button[data-id]");if(!x||x.disabled)return;PREF.model=x.dataset.id;savePrefs();lab();mm.remove();SND("ok");toast("Model: "+MODELS.find(m=>m.id===PREF.model).n)};w.append(mm)};
+  document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(lab,4000)})();
+let AC=null;function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  const P={send:[520,880,.09,.18],recv:[660,990,.07,.32],tap:[420,420,.04,.06],ok:[600,900,.06,.16],err:[300,180,.08,.28]}[k]||[500,500,.05,.1];
+  o.type="sine";o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[3]*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(P[2],t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+P[3]);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+P[3]+.02)}catch{}}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
