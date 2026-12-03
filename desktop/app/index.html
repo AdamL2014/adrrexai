@@ -343,8 +343,9 @@ button:active{transform:scale(.94)}
 .crow .modes button{height:36px;padding:0 12px 0 10px;border-radius:18px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid rgba(255,255,255,.1);background:transparent!important}
 .crow .modes button svg{width:17px;height:17px}
 .crow .modes button.on{color:#cfe3ff;border-color:rgba(62,145,255,.6);background:rgba(62,145,255,.18)!important}
-.crow .modes button:not(.on) span{display:none}
-.crow .modes button:not(.on){padding:0;width:36px;justify-content:center}
+.crow .modes button span{display:inline-block;max-width:70px;overflow:hidden;white-space:nowrap;transition:max-width .4s cubic-bezier(.3,1.2,.4,1),opacity .3s}.modes button:not(.on) span{max-width:0;opacity:0}
+.modes button{transition:width .4s cubic-bezier(.3,1.2,.4,1),padding .4s,background .3s,color .3s,border-color .3s,transform .15s}.modes button svg{transition:transform .45s cubic-bezier(.3,1.8,.5,1)}.modes button.on svg{transform:rotate(-12deg) scale(1.12)}.modes button:active{transform:scale(.92)}
+.crow .modes button:not(.on){padding:0 9px;gap:0;justify-content:center}
 .mic{width:36px;height:36px}
 .send{width:38px;height:38px}
 #msgs{padding-bottom:calc(220px + var(--safe-b))}
@@ -895,7 +896,8 @@ body:has(.subv) .scrim{z-index:70}body:has(.subv) .sheet{z-index:71}
 .empty .hello{cursor:default;user-select:none;background:none!important;-webkit-text-fill-color:currentColor!important;color:#f2f6ff!important}
 .hello .hc{-webkit-text-fill-color:currentColor}
 .hw{display:inline-block;white-space:nowrap}
-.hc{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s,text-shadow .3s;animation:hop 3.2s ease-in-out calc(var(--k)*.06s) infinite}
+.hc{display:inline-block;transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .3s,text-shadow .3s;animation:hcin .6s cubic-bezier(.2,1.3,.4,1) calc(var(--k)*.025s) backwards}
+@keyframes hcin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
 @keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-7px)}94%{transform:translateY(1px)}}
 .hc:hover{transform:translateY(-12px) scale(1.25)!important;animation-play-state:paused;color:hsl(calc(var(--k)*28 + 190) 95% 68%);text-shadow:0 0 18px hsl(calc(var(--k)*28 + 190) 95% 60%)}
 .hello:hover .hc{color:hsl(calc(var(--k)*22 + 195) 90% 72%)}
@@ -1026,6 +1028,28 @@ input,textarea{caret-color:#7fe9ff}
 .aor{display:flex;align-items:center;gap:12px;color:#7d8794;font-size:13px;margin:2px 0}.aor::before,.aor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
 .discord{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:18px;background:#5865F2;color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 10px 26px rgba(88,101,242,.35);transition:transform .2s,box-shadow .2s}
 .discord:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(88,101,242,.5)}.discord:active{transform:scale(.97)}
+
+.spill{position:fixed;left:50%;top:calc(var(--safe-t,0px) + 64px);transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:20px;background:rgba(20,26,40,.92);border:1px solid rgba(127,233,255,.3);color:#e8f6ff;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:up .35s cubic-bezier(.2,1.3,.4,1)}
+.spill i{width:3px;height:12px;border-radius:2px;background:#7fe9ff;animation:vbar .5s ease-in-out infinite alternate}.spill i:nth-child(2){animation-delay:.15s}.spill i:nth-child(3){animation-delay:.3s}
+.crring.unl{background:conic-gradient(from var(--ang),#ffd36b,#ff6b9a,#b86bff,#7fe9ff,#ffd36b);animation:spinang 4s linear infinite}
+.lorb .sorb{filter:drop-shadow(0 0 40px rgba(184,110,255,.25))}
+#mic.busy{animation:pulse 1s ease-in-out infinite;opacity:.7}
+/* mobil: nic nesmí přetéct obrazovku */
+html,body{max-width:100vw;overflow-x:hidden}
+img,video,canvas,pre,table{max-width:100%}
+.md pre{overflow-x:auto}.md table{display:block;overflow-x:auto}
+@media (max-width:430px){
+ .modes button.on span{max-width:0;opacity:0}.modes button.on{padding:0 9px;gap:0}
+ #auth{padding:20px 12px}.aorb{width:112px;height:112px;margin-bottom:-30px}.aring.r3{inset:-18px}
+ #auth .auth-card.glass{padding:46px 16px 18px;border-radius:28px;gap:12px}.atitle{font-size:28px}
+ .afield input{height:56px;font-size:16px}.abtn{height:54px}.discord{height:50px;font-size:14.5px}.human{height:56px}
+ .langpick{padding:14px}.lpgrid{grid-template-columns:1fr 1fr;gap:8px}.lpgrid button{padding:11px}
+ .plgrid{grid-template-columns:1fr}.crhero{flex-direction:column;text-align:center}
+ .settings .st-body{padding-left:12px;padding-right:12px}.st-row{gap:10px}.st-row span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .tbox{left:10px;right:10px}.minigame{left:8px;right:8px}
+ .panel{left:8px!important;right:8px!important;max-width:calc(100vw - 16px)}
+ .composer .crow{flex-wrap:nowrap;min-width:0}.modes{min-width:0;overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -1331,7 +1355,7 @@ const TURNSTILE_SITEKEY="";let CAPTCHA=null,HUMAN=false;const HSTART=Date.now();
 if(TURNSTILE_SITEKEY){$("#human").remove();const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__tsl";sc.async=true;
   window.__tsl=()=>turnstile.render("#tsbox",{sitekey:TURNSTILE_SITEKEY,theme:"dark",language:"cs",callback:t=>{CAPTCHA=t;HUMAN=true},"expired-callback":()=>{CAPTCHA=null;HUMAN=false}});document.head.append(sc)}
 else $("#human").onclick=e=>{const b=e.currentTarget;if(HUMAN||b.classList.contains("busy"))return;b.classList.add("busy");
-  setTimeout(()=>{b.classList.remove("busy");if(Date.now()-HSTART>1500&&HMOVES>2){HUMAN=true;b.classList.add("ok");b.querySelector(".htx").textContent=L().humanOk;setTimeout(()=>{b.style.height=b.offsetHeight+"px";requestAnimationFrame(()=>b.classList.add("gone"))},900)}else{b.classList.add("bad");b.querySelector(".htx").textContent="Zkus to znovu za chvilku";setTimeout(()=>{b.classList.remove("bad");b.querySelector(".htx").textContent="Nejsem robot"},1500)}},900+Math.random()*500)};
+  setTimeout(()=>{b.classList.remove("busy");if(Date.now()-HSTART>800){HUMAN=true;b.classList.add("ok");b.querySelector(".htx").textContent=L().humanOk;setTimeout(()=>{b.style.height=b.offsetHeight+"px";requestAnimationFrame(()=>b.classList.add("gone"))},900)}else{b.classList.add("bad");b.querySelector(".htx").textContent="Zkus to znovu za chvilku";setTimeout(()=>{b.classList.remove("bad");b.querySelector(".htx").textContent="Nejsem robot"},1500)}},900+Math.random()*500)};
 function setAMode(m){AMODE=m;const up=m==="up";document.querySelectorAll(".atabs button").forEach(b=>b.classList.toggle("on",b.dataset.am===m));$(".atabs").classList.toggle("up",up);
   $("#aterms").classList.toggle("show",up);$("#astr").classList.toggle("show",up);$("#anote").classList.toggle("hide",up);
   swapText($("#aGo span"),up?L().goUp:L().goIn);swapText($("#asub"),up?L().start:L().welcome);$("#authForm").classList.remove("mswap");void $("#authForm").offsetWidth;$("#authForm").classList.add("mswap");$("#pass").autocomplete=up?"new-password":"current-password";$("#authErr").textContent=""}
@@ -1509,8 +1533,8 @@ function startGame(){if(GAME)return;const box=document.createElement("div");box.
   cv.addEventListener("pointermove",mv);cv.addEventListener("pointerdown",mv);cv.addEventListener("touchmove",e=>{e.preventDefault();mv(e)},{passive:false});
   box.querySelector("[data-x]").onclick=()=>endGame(true);
   const burst=(x,y,c)=>{for(let i=0;i<10;i++)S.parts.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,l:1,c})};
-  const loop=()=>{S.t++;const sp=1.6+S.t/900;
-    if(S.t%Math.max(14,34-Math.floor(S.t/300))===0)S.items.push({x:12+Math.random()*(W-24),y:-10,bad:Math.random()<.28+Math.min(.2,S.t/6000),r:Math.random()*6.28});
+  const loop=()=>{S.t++;const sp=1.0+S.t/1800;
+    if(S.t%Math.max(22,46-Math.floor(S.t/500))===0)S.items.push({x:12+Math.random()*(W-24),y:-10,bad:Math.random()<.28+Math.min(.2,S.t/6000),r:Math.random()*6.28});
     g.clearRect(0,0,W,H);
     for(let i=0;i<30;i++){g.globalAlpha=.25;g.fillStyle="#cfe8ff";g.fillRect((i*73)%W,(i*41+S.t*.4*(1+i%3))%H,1.2,1.2)}g.globalAlpha=1;
     const sy=H-22;
@@ -1570,11 +1594,37 @@ input.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])];if
   addEventListener("dragleave",e=>{if(!isF(e))return;dc=Math.max(0,dc-1);if(!dc)dz.classList.remove("on")});
   addEventListener("drop",e=>{if(!isF(e))return;e.preventDefault();dc=0;dz.classList.remove("on");if(document.querySelector("nav.tabs .on")?.dataset.tab!=="chat")setTab("chat");addFiles(e.dataTransfer.files)})}
 /* voice */
-{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#mic");
-  if(!SR)mic.classList.add("hidden");else{let rec=null;mic.onclick=()=>{if(rec){rec.stop();return}
-    rec=new SR();rec.lang=(VSET.dict&&VSET.dict!=="auto"?VSET.dict:(navigator.language||"cs-CZ"));rec.interimResults=true;const base=input.value;mic.classList.add("rec");glow(1);
-    rec.onresult=e=>{input.value=(base?base+" ":"")+[...e.results].map(r=>r[0].transcript).join("");input.dispatchEvent(new Event("input"))};
-    rec.onerror=()=>toast("Mikrofon není dostupný");rec.onend=()=>{mic.classList.remove("rec");glow(0);rec=null};try{rec.start()}catch{toast("Mikrofon není dostupný")}}}}
+/* ---------- hlas: nahrávání + převod na text na serveru (funguje i v PC a Android aplikaci) ---------- */
+const VLANG=()=>String((VSET.dict&&VSET.dict!=="auto"?VSET.dict:(PREF.lang||navigator.language||"cs"))).slice(0,2);
+const blobB64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.onerror=j;f.readAsDataURL(b)});
+async function transcribe(blob){const {data,error}=await sb.functions.invoke("stt",{body:{audio:await blobB64(blob),mime:blob.type,lang:VLANG()}});
+  if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw new Error(m)}return (data?.text||"").trim()}
+function recorder({auto=false,maxMs=60000,silenceMs=1300,waitMs=9000}={}){let stream,ctx,an,mr,chunks=[],raf,spoke=false,quietSince=0,t0=Date.now(),stopped=false,cancelled=false;
+  const done=new Promise(async res=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch{toast("Mikrofon není povolený");return res(null)}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);const buf=new Uint8Array(an.fftSize);
+    const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(t=>window.MediaRecorder?.isTypeSupported?.(t))||"";
+    try{mr=new MediaRecorder(stream,type?{mimeType:type}:{})}catch{toast("Nahrávání tady nejde");return res(null)}
+    mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=()=>{cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());try{ctx.close()}catch{};res(cancelled||!spoke&&auto?null:new Blob(chunks,{type:mr.mimeType||"audio/webm"}))};
+    mr.start(250);
+    const tick=()=>{an.getByteTimeDomainData(buf);let q=0;for(const v of buf){const d=(v-128)/128;q+=d*d}const rms=Math.sqrt(q/buf.length);bumpLevel(rms*6);rec.level=rms;
+      const now=Date.now();if(rms>.035){spoke=true;quietSince=now}else if(!quietSince)quietSince=now;
+      if(auto&&((spoke&&now-quietSince>silenceMs)||(!spoke&&now-t0>waitMs)))return stop();if(now-t0>maxMs)return stop();raf=requestAnimationFrame(tick)};tick()});
+  const stop=()=>{if(stopped)return;stopped=true;try{mr?.state!=="inactive"&&mr.stop()}catch{}};
+  const rec={done,stop,cancel:()=>{cancelled=true;stop()},level:0,get spoke(){return spoke}};spoke=false;return rec}
+{const mic=$("#mic");let rec=null,lp=null,ov=null,timer=null;
+  const dictate=async()=>{rec=recorder({auto:true,waitMs:7000});mic.classList.add("rec");glow(1);const blob=await rec.done;mic.classList.remove("rec");glow(0);rec=null;
+    if(!blob)return;mic.classList.add("busy");try{const t=await transcribe(blob);if(t){input.value=(input.value?input.value+" ":"")+t;input.dispatchEvent(new Event("input"));input.focus()}else toast("Nic jsem neslyšel")}catch(e){toast(e.message)}mic.classList.remove("busy")};
+  const voiceMsg=async()=>{rec=recorder({auto:false,maxMs:120000});mic.classList.add("rec");glow(1);const t0=Date.now();
+    ov=document.createElement("div");ov.className="vmrec glass";ov.innerHTML='<span class="vtime">● 0:00</span><div class="vbars">'+'<i></i>'.repeat(18)+'</div><div class="vtxt">Nahrávám… mluv</div><div class="vact"><button class="vcancel" data-v="x">✕ Zrušit</button><button class="vsend" data-v="ok">■ Stop a odeslat</button></div>';document.body.append(ov);
+    const bars=[...ov.querySelectorAll(".vbars i")];timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);ov.querySelector(".vtime").textContent=`● ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;bars.forEach(b=>b.style.height=(6+Math.random()*Math.min(1,rec?.level*12||0)*26)+"px")},120);
+    ov.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;b.dataset.v==="x"?rec.cancel():rec.stop()};
+    const blob=await rec.done;clearInterval(timer);mic.classList.remove("rec");glow(0);rec=null;
+    if(!blob){ov.remove();return toast("Nahrávání zrušeno")}ov.querySelector(".vtxt").textContent="Převádím na text…";ov.querySelector(".vact").remove();
+    try{const t=await transcribe(blob);ov.remove();t?ask(t,{voice:true}):toast("Nic jsem neslyšel")}catch(e){ov.remove();toast(e.message)}};
+  mic.addEventListener("pointerdown",()=>{if(rec)return;lp=setTimeout(()=>{lp="on";voiceMsg()},450)});
+  const up=()=>{if(lp!=="on")clearTimeout(lp);setTimeout(()=>lp=null,60)};mic.addEventListener("pointerup",up);mic.addEventListener("pointerleave",up);
+  mic.onclick=e=>{if(lp==="on"||ov?.isConnected)return;if(rec){rec.stop();return}dictate()}}
 
 /* ---------- AdrrexAI glass galaxy orb ---------- */
 const ORBS=new Set();
@@ -1587,23 +1637,27 @@ function readMic(){if(!vAn||document.querySelector('.lorb[data-s="speak"],.lorb[
 function siriOrb(cv,getState){const o={cv,ctx:cv.getContext("2d"),getState,amp:.5,t:Math.random()*10};ORBS.add(o);return o}
 function drawOrb(o,dt){const D=devicePixelRatio||1,W=o.cv.clientWidth,H=o.cv.clientHeight;if(!W)return;
   if(o.cv.width!==Math.round(W*D)){o.cv.width=Math.round(W*D);o.cv.height=Math.round(H*D)}
-  if(!o.p)o.p=Array.from({length:900},()=>{const arm=Math.floor(Math.random()*3),r=Math.pow(Math.random(),.6);return{r,a:arm*2.094+r*3.6+(Math.random()-.5)*.6,s:Math.random()*1.4+.4,z:Math.random()}});
-  const c=o.ctx,w=o.cv.width,h=o.cv.height,R=w/2,st=o.getState?.()||"idle";
-  const L=vLevel,target=({listen:.55,speak:.55,think:.6,idle:.4}[st]??.4)+L*.9;o.amp+=(target-o.amp)*Math.min(1,dt*(target>o.amp?14:4));
-  o.t+=dt*(({think:2.6,listen:1.0,speak:1.2}[st]||.6)+L*3);const t=o.t,A=o.amp;
-  c.clearRect(0,0,w,h);c.save();c.beginPath();c.arc(R,R,R*.98,0,6.283);c.clip();
-  const bg=c.createRadialGradient(R,R,0,R,R,R);bg.addColorStop(0,"#03161f");bg.addColorStop(1,"#010407");c.fillStyle=bg;c.fillRect(0,0,w,h);
-  c.globalCompositeOperation="lighter";
-  const core=c.createRadialGradient(R,R,0,R,R,R*(.35+.25*A));core.addColorStop(0,"rgba(230,252,255,.95)");core.addColorStop(.25,"rgba(94,230,255,.55)");core.addColorStop(1,"rgba(20,90,140,0)");c.fillStyle=core;c.fillRect(0,0,w,h);
-  const tilt=.55+.15*Math.sin(t*.3),spin=t*.5;
-  for(const p of o.p){const a=p.a+spin*(1.3-p.r),rr=p.r*R*.82*(.85+.25*A),x=R+Math.cos(a)*rr,y=R+Math.sin(a)*rr*tilt+(p.z-.5)*R*.12;
-    const tw=.45+.55*Math.sin(t*3+p.z*20);c.globalAlpha=(1-p.r*.7)*tw;c.fillStyle=p.z<.08?"#ffd0a8":p.z<.55?"#9ef0ff":"#e8fbff";const sz=p.s*.55*D*(w/(240*D));c.beginPath();c.arc(x,y,sz,0,6.283);c.fill()}
-  c.globalAlpha=.35;c.strokeStyle="#7fe9ff";c.lineWidth=D;c.beginPath();c.ellipse(R,R,R*.78,R*.78*tilt,0,0,6.283);c.stroke();
-  const ang=t*1.2;c.globalAlpha=.9;c.fillStyle="#dffaff";c.beginPath();c.arc(R+Math.cos(ang)*R*.78,R+Math.sin(ang)*R*.78*tilt,2.6*D*(w/(240*D)),0,6.283);c.fill();
-  c.globalAlpha=1;c.globalCompositeOperation="source-over";
-  const rim=c.createRadialGradient(R,R,R*.7,R,R,R);rim.addColorStop(0,"rgba(255,255,255,0)");rim.addColorStop(.88,"rgba(127,233,255,.10)");rim.addColorStop(1,"rgba(200,245,255,.55)");c.fillStyle=rim;c.fillRect(0,0,w,h);
-  c.beginPath();c.ellipse(R*.62,R*.38,R*.42,R*.2,-.5,0,6.283);const sp=c.createLinearGradient(0,R*.15,0,R*.6);sp.addColorStop(0,"rgba(255,255,255,.16)");sp.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=sp;c.fill();
-  c.restore();c.beginPath();c.arc(R,R,R*.975,0,6.283);c.lineWidth=Math.max(1,w*.008);c.strokeStyle="rgba(170,240,255,.45)";c.stroke()}
+  const c=o.ctx,w=o.cv.width,h=o.cv.height,R=w/2,st=o.getState?.()||"idle",Lv=vLevel;
+  const target=({listen:.35,speak:.55,think:.45,idle:.25}[st]??.3)+Lv*.9;o.amp+=(target-o.amp)*Math.min(1,dt*(target>o.amp?10:3));
+  o.t+=dt*(({think:1.6,listen:.7,speak:1.0}[st]||.45)+Lv*1.5);const t=o.t,A=o.amp;
+  // tvar: měkká deformovaná smyčka
+  const shape=(sc)=>{c.beginPath();for(let k=0;k<=96;k++){const a=k/96*6.2832;
+      const d=1+.13*A*Math.sin(2*a+t*1.1)+.09*A*Math.sin(3*a-t*.8+1.3)+.05*Math.sin(5*a+t*1.7)*A+.04*Math.sin(a+t*.5);
+      const r=R*.5*sc*d;const x=R+Math.cos(a)*r,y=R+Math.sin(a)*r*.92;k?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()};
+  c.clearRect(0,0,w,h);c.save();
+  // tmavá koule s mlhou
+  const bg=c.createRadialGradient(R,R,R*.2,R,R,R);bg.addColorStop(0,"#05060d");bg.addColorStop(.7,"#0a0716");bg.addColorStop(1,"rgba(10,6,22,0)");c.fillStyle=bg;c.beginPath();c.arc(R,R,R,0,6.283);c.fill();
+  const hz=c.createRadialGradient(R*.6,R*1.35,0,R*.6,R*1.35,R*.9);hz.addColorStop(0,"rgba(150,60,200,"+(.28+.2*A)+")");hz.addColorStop(1,"rgba(150,60,200,0)");c.fillStyle=hz;c.fillRect(0,0,w,h);
+  c.translate(R,R);c.rotate(t*.18);c.translate(-R,-R);
+  // záře okraje (několik rozmazaných vrstev)
+  const grad=c.createLinearGradient(R*.2,R*1.7,R*1.8,R*.3);grad.addColorStop(0,"#ff7ad9");grad.addColorStop(.35,"#b9a6ff");grad.addColorStop(.6,"#3f8fd8");grad.addColorStop(1,"#163d66");
+  c.globalCompositeOperation="lighter";c.strokeStyle=grad;c.lineJoin="round";
+  for(const [bl,lw,al] of [[R*.16,R*.22,.35],[R*.07,R*.1,.55],[R*.025,R*.035,.9]]){c.filter=`blur(${bl}px)`;c.globalAlpha=al*(.7+.5*A);c.lineWidth=lw;shape(1);c.stroke()}
+  // horký okraj vlevo dole
+  const hot=c.createRadialGradient(R*.55,R*1.4,0,R*.55,R*1.4,R*.75);hot.addColorStop(0,"rgba(255,235,255,1)");hot.addColorStop(1,"rgba(255,235,255,0)");c.filter=`blur(${R*.03}px)`;c.globalAlpha=.8+.2*A;c.strokeStyle=hot;c.lineWidth=R*.045;shape(1.005);c.stroke();
+  // tmavý střed
+  c.globalCompositeOperation="source-over";c.filter=`blur(${R*.09}px)`;c.globalAlpha=1;const inn=c.createRadialGradient(R,R,0,R,R,R*.5);inn.addColorStop(0,"#01040a");inn.addColorStop(.75,"rgba(3,10,25,.95)");inn.addColorStop(1,"rgba(10,40,80,0)");c.fillStyle=inn;shape(.86);c.fill();
+  c.restore();c.filter="none";c.globalAlpha=1;c.globalCompositeOperation="source-over"}
 let orbLast=performance.now();(function orbLoop(now){const dt=Math.min(.05,(now-orbLast)/1000);orbLast=now;readMic();vLevel=Math.max(0,vLevel-dt*1.8);for(const o of ORBS){if(!o.cv.isConnected){ORBS.delete(o);continue}if(o.cv.offsetParent!==null)drawOrb(o,dt)}requestAnimationFrame(orbLoop)})(orbLast);
 
 const VCOL={adrrex:["#3e91ff","#7fe9ff"],jarvis:["#1b3a5c","#7fd0ff"],robot:["#6b7280","#c7d2fe"],vypravec:["#a0522d","#ffcf8a"],turbo:["#ff6b6b","#ffd36b"],veverka:["#ff8ad8","#ffd1a6"],sepot:["#3b2a6b","#b8a6ff"]};
@@ -1664,31 +1718,17 @@ const VOICES=[
 let VSET={voice:"adrrex",sys:"",lang:"cs-CZ",speed:1,dict:"auto"};try{VSET={...VSET,...JSON.parse(localStorage.getItem("adrrex-voice")||"{}")}}catch{}
 const curVoice=()=>VOICES.find(v=>v.id===VSET.voice)||VOICES[0];
 function pickVoice(){const vs=speechSynthesis.getVoices(),L=VSET.lang.slice(0,2);return vs.find(v=>v.name===VSET.sys)||vs.find(v=>v.lang.startsWith(L)&&/google/i.test(v.name))||vs.find(v=>v.lang.startsWith(L))||null}
-function stopSpeak(){try{speechSynthesis.cancel()}catch{}document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
+function stopSpeak(){try{speechSynthesis.cancel()}catch{}document.querySelector(".spill")?.remove();document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
 function speakText(text,m,btn){return new Promise(res=>{if(!("speechSynthesis" in window)){toast("Tvůj prohlížeč neumí předčítat");return res()}
   stopSpeak();const clean=text.replace(/```[\s\S]*?```/g," (kód) ").replace(/[*_#>`|]/g," ").slice(0,4000);
+  if(!document.querySelector(".live")&&!document.querySelector(".spill")){const p=document.createElement("button");p.className="spill";p.innerHTML="<i></i><i></i><i></i> Předčítám · ⏹ Zastavit";p.onclick=stopSpeak;document.body.append(p)}
   const parts=(curVoice().robot?clean.replace(/([,.!?])/g,"$1 … "):clean).match(/[^.!?\n]+[.!?\n]*/g)||[clean];let i=0;speaking=m||"live";if(btn)btn.textContent="⏹ Zastavit";
-  const next=()=>{if(speaking!==(m||"live")||i>=parts.length){if(btn)btn.textContent="🔊 Přečíst";if(speaking===(m||"live"))speaking=null;return res()}
+  const next=()=>{if(speaking!==(m||"live")||i>=parts.length){if(btn)btn.textContent="🔊 Přečíst";if(speaking===(m||"live"))speaking=null;document.querySelector(".spill")?.remove();return res()}
     const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VSET.lang;const v=pickVoice();if(v)u.voice=v;const V=curVoice();u.rate=V.rate*(+VSET.speed||1);u.pitch=V.pitch;u.volume=V.volume??1;u.onboundary=()=>bumpLevel(.55+Math.random()*.4);u.onstart=()=>bumpLevel(.6);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()})}
 try{speechSynthesis.onvoiceschanged=()=>{}}catch{}
 
-/* voice message: long-press mic -> locked recording with Stop/Cancel */
-{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#mic");if(SR){let lp=null,rec=null,txt="",cancel=false,ov=null,timer=null;
-  const startVM=()=>{rec=new SR();rec.lang=(VSET.dict&&VSET.dict!=="auto"?VSET.dict:(navigator.language||"cs-CZ"));rec.interimResults=true;rec.continuous=true;txt="";cancel=false;mic.classList.add("rec");glow(1);const t0=Date.now();
-    ov=document.createElement("div");ov.className="vmrec glass";ov.innerHTML='<span class="vtime">● 0:00</span><div class="vbars">'+'<i></i>'.repeat(18)+'</div><div class="vtxt">Nahrávám… mluv</div><div class="vact"><button class="vcancel" data-v="x">✕ Zrušit</button><button class="vsend" data-v="ok">■ Stop a odeslat</button></div>';document.body.append(ov);
-    timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);ov.querySelector(".vtime").textContent=`● ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500);
-    ov.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;cancel=b.dataset.v==="x";try{rec.stop()}catch{}};
-    rec.onresult=e=>{bumpLevel?.(.6);txt=[...e.results].map(r=>r[0].transcript).join("");ov.querySelector(".vtxt").textContent=txt||"Nahrávám…"};
-    rec.onerror=ev=>{if(ev.error==="not-allowed")toast("Mikrofon není povolený")};
-    rec.onend=()=>{if(!cancel&&ov.isConnected&&!txt.trim()){try{rec.start();return}catch{}}clearInterval(timer);mic.classList.remove("rec");glow(0);ov.remove();if(!cancel&&txt.trim())ask(txt.trim(),{voice:true});else if(cancel)toast("Nahrávání zrušeno");rec=null};
-    try{rec.start();navigator.vibrate?.(20)}catch{toast("Mikrofon není dostupný");ov.remove();clearInterval(timer);glow(0)}};
-  mic.addEventListener("pointerdown",()=>{if(rec)return;lp=setTimeout(()=>{lp="on";startVM()},450)});
-  const up=()=>{if(lp!=="on")clearTimeout(lp);setTimeout(()=>lp=null,60)};mic.addEventListener("pointerup",up);mic.addEventListener("pointerleave",up);
-  mic.addEventListener("click",e=>{if(lp==="on"||rec&&ov?.isConnected){e.stopImmediatePropagation();e.preventDefault()}},true)}}
-
 /* Live mode */
 $("#liveBtn").onclick=()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast("Live potřebuje Chrome s mikrofonem");
   const L=document.createElement("div");L.className="live";
   L.innerHTML=`<div class="ltop"><span class="lbadge">● LIVE</span><button class="lvoice" data-a="voice">🔊 ${esc(curVoice().name)}</button></div>
     <div class="lorb" data-s="listen"><canvas class="sorb"></canvas></div>
@@ -1698,22 +1738,18 @@ $("#liveBtn").onclick=()=>{
   document.body.append(L);
   const orb=L.querySelector(".lorb");siriOrb(orb.querySelector("canvas"),()=>orb.dataset.s);const st=L.querySelector(".lstate"),line=L.querySelector("#lline");let alive=true,muted=false,rec=null;
   const set=(s,t)=>{orb.dataset.s=s;st.textContent=t};
-  const listen=()=>{if(!alive||muted)return;rec=new SR();rec.lang=(VSET.dict&&VSET.dict!=="auto"?VSET.dict:(navigator.language||"cs-CZ"));rec.interimResults=true;let fin="";set("listen","Poslouchám…");
-    rec.onresult=e=>{bumpLevel(.5+Math.random()*.3);const r=[...e.results];fin=r.filter(x=>x.isFinal).map(x=>x[0].transcript).join("");line.textContent=r.map(x=>x[0].transcript).join("")||"…";orb.style.setProperty("--lv",Math.min(1,line.textContent.length%12/10+.3))};
-    rec.onerror=ev=>{if(ev.error==="not-allowed"){alive=false;set("idle","Mikrofon není povolený");}};
-    rec.onend=async()=>{rec=null;if(!alive)return;const q=(fin||"").trim();if(!q){if(!muted)setTimeout(listen,250);return}
-      set("think","Přemýšlím…");line.textContent=q;const r=await ask(q,{voice:true});if(!alive)return;
-      if(r){set("speak","Mluvím…");line.textContent=r.replace(/```[\s\S]*?```/g,"(kód v chatu)").replace(/[*#_`>|]/g,"").slice(0,220)+(r.length>220?"…":"");await speakText(r)}
-      if(alive)listen()};
-    try{rec.start()}catch{setTimeout(listen,400)}};
+  const loop=async()=>{while(alive){if(muted){await new Promise(r=>setTimeout(r,300));continue}
+      set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000});const blob=await rec.done;rec=null;if(!alive)break;if(!blob)continue;
+      set("think","Rozumím…");let q="";try{q=await transcribe(blob)}catch(e){line.textContent=e.message;await new Promise(r=>setTimeout(r,1500));continue}
+      if(!q||q.length<2)continue;line.textContent=q;set("think","Přemýšlím…");const r=await ask(q,{voice:true,live:true});if(!alive)break;
+      if(r){set("speak","Mluvím… (ťukni na kouli = stop)");line.textContent=r.replace(/```[\s\S]*?```/g,"(kód v chatu)").replace(/[*#_`>|]/g,"").slice(0,220)+(r.length>220?"…":"");await speakText(r)}}};
   L.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.a==="end"){alive=false;micMeter(false);try{rec?.abort()}catch{}stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
+    if(b.dataset.a==="end"){alive=false;rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
     if(b.dataset.a==="voice"){openVoices();return}
-    if(b.dataset.a==="mute"){muted=!muted;b.classList.toggle("off",muted);if(muted){try{rec?.abort()}catch{}set("idle","Ztlumeno")}else listen()}};
-  orb.onclick=()=>{if(orb.dataset.s==="speak"){stopSpeak()}};
-  micMeter(true);listen();
+    if(b.dataset.a==="mute"){muted=!muted;b.classList.toggle("off",muted);if(muted){rec?.cancel();set("idle","Ztlumeno")}}};
+  orb.onclick=()=>{if(orb.dataset.s==="speak")stopSpeak()};
+  loop();
 };
-
 
 let PREF={accent:"#3e91ff",motion:"full",font:16,length:"auto",mode:"chat",memory:true};
 try{PREF={...PREF,...JSON.parse(localStorage.getItem("adrrex-prefs")||"{}")}}catch{}
@@ -1730,8 +1766,9 @@ async function syncLengthSkill(){if(!user)return;const {data}=await sb.from("ski
 
 /* ---------- kredity a tarify ---------- */
 const CR_DAY=100;
-function credits(){let c={d:"",left:CR_DAY};try{c=JSON.parse(localStorage.getItem("adrrex-cr"))||c}catch{}const t=new Date().toDateString();if(c.d!==t)c={d:t,left:CR_DAY};return c}
-function useCredit(n=1){const c=credits();c.left=Math.max(0,c.left-n);try{localStorage.setItem("adrrex-cr",JSON.stringify(c))}catch{}document.querySelectorAll(".crnum").forEach(e=>e.textContent=c.left)}
+const UNL=()=>user?.app_metadata?.plan==="unlimited";
+function credits(){if(UNL())return{d:"",left:"∞",unl:true};let c={d:"",left:CR_DAY};try{c=JSON.parse(localStorage.getItem("adrrex-cr"))||c}catch{}const t=new Date().toDateString();if(c.d!==t)c={d:t,left:CR_DAY};return c}
+function useCredit(n=1){if(UNL())return;const c=credits();c.left=Math.max(0,c.left-n);try{localStorage.setItem("adrrex-cr",JSON.stringify(c))}catch{}document.querySelectorAll(".crnum").forEach(e=>e.textContent=c.left)}
 const PLANS=[
  {id:"free",name:"Start",price:"0 Kč",per:"navždy",cr:"100 kreditů denně",col:"#7fe9ff",f:["Chat, Code, Work a Agent","Multiverse a vlastní bloky","Hlas a Live","Sdílení chatů"],cur:true},
  {id:"plus",name:"Plus",price:"99 Kč",per:"měsíc",cr:"1 500 kreditů denně",col:"#b86bff",f:["Vše ze Startu","Rychlejší odpovědi","Delší paměť","Přednostní Agent","Víc robotů a integrací"],hot:true},
@@ -1739,8 +1776,8 @@ const PLANS=[
 function openPlans(){const c=credits();const p=document.createElement("div");p.className="settings plans";
   p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Tarif a kredity</h2></div>
   <div class="st-body">
-   <div class="crhero"><div class="crring" style="--p:${c.left/CR_DAY}"><div><b class="crnum">${c.left}</b><small>z ${CR_DAY}</small></div></div>
-     <div class="crtx"><b>Tvoje kredity dnes</b><small>1 zpráva = 1 kredit · Agent = 3 kredity<br>Doplní se každý den o půlnoci ✨</small></div></div>
+   <div class="crhero"><div class="crring${c.unl?" unl":""}" style="--p:${c.unl?1:c.left/CR_DAY}"><div><b class="crnum">${c.left}</b><small>${c.unl?"neomezeně":"z "+CR_DAY}</small></div></div>
+     <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>1 zpráva = 1 kredit · Agent = 3 kredity<br>Doplní se každý den o půlnoci ✨</small></div></div>
    <div class="plgrid">${PLANS.map((x,i)=>`<div class="plan${x.hot?" hot glowcard":""}${x.cur?" cur":""}" style="--c:${x.col};--i:${i}">
      ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
@@ -1852,7 +1889,7 @@ function openSettings(){
   p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Nastavení</h2></div>
   <div class="st-body">
    <div class="st-hero"><div class="gico big"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><div style="flex:1;min-width:0"><b>AdrrexAI</b><small>${esc(user?.user_metadata?.username||user?.user_metadata?.full_name||(user?.email||"").replace(/@users\.adrrexai\.invalid$/,""))}</small></div></div>
-   <button class="st-plan glowcard" data-a="plans"><span class="spl">${ico("gem")}</span><span class="spt"><b>Tarif Start</b><small><span class="crnum">${credits().left}</span> kreditů zbývá dnes</small></span><span class="spgo">Vylepšit ›</span></button>
+   <button class="st-plan glowcard" data-a="plans"><span class="spl">${ico("gem")}</span><span class="spt"><b>${UNL()?"Tarif Tvůrce 👑":"Tarif Start"}</b><small>${UNL()?"Neomezeně kreditů":`<span class="crnum">${credits().left}</span> kreditů zbývá dnes`}</small></span><span class="spgo">Vylepšit ›</span></button>
    <div class="st-sec" style="--i:0"><div class="st-h">${ico("gem")}Vzhled</div>
      <div class="st-row col"><span>Barva aplikace</span><div class="swatches">${ACC.map(c=>`<button class="sw${c===PREF.accent?" on":""}" style="--c:${c}" data-acc="${c}" aria-label="Barva"></button>`).join("")}</div></div>
      <div class="st-row"><span>${ico(PREF.theme==="light"?"sun":"moon")}<em class="thlbl">${PREF.theme==="light"?"Světlý režim":"Tmavý režim"}</em></span><button class="themetgl${PREF.theme==="light"?" on":""}" data-a="theme" aria-label="Přepnout režim"><i><svg viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></i></button></div>
