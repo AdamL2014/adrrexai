@@ -1146,6 +1146,14 @@ html.light #nowp{background:rgba(255,255,255,.9);color:#111}html.light #nowp but
 
 .lsec{padding:14px 6px 6px;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--tx,#fff)}.lsec small{font-weight:500;color:var(--muted,#8b93a7);margin-left:6px}
 .cbadge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;vertical-align:middle;background:rgba(94,230,255,.15);color:#7fe6ff;border:1px solid rgba(94,230,255,.3)}
+
+.ltx{width:min(92vw,560px);max-height:30vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(transparent,#000 18%)}
+.ltx .lhint{text-align:center;color:var(--muted,#8b93a7);font-size:16px}
+.lb2{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15.5px;line-height:1.45;animation:tkin .3s ease-out}
+.lb2.me{align-self:flex-end;background:rgba(94,140,255,.28);border:1px solid rgba(140,170,255,.35);color:#fff;border-bottom-right-radius:5px}
+.lb2.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;border-bottom-left-radius:5px}
+.lb2.sys{align-self:center;font-size:13px;color:var(--muted,#8b93a7);background:none;padding:2px}
+.lb2 .lw{opacity:.28;transition:opacity .18s}.lb2 .lw.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1834,7 +1842,7 @@ function speakText(text,m,btn){return new Promise(res=>{if(!("speechSynthesis" i
   if(!document.querySelector(".live")&&!document.querySelector(".spill")){const p=document.createElement("button");p.className="spill";p.innerHTML="<i></i><i></i><i></i> Předčítám · ⏹ Zastavit";p.onclick=stopSpeak;document.body.append(p)}
   const parts=(curVoice().robot?clean.replace(/([,.!?])/g,"$1 … "):clean).match(/[^.!?\n]+[.!?\n]*/g)||[clean];let i=0;speaking=m||"live";if(btn)btn.textContent="⏹ Zastavit";
   const next=()=>{if(speaking!==(m||"live")||i>=parts.length){if(btn)btn.textContent="🔊 Přečíst";if(speaking===(m||"live"))speaking=null;document.querySelector(".spill")?.remove();return res()}
-    const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VSET.lang;const v=pickVoice();if(v)u.voice=v;const V=curVoice();u.rate=V.rate*(+VSET.speed||1);u.pitch=V.pitch;u.volume=V.volume??1;u.onboundary=()=>bumpLevel(.55+Math.random()*.4);u.onstart=()=>bumpLevel(.6);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()})}
+    const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VSET.lang;const v=pickVoice();if(v)u.voice=v;const V=curVoice();u.rate=V.rate*(+VSET.speed||1);u.pitch=V.pitch;u.volume=V.volume??1;u.onboundary=e=>{bumpLevel(.55+Math.random()*.4);if(!e.name||e.name==="word")window.__ttsTick?.()};u.onstart=()=>bumpLevel(.6);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()})}
 try{speechSynthesis.onvoiceschanged=()=>{}}catch{}
 
 /* Live mode */
@@ -1842,17 +1850,24 @@ $("#liveBtn").onclick=()=>{
   const L=document.createElement("div");L.className="live";
   L.innerHTML=`<div class="ltop"><span class="lbadge">● LIVE</span><button class="lvoice" data-a="voice">🔊 ${esc(curVoice().name)}</button></div>
     <div class="lorb" data-s="listen"><canvas class="sorb"></canvas></div>
-    <div class="lstate">Poslouchám…</div><div class="lline" id="lline">Mluv, já poslouchám</div>
+    <div class="lstate">Poslouchám…</div><div class="ltx" id="ltx"><div class="lhint">Mluv, já poslouchám 🎙️</div></div>
     <div class="lbtns"><button class="lb" data-a="mute" aria-label="Ztlumit"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button class="lb end" data-a="end" aria-label="Ukončit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
   document.body.append(L);
-  const orb=L.querySelector(".lorb");siriOrb(orb.querySelector("canvas"),()=>orb.dataset.s);const st=L.querySelector(".lstate"),line=L.querySelector("#lline");let alive=true,muted=false,rec=null;
+  const orb=L.querySelector(".lorb");siriOrb(orb.querySelector("canvas"),()=>orb.dataset.s);const st=L.querySelector(".lstate"),tx=L.querySelector("#ltx");
+  const say=(who,text,words)=>{tx.querySelector(".lhint")?.remove();const b=document.createElement("div");b.className="lb2 "+who;
+    if(words){const w=text.split(/(\s+)/);b.innerHTML=w.map(x=>/\s/.test(x)?x:`<span class="lw">${esc(x)}</span>`).join("")}else b.textContent=text;
+    tx.append(b);while(tx.children.length>6)tx.firstChild.remove();tx.scrollTop=tx.scrollHeight;return b};
+  const line={set textContent(v){say("sys",v)}};let alive=true,muted=false,rec=null;
   const set=(s,t)=>{orb.dataset.s=s;st.textContent=t};
   const loop=async()=>{while(alive){if(muted){await new Promise(r=>setTimeout(r,300));continue}
       set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000});const blob=await rec.done;rec=null;if(!alive)break;if(!blob)continue;
       set("think","Rozumím…");let q="";try{q=await transcribe(blob)}catch(e){line.textContent=e.message;await new Promise(r=>setTimeout(r,1500));continue}
-      if(!q||q.length<2)continue;line.textContent=q;set("think","Přemýšlím…");const r=await ask(q,{voice:true,live:true});if(!alive)break;
-      if(r){set("speak","Mluvím… (ťukni na kouli = stop)");line.textContent=r.replace(/```[\s\S]*?```/g,"(kód v chatu)").replace(/[*#_`>|]/g,"").slice(0,220)+(r.length>220?"…":"");await speakText(r)}}};
+      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const r=await ask(q,{voice:true,live:true});if(!alive)break;
+      if(r){set("speak","Mluvím… (ťukni na kouli = stop)");const shown=r.replace(/```[\s\S]*?```/g,"(kód je v chatu)").replace(/[*#_`>|]/g,"").trim();const bb=say("ai",shown.slice(0,600)+(shown.length>600?"…":""),true);
+        const ws=[...bb.querySelectorAll(".lw")];let wi=0;let ticked=0;window.__ttsTick=()=>{ticked++;if(ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}};
+        const fb=setInterval(()=>{if(!ticked&&ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}},380);
+        await speakText(r);clearInterval(fb);window.__ttsTick=null;ws.forEach(x=>x.classList.add("on"))}}};
   L.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.a==="end"){alive=false;rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
     if(b.dataset.a==="voice"){openVoices();return}
