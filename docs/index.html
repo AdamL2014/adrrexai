@@ -1143,6 +1143,9 @@ html.light .cdg div{background:rgba(0,0,0,.05)}html.light .cdb a{color:#111}html
 #nowp .eq i:nth-child(2){animation-delay:.2s}#nowp .eq i:nth-child(3){animation-delay:.4s}@keyframes eq{0%,100%{height:4px}50%{height:14px}}
 #nowp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nowp small{opacity:.6;font-weight:500}#nowp button{background:none;border:0;color:#fff;opacity:.6;font-size:15px;cursor:pointer}
 html.light #nowp{background:rgba(255,255,255,.9);color:#111}html.light #nowp button{color:#111}
+
+.lsec{padding:14px 6px 6px;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--tx,#fff)}.lsec small{font-weight:500;color:var(--muted,#8b93a7);margin-left:6px}
+.cbadge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;vertical-align:middle;background:rgba(94,230,255,.15);color:#7fe6ff;border:1px solid rgba(94,230,255,.3)}
 </style>
 </head>
 <body>
@@ -1365,7 +1368,7 @@ const NODE_TYPES={
   core:{icon:"core",label:"AdrrexAI",sub:"Jádro",color:"#5ee6ff"},
   knowledge:{icon:"book",label:"Znalosti",sub:"Databáze faktů",color:"#5ee6ff",table:"knowledge"},
   skills:{icon:"bolt",label:"Dovednosti",sub:"Co agent umí",color:"#7cf5c9",table:"skills"},
-  higgsfield:{icon:"film",label:"Higgsfield",sub:"Obrázky a videa z Higgsfield",color:"#ff6b6b"},
+  higgsfield:{icon:"film",label:"Higgsfield",sub:"Obrázky a videa z Higgsfield",color:"#ff6b6b",conn:true},
   robot:{icon:"robot",label:"Robot",sub:"Ovládání robota",color:"#9be7ff"},
   web:{icon:"globe",label:"Web",sub:"Hledání na internetu",color:"#5ec8ff"},
   image:{icon:"image",label:"Obrázky",sub:"Generování obrázků",color:"#ffb86b"},
@@ -1373,8 +1376,8 @@ const NODE_TYPES={
   code:{icon:"code",label:"Kód",sub:"Píše a spouští kód",color:"#8fd3ff"},
   wisdom:{icon:"gem",label:"Mozek AdrrexAI",sub:"Jak AdrrexAI přemýšlí",color:"#b8a6ff"},
   programming:{icon:"terminal",label:"Programování",sub:"Jak AdrrexAI programuje",color:"#7cf5c9"},
-  youtube:{icon:"film",label:"YouTube",sub:"Tvůj kanál a videa",color:"#ff4e4e"},
-  vidrift:{icon:"rocket",label:"VidRift",sub:"Tvoje video platforma",color:"#c56bff"},
+  youtube:{icon:"film",label:"YouTube",sub:"Videa a kanály na YouTube",color:"#ff4e4e",conn:true},
+  vidrift:{icon:"rocket",label:"VidRift",sub:"Česká video platforma",color:"#c56bff",conn:true},
   custom:{icon:"planet",label:"Vlastní blok",sub:"Popiš, co dělá",color:"#5ee6ff"},
 };
 const SPACE_DEFAULT={style:"deep",stars:80,nebula:80,motion:true};
@@ -2608,8 +2611,10 @@ setInterval(robotPulse,3000);
 
 $("#addBtn").onclick=()=>{
   const {sh,close}=sheet(`<div class="sh-h"><h3>Přidat blok</h3></div><input id="q" placeholder="Hledat… třeba Higgsfield" autocomplete="off"><div class="list" id="lst"></div>`);
-  const render=q=>{sh.querySelector("#lst").innerHTML=Object.entries(NODE_TYPES).filter(([k,t])=>k!=="core"&&(t.label+t.sub).toLowerCase().includes(q.toLowerCase()))
-    .map(([k,t])=>`<button class="item" data-k="${k}"><div class="ic" style="--c:${t.color}">${ico(t.icon)}</div><div><div class="t">${t.label}</div><div class="s">${t.sub}</div></div></button>`).join("")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
+  const render=q=>{const L=Object.entries(NODE_TYPES).filter(([k,t])=>k!=="core"&&(t.label+t.sub).toLowerCase().includes(q.toLowerCase()));
+    const row=([k,t])=>`<button class="item" data-k="${k}"><div class="ic" style="--c:${t.color}">${ico(t.icon)}</div><div><div class="t">${t.label}${t.conn?' <span class="cbadge">Konektor</span>':""}</div><div class="s">${t.sub}</div></div></button>`;
+    const C=L.filter(([,t])=>t.conn),B=L.filter(([,t])=>!t.conn);
+    sh.querySelector("#lst").innerHTML=(C.length?`<div class="lsec">🔌 Konektory <small>napojení na aplikace a služby</small></div>`+C.map(row).join(""):"")+(B.length?`<div class="lsec">🧩 Bloky <small>schopnosti a znalosti AI</small></div>`+B.map(row).join(""):"")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
   render("");sh.querySelector("#q").oninput=e=>render(e.target.value);
   sh.querySelector("#lst").onclick=async e=>{const b=e.target.closest(".item");if(!b)return;close();
     const r=mv.getBoundingClientRect(),c=toWorld(r.left+r.width/2,r.top+r.height/2),ang=Math.random()*Math.PI*2;

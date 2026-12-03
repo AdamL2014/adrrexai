@@ -1143,6 +1143,9 @@ html.light .cdg div{background:rgba(0,0,0,.05)}html.light .cdb a{color:#111}html
 #nowp .eq i:nth-child(2){animation-delay:.2s}#nowp .eq i:nth-child(3){animation-delay:.4s}@keyframes eq{0%,100%{height:4px}50%{height:14px}}
 #nowp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nowp small{opacity:.6;font-weight:500}#nowp button{background:none;border:0;color:#fff;opacity:.6;font-size:15px;cursor:pointer}
 html.light #nowp{background:rgba(255,255,255,.9);color:#111}html.light #nowp button{color:#111}
+
+.lsec{padding:14px 6px 6px;font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--tx,#fff)}.lsec small{font-weight:500;color:var(--muted,#8b93a7);margin-left:6px}
+.cbadge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;vertical-align:middle;background:rgba(94,230,255,.15);color:#7fe6ff;border:1px solid rgba(94,230,255,.3)}
 </style>
 </head>
 <body>
@@ -1365,7 +1368,7 @@ const NODE_TYPES={
   core:{icon:"core",label:"AdrrexAI",sub:"Jádro",color:"#5ee6ff"},
   knowledge:{icon:"book",label:"Znalosti",sub:"Databáze faktů",color:"#5ee6ff",table:"knowledge"},
   skills:{icon:"bolt",label:"Dovednosti",sub:"Co agent umí",color:"#7cf5c9",table:"skills"},
-  higgsfield:{icon:"film",label:"Higgsfield",sub:"Obrázky a videa z Higgsfield",color:"#ff6b6b"},
+  higgsfield:{icon:"film",label:"Higgsfield",sub:"Obrázky a videa z Higgsfield",color:"#ff6b6b",conn:true},
   robot:{icon:"robot",label:"Robot",sub:"Ovládání robota",color:"#9be7ff"},
   web:{icon:"globe",label:"Web",sub:"Hledání na internetu",color:"#5ec8ff"},
   image:{icon:"image",label:"Obrázky",sub:"Generování obrázků",color:"#ffb86b"},
@@ -1373,8 +1376,8 @@ const NODE_TYPES={
   code:{icon:"code",label:"Kód",sub:"Píše a spouští kód",color:"#8fd3ff"},
   wisdom:{icon:"gem",label:"Mozek AdrrexAI",sub:"Jak AdrrexAI přemýšlí",color:"#b8a6ff"},
   programming:{icon:"terminal",label:"Programování",sub:"Jak AdrrexAI programuje",color:"#7cf5c9"},
-  youtube:{icon:"film",label:"YouTube",sub:"Tvůj kanál a videa",color:"#ff4e4e"},
-  vidrift:{icon:"rocket",label:"VidRift",sub:"Tvoje video platforma",color:"#c56bff"},
+  youtube:{icon:"film",label:"YouTube",sub:"Videa a kanály na YouTube",color:"#ff4e4e",conn:true},
+  vidrift:{icon:"rocket",label:"VidRift",sub:"Česká video platforma",color:"#c56bff",conn:true},
   custom:{icon:"planet",label:"Vlastní blok",sub:"Popiš, co dělá",color:"#5ee6ff"},
 };
 const SPACE_DEFAULT={style:"deep",stars:80,nebula:80,motion:true};
@@ -2090,6 +2093,8 @@ const cfg=n=>{const T=NODE_TYPES[n.data.type]||NODE_TYPES.custom;const c=n.data.
 const counts={};
 function countOf(n){const T=NODE_TYPES[n.data.type];if(T?.table)return counts[T.table]??0;return(n.data.config?.items||[]).length}
 
+const RMV=()=>new Set(user?.user_metadata?.mv_removed||[]);
+async function markRemoved(k,on=true){try{const st=RMV();on?st.add(k):st.delete(k);const {data}=await sb.auth.updateUser({data:{mv_removed:[...st].slice(-300)}});if(data?.user)user=data.user}catch{}}
 async function loadCanvas(){
   let {data:c}=await sb.from("canvases").select("*").order("created_at").limit(1).maybeSingle();
   if(!c)({data:c}=await sb.from("canvases").insert({user_id:user.id}).select().single());
@@ -2100,13 +2105,13 @@ async function loadCanvas(){
   world.querySelectorAll(".node").forEach(n=>n.remove());nodes.clear();(ns||[]).forEach(mountNode);edges=es||[];
   if(![...nodes.values()].some(n=>n.data.type==="core"))await createNode("core",0,0);
   {const BT=new Set([...PROG_ITEMS,...BRAIN_ITEMS].map(i=>i.title));for(const n of nodes.values()){const it=n.data.config?.items;if(it&&it.some(i=>BT.has(i.title)&&!i.builtin)){it.forEach(i=>{if(BT.has(i.title))i.builtin=true});sb.from("nodes").update({config:n.data.config}).eq("id",n.data.id)}}}
-  {const pn=[...nodes.values()].find(n=>n.data.type==="programming");if(pn){const have=new Set((pn.data.config?.items||[]).map(i=>i.title));const add=PROG_ITEMS.filter(i=>!have.has(i.title));
+  {const pn=[...nodes.values()].find(n=>n.data.type==="programming");if(pn){const have=new Set((pn.data.config?.items||[]).map(i=>i.title));const RM=RMV(),add=PROG_ITEMS.filter(i=>!have.has(i.title)&&!RM.has("item:"+i.title));
     if(add.length){pn.data.config={...(pn.data.config||{}),items:[...(pn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:pn.data.config}).eq("id",pn.data.id);renderNode(pn)}}}
   {const core=[...nodes.values()].find(n=>n.data.type==="core");const wn=[...nodes.values()].find(n=>n.data.type==="wisdom");
-    if(wn){const have=new Set((wn.data.config?.items||[]).map(i=>i.title));const add=BRAIN_ITEMS.filter(i=>!have.has(i.title));if(add.length){wn.data.config={...(wn.data.config||{}),items:[...(wn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:wn.data.config}).eq("id",wn.data.id);renderNode(wn)}}
-    else{const {data:w}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"wisdom",label:"Mozek AdrrexAI",pos_x:(core?.data.pos_x||0),pos_y:(core?.data.pos_y||0)-300,config:{items:BRAIN_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Takhle AdrrexAI přemýšlí, píše a pomáhá. Řiď se tím vždy."}}).select().single();
+    if(wn){const have=new Set((wn.data.config?.items||[]).map(i=>i.title));const RM=RMV(),add=BRAIN_ITEMS.filter(i=>!have.has(i.title)&&!RM.has("item:"+i.title));if(add.length){wn.data.config={...(wn.data.config||{}),items:[...(wn.data.config?.items||[]),...add.map(i=>({id:crypto.randomUUID(),builtin:true,...i}))]};await sb.from("nodes").update({config:wn.data.config}).eq("id",wn.data.id);renderNode(wn)}}
+    else if(!RMV().has("node:wisdom")){const {data:w}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"wisdom",label:"Mozek AdrrexAI",pos_x:(core?.data.pos_x||0),pos_y:(core?.data.pos_y||0)-300,config:{items:BRAIN_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Takhle AdrrexAI přemýšlí, píše a pomáhá. Řiď se tím vždy."}}).select().single();
       if(w){mountNode(w);if(core){const {data:e}=await sb.from("edges").insert({canvas_id:canvas.id,user_id:user.id,source_node:w.id,target_node:core.data.id}).select().single();if(e)edges.push(e)}}}}
-  if(![...nodes.values()].some(n=>n.data.type==="programming")){const core=[...nodes.values()].find(n=>n.data.type==="core");
+  if(![...nodes.values()].some(n=>n.data.type==="programming")&&!RMV().has("node:programming")){const core=[...nodes.values()].find(n=>n.data.type==="core");
     const {data:pn}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:"programming",label:"Programování",pos_x:(core?.data.pos_x||0)+230,pos_y:(core?.data.pos_y||0)+40,config:{items:PROG_ITEMS.map(i=>({id:crypto.randomUUID(),builtin:true,...i})),prompt:"Když programuješ, řiď se těmito pravidly."}}).select().single();
     if(pn){mountNode(pn);if(core){const {data:e}=await sb.from("edges").insert({canvas_id:canvas.id,user_id:user.id,source_node:pn.id,target_node:core.data.id}).select().single();if(e)edges.push(e)}}}
   fit();
@@ -2117,7 +2122,7 @@ function fit(){const r=mv.getBoundingClientRect();const W=r.width||innerWidth,H=
   cam.z=Math.max(.35,Math.min(1.2,W/bw,(H-200)/bh));cam.x=W/2-(Math.max(...xs)+Math.min(...xs))/2*cam.z;cam.y=H/2-(Math.max(...ys)+Math.min(...ys))/2*cam.z;applyCam()}
 $("#fitBtn").onclick=fit;
 
-async function createNode(type,x,y){
+async function createNode(type,x,y){if(RMV().has("node:"+type))markRemoved("node:"+type,false);
   const T=NODE_TYPES[type];
   const {data,error}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type,label:T.label,pos_x:x,pos_y:y,config:APP_ITEMS[type]?{items:APP_ITEMS[type].map(i=>({id:crypto.randomUUID(),builtin:true,...i}))}:{}}).select().single();
   if(error){toast("Blok se nepodařilo uložit");return}mountNode(data);drawEdges();return nodes.get(data.id);
@@ -2230,7 +2235,7 @@ function openNodeSheet(n){
     else if(b.dataset.a==="done"){close();return select(null)}
     else if(b.dataset.a==="conn"){close();setTimeout(()=>openConnections(n),250);return}
     else if(b.dataset.a==="dup"){close();const {data}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type:core?"custom":n.data.type,label:n.data.label+" 2",pos_x:n.data.pos_x+60,pos_y:n.data.pos_y+60,config:conf}).select().single();if(data){mountNode(data);toast("Blok zduplikován")}return}
-    else if(b.dataset.a==="del"){close();const {error}=await sb.from("nodes").delete().eq("id",n.data.id);if(error)return toast("Smazání selhalo");
+    else if(b.dataset.a==="del"){close();const {error}=await sb.from("nodes").delete().eq("id",n.data.id);if(error)return toast("Smazání selhalo");if(["programming","wisdom"].includes(n.data.type))markRemoved("node:"+n.data.type);
       n.el.remove();nodes.delete(n.data.id);edges=edges.filter(x=>x.source_node!==n.data.id&&x.target_node!==n.data.id);selected=null;drawEdges();return toast("Blok smazán")}
     else return;
     n.data.config=conf;commit()});
@@ -2351,7 +2356,7 @@ async function openPanel(n){
     items.unshift(item);p.querySelector("#pt").value="";p.querySelector("#pc").value="";p.querySelector("#psearch").value="";draw("",item.id);await sync();toast("Přidáno do "+n.data.label)};
   const close=()=>{p.classList.add("out");scrim.remove();setTimeout(()=>p.remove(),300);select(null);flyBack(before)};
   p.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.del){const el=b.closest(".ki");el.classList.add("gone");if(table){const {error}=await sb.from(table).delete().eq("id",b.dataset.del);if(error){el.classList.remove("gone");return toast("Smazání selhalo")}}
+    if(b.dataset.del){const it0=items.find(i=>i.id===b.dataset.del);if(it0?.builtin)markRemoved("item:"+it0.title);const el=b.closest(".ki");el.classList.add("gone");if(table){const {error}=await sb.from(table).delete().eq("id",b.dataset.del);if(error){el.classList.remove("gone");return toast("Smazání selhalo")}}
       items=items.filter(i=>i.id!==b.dataset.del);setTimeout(()=>draw(p.querySelector("#psearch").value),300);await sync()}
     if(b.dataset.a==="close")close();
     if(b.dataset.a==="look"){close();setTimeout(()=>openNodeSheet(n),320)}
@@ -2606,8 +2611,10 @@ setInterval(robotPulse,3000);
 
 $("#addBtn").onclick=()=>{
   const {sh,close}=sheet(`<div class="sh-h"><h3>Přidat blok</h3></div><input id="q" placeholder="Hledat… třeba Higgsfield" autocomplete="off"><div class="list" id="lst"></div>`);
-  const render=q=>{sh.querySelector("#lst").innerHTML=Object.entries(NODE_TYPES).filter(([k,t])=>k!=="core"&&(t.label+t.sub).toLowerCase().includes(q.toLowerCase()))
-    .map(([k,t])=>`<button class="item" data-k="${k}"><div class="ic" style="--c:${t.color}">${ico(t.icon)}</div><div><div class="t">${t.label}</div><div class="s">${t.sub}</div></div></button>`).join("")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
+  const render=q=>{const L=Object.entries(NODE_TYPES).filter(([k,t])=>k!=="core"&&(t.label+t.sub).toLowerCase().includes(q.toLowerCase()));
+    const row=([k,t])=>`<button class="item" data-k="${k}"><div class="ic" style="--c:${t.color}">${ico(t.icon)}</div><div><div class="t">${t.label}${t.conn?' <span class="cbadge">Konektor</span>':""}</div><div class="s">${t.sub}</div></div></button>`;
+    const C=L.filter(([,t])=>t.conn),B=L.filter(([,t])=>!t.conn);
+    sh.querySelector("#lst").innerHTML=(C.length?`<div class="lsec">🔌 Konektory <small>napojení na aplikace a služby</small></div>`+C.map(row).join(""):"")+(B.length?`<div class="lsec">🧩 Bloky <small>schopnosti a znalosti AI</small></div>`+B.map(row).join(""):"")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
   render("");sh.querySelector("#q").oninput=e=>render(e.target.value);
   sh.querySelector("#lst").onclick=async e=>{const b=e.target.closest(".item");if(!b)return;close();
     const r=mv.getBoundingClientRect(),c=toWorld(r.left+r.width/2,r.top+r.height/2),ang=Math.random()*Math.PI*2;
