@@ -1095,7 +1095,7 @@ body[data-mode=code] #cmet{display:flex}
 #mascot.say .bub{opacity:1;transform:none}
 @keyframes mfloat{50%{translate:0 -5px}}@keyframes mwob{50%{rotate:8deg}}@keyframes mjump{40%{transform:translateY(-14px) scale(1.1)}}
 html.light #mascot{background:linear-gradient(145deg,#fff,#e8edf7);border-color:rgba(60,90,200,.2)}
-@media (max-width:430px){#mascot{right:12px;bottom:86px;width:38px;height:38px}}
+@media (max-width:430px){#mascot{right:12px;bottom:auto;top:12px;width:36px;height:36px}#mascot .bub{right:auto;left:auto;top:42px;bottom:auto;right:0;border-radius:12px 4px 12px 12px}}
 /* ---- easter eggy ---- */
 @keyframes egg67{0%,100%{transform:none}15%{transform:translateY(-18px) rotate(-2deg)}30%{transform:translateY(14px) rotate(2deg)}45%{transform:translateY(-12px) rotate(-1.5deg)}60%{transform:translateY(10px) rotate(1deg)}75%{transform:translateY(-6px)}}
 .egg67{animation:egg67 1.4s ease-in-out}
@@ -1105,6 +1105,21 @@ html.light #mascot{background:linear-gradient(145deg,#fff,#e8edf7);border-color:
 .eggaskew{transform:rotate(2.5deg);transition:transform .6s}
 .eggflip{animation:eggflip 1.6s ease-in-out}@keyframes eggflip{50%{transform:rotateX(180deg)}}
 @media (prefers-reduced-motion:reduce){.egg67,.eggspin,.eggflip,#mascot,#codefx b{animation:none!important}}
+
+/* ---- odpočet ---- */
+.cdw{margin:12px 0;padding:18px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,120,80,.16),transparent 60%),rgba(127,127,160,.08);border:1px solid rgba(255,140,100,.25);animation:tkin .4s ease-out}
+.cdw h4{margin:0 0 4px;font-size:17px}.cdw .cdd{font-size:13px;color:var(--muted,#8b93a7);margin-bottom:14px}
+.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cdg div{padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.22);text-align:center}
+.cdg b{display:block;font:800 clamp(20px,6vw,30px)/1 system-ui;font-variant-numeric:tabular-nums;transition:transform .25s}
+.cdg b.tick{animation:cdtick .35s ease-out}@keyframes cdtick{from{transform:translateY(-6px);opacity:.4}}
+.cdg span{font-size:11px;color:var(--muted,#8b93a7)}
+.cdb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cdb a{flex:1;min-width:120px;white-space:nowrap;text-align:center;padding:11px 14px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;background:rgba(127,127,160,.18);transition:transform .2s,filter .2s}
+.cdb a:hover{transform:translateY(-1px);filter:brightness(1.15)}
+.cdb a.dl{background:linear-gradient(135deg,#ff7a50,#ff4d6d);box-shadow:0 8px 24px rgba(255,90,90,.3);animation:cdpop .5s cubic-bezier(.3,1.7,.5,1)}
+.cdb a.lock{opacity:.55;pointer-events:none}@keyframes cdpop{from{transform:scale(.8)}}
+html.light .cdg div{background:rgba(0,0,0,.05)}html.light .cdb a{color:#111}html.light .cdb a.dl{color:#fff}
 </style>
 </head>
 <body>
@@ -1561,7 +1576,7 @@ $("#msgs").addEventListener("click",async e=>{
     try{await navigator.clipboard.writeText(out);toast(sep===","?"CSV zkopírováno":"Tabulka zkopírována – vlož do Tabulek")}catch{toast("Kopírování není povoleno")}}
   if(b.dataset.act==="speak"){const m=b.closest(".m");if(speaking===m){stopSpeak();return}speakText(m.querySelector(".md").innerText,m,b)}
 });
-function enhance(el){el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
+function enhance(el){el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
   const rows=tb.rows.length-1,cols=tb.rows[0]?.cells.length||0;w.innerHTML=`<div class="tbar"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Tabulka · ${rows}×${cols}</span><button data-act="tcopy">Kopírovat</button><button data-act="tcsv">CSV</button></div><div class="tscroll"></div>`;
   tb.replaceWith(w);w.querySelector(".tscroll").append(tb)});
 el.querySelectorAll("pre").forEach(pre=>{const code=pre.querySelector("code");if(!code)return;
@@ -2574,6 +2589,17 @@ $("#addBtn").onclick=()=>{
 };
 
 boot();
+
+function countdownW(o){const okU=u=>typeof u==="string"&&/^https:\/\/(adrrexstudio|vidriftvideo)\.netlify\.app\//.test(u)?u:"";
+  const d=document.createElement("div");d.className="cdw";const when=new Date(o.date);if(isNaN(when))throw 0;
+  const dl=okU(o.download),site=okU(o.site);
+  d.innerHTML=`<h4>⏳ ${esc(o.title||"Odpočet")}</h4><div class="cdd">${when.toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><div class="cdg">${["dní","hodin","minut","sekund"].map(l=>`<div><b>--</b><span>${l}</span></div>`).join("")}</div><div class="cdb"></div>`;
+  const bs=d.querySelectorAll(".cdg b"),btns=d.querySelector(".cdb");let done=null;
+  const tick=()=>{if(!d.isConnected&&done!==null)return clearInterval(iv);const ms=when-Date.now(),out=ms<=0;
+    if(!out){const v=[ms/864e5,ms/36e5%24,ms/6e4%60,ms/1e3%60].map(Math.floor);v.forEach((x,i)=>{const t=String(x).padStart(2,"0");if(bs[i].textContent!==t){bs[i].textContent=t;bs[i].classList.remove("tick");void bs[i].offsetWidth;bs[i].classList.add("tick")}})}
+    else bs.forEach(b=>b.textContent="00");
+    if(done!==out){done=out;btns.innerHTML=(dl?`<a class="${out?"dl":"lock"}" href="${esc(dl)}" ${out?"download":""} target="_blank" rel="noopener">${out?"⬇️ Stáhnout":"🔒 Od "+when.toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric"})}</a>`:"")+(site?`<a href="${esc(site)}" target="_blank" rel="noopener">Web hry ↗</a>`:"");if(out)try{navigator.vibrate?.([20,40,20])}catch{}}};
+  tick();const iv=setInterval(tick,1000);return d}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
