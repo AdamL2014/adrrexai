@@ -1079,19 +1079,19 @@ body[data-mode=code] .m.assistant .md{font-feature-settings:"calt"}
 body[data-mode=code] #codefx{opacity:1}
 #codefx b{position:absolute;bottom:-30px;font:500 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:rgba(74,222,128,.28);animation:cfup linear forwards;white-space:nowrap}
 @keyframes cfup{to{transform:translateY(-110vh);opacity:0}}
-#cmet{position:fixed;top:64px;right:14px;z-index:5;display:none;gap:6px;flex-direction:column;font:500 11px ui-monospace,Consolas,monospace;pointer-events:none}
+#cmet{position:fixed;top:20px;right:76px;z-index:5;display:none;gap:6px;flex-direction:row;font:500 11px ui-monospace,Consolas,monospace;pointer-events:none}
 body[data-mode=code] #cmet{display:flex}
 #cmet div{padding:5px 9px;border-radius:9px;background:rgba(10,20,16,.55);border:1px solid rgba(74,222,128,.25);color:#86efac;backdrop-filter:blur(6px);animation:tkin .4s ease-out both}
 #cmet em{font-style:normal;color:#d1fae5;font-weight:700}
-@media (max-width:430px){#cmet{top:56px;right:8px;font-size:10px}}
+@media (max-width:430px){#cmet{top:16px;right:56px;font-size:10px}#cmet div:not(:first-child){display:none}}
 /* ---- maskot ---- */
-#mascot{position:fixed;right:18px;bottom:96px;z-index:30;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1f2a44,#0d1322);border:1px solid rgba(127,160,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.4,1.6,.5,1);animation:mfloat 4s ease-in-out infinite}
+#mascot{position:fixed;right:18px;top:14px;z-index:30;width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1f2a44,#0d1322);border:1px solid rgba(127,160,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.4,1.6,.5,1);animation:mfloat 4s ease-in-out infinite}
 #mascot:hover{transform:scale(1.1) rotate(-6deg)}
 #mascot svg{width:30px;height:30px}#mascot .eye{transition:transform .25s;transform-box:fill-box;transform-origin:center}
 #mascot.blink .eye{transform:scaleY(.1)}#mascot .mouth{transition:d .3s}
 #mascot.think{animation:mfloat 4s ease-in-out infinite,mwob 1s ease-in-out infinite}
 #mascot.happy{animation:mjump .6s cubic-bezier(.3,1.8,.5,1)}
-#mascot .bub{position:absolute;right:52px;bottom:6px;white-space:nowrap;font:600 12px system-ui;padding:6px 10px;border-radius:12px 12px 4px 12px;background:var(--panel,#151b2b);color:var(--tx,#fff);border:1px solid rgba(127,127,160,.25);opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
+#mascot .bub{position:absolute;right:52px;top:8px;white-space:nowrap;font:600 12px system-ui;padding:6px 10px;border-radius:12px 12px 4px 12px;background:var(--panel,#151b2b);color:var(--tx,#fff);border:1px solid rgba(127,127,160,.25);opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
 #mascot.say .bub{opacity:1;transform:none}
 @keyframes mfloat{50%{translate:0 -5px}}@keyframes mwob{50%{rotate:8deg}}@keyframes mjump{40%{transform:translateY(-14px) scale(1.1)}}
 html.light #mascot{background:linear-gradient(145deg,#fff,#e8edf7);border-color:rgba(60,90,200,.2)}
