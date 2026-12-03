@@ -2011,7 +2011,8 @@ function openSettings(){
      <button class="st-row link" data-a="voice"><span>${ico("mic")}Hlas a diktování <em>${esc(curVoice().name)}</em></span><i>›</i></button>
      <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
      <div class="st-row"><span>${ico("bolt")}„Hey Adrrex“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
-     <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div></div>`:""}
+     <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
+     <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
      <div class="st-row"><span>${ico("bolt")}Vibrace</span><button class="tgl${PREF.haptic!==false?" on":""}" data-t="haptic" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("box")}Enter odešle zprávu</span><button class="tgl${PREF.enter!==false?" on":""}" data-t="enter" aria-label="Přepnout"></button></div></div>
@@ -2683,7 +2684,7 @@ function beatOff(){const D=window.Capacitor?.Plugins?.AdrrexDevice;BEAT=0;try{be
 document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();else if($("#nowp"))beatOn()});
 (async()=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!NATIVE||!D)return;
   D.addListener("task",e=>{const d=TASKW;if(!d)return;const sm=d.querySelector("small");sm.textContent=e.say||"";if(e.state!=="step"){d.className="actw "+(e.state==="done"?"ok":"err");TASKW=null}});
-  const pend=async()=>{const r=await D.takePending();
+  const pend=async()=>{const r=await D.takePending();if(r.settings)setTimeout(()=>openSettings(),400);
     if(r.shot){ATT.push({name:"obrazovka.jpg",size:r.shot.length*.75,mime:"image/jpeg",data:r.shot,prev:"data:image/jpeg;base64,"+r.shot});drawTray();setTab("chat");if(!input.value)input.value="Podívej se na mou obrazovku: ";input.focus();toast("📸 Snímek obrazovky přidán")}
     if(r.wake){setTab("chat");MASCOT?.("think");toast("🎙️ Poslouchám…");const rc=recorder({auto:true,maxMs:15000,silenceMs:1300,waitMs:6000});const b=await rc.done;
       if(b){try{const t=await transcribe(b);if(t)ask(t,{voice:true});else toast("Nic jsem neslyšel")}catch(e){toast("Přepis se nepovedl")}}else toast("Nic jsem neslyšel");
@@ -2692,6 +2693,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   D.addListener("wakeState",e=>{if(e.error)toast("Hey Adrrex: "+e.error)});
   if(PREF.wake)D.startWake().catch(()=>{});
   document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dev]");if(!b)return;
+    if(b.dataset.dev==="assist"){toast("Vyber „Digitální asistent“ → AdrrexAI");D.openAssistantSettings()}
     if(b.dataset.dev==="a11y"){toast("Najdi „AdrrexAI asistent“ a zapni ho");D.openA11y()}
     if(b.dataset.dev==="wake"){PREF.wake=!PREF.wake;b.classList.toggle("on",PREF.wake);savePrefs();
       try{PREF.wake?(await D.startWake(),toast("Řekni „Hey Adrrex“ 🎙️ (poprvé se stáhne hlasový model)")):await D.stopWake()}catch{PREF.wake=false;b.classList.remove("on");savePrefs();toast("Povol mikrofon a zkus znovu")}}},true)})();
