@@ -819,7 +819,11 @@ body:has(.subv) .scrim{z-index:70}body:has(.subv) .sheet{z-index:71}
 .afield input:focus{border-color:#3e91ff;box-shadow:0 0 0 4px rgba(62,145,255,.18)}
 .afield span{position:absolute;left:17px;top:19px;color:#7d8794;font-size:16px;pointer-events:none;transition:.2s}
 .afield input:focus+span,.afield input:not(:placeholder-shown)+span{top:9px;font-size:11.5px;color:#7fb8ff;font-weight:600}
-.aeye{position:absolute;right:8px;top:9px;width:40px;height:40px;border-radius:12px;opacity:.6}
+.aeye{position:absolute;right:8px;top:9px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mut,#8b93a7);background:transparent;border:0;cursor:pointer;transition:color .25s,background .25s,transform .2s}
+.aeye:hover{color:var(--tx,#fff);background:rgba(127,127,160,.12)}.aeye:active{transform:scale(.9)}
+.aeye svg *{transition:transform .35s cubic-bezier(.5,1.6,.4,1),opacity .25s;transform-origin:12px 12px}
+.aeye .lidT{transform:scaleY(-1) translateY(-.5px)}.aeye .pup{transform:scale(0);opacity:0}.aeye .lash{opacity:1}
+.aeye.on{color:#9db6ff}.aeye.on .lidT{transform:none}.aeye.on .pup{transform:scale(1);opacity:1}.aeye.on .lash{opacity:0;transform:translateY(-3px)}
 .astr{display:none;align-items:center;gap:5px;margin:-4px 2px 0}.astr.show{display:flex}
 .astr i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.1);transition:background .3s}
 .astr small{min-width:60px;text-align:right;font-size:12px;color:#9aa4b2}
@@ -1091,7 +1095,7 @@ img,video,canvas,pre,table{max-width:100%}
     <h1 class="atitle">AdrrexAI</h1><p class="asub" id="asub">Vítej zpátky 👋</p>
     <div class="atabs"><button type="button" data-am="in" class="on">Přihlášení</button><button type="button" data-am="up">Registrace</button><i></i></div>
     <label class="afield"><input id="email" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder=" " autocomplete="email" required><span>Přezdívka nebo e-mail</span></label>
-    <label class="afield"><input id="pass" type="password" placeholder=" " autocomplete="current-password" minlength="6" required><span>Heslo</span><button type="button" class="aeye" id="aeye" aria-label="Ukázat heslo">👁</button></label>
+    <label class="afield"><input id="pass" type="password" placeholder=" " autocomplete="current-password" minlength="6" required><span>Heslo</span><button type="button" class="aeye" id="aeye" aria-label="Ukázat heslo" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="lidT" d="M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5"/><path class="lidB" d="M2.5 12C5 16.5 8.3 18.5 12 18.5s7-2 9.5-6.5"/><circle class="pup" cx="12" cy="12" r="3.2"/><path class="lash" d="M6 15.6l-1.4 2M12 17.6v2.4M18 15.6l1.4 2"/></svg></button></label>
     <div class="astr" id="astr"><i></i><i></i><i></i><i></i><small></small></div>
     <label class="aterms" id="aterms"><input type="checkbox" id="agree"><span class="abox"></span><span>Souhlasím s <a href="#" data-doc="terms">obchodními podmínkami</a> a <a href="#" data-doc="privacy">zásadami ochrany soukromí</a>, včetně toho, že se AdrrexAI učí z mých chatů.</span></label>
     <button type="button" class="human" id="human"><span class="hbox"><svg viewBox="0 0 24 24" class="hok"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="hspin"></i></span><span class="htx">Nejsem robot</span><span class="hbrand"><svg viewBox="0 0 200 200" width="22" height="22"><use href="#logo"/></svg><small>AdrrexGuard</small></span></button>
@@ -1363,7 +1367,7 @@ function setAMode(m){AMODE=m;const up=m==="up";document.querySelectorAll(".atabs
   swapText($("#aGo span"),up?L().goUp:L().goIn);swapText($("#asub"),up?L().start:L().welcome);$("#authForm").classList.remove("mswap");void $("#authForm").offsetWidth;$("#authForm").classList.add("mswap");$("#pass").autocomplete=up?"new-password":"current-password";$("#authErr").textContent=""}
 document.querySelectorAll(".atabs button").forEach(b=>b.onclick=()=>setAMode(b.dataset.am),setTimeout(()=>window.__amz?.(),50));
 $("#authForm").addEventListener("click",e=>{const a=e.target.closest("a[data-doc]");if(a){e.preventDefault();openDoc(a.dataset.doc)}});
-$("#aeye").onclick=()=>{const p=$("#pass");p.type=p.type==="password"?"text":"password"};
+$("#aeye").onclick=e=>{const p=$("#pass"),b=e.currentTarget,on=p.type==="password";p.type=on?"text":"password";b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Skrýt heslo":"Ukázat heslo")};
 const COMMON=/^(123456|1234567|12345678|123456789|1234567890|12345678910|password|heslo|qwerty|qwertz|abc123|111111|000000|iloveyou|admin|minecraft|letmein|asdfgh|monkey|dragon)/i;
 function pwScore(v){if(!v)return 0;const L=v.length,cls=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(v)).length;
   let sc=L<8?0:L<12?1:L<16?2:3;sc+=cls>=3?1:cls===2?0:-1;
