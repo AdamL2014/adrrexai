@@ -1305,6 +1305,7 @@ html.light .mmenu,html.sk-senior .mmenu{background:#fff!important;border-color:#
 .mi.on .mpl .pband{animation-duration:4s}
 @media (prefers-reduced-motion:reduce){.mpl *{animation:none!important}}
 .mpl.mini{width:22px;height:22px}.mpl.mini svg{width:22px;height:22px}
+.bletabs{display:flex;gap:6px}.bletabs button{flex:1;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:600 14px Inter,system-ui}.bletabs button.on{background:rgba(62,145,255,.18);border-color:#3e91ff}.blecode{max-height:190px;overflow:auto;font-size:11.5px;border-radius:12px;padding:10px;background:#0a0d16}.blest{font-size:13px;color:var(--muted,#8b96a5);min-height:18px;text-align:center}
 </style>
 </head>
 <body>
@@ -2766,7 +2767,7 @@ async function openRobotTutorial(n,startStep=0,edgeId=null){
   const render=()=>{clearInterval(poll);let body="";
     if(step===0)body=`<div class="thero"><div class="tbot">${ico("robot")}</div><div class="tplus">+</div><div class="tlogo"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div></div>
       <h3>Připojíme robota k AdrrexAI</h3><p class="tp">Za pár kroků bude tvůj robot poslouchat AI. Stačí ti zařízení s internetem, na kterém poběží malý program.</p>
-      <div class="tlbl">Na čem robot běží?</div>
+      <button class="tnext go" data-ble="1" style="margin:4px 0 10px">Připojit přes Bluetooth (micro:bit / Arduino)</button><div class="tlbl">Na čem robot běží?</div>
       <div class="tchoice"><button data-k="python" class="${kind==="python"?"on":""}"><b>🐍 Python</b><small>Raspberry Pi, počítač, notebook</small></button>
       <button data-k="micropython" class="${kind==="micropython"?"on":""}"><b>🔌 MicroPython</b><small>ESP32, Raspberry Pi Pico W</small></button></div>
       <button class="tnext" data-a="next">Pokračovat</button>`;
@@ -2790,7 +2791,7 @@ async function openRobotTutorial(n,startStep=0,edgeId=null){
     p.innerHTML=`<div class="scan"></div><div class="ph">${dots(step)}<span style="flex:1"></span><button class="hbtn glass ico" data-a="close" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pbody tbody">${body}</div>`;
     if(step===3){const tick=async()=>{const {data}=await sb.from("robot_devices").select("last_seen").eq("id",dev.id).maybeSingle();const on=isOnline(data);
         const st=p.querySelector("#tst");if(!st)return;st.classList.toggle("on",on);p.querySelector("#tstx").textContent=on?`${dev.name} je Online ⚡`:"Čekám, až se robot ozve…";const d=p.querySelector("#tdone");if(d)d.textContent=on?"Hotovo":"Robota zatím nemám, dokončím později"};tick();poll=setInterval(tick,2500)}};
-  p.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  p.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.ble){finished=true;close();setTimeout(()=>bleWizard(n),320);return}
     if(b.dataset.k){kind=b.dataset.k;p.querySelectorAll(".tchoice button").forEach(x=>x.classList.toggle("on",x===b));return}
     const a=b.dataset.a;
     if(a==="close"){close();return}
@@ -2810,6 +2811,7 @@ async function openRobotTutorial(n,startStep=0,edgeId=null){
 
 async function openRobot(n){
   const dev=await deviceFor(n);if(!dev)return openRobotTutorial(n);
+  if(String(dev.kind||"").startsWith("ble")&&!BLE.dev){toast("Robot je přes Bluetooth – připoj ho znovu");return bleWizard(n)}
   const c=cfg(n),before={...cam};await flyTo(n.data.pos_x,n.data.pos_y,1.25);
   const scrim=document.createElement("div");scrim.className="scrim";scrim.style.background="rgba(0,10,15,.25)";
   const p=document.createElement("div");p.className="panel glass";p.style.setProperty("--c",c.color);
@@ -3082,6 +3084,72 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
 /* ===== Jednorázové zašifrování starých chatů ===== */
 setTimeout(async()=>{try{const {data}=await sb.auth.getSession();const u=data.session?.user;if(!u)return;const k="adrrex-enc-"+u.id;if(localStorage.getItem(k))return;
   const {data:r}=await sb.functions.invoke("history",{body:{action:"migrate"}});if(r?.ok){localStorage.setItem(k,"1");if(r.n)toast("🔐 Tvoje chaty jsou teď zašifrované")}}catch{}},6000);
+
+/* ===== Bluetooth roboti: micro:bit, Arduino (HM-10/HC-08), ESP32 – telefon funguje jako most ===== */
+const BLE={dev:null,kind:"",svc:"",chr:"",robotId:null,timer:null,
+  P:()=>window.Capacitor?.Plugins?.BluetoothLe,
+  UART:"6e400001-b5a3-f393-e0a9-e50e24dcca9e",MB_RX:"6e400003-b5a3-f393-e0a9-e50e24dcca9e",NUS_RX:"6e400002-b5a3-f393-e0a9-e50e24dcca9e",HM:"0000ffe0-0000-1000-8000-00805f9b34fb",HM_C:"0000ffe1-0000-1000-8000-00805f9b34fb",
+  hex:b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),
+  async connect(){const P=this.P(),opt=[this.UART,this.HM];
+    if(NATIVE&&P){await P.initialize({androidNeverForLocation:true});const d=await P.requestDevice({optionalServices:opt});await P.connect({deviceId:d.deviceId});
+      const {services}=await P.getServices({deviceId:d.deviceId});const ids=services.map(x=>x.uuid.toLowerCase());
+      this.dev={id:d.deviceId,name:d.name||"Robot"};this._pick(ids,/micro:bit/i.test(d.name||""));return this.dev}
+    if(!navigator.bluetooth)throw new Error("Tenhle prohlížeč Bluetooth neumí – použij Chrome nebo mobilní aplikaci AdrrexAI.");
+    const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:opt});const g=await d.gatt.connect();
+    const ids=[];for(const u of opt){try{await g.getPrimaryService(u);ids.push(u)}catch{}}
+    this.dev={id:d.id,name:d.name||"Robot",gatt:g,web:d};this._pick(ids,/micro:bit/i.test(d.name||""));
+    d.addEventListener("gattserverdisconnected",()=>{toast("Robot se odpojil");this.dev=null});return this.dev},
+  _pick(ids,mb){if(ids.includes(this.UART)){this.kind=mb?"microbit":"esp32";this.svc=this.UART;this.chr=mb?this.MB_RX:this.NUS_RX}
+    else if(ids.includes(this.HM)){this.kind="arduino";this.svc=this.HM;this.chr=this.HM_C}
+    else throw new Error("Tohle zařízení nemá Bluetooth UART. U micro:bitu zapni v MakeCode „bluetooth uart service“, u Arduina použij modul HM-10/HC-08.")},
+  async send(t){if(!this.dev)throw new Error("Robot není připojený");const msg=String(t).slice(0,200)+"\n";
+    if(this.dev.gatt){const c=await (await this.dev.gatt.getPrimaryService(this.svc)).getCharacteristic(this.chr);const b=new TextEncoder().encode(msg);for(let i=0;i<b.length;i+=20)await c.writeValueWithoutResponse?.(b.slice(i,i+20))??await c.writeValue(b.slice(i,i+20));return}
+    const P=this.P(),by=new TextEncoder().encode(msg);for(let i=0;i<by.length;i+=20)await P.write({deviceId:this.dev.id,service:this.svc,characteristic:this.chr,value:this.hex(by.slice(i,i+20))})},
+  bridge(robotId){this.robotId=robotId;clearInterval(this.timer);const tick=async()=>{if(!this.dev)return;try{
+      await sb.from("robot_devices").update({last_seen:new Date().toISOString()}).eq("id",robotId);
+      const {data}=await sb.from("robot_commands").select("id,command").eq("device_id",robotId).eq("status","pending").order("created_at").limit(5);
+      for(const c of data||[]){let ok=true;try{await this.send(c.command)}catch{ok=false}await sb.from("robot_commands").update({status:ok?"done":"error",result:ok?"Odesláno přes Bluetooth":"Bluetooth chyba",done_at:new Date().toISOString()}).eq("id",c.id)}}catch{}};
+    tick();this.timer=setInterval(tick,1500)}};
+const BLE_CODE={microbit:`// MakeCode (JavaScript) pro micro:bit – vlož na makecode.microbit.org
+// V Nastavení projektu zapni „No Pairing Required“
+bluetooth.startUartService()
+basic.showIcon(IconNames.Happy)
+bluetooth.onUartDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+    let p = bluetooth.uartReadUntil(serial.delimiters(Delimiters.NewLine)).toLowerCase()
+    if (p.includes("dop") || p.includes("forward")) basic.showArrow(ArrowNames.North)
+    else if (p.includes("doz") || p.includes("couv")) basic.showArrow(ArrowNames.South)
+    else if (p.includes("vlevo") || p.includes("doleva")) basic.showArrow(ArrowNames.West)
+    else if (p.includes("vpravo") || p.includes("doprava")) basic.showArrow(ArrowNames.East)
+    else if (p.includes("stop") || p.includes("zastav")) basic.showIcon(IconNames.No)
+    else basic.showString(p)
+})`,arduino:`// Arduino + Bluetooth modul HM-10 / HC-08 (TX→pin 10, RX→pin 11)
+#include <SoftwareSerial.h>
+SoftwareSerial bt(10, 11);
+void setup() { bt.begin(9600); pinMode(LED_BUILTIN, OUTPUT); }
+void loop() {
+  if (bt.available()) {
+    String p = bt.readStringUntil('\\n'); p.toLowerCase();
+    if (p.indexOf("dop") >= 0) { /* motory vpřed */ }
+    else if (p.indexOf("doz") >= 0) { /* motory vzad */ }
+    else if (p.indexOf("vlevo") >= 0) { /* zatoč vlevo */ }
+    else if (p.indexOf("vpravo") >= 0) { /* zatoč vpravo */ }
+    else if (p.indexOf("stop") >= 0) { /* zastav */ }
+    else if (p.indexOf("svět") >= 0) digitalWrite(LED_BUILTIN, HIGH);
+  }
+}`};
+async function bleWizard(n){const {sh,close}=sheet(`<div class="sh-h"><h3>Robot přes Bluetooth</h3><button class="btn btn-plain" style="height:36px" data-b="x">Zavřít</button></div>
+  <p class="tp">Podporované: <b>micro:bit</b>, <b>Arduino</b> s modulem HM-10/HC-08 a <b>ESP32</b>. Telefon nebo počítač bude most mezi AI a robotem – musí být poblíž a mít otevřený AdrrexAI.</p>
+  <div class="bletabs"><button data-k="microbit" class="on">micro:bit</button><button data-k="arduino">Arduino</button></div><pre class="blecode"><code></code></pre>
+  <button class="tnext" data-b="copy">Zkopírovat program</button><button class="tnext go" data-b="scan">${ico("robot")} Najít robota přes Bluetooth</button><div class="blest"></div>`);
+  let k="microbit";const code=sh.querySelector(".blecode code"),st=sh.querySelector(".blest"),show=()=>code.textContent=BLE_CODE[k];show();
+  sh.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.k){k=b.dataset.k;sh.querySelectorAll(".bletabs button").forEach(x=>x.classList.toggle("on",x===b));show()}
+    if(b.dataset.b==="x")close();if(b.dataset.b==="copy"){try{await navigator.clipboard.writeText(BLE_CODE[k]);toast("Program zkopírován")}catch{}}
+    if(b.dataset.b==="scan"){b.disabled=true;st.textContent="Hledám zařízení…";try{const d=await BLE.connect();st.textContent=`Připojeno: ${d.name} (${BLE.kind})`;
+      let dev=await deviceFor(n);if(!dev){const {data}=await sb.from("robot_devices").insert({user_id:user.id,node_id:n.data.id,name:d.name,kind:"ble-"+BLE.kind,token:hexToken()}).select().single();dev=data}
+      else await sb.from("robot_devices").update({kind:"ble-"+BLE.kind,name:d.name}).eq("id",dev.id);
+      try{localStorage.setItem("adrrex-ble-"+n.data.id,d.name)}catch{}BLE.bridge(dev.id);await BLE.send("ahoj");SND("on");toast("🤖 Robot připojen přes Bluetooth");setTimeout(()=>{close();openRobot(n)},900)}
+      catch(err){st.textContent=/cancel|User cancelled/i.test(err?.message||"")?"Hledání zrušeno.":(err?.message||"Připojení se nepovedlo.");b.disabled=false}}})}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
