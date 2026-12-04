@@ -1168,12 +1168,25 @@ body[data-mode=code] .tk-wave i{background:linear-gradient(#86efac,#22d3ee)}
 .mpick{position:relative}
 .mbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:999px;border:1px solid rgba(127,127,160,.22);background:rgba(127,127,160,.08);color:var(--tx,#fff);font:600 12.5px system-ui;cursor:pointer;transition:background .2s}
 .mbtn:hover{background:rgba(127,127,160,.16)}.mbtn i{font-style:normal;opacity:.6}
-@media (max-width:430px){.mbtn .mlab,.mbtn i{display:none}.mbtn{width:34px;padding:0;justify-content:center}.mmenu{left:auto;right:-120px}}
-.mmenu{position:absolute;bottom:42px;left:0;z-index:60;width:250px;padding:6px;border-radius:16px;background:var(--panel,#121828);border:1px solid rgba(127,127,160,.25);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:tkin .2s ease-out}
+header{position:relative}header .mpick{position:absolute;left:50%;top:calc(100% - 2px);transform:translateX(-50%);z-index:20}header .mbtn{height:28px;font-size:12px;background:rgba(20,26,42,.55);backdrop-filter:blur(8px)}
+.mmenu{position:absolute;top:36px;left:50%;margin-left:-125px;z-index:60;width:250px;padding:6px;border-radius:16px;background:var(--panel,#121828);border:1px solid rgba(127,127,160,.25);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:tkin .2s ease-out}
 .mmenu button{display:flex;width:100%;gap:10px;align-items:flex-start;text-align:left;padding:10px;border-radius:11px;border:0;background:none;color:var(--tx,#fff);cursor:pointer}
 .mmenu button:hover:not(:disabled){background:rgba(127,127,160,.12)}.mmenu button:disabled{opacity:.5;cursor:not-allowed}
 .mmenu b{display:block;font-size:14px}.mmenu small{color:var(--muted,#8b93a7);font-size:12px}.mmenu .on b::after{content:" ✓";color:#4ade80}
 .mmenu .tag{margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,184,107,.15);color:#ffb86b;white-space:nowrap}
+
+#bix{position:fixed;left:10px;right:10px;bottom:14px;z-index:300;transform:translateY(130%);transition:transform .38s cubic-bezier(.2,.9,.25,1.15)}
+#bix.on{transform:none}
+#bix .bx-in{position:relative;padding:14px 16px 16px;border-radius:26px;background:rgba(18,20,30,.94);backdrop-filter:blur(18px);box-shadow:0 18px 60px rgba(0,0,0,.55);overflow:hidden}
+#bix .bx-in::before{content:"";position:absolute;inset:0;border-radius:26px;padding:2px;background:conic-gradient(from var(--bxa,0deg),#5ee6ff,#a78bfa,#ff6bd5,#5ee6ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bxspin 3s linear infinite;pointer-events:none}
+@property --bxa{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes bxspin{to{--bxa:360deg}}
+#bix .bx-top{display:flex;align-items:center;gap:10px}#bix .bx-logo{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#5ee6ff 35%,#7b5cff 70%);box-shadow:0 0 16px #5ee6ff}
+#bix .bx-st{flex:1;color:#fff;font:600 15px system-ui}#bix .bx-x{background:none;border:0;color:#aab;font-size:17px;padding:4px 6px}
+#bix .bx-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:54px;margin:6px 0}
+#bix .bx-wave i{width:4px;height:6px;border-radius:3px;background:linear-gradient(#5ee6ff,#a78bfa);transition:height .08s}
+#bix.think .bx-wave i{animation:tkwave 1s ease-in-out infinite}#bix.think .bx-wave i:nth-child(odd){animation-delay:.2s}#bix.ans .bx-wave{display:none}
+#bix .bx-q{color:#c9d2ff;font-size:15px}#bix .bx-a{color:#fff;font-size:16px;line-height:1.45;margin-top:8px}
+#bix .bx-ctx{margin-top:8px;font-size:12.5px;color:#8b93a7}
 </style>
 </head>
 <body>
@@ -1524,7 +1537,7 @@ const CAP=window.Capacitor,NATIVE=!!CAP?.isNativePlatform?.(),PAGES="https://ada
 const sbp=NATIVE?supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",detectSessionInUrl:false,persistSession:true,storageKey:"adrrex-pkce"}}):null;
 if(NATIVE){try{CAP.Plugins.App.addListener("appUrlOpen",async({url})=>{if(!url.startsWith("adrrexai://auth"))return;const code=new URLSearchParams(url.split("?")[1]||"").get("code");if(!code)return;
   const {data,error}=await sbp.auth.exchangeCodeForSession(code);if(error||!data?.session){$("#authErr").textContent="Přihlášení se nepovedlo, zkus to znovu.";return}
-  await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});sbp.auth.signOut({scope:"local"}).catch(()=>{})})}catch{}}
+  await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});(()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("adrrex-pkce")).forEach(k=>localStorage.removeItem(k))}catch{}})()})}catch{}}
 if(window.__toApp){document.addEventListener("DOMContentLoaded",()=>{document.body.innerHTML='<div style="display:grid;place-items:center;height:100vh;font:600 18px system-ui;color:#fff;background:#05080c;text-align:center;padding:24px">✅ Přihlášeno přes Discord!<br><br><a style="color:#8ab4ff;font-size:20px" href="'+window.__toApp+'">Otevřít AdrrexAI</a></div>'});location.href=window.__toApp}
 $("#discordBtn").onclick=async()=>{if(NATIVE){try{const {data}=await sbp.auth.signInWithOAuth({provider:"discord",options:{redirectTo:PAGES,skipBrowserRedirect:true}});
     let u=data.url;try{const r=await fetch(SB_URL+"/functions/v1/oauth-url",{method:"POST",headers:{"content-type":"application/json",apikey:SB_KEY},body:JSON.stringify({url:u})});const j=await r.json();if(j.url)u=j.url.replace("discord.com/api/oauth2/","discord.com/oauth2/")}catch{}
@@ -1701,7 +1714,10 @@ async function ask(text,opt={}){
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode,files,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
-    if(error){let msg=error.message;try{msg=(await error.context.json()).error||msg}catch{}throw new Error(msg)}
+    if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
+      if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
+        toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
+      throw new Error(msg)}
     convId=data.conversation_id;t.remove();useCredit(mode==="agent"?3:1);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
   clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
@@ -2729,9 +2745,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   D.addListener("task",e=>{const d=TASKW;if(!d)return;const sm=d.querySelector("small");sm.textContent=e.say||"";if(e.state!=="step"){d.className="actw "+(e.state==="done"?"ok":"err");TASKW=null}});
   const pend=async()=>{const r=await D.takePending();if(r.settings)setTimeout(()=>openSettings(),400);
     if(r.shot){ATT.push({name:"obrazovka.jpg",size:r.shot.length*.75,mime:"image/jpeg",data:r.shot,prev:"data:image/jpeg;base64,"+r.shot});drawTray();setTab("chat");if(!input.value)input.value="Podívej se na mou obrazovku: ";input.focus();toast("📸 Snímek obrazovky přidán")}
-    if(r.wake){setTab("chat");MASCOT?.("think");toast("🎙️ Poslouchám…");const rc=recorder({auto:true,maxMs:15000,silenceMs:1300,waitMs:6000});const b=await rc.done;
-      if(b){try{const t=await transcribe(b);if(t)ask(t,{voice:true});else toast("Nic jsem neslyšel")}catch(e){toast("Přepis se nepovedl")}}else toast("Nic jsem neslyšel");
-      if(PREF.wake)D.startWake().catch(()=>{})}};
+    if(r.screen){let o={};try{o=JSON.parse(r.screen)}catch{}setTab("chat");bixBar({ctx:o})}
+    if(r.wake){setTab("chat");bixBar({}).finally(()=>{if(PREF.wake)D.startWake().catch(()=>{})})}};
   D.addListener("pending",pend);pend();
   D.addListener("wakeState",e=>{if(e.error)toast("Hey Adrrex: "+e.error)});
   if(PREF.wake)D.startWake().catch(()=>{});
@@ -2761,16 +2776,35 @@ const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné v
   {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra"}];
 const canUse=m=>m.plan==="free"||(typeof UNL==="function"&&UNL());
 function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t);return m&&canUse(m)?t:"smart"}
-(()=>{const host=$("#modes");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);
+(()=>{const host=$("#hTitle");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);
   const b=w.querySelector(".mbtn"),lab=()=>{const m=MODELS.find(x=>x.id===MTIER());b.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span class="mlab">${esc(m.n.replace("Adrrex ",""))}</span><i>▾</i>`;b.title=m.n};lab();
   b.onclick=e=>{e.stopPropagation();const old=w.querySelector(".mmenu");if(old){old.remove();return}SND("tap");
     const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><div><b>${m.n}</b><small>${m.d}</small></div>${canUse(m)?"":`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"} · již brzy</span>`}</button>`).join("");
     mm.onclick=ev=>{const x=ev.target.closest("button[data-id]");if(!x||x.disabled)return;PREF.model=x.dataset.id;savePrefs();lab();mm.remove();SND("ok");toast("Model: "+MODELS.find(m=>m.id===PREF.model).n)};w.append(mm)};
-  document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(lab,4000)})();
+  document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(()=>{lab();const c=$("#chat");w.style.display=c&&getComputedStyle(c).display!=="none"&&!c.classList.contains("hidden")?"":"none"},800)})();
 let AC=null;function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
   const P={send:[520,880,.09,.18],recv:[660,990,.07,.32],tap:[420,420,.04,.06],ok:[600,900,.06,.16],err:[300,180,.08,.28]}[k]||[500,500,.05,.1];
   o.type="sine";o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[3]*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(P[2],t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+P[3]);
   o.connect(g).connect(AC.destination);o.start(t);o.stop(t+P[3]+.02)}catch{}}
+
+/* ===== Lišta asistenta (jako Bixby): Hey Adrrex / smajlík ===== */
+async function bixBar({ctx}={}){if($("#bix"))return;const B=document.createElement("div");B.id="bix";
+  B.innerHTML=`<div class="bx-in"><div class="bx-top"><span class="bx-logo"></span><span class="bx-st">Poslouchám…</span><button class="bx-x" aria-label="Zavřít">✕</button></div><div class="bx-wave">${"<i></i>".repeat(18)}</div><div class="bx-q"></div><div class="bx-a"></div>${ctx?.app?`<div class="bx-ctx">👀 Vidím aplikaci <b>${esc(ctx.app)}</b></div>`:""}</div>`;
+  document.body.append(B);requestAnimationFrame(()=>B.classList.add("on"));SND("ok");try{navigator.vibrate?.(20)}catch{}
+  const st=B.querySelector(".bx-st"),q=B.querySelector(".bx-q"),a=B.querySelector(".bx-a"),bars=[...B.querySelectorAll(".bx-wave i")];let alive=true,raf;
+  const close=()=>{alive=false;cancelAnimationFrame(raf);try{rc?.cancel?.()}catch{}stopSpeak?.();B.classList.remove("on");setTimeout(()=>B.remove(),350)};B.querySelector(".bx-x").onclick=close;
+  const rc=recorder({auto:true,maxMs:15000,silenceMs:1300,waitMs:7000});
+  const tick=()=>{if(!alive)return;const L=Math.min(1,(rc.level||0)*12);bars.forEach((b,i)=>b.style.height=(6+Math.abs(Math.sin(Date.now()/160+i))*L*46+L*10)+"px");raf=requestAnimationFrame(tick)};tick();
+  const blob=await rc.done;if(!alive)return;cancelAnimationFrame(raf);B.classList.add("think");st.textContent="Přemýšlím…";
+  let text="";try{text=blob?await transcribe(blob):""}catch{}
+  if(!text){st.textContent="Nic jsem neslyšel 🙂";setTimeout(close,1800);return}
+  q.textContent="„"+text+"“";
+  const full=ctx?.text?`Na mé obrazovce (aplikace ${ctx.app}) je teď tento text:\n"""\n${ctx.text.slice(0,3000)}\n"""\n\n${text}`:text;
+  const r=await ask(full,{voice:true});if(!alive)return;B.classList.remove("think");
+  if(!r){st.textContent="Něco se pokazilo";setTimeout(close,2500);return}
+  st.textContent="AdrrexAI";a.textContent=r.replace(/```[\s\S]*?```/g,"(kód je v chatu)").replace(/[*#_`>|]/g,"").slice(0,320);B.classList.add("ans");
+  await speakText(r);if(alive)setTimeout(close,2500)}
+window.bixBar=bixBar;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
