@@ -1232,6 +1232,7 @@ html.sk-paper .hbtn,html.sk-paper nav.tabs button,html.sk-paper .chip{color:#333
 html.sk-sunset body{background:radial-gradient(90% 60% at 50% 0,#3a1630,#120814 65%) fixed!important}
 html.sk-sunset{--accent:#ff7a59}html.sk-sunset .send{background:linear-gradient(135deg,#ff7a59,#e0457b)!important}
 #mascot svg{overflow:visible}#mascot .hat{pointer-events:none}
+.costc{margin-top:10px;font:500 12px Inter,system-ui;color:var(--muted,#8b96a5);width:fit-content;max-width:100%}.costc summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(127,160,255,.08);border:1px solid rgba(127,160,255,.18)}.costc summary::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#3e91ff,#8b5cf6,#34d399)}.costc[open] summary{margin-bottom:6px}.costc div{display:flex;justify-content:space-between;gap:24px;padding:3px 10px;animation:tkin .25s ease-out both}.costc b{color:var(--text,#e8eef5);font-weight:600}
 </style>
 </head>
 <body>
@@ -1764,7 +1765,7 @@ async function ask(text,opt={}){
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
       throw new Error(msg)}
-    convId=data.conversation_id;t.remove();useCredit(Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000+(data.steps?.length||0)*.4)*10)/10);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
+    convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
   clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
@@ -1998,7 +1999,7 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
   p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Tarif a kredity</h2></div>
   <div class="st-body">
    <div class="crhero"><div class="crring${c.unl?" unl":""}" style="--p:${c.unl?1:c.left/CR_DAY}"><div><b class="crnum">${c.left}</b><small>${c.unl?"neomezeně":"z "+CR_DAY}</small></div></div>
-     <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>Platíš podle práce: krátká odpověď ≈ 0,5 kreditu, velký kód ≈ 1–2, hledání na webu +0,4<br>Doplní se každý den o půlnoci ✨</small></div></div>
+     <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>Platíš jen za odvedenou práci, rozepsanou po částech (např. hra had 0,9 · ovládání 0,35 · kontrola 0,25). Rozpis uvidíš pod každou odpovědí.<br>Doplní se každý den o půlnoci ✨</small></div></div>
    <div class="plgrid">${PLANS.map((x,i)=>`<div class="plan${x.hot?" hot glowcard":""}${x.cur?" cur":""}" style="--c:${x.col};--i:${i}">
      ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
