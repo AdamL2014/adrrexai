@@ -1272,6 +1272,13 @@ html.sk-senior .abtn{background:#c96442!important;color:#fff!important;box-shado
 html.sk-senior .afield span{color:#6b6860!important}
 html.sk-senior .auth-card::before,html.sk-senior .auth-card::after{display:none!important}html.sk-senior #auth{background:#faf9f5!important}html.sk-senior .auth-card,html.sk-senior #auth .auth-card.glass{background:#fffefb!important;background-image:none!important;filter:none!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .ndel{position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,107,107,.5);background:#1a1216;color:#ff8a8a;display:grid;place-items:center;z-index:5;cursor:pointer;animation:tkin .2s ease-out;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s,background .2s}.ndel svg{width:15px;height:15px}.ndel.sure{background:#e23b3b;color:#fff;transform:scale(1.15)}
+.wthr{margin:10px 0;padding:18px;border-radius:22px;background:linear-gradient(160deg,rgba(62,145,255,.22),rgba(139,92,246,.14) 60%,rgba(52,211,153,.12));border:1px solid rgba(127,184,255,.25);animation:tkin .35s ease-out;max-width:420px}
+.wtop{display:flex;justify-content:space-between;align-items:flex-start}.wtop b{font-size:17px;display:block}.wtop small{opacity:.75}.wic svg{width:46px;height:46px;color:#cfe5ff}
+.wt{font:700 56px/1 "Space Grotesk",Inter,system-ui;letter-spacing:-2px;margin:6px 0 8px}.wmeta{display:flex;gap:14px;font-size:13px;opacity:.8;margin-bottom:12px}
+.wdays{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.wdays div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;background:rgba(255,255,255,.06);animation:tkin .3s ease-out both;animation-delay:calc(var(--i)*60ms)}.wdays svg{width:22px;height:22px}.wdays small{font-size:11px;opacity:.7}.wdays b{font-size:14px}
+.wsrc{margin-top:10px;font-size:11px;opacity:.5}.wl{opacity:.7;font-size:14px}
+html.light .wthr,html.sk-senior .wthr{background:#fff;border-color:#e6e3d9;color:#1f1e1d}html.light .wic svg,html.sk-senior .wic svg{color:#c96442}html.light .wdays div,html.sk-senior .wdays div{background:#f3f1ea}
+#mvbar{position:fixed;left:12px;right:12px;bottom:calc(88px + var(--safe-b,0px));z-index:40;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(18,22,34,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45);animation:up .3s cubic-bezier(.2,.9,.25,1)}#mvbar span{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mvbar button{height:44px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;font:600 14px Inter,system-ui;display:flex;align-items:center;gap:6px}#mvbar .dz{color:#ff8a8a;border-color:rgba(255,107,107,.35)}#mvbar .dz svg{width:18px;height:18px}#mvbar .dz.sure{background:#e23b3b;color:#fff}html.light #mvbar,html.sk-senior #mvbar{background:#fff;border-color:#e6e3d9;color:#1f1e1d}
 </style>
 </head>
 <body>
@@ -1648,7 +1655,7 @@ $("#authForm").addEventListener("focusin",e=>{if(e.target.matches("input"))setTi
   A.addEventListener("pointermove",mv);A.addEventListener("touchmove",mv,{passive:true})}
 
 /* ---------- tabs + header ---------- */
-function setTab(tab){
+function setTab(tab){document.getElementById("mvbar")?.remove();
   document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));
   const nv=$(tab==="chat"?"#chat":"#mv"),ov=$(tab==="chat"?"#mv":"#chat");if(nv.classList.contains("hidden")){ov.classList.add("hidden");nv.classList.remove("hidden");nv.classList.remove("enter");void nv.offsetWidth;nv.classList.add("enter")}
   $("#hTitle").textContent=tab==="chat"?"AdrrexAI":"Multiverse";
@@ -1730,7 +1737,7 @@ $("#msgs").addEventListener("click",async e=>{
     try{await navigator.clipboard.writeText(out);toast(sep===","?"CSV zkopírováno":"Tabulka zkopírována – vlož do Tabulek")}catch{toast("Kopírování není povoleno")}}
   if(b.dataset.act==="speak"){const m=b.closest(".m");if(speaking===m){stopSpeak();return}speakText(m.querySelector(".md").innerText,m,b)}
 });
-function enhance(el){el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
+function enhance(el){el.querySelectorAll("pre code.language-adrrex-weather").forEach(c=>{try{c.closest("pre").replaceWith(weatherW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
   const rows=tb.rows.length-1,cols=tb.rows[0]?.cells.length||0;w.innerHTML=`<div class="tbar"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Tabulka · ${rows}×${cols}</span><button data-act="tcopy">Kopírovat</button><button data-act="tcsv">CSV</button></div><div class="tscroll"></div>`;
   tb.replaceWith(w);w.querySelector(".tscroll").append(tb)});
 el.querySelectorAll("pre").forEach(pre=>{const code=pre.querySelector("code");if(!code)return;
@@ -2323,7 +2330,12 @@ async function delNode(n){if(!n||n.data.type==="core")return;const {error}=await
   n.el.style.transition="transform .25s cubic-bezier(.4,0,1,1),opacity .25s";n.el.style.transform+=" scale(.6)";n.el.style.opacity="0";setTimeout(()=>n.el.remove(),260);
   nodes.delete(n.data.id);edges=edges.filter(x=>x.source_node!==n.data.id&&x.target_node!==n.data.id);if(selected===n)selected=null;drawEdges();toast("Blok smazán")}
 function select(n){const prev=selected;selected=n;if(prev){renderNode(prev);prev.el.querySelector(".ndel")?.remove()}if(n){renderNode(n);if(n.data.type!=="core"){const d=document.createElement("button");d.type="button";d.className="ndel";d.setAttribute("aria-label","Smazat blok");d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
-  ["pointerdown","pointerup","mousedown","touchstart"].forEach(ev=>d.addEventListener(ev,e=>e.stopPropagation()));d.onclick=e=>{e.stopPropagation();if(d.dataset.sure){delNode(n)}else{d.dataset.sure=1;d.classList.add("sure");d.title="Klepni znovu pro smazání";toast("Klepni znovu pro smazání");setTimeout(()=>{delete d.dataset.sure;d.classList.remove("sure")},2500)}};n.el.append(d)}}}
+  ["pointerdown","pointerup","mousedown","touchstart"].forEach(ev=>d.addEventListener(ev,e=>e.stopPropagation()));d.onclick=e=>{e.stopPropagation();if(d.dataset.sure){delNode(n)}else{d.dataset.sure=1;d.classList.add("sure");d.title="Klepni znovu pro smazání";toast("Klepni znovu pro smazání");setTimeout(()=>{delete d.dataset.sure;d.classList.remove("sure")},2500)}};n.el.append(d)}}
+  document.getElementById("mvbar")?.remove();
+  if(n&&n.data.type!=="core"&&matchMedia("(pointer:coarse)").matches){const bar=document.createElement("div");bar.id="mvbar";
+    bar.innerHTML=`<span>${esc(n.data.label)}</span><button type="button" data-b="edit">Upravit</button><button type="button" data-b="del" class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Smazat</button><button type="button" data-b="x" aria-label="Zavřít">✕</button>`;
+    bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.b==="x"){bar.remove();return select(null)}if(b.dataset.b==="edit"){bar.remove();return openNodeSheet(n)}
+      if(b.dataset.b==="del"){if(!b.dataset.sure){b.dataset.sure=1;b.classList.add("sure");b.lastChild.textContent="Opravdu smazat?";return}bar.remove();delNode(n)}};document.body.append(bar)}}
 
 function bindNode(n){
   n.el.addEventListener("pointerdown",e=>{
@@ -2823,13 +2835,14 @@ const APPS={youtube:["YouTube","com.google.android.youtube","https://www.youtube
   settings:["Nastavení","com.android.settings",""],camera:["Fotoaparát","com.sec.android.app.camera",""],gallery:["Galerie","com.sec.android.gallery3d",""],calculator:["Kalkulačka","com.sec.android.app.popupcalculator",""],
   calendar:["Kalendář","com.samsung.android.calendar","https://calendar.google.com"],clock:["Hodiny","com.sec.android.app.clockpackage",""],phone:["Telefon","com.samsung.android.dialer",""],messages:["Zprávy","com.samsung.android.messaging",""],
   minecraft:["Minecraft","com.mojang.minecraftpe",""],roblox:["Roblox","com.roblox.client","https://www.roblox.com"],vidrift:["VidRift","","https://vidriftvideo.netlify.app/"],adrrexstudio:["AdrrexStudio","","https://adrrexstudio.netlify.app/"]};
-const AIC={control:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',play:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',navigate:'<path d="m3 11 18-8-8 18-2-8z"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'};
+const AIC={torch:'<path d="M8 2h8l-1 6H9z"/><path d="M9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/><path d="M12 12v3"/>',control:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',play:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',navigate:'<path d="m3 11 18-8-8 18-2-8z"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'};
 function planAction(o){const q=String(o.q||o.to||"").slice(0,200),e=encodeURIComponent(q);
   if(o.do==="open"){const a=APPS[o.app];if(!a)return null;return{t:"Otevřít "+a[0],pkg:a[1],url:a[2],k:"open"}}
   if(o.do==="play"){const sv=o.service==="spotify"?["Spotify","https://open.spotify.com/search/"+e]:o.service==="youtube"?["YouTube","https://www.youtube.com/results?search_query="+e]:["YouTube Music","https://music.youtube.com/search?q="+e];return{t:"Najít „"+q+"“ v "+sv[0],url:sv[1],k:"play",song:q,svc:sv[0]}}
   if(o.do==="search")return{t:"Hledat „"+q+"“",url:"https://www.google.com/search?q="+e,k:"search"};
   if(o.do==="navigate")return{t:"Navigovat: "+q,url:"https://www.google.com/maps/dir/?api=1&destination="+e,k:"navigate"};
   if(o.do==="control"){const g=String(o.goal||"").slice(0,400);if(!g)return null;return{t:"Ovládat telefon: "+g,k:"control",goal:g}}
+  if(o.do==="torch")return{t:o.on===false?"Vypnout baterku":"Zapnout baterku",k:"torch",on:o.on!==false};
   if(o.do==="call"){const n=String(o.number||"").replace(/[^\d+]/g,"").slice(0,16);if(!n)return null;return{t:"Vytočit "+n,url:"tel:"+n,k:"call"}}return null}
 function actionW(o){const P=planAction(o);if(!P)throw 0;const d=document.createElement("div");d.className="actw";
   d.innerHTML=`<div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AIC[P.k]}</svg></div><div class="at"><b>${esc(P.t)}</b><small>Klepni na Spustit</small></div><button type="button">Spustit</button>`;
@@ -2846,6 +2859,8 @@ function actionW(o){const P=planAction(o);if(!P)throw 0;const d=document.createE
       d.className="actw run";sm.textContent="Pracuju…";TASKW=d;
       try{await D.runTask({goal:P.goal,endpoint:SB_URL+"/functions/v1/phone",jwt:session.access_token,apikey:SB_KEY})}catch{d.className="actw err";sm.textContent="Nepodařilo se spustit"}};
     bt.onclick=runC;d._run=runC;return d}
+  if(P.k==="torch"){const D=window.Capacitor?.Plugins?.AdrrexDevice;d.querySelector("small").textContent="…";bt.remove();
+    (async()=>{try{if(!NATIVE||!D)throw 0;await D.torch({on:P.on});d.className="actw ok";sm.textContent=P.on?"Baterka svítí 🔦":"Baterka zhasnutá"}catch{d.className="actw err";sm.textContent="Baterku jde ovládat jen v mobilní aplikaci"}})();return d}
   const pk=P.k==="open"?"open:"+o.app:P.k==="play"?"play:"+P.svc:P.k;PREF.allow=PREF.allow||{};
   const run2=async()=>{if(P.k==="play"){sm.textContent="Hledám písničku…";try{const r=await fetch(SB_URL+"/functions/v1/ytfind?q="+encodeURIComponent(P.song),{headers:{apikey:SB_KEY}});const j=await r.json();if(j.id){P.url=(P.svc==="YouTube"?"https://www.youtube.com/watch?v=":"https://music.youtube.com/watch?v=")+j.id;P.found=1}}catch{}}await run();if(P.found)sm.textContent=d.className.includes("ok")?"Pouštím ✓":sm.textContent};
   if(PREF.allow[pk]){bt.textContent="Spustit";bt.onclick=run2;d._run=run2;setTimeout(run2,300);return d}
@@ -2863,7 +2878,9 @@ function beatOff(){const D=window.Capacitor?.Plugins?.AdrrexDevice;BEAT=0;try{be
 document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();else if($("#nowp"))beatOn()});
 (async()=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!NATIVE||!D)return;
   D.addListener("task",e=>{const d=TASKW;if(!d)return;const sm=d.querySelector("small");sm.textContent=e.say||"";if(e.state!=="step"){d.className="actw "+(e.state==="done"?"ok":"err");TASKW=null}});
-  const pend=async()=>{const r=await D.takePending();if(r.settings)setTimeout(()=>openSettings(),400);
+  const pushAuth=s=>{try{D.setAuth({jwt:s?.access_token||"",key:SB_KEY})}catch{}};sb.auth.getSession().then(({data})=>pushAuth(data.session));sb.auth.onAuthStateChange((e,s)=>pushAuth(s));
+  try{navigator.geolocation?.getCurrentPosition(()=>{},()=>{},{timeout:8000,maximumAge:6e5})}catch{}
+  const pend=async()=>{const r=await D.takePending();if(r.cr)useCredit(Math.round(r.cr*100)/100);if(r.action){try{setTab("chat");const w=actionW(JSON.parse(r.action));const box=document.createElement("div");box.className="msg";box.append(w);$("#msgs").append(box);setTimeout(()=>w._run?.(),300)}catch{}}if(r.settings)setTimeout(()=>openSettings(),400);
     if(r.shot){ATT.push({name:"obrazovka.jpg",size:r.shot.length*.75,mime:"image/jpeg",data:r.shot,prev:"data:image/jpeg;base64,"+r.shot});drawTray();setTab("chat");if(!input.value)input.value="Podívej se na mou obrazovku: ";input.focus();toast("📸 Snímek obrazovky přidán")}
     if(r.screen){let o={};try{o=JSON.parse(r.screen)}catch{}setTab("chat");bixBar({ctx:o})}
     if(r.ask){setTab("chat");setTimeout(()=>{input.value=r.ask;input.dispatchEvent(new Event("input"));$("#composer").requestSubmit()},350)}
@@ -2946,6 +2963,19 @@ window.bixBar=bixBar;
   new MutationObserver(ms=>{if(mute||!lang())return;for(const m of ms){if(m.type==="characterData"){const n=m.target;if(n.__t===n.nodeValue)continue;if(n.__o!==undefined)n.__o=n.nodeValue;node(n)}else m.addedNodes.forEach(node)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   setTimeout(()=>trAll(),800);
 })();
+
+/* ===== Počasí (Open-Meteo, zdarma, bez klíče) ===== */
+const WCODE=c=>c===0?["Jasno","sun"]:c<=2?["Polojasno","psun"]:c===3?["Zataženo","cloud"]:c<=48?["Mlha","fog"]:c<=67||(c>=80&&c<=82)?["Déšť","rain"]:c<=77||c===85||c===86?["Sníh","snow"]:["Bouřka","storm"];
+const WIC={sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',psun:'<circle cx="9" cy="9" r="3.5"/><path d="M9 2v1.5M3.5 9H2M4.5 4.5l1 1M13.5 4.5l-1 1"/><path d="M8 19h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 19z"/>',cloud:'<path d="M7 19h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.6 3.6 0 0 0 7 19z"/>',fog:'<path d="M4 10h16M3 14h18M5 18h14"/>',rain:'<path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',snow:'<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 14z"/><path d="M9 18h.01M13 20h.01M16 18h.01"/>',storm:'<path d="M7 14h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 14z"/><path d="M12 15l-2 4h3l-2 4"/>'};
+function weatherW(o){const d=document.createElement("div");d.className="wthr";d.innerHTML='<div class="wl">Načítám počasí…</div>';
+  (async()=>{try{let L=null;if(!o.place){try{const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:8000,maximumAge:6e5}));L={name:"Tvoje poloha",latitude:p.coords.latitude,longitude:p.coords.longitude}}catch{}}
+    if(!L){const q=String(o.place||"Praha").slice(0,80);const g=await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=cs&name="+encodeURIComponent(q))).json();L=g.results?.[0]}if(!L)throw 0;
+    const w=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.latitude}&longitude=${L.longitude}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`)).json();
+    const [t,ic]=WCODE(w.current.weather_code),sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${WIC[k]}</svg>`,dn=["Ne","Po","Út","St","Čt","Pá","So"];
+    d.innerHTML=`<div class="wtop"><div><b>${esc(L.name)}</b><small>${t} · pocitově ${Math.round(w.current.apparent_temperature)}°</small></div><div class="wic">${sv(ic)}</div></div><div class="wt">${Math.round(w.current.temperature_2m)}°</div>
+      <div class="wmeta"><span>Vítr ${Math.round(w.current.wind_speed_10m)} km/h</span><span>Vlhkost ${w.current.relative_humidity_2m} %</span></div>
+      <div class="wdays">${w.daily.time.map((x,i)=>`<div style="--i:${i}"><small>${i?dn[new Date(x).getDay()]:"Dnes"}</small>${sv(WCODE(w.daily.weather_code[i])[1])}<b>${Math.round(w.daily.temperature_2m_max[i])}°</b><small>${Math.round(w.daily.temperature_2m_min[i])}° · ${w.daily.precipitation_probability_max[i]??0} %</small></div>`).join("")}</div><div class="wsrc">Zdroj: Open-Meteo · živá data</div>`}
+  catch{d.innerHTML='<div class="wl">Počasí se teď nepodařilo načíst.</div>'}})();return d}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
