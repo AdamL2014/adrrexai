@@ -657,7 +657,7 @@ nav.tabs button{position:relative;z-index:1}
 .m.user{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 65%,#fff 10%),color-mix(in srgb,var(--blue) 45%,transparent)) !important}
 .node.holo:not(.corenode){animation:holoIn .7s cubic-bezier(.2,.9,.3,1.1) both,bob 6s ease-in-out infinite;animation-delay:0s,calc(var(--bd,0)*1s)}
 @keyframes bob{50%{translate:0 -5px}}
-.composer textarea{transition:height .2s ease}
+.composer textarea{transition:none}
 body.motion-soft *{animation-duration:calc(1s * .6)!important}
 body.motion-soft .node.holo,body.motion-soft .rip{animation:none!important}
 body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important}
@@ -1011,7 +1011,7 @@ html.light .wbtns button{color:#3a4660;background:rgba(15,22,37,.05)}html.light 
 #auth{overflow-y:auto;-webkit-overflow-scrolling:touch}#auth .auth-card{margin-bottom:max(24px,env(keyboard-inset-height,0px))}
 
 input,textarea{caret-color:#7fe9ff}
-.afield.tpop input{animation:tglow .45s ease-out}.composer.tpop{animation:tglow2 .45s ease-out}
+.composer{transition:box-shadow .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
 @keyframes tglow{0%{box-shadow:0 0 0 4px rgba(62,145,255,.18),0 0 0 rgba(127,233,255,0)}30%{box-shadow:0 0 0 4px rgba(62,145,255,.3),0 0 22px rgba(127,233,255,.45)}100%{box-shadow:0 0 0 4px rgba(62,145,255,.18),0 0 0 rgba(127,233,255,0)}}
 @keyframes tglow2{30%{box-shadow:0 0 26px rgba(127,233,255,.28)}}
 .afield.tpop span{animation:lblhop .35s cubic-bezier(.3,1.8,.5,1)}@keyframes lblhop{40%{transform:translateY(-2px)}}
@@ -1187,6 +1187,11 @@ header{position:relative}header .mpick{position:absolute;left:50%;top:calc(100% 
 #bix.think .bx-wave i{animation:tkwave 1s ease-in-out infinite}#bix.think .bx-wave i:nth-child(odd){animation-delay:.2s}#bix.ans .bx-wave{display:none}
 #bix .bx-q{color:#c9d2ff;font-size:15px}#bix .bx-a{color:#fff;font-size:16px;line-height:1.45;margin-top:8px}
 #bix .bx-ctx{margin-top:8px;font-size:12.5px;color:#8b93a7}
+
+.live .lcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;z-index:0;pointer-events:none}
+.live.seeing .lcam{opacity:.55}.live.seeing .lorb{transform:scale(.55);transition:transform .4s}
+.live>*:not(.lcam){position:relative;z-index:1}
+.live .lb.on{background:rgba(94,230,255,.28);border-color:#5ee6ff;color:#fff}
 </style>
 </head>
 <body>
@@ -1550,7 +1555,7 @@ function typeFx(el){const host=el.closest(".afield")||el.closest(".composer");if
   const val=el.type==="password"?"•".repeat(el.value.length):el.value.slice(0,el.selectionStart??el.value.length).split("\n").pop();
   const x=Math.min(r.right-20,r.left+parseFloat(cs.paddingLeft)+m.measureText(val).width-el.scrollLeft),y=el.tagName==="TEXTAREA"?r.bottom-18:r.top+r.height*.62;
   for(let i=0;i<3;i++){const p=document.createElement("i");p.className="tspark";p.style.cssText=`left:${x}px;top:${y}px;--dx:${(Math.random()*2-1)*18}px;--dy:${-8-Math.random()*16}px;--h:${180+Math.random()*120}`;document.body.append(p);setTimeout(()=>p.remove(),600)}}
-document.addEventListener("input",e=>{if(e.target.matches("#email,#pass,#input")&&e.inputType!=="deleteContentBackward")typeFx(e.target)});
+/* typeFx vypnuto: problikávalo */
 $("#authForm").addEventListener("focusin",e=>{if(e.target.matches("input"))setTimeout(()=>e.target.scrollIntoView({block:"center",behavior:"smooth"}),300)});
 {const A=$("#auth"),card=$("#authForm"),FINE=matchMedia("(pointer:fine)").matches;let tx=0,ty=0,cx=0,cy=0,raf=0;
   let mx=innerWidth/2,my=innerHeight*.4,sx=mx,sy=my;const spot=A.querySelector(".spot");
@@ -1887,9 +1892,23 @@ $("#liveBtn").onclick=()=>{
   L.innerHTML=`<div class="ltop"><span class="lbadge">● LIVE</span><button class="lvoice" data-a="voice">🔊 ${esc(curVoice().name)}</button></div>
     <div class="lorb" data-s="listen"><canvas class="sorb"></canvas></div>
     <div class="lstate">Poslouchám…</div><div class="ltx" id="ltx"><div class="lhint">Mluv, já poslouchám 🎙️</div></div>
-    <div class="lbtns"><button class="lb" data-a="mute" aria-label="Ztlumit"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <video class="lcam" playsinline muted autoplay></video>
+    <div class="lbtns"><button class="lb" data-a="cam" aria-label="Kamera"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></button>
+    <button class="lb" data-a="screen" aria-label="Sdílet obrazovku"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    <button class="lb" data-a="mute" aria-label="Ztlumit"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button class="lb end" data-a="end" aria-label="Ukončit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
   document.body.append(L);
+  const vid=L.querySelector(".lcam");let vstream=null,vfacing="environment";
+  const stopV=()=>{vstream?.getTracks().forEach(t=>t.stop());vstream=null;vid.srcObject=null;L.classList.remove("seeing");L.querySelectorAll('[data-a="cam"],[data-a="screen"]').forEach(b=>b.classList.remove("on"))};
+  const startV=async kind=>{const was=L.querySelector(`[data-a="${kind}"]`).classList.contains("on");stopV();if(was)return;
+    try{vstream=kind==="cam"?await navigator.mediaDevices.getUserMedia({video:{facingMode:vfacing,width:{ideal:1280}}}):await navigator.mediaDevices.getDisplayMedia({video:true});
+      vid.srcObject=vstream;L.classList.add("seeing");L.querySelector(`[data-a="${kind}"]`).classList.add("on");vstream.getVideoTracks()[0].onended=stopV;
+      say("sys",kind==="cam"?"📷 Vidím přes kameru – ptej se, co vidím":"🖥️ Vidím tvoji obrazovku – ptej se")}
+    catch(e){toast(kind==="screen"?"Sdílení obrazovky tady nejde (na mobilu použij smajlíka nad aplikací)":"Kameru se nepodařilo zapnout – povol ji")}};
+  const frame=()=>{if(!vstream||!vid.videoWidth)return null;const c=document.createElement("canvas"),k=Math.min(1,960/Math.max(vid.videoWidth,vid.videoHeight));c.width=vid.videoWidth*k|0;c.height=vid.videoHeight*k|0;c.getContext("2d").drawImage(vid,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",.78);return{name:"zivy-obraz.jpg",mime:"image/jpeg",data:d.split(",")[1],prev:d}};
+  L.addEventListener("click",e=>{const b=e.target.closest('[data-a="cam"],[data-a="screen"]');if(b){e.stopPropagation();startV(b.dataset.a)}},true);
+  L.querySelector('[data-a="end"]').addEventListener("click",stopV);
   const orb=L.querySelector(".lorb");siriOrb(orb.querySelector("canvas"),()=>orb.dataset.s);const st=L.querySelector(".lstate"),tx=L.querySelector("#ltx");
   const say=(who,text,words)=>{tx.querySelector(".lhint")?.remove();const b=document.createElement("div");b.className="lb2 "+who;
     if(words){const w=text.split(/(\s+)/);b.innerHTML=w.map(x=>/\s/.test(x)?x:`<span class="lw">${esc(x)}</span>`).join("")}else b.textContent=text;
@@ -1899,7 +1918,7 @@ $("#liveBtn").onclick=()=>{
   const loop=async()=>{while(alive){if(muted){await new Promise(r=>setTimeout(r,300));continue}
       set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000});const blob=await rec.done;rec=null;if(!alive)break;if(!blob)continue;
       set("think","Rozumím…");let q="";try{q=await transcribe(blob)}catch(e){line.textContent=e.message;await new Promise(r=>setTimeout(r,1500));continue}
-      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const r=await ask(q,{voice:true,live:true});if(!alive)break;
+      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const fr=frame();const r=await ask(fr?q+"\n\n(Právě vidíš živý obraz z "+(L.querySelector('[data-a="screen"]').classList.contains("on")?"obrazovky":"kamery")+" – odpověz podle toho, co je na něm.)":q,{voice:true,live:true,att:fr?[fr]:[]});if(!alive)break;
       if(r){set("speak","Mluvím… (ťukni na kouli = stop)");const shown=r.replace(/```[\s\S]*?```/g,"(kód je v chatu)").replace(/[*#_`>|]/g,"").trim();const bb=say("ai",shown.slice(0,600)+(shown.length>600?"…":""),true);
         const ws=[...bb.querySelectorAll(".lw")];let wi=0;let ticked=0;window.__ttsTick=()=>{ticked++;if(ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}};
         const fb=setInterval(()=>{if(!ticked&&ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}},380);
