@@ -1192,6 +1192,8 @@ header{position:relative}header .mpick{position:absolute;left:50%;top:calc(100% 
 .live.seeing .lcam{opacity:.55}.live.seeing .lorb{transform:scale(.55);transition:transform .4s}
 .live>*:not(.lcam){position:relative;z-index:1}
 .live .lb.on{background:rgba(94,230,255,.28);border-color:#5ee6ff;color:#fff}
+.actw .alw{margin-left:6px;background:rgba(62,145,255,.18)!important;color:#cfe5ff!important;border:1px solid rgba(127,184,255,.35)!important}
+.errl{display:flex;flex-direction:column;gap:6px;padding:4px 2px}.errl details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}.errl summary{cursor:pointer;font:600 12.5px ui-monospace,Menlo,monospace;color:#9fc6ff;list-style:none}.errl p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
@@ -2093,6 +2095,8 @@ function openSettings(){
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("lock")}Soukromí</div>
      <button class="st-row link danger" data-a="clear"><span>${ico("box")}Smazat všechny chaty</span><i>›</i></button>
      <button class="st-row link danger" data-a="clearmem"><span>${ico("book")}Smazat Znalosti o mně</span><i>›</i></button></div>
+   <div class="st-sec" style="--i:3"><div class="st-h">${ico("book")}Informace · Chyby</div><div class="errl"><details><summary>ERR_NOT_FOUND · 404</summary><p>Stránka nebo odkaz neexistuje. Zkontroluj adresu.</p></details><details><summary>ERR_SHARE_ENDED · Sdílení</summary><p>Autor sdílení ukončil nebo vypršelo. Požádej o nový odkaz.</p></details><details><summary>ERR_QUOTA_EXCEEDED · Limit</summary><p>Došly ti dnešní zprávy nebo kredit. Obnoví se zítra, nebo přepni na model Rychlý.</p></details><details><summary>ERR_OFFLINE · Offline</summary><p>Nemáš internet. Zapni Wi-Fi nebo data.</p></details><details><summary>ERR_SERVER · 500</summary><p>Chyba na serveru AdrrexAI. Není to tvoje chyba, zkus to za chvíli.</p></details><details><summary>ERR_AUTH_EXPIRED · 401</summary><p>Přihlášení vypršelo. Přihlas se znovu, chaty zůstanou.</p></details><details><summary>ERR_AI_BUSY · 503</summary><p>Všechny AI modely jsou vytížené. Počkej pár sekund a zkus to znovu.</p></details><details><summary>ERR_FILE_TOO_BIG · 413</summary><p>Příloha je moc velká (max asi 15 MB).</p></details><details><summary>ERR_PERMISSION · Oprávnění</summary><p>Appka nemá povolení (mikrofon, kamera, přístupnost). Povol ho v nastavení telefonu.</p></details></div>
+     <button class="st-row link" data-a="perms"><span>${ico("lock")}Zrušit trvalá povolení aplikací (${Object.keys(PREF.allow||{}).length})</span><i>›</i></button></div>
    <div class="st-sec" style="--i:3"><div class="st-h">${ico("core")}Účet</div>
      <button class="st-row link" data-a="out"><span>${ico("rocket")}Odhlásit se</span><i>›</i></button></div>
    <div class="st-foot"><div class="pwr">⚡ Powered by AdrrexAI</div><small>AdrrexAI · verze 1.0 · AdrrexStudio</small></div>
@@ -2114,6 +2118,7 @@ function openSettings(){
     if(a==="tour"){close();setTimeout(()=>startTour(true),350)}
     if(a==="space"){if(canvas)openSpaceSettings();else toast("Nejdřív otevři Multiverse")}
     if(a==="out"){close();await sb.auth.signOut()}
+    if(a==="perms"){PREF.allow={};savePrefs();b.querySelector("span").lastChild.textContent=" Povolení zrušena ✓";return}
     if(a==="clear"||a==="clearmem"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.querySelector("span").lastChild.textContent=" Opravdu? Ťukni znovu";return}
       const t=a==="clear"?"conversations":"knowledge";const {error}=await sb.from(t).delete().eq("user_id",user.id);if(error)return toast("Smazání selhalo");
       if(a==="clear")newChat();else{counts.knowledge=0;nodes.forEach(n=>n.data.type==="knowledge"&&renderNode(n))}toast("Smazáno");b.dataset.sure="";b.querySelector("span").lastChild.textContent=a==="clear"?"Smazat všechny chaty":"Smazat Znalosti o mně"}});
@@ -2741,7 +2746,7 @@ function actionW(o){const P=planAction(o);if(!P)throw 0;const d=document.createE
   const run=async()=>{d.className="actw run";sm.textContent="Otevírám…";let ok=false;const L=window.Capacitor?.Plugins?.AppLauncher;
     try{if(NATIVE&&L&&P.pkg){ok=(await L.openUrl({url:P.pkg})).completed}
       if(!ok&&P.url){if(NATIVE&&L)ok=(await L.openUrl({url:P.url})).completed;else ok=!!window.open(P.url,"_blank","noopener")||true}}catch{ok=false}
-    d.className="actw "+(ok?"ok":"err");sm.textContent=ok?(P.k==="play"?"Otevřeno hledání – písničku pusť klepnutím":"Otevřeno ✓"):(P.pkg&&!P.url?"Nepovedlo se – aplikace asi není nainstalovaná":"Nepovedlo se otevřít");bt.textContent="Znovu";
+    d.className="actw "+(ok?"ok":"err");sm.textContent=ok?(P.k==="play"&&!P.found?"Otevřeno hledání – písničku pusť klepnutím":"Otevřeno ✓"):(P.pkg&&!P.url?"Nepovedlo se – aplikace asi není nainstalovaná":"Nepovedlo se otevřít");bt.textContent="Znovu";
     if(ok&&P.k==="play")nowPlaying(P.song,P.svc)};
   if(P.k==="control"){d.querySelector("small").textContent="Asistent převezme telefon – uvidíš lištu a můžeš ho zastavit";bt.textContent="Spustit";
     const runC=async()=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!NATIVE||!D){d.className="actw err";sm.textContent="Ovládání telefonu jde jen v mobilní aplikaci";return}
@@ -2749,8 +2754,13 @@ function actionW(o){const P=planAction(o);if(!P)throw 0;const d=document.createE
       const {data:{session}}=await sb.auth.getSession();if(!session){sm.textContent="Nejsi přihlášený";return}
       d.className="actw run";sm.textContent="Pracuju…";TASKW=d;
       try{await D.runTask({goal:P.goal,endpoint:SB_URL+"/functions/v1/phone",jwt:session.access_token,apikey:SB_KEY})}catch{d.className="actw err";sm.textContent="Nepodařilo se spustit"}};
-    bt.onclick=runC;d._run=runC}
-  bt.onclick=run;d._run=run;return d}
+    bt.onclick=runC;d._run=runC;return d}
+  const pk=P.k==="open"?"open:"+o.app:P.k==="play"?"play:"+P.svc:P.k;PREF.allow=PREF.allow||{};
+  const run2=async()=>{if(P.k==="play"){sm.textContent="Hledám písničku…";try{const r=await fetch(SB_URL+"/functions/v1/ytfind?q="+encodeURIComponent(P.song),{headers:{apikey:SB_KEY}});const j=await r.json();if(j.id){P.url=(P.svc==="YouTube"?"https://www.youtube.com/watch?v=":"https://music.youtube.com/watch?v=")+j.id;P.found=1}}catch{}}await run();if(P.found)sm.textContent=d.className.includes("ok")?"Pouštím ✓":sm.textContent};
+  if(PREF.allow[pk]){bt.textContent="Spustit";bt.onclick=run2;d._run=run2;setTimeout(run2,300);return d}
+  sm.textContent="Povolit AdrrexAI tuto akci?";bt.textContent="Jen teď";bt.onclick=()=>{ab.remove();run2()};
+  const ab=document.createElement("button");ab.type="button";ab.className="alw";ab.textContent="Vždy";ab.onclick=()=>{PREF.allow[pk]=1;savePrefs();ab.remove();toast("Povoleno natrvalo – změníš v Nastavení");run2()};bt.after(ab);
+  d._run=run2;return d}
 function nowPlaying(song,svc){$("#nowp")?.remove();const n=document.createElement("div");n.id="nowp";n.innerHTML=`<div class="eq"><i></i><i></i><i></i></div><span>${esc(song)} <small>· ${esc(svc)} přes Adrrex</small></span><button type="button" aria-label="Zavřít">×</button>`;
   n.querySelector("button").onclick=()=>{n.remove();beatOff()};document.body.append(n);beatOn();setTimeout(()=>n.remove(),10*60e3)}
 
