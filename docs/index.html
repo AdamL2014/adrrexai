@@ -1279,6 +1279,21 @@ html.sk-senior .auth-card::before,html.sk-senior .auth-card::after{display:none!
 .wsrc{margin-top:10px;font-size:11px;opacity:.5}.wl{opacity:.7;font-size:14px}
 html.light .wthr,html.sk-senior .wthr{background:#fff;border-color:#e6e3d9;color:#1f1e1d}html.light .wic svg,html.sk-senior .wic svg{color:#c96442}html.light .wdays div,html.sk-senior .wdays div{background:#f3f1ea}
 #mvbar{position:fixed;left:12px;right:12px;bottom:calc(88px + var(--safe-b,0px));z-index:40;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(18,22,34,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45);animation:up .3s cubic-bezier(.2,.9,.25,1)}#mvbar span{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mvbar button{height:44px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;font:600 14px Inter,system-ui;display:flex;align-items:center;gap:6px}#mvbar .dz{color:#ff8a8a;border-color:rgba(255,107,107,.35)}#mvbar .dz svg{width:18px;height:18px}#mvbar .dz.sure{background:#e23b3b;color:#fff}html.light #mvbar,html.sk-senior #mvbar{background:#fff;border-color:#e6e3d9;color:#1f1e1d}
+.mmenu{width:300px!important;margin-left:-150px!important;padding:8px!important;border-radius:20px!important;background:rgba(16,20,32,.96)!important;backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
+.mmenu .mi{align-items:center!important;gap:12px!important;padding:12px!important;border-radius:14px!important;transition:background .2s}
+.mgly{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}.mgly svg{width:21px;height:21px}
+.mi-fast .mgly{background:linear-gradient(135deg,#0f766e,#34d399)}.mi-smart .mgly{background:linear-gradient(135deg,#1d4ed8,#3e91ff)}.mi-pro .mgly{background:linear-gradient(135deg,#6d28d9,#a78bfa)}.mi-ultra .mgly{background:linear-gradient(135deg,#b45309,#fbbf24 55%,#fde68a);box-shadow:0 0 18px rgba(251,191,36,.45)}
+.mtx{flex:1;min-width:0}.mtx b{font-size:15px!important}.mi-ultra .mtx b{background:linear-gradient(90deg,#fde68a,#fbbf24,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mstat{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;margin-top:6px;font-size:10.5px;color:var(--muted,#8b93a7)}
+.mbars{display:flex;gap:3px}.mbars i{width:14px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.mbars i.f{background:var(--c)}
+.mside em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted,#8b93a7);padding:3px 7px;border-radius:99px;background:rgba(255,255,255,.06)}
+.mmenu .mi.on{background:rgba(62,145,255,.12)!important;box-shadow:inset 0 0 0 1px rgba(62,145,255,.4)}.mmenu .on b::after{content:""!important}
+html.light .mmenu,html.sk-senior .mmenu{background:#fff!important;border-color:#e6e3d9!important}html.light .mbars i,html.sk-senior .mbars i{background:#ece9df}
+/* aktualizace aplikace */
+.upd{position:fixed;left:12px;right:12px;top:calc(70px + var(--safe-t,0px));z-index:80;max-width:440px;margin:0 auto;padding:14px;border-radius:20px;background:rgba(16,20,32,.96);border:1px solid rgba(127,184,255,.3);box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;animation:drop .4s cubic-bezier(.2,.9,.3,1.2)}
+.upd img{width:42px;height:42px}.upd div{flex:1}.upd b{display:block;font-size:14.5px}.upd small{font-size:12.5px;color:var(--muted,#8b93a7)}
+.upd button{height:40px;padding:0 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#3e91ff,#2357d8);color:#fff;font:600 13.5px Inter,system-ui;white-space:nowrap}
+.upd .pb{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.upd .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3e91ff,#8b5cf6,#34d399);transition:width .2s}
 </style>
 </head>
 <body>
@@ -2935,14 +2950,16 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   try{const A=window.Capacitor?.Plugins?.App;if(window.Capacitor?.isNativePlatform?.()&&A)A.addListener("backButton",()=>{if(!back())A.minimizeApp?.()})}catch{}})();
 
 /* ===== Výběr modelu podle tarifu + zvuky ===== */
-const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné věci",plan:"free"},{id:"smart",n:"Adrrex Chytrý",d:"Vyvážený, výchozí",plan:"free"},
-  {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra"}];
+const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné věci",plan:"free",sp:5,iq:2,cr:"0,5×"},{id:"smart",n:"Adrrex Chytrý",d:"Vyvážený, výchozí",plan:"free",sp:4,iq:3,cr:"1×"},
+  {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro",sp:3,iq:4,cr:"1,5×"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra",sp:2,iq:5,cr:"2×"}];
 const canUse=m=>m.plan==="free"||(typeof UNL==="function"&&UNL());
 function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t);return m&&canUse(m)?t:"smart"}
 (()=>{const host=$("#hTitle");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);
   const b=w.querySelector(".mbtn"),lab=()=>{const m=MODELS.find(x=>x.id===MTIER());b.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span class="mlab">${esc(m.n.replace("Adrrex ",""))}</span><i>▾</i>`;b.title=m.n};lab();
   b.onclick=e=>{e.stopPropagation();const old=w.querySelector(".mmenu");if(old){old.remove();return}SND("tap");
-    const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><div><b>${m.n}</b><small>${m.d}</small></div>${canUse(m)?"":`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"} · již brzy</span>`}</button>`).join("");
+    const mm=document.createElement("div");mm.className="mmenu";const MG={fast:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',smart:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',pro:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/>',ultra:'<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/>'};
+    const bars=(v,c)=>`<span class="mbars">${[1,2,3,4,5].map(i=>`<i class="${i<=v?"f":""}" style="--c:${c}"></i>`).join("")}</span>`;
+    mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="mi mi-${m.id} ${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><span class="mgly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${MG[m.id]}</svg></span><div class="mtx"><b>${m.n.replace("Adrrex ","")}</b><small>${m.d}</small><div class="mstat"><span>Rychlost</span>${bars(m.sp,"#34d399")}<span>Inteligence</span>${bars(m.iq,"#8b5cf6")}</div></div><div class="mside">${canUse(m)?`<em>${m.cr}</em>`:`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"}</span>`}</div></button>`).join("");
     mm.onclick=ev=>{const x=ev.target.closest("button[data-id]");if(!x||x.disabled)return;PREF.model=x.dataset.id;savePrefs();lab();mm.remove();SND("ok");toast("Model: "+MODELS.find(m=>m.id===PREF.model).n)};w.append(mm)};
   document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(()=>{lab();const c=$("#chat");w.style.display=c&&getComputedStyle(c).display!=="none"&&!c.classList.contains("hidden")?"":"none"},800)})();
 let AC=null;function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
@@ -3006,6 +3023,17 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
 (()=>{let cur=null;const chk=async()=>{try{const v=(await (await fetch("version.txt?t="+Date.now(),{cache:"no-store"})).text()).trim();if(!v)return;if(cur===null){cur=v;return}
   if(v!==cur&&!document.querySelector(".live,.sheet,#authForm:focus-within")&&!(document.getElementById("input")?.value)){toast("Nová verze AdrrexAI – aktualizuji…");setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(v)),900)}}catch{}};
   chk();setInterval(chk,5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
+
+/* ===== Aktualizace APK: stáhne a nainstaluje novou verzi ===== */
+(async()=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!NATIVE||!D?.appVersion)return;
+  const run=async()=>{try{const [{code},j]=await Promise.all([D.appVersion(),fetch(PAGES+"apk.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json())]);
+    if(!j?.code||j.code<=code||document.querySelector(".upd"))return;
+    const u=document.createElement("div");u.className="upd";u.innerHTML=`<img src="${PAGES}icon-192.png" alt="" onerror="this.remove()"><div><b>Nová verze AdrrexAI</b><small>${esc(j.note||"Opravy a vylepšení")}</small><div class="pb" hidden><i></i></div></div><button type="button">Stáhnout aktualizaci</button>`;
+    document.body.append(u);const bt=u.querySelector("button"),pb=u.querySelector(".pb"),pi=pb.firstChild,sm=u.querySelector("small");
+    bt.onclick=async()=>{bt.disabled=true;bt.textContent="Stahuji…";pb.hidden=false;const L=await D.addListener("updateProgress",e=>{pi.style.width=e.p+"%";bt.textContent=e.p+" %"});
+      try{const r=await D.installUpdate({url:j.url});if(r?.needPermission){sm.textContent="Povol „Instalovat neznámé aplikace“ a klepni znovu";bt.disabled=false;bt.textContent="Instalovat"}else{sm.textContent="Potvrď instalaci v okně Androidu";bt.textContent="Instaluji…"}}
+      catch{sm.textContent="Stažení se nepovedlo, zkus to znovu";bt.disabled=false;bt.textContent="Zkusit znovu"}L.remove?.()}}catch{}};
+  setTimeout(run,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)run()})})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
