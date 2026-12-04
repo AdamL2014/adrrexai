@@ -2781,6 +2781,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   const pend=async()=>{const r=await D.takePending();if(r.settings)setTimeout(()=>openSettings(),400);
     if(r.shot){ATT.push({name:"obrazovka.jpg",size:r.shot.length*.75,mime:"image/jpeg",data:r.shot,prev:"data:image/jpeg;base64,"+r.shot});drawTray();setTab("chat");if(!input.value)input.value="Podívej se na mou obrazovku: ";input.focus();toast("📸 Snímek obrazovky přidán")}
     if(r.screen){let o={};try{o=JSON.parse(r.screen)}catch{}setTab("chat");bixBar({ctx:o})}
+    if(r.ask){setTab("chat");setTimeout(()=>{input.value=r.ask;input.dispatchEvent(new Event("input"));$("#composer").requestSubmit()},350)}
     if(r.wake){setTab("chat");bixBar({}).finally(()=>{if(PREF.wake)D.startWake().catch(()=>{})})}};
   D.addListener("pending",pend);pend();
   D.addListener("wakeState",e=>{if(e.error)toast("Hey Adrrex: "+e.error)});
