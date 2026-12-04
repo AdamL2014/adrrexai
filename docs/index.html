@@ -1764,7 +1764,7 @@ async function ask(text,opt={}){
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
       throw new Error(msg)}
-    convId=data.conversation_id;t.remove();useCredit(mode==="agent"?3:1);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
+    convId=data.conversation_id;t.remove();useCredit(Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000+(data.steps?.length||0)*.4)*10)/10);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
   clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
@@ -1989,7 +1989,7 @@ async function syncLengthSkill(){if(!user)return;const {data}=await sb.from("ski
 const CR_DAY=100;
 const UNL=()=>user?.app_metadata?.plan==="unlimited";
 function credits(){if(UNL())return{d:"",left:"∞",unl:true};let c={d:"",left:CR_DAY};try{c=JSON.parse(localStorage.getItem("adrrex-cr"))||c}catch{}const t=new Date().toDateString();if(c.d!==t)c={d:t,left:CR_DAY};return c}
-function useCredit(n=1){if(UNL())return;const c=credits();c.left=Math.max(0,c.left-n);try{localStorage.setItem("adrrex-cr",JSON.stringify(c))}catch{}document.querySelectorAll(".crnum").forEach(e=>e.textContent=c.left)}
+function useCredit(n=1){if(UNL())return;const c=credits();c.left=Math.max(0,Math.round((c.left-n)*10)/10);try{localStorage.setItem("adrrex-cr",JSON.stringify(c))}catch{}document.querySelectorAll(".crnum").forEach(e=>e.textContent=c.left)}
 const PLANS=[
  {id:"free",name:"Start",price:"0 Kč",per:"navždy",cr:"100 kreditů denně",col:"#7fe9ff",f:["Chat, Code, Work a Agent","Multiverse a vlastní bloky","Hlas a Live","Sdílení chatů"],cur:true},
  {id:"plus",name:"Plus",price:"99 Kč",per:"měsíc",cr:"1 500 kreditů denně",col:"#b86bff",f:["Vše ze Startu","Rychlejší odpovědi","Delší paměť","Přednostní Agent","Víc robotů a integrací"],hot:true},
@@ -1998,7 +1998,7 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
   p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Tarif a kredity</h2></div>
   <div class="st-body">
    <div class="crhero"><div class="crring${c.unl?" unl":""}" style="--p:${c.unl?1:c.left/CR_DAY}"><div><b class="crnum">${c.left}</b><small>${c.unl?"neomezeně":"z "+CR_DAY}</small></div></div>
-     <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>1 zpráva = 1 kredit · Agent = 3 kredity<br>Doplní se každý den o půlnoci ✨</small></div></div>
+     <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>Platíš podle práce: krátká odpověď ≈ 0,5 kreditu, velký kód ≈ 1–2, hledání na webu +0,4<br>Doplní se každý den o půlnoci ✨</small></div></div>
    <div class="plgrid">${PLANS.map((x,i)=>`<div class="plan${x.hot?" hot glowcard":""}${x.cur?" cur":""}" style="--c:${x.col};--i:${i}">
      ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
