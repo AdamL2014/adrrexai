@@ -1,34 +1,83 @@
 <!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>404 · Ztraceno ve vesmíru · AdrrexAI</title><meta name="theme-color" content="#05080c">
+<title>AdrrexAI</title><meta name="theme-color" content="#05080c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{--ac:#3e91ff;--ac2:#7fb8ff;--tx:#e8eef5;--mu:#8b96a5;--gl:rgba(255,255,255,.06);--bd:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
-body{background:radial-gradient(80% 60% at 50% 40%,#0c1e33,#04060a 70%);color:#e8eef5;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:grid;place-items:center;text-align:center}
+body{background:radial-gradient(90% 70% at 50% 35%,#13284a,#070a18 72%);color:var(--tx);font-family:Inter,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
 canvas{position:fixed;inset:0;width:100%;height:100%}
-.w{position:relative;z-index:1;padding:24px;max-width:440px}
-.big{font-size:min(34vw,170px);font-weight:900;letter-spacing:-6px;line-height:1;display:flex;justify-content:center;align-items:center;gap:4px;
- background:linear-gradient(180deg,#fff,#7fb8ff 70%,#3e91ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(62,145,255,.35))}
-.pl{width:.78em;height:.78em;position:relative;animation:fl 5s ease-in-out infinite}
-.pl i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 30%,#9fd0ff,#2f6bd8 55%,#0b1f5a);box-shadow:inset -10px -14px 30px rgba(0,0,0,.5),0 0 50px rgba(62,145,255,.5)}
-.pl b{position:absolute;left:-22%;right:-22%;top:44%;height:16%;border-radius:50%;border:3px solid rgba(180,220,255,.75);transform:rotate(-18deg);border-top-color:transparent}
-.astro{position:absolute;font-size:34px;top:-30px;right:-6px;animation:spin 9s linear infinite}
-@keyframes fl{50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg) translateX(10px) rotate(-360deg)}}
-h1{font-size:24px;margin:22px 0 10px}p{color:#9aa4b2;line-height:1.55;font-size:15.5px}
-.b{display:inline-flex;align-items:center;gap:10px;margin-top:26px;height:52px;padding:0 26px;border-radius:26px;background:linear-gradient(135deg,#3e91ff,#2357d8);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(62,145,255,.4);transition:transform .2s}
-.b:active{transform:scale(.96)}
-small{display:block;margin-top:28px;color:#4f5a68;font-size:12px}
+.au{position:fixed;inset:-20%;filter:blur(60px);opacity:1;pointer-events:none}
+.au i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:dr 18s ease-in-out infinite alternate}
+.au i:nth-child(1){width:55vmax;height:55vmax;left:5%;top:10%;background:radial-gradient(circle,rgba(62,145,255,.75),transparent 65%)}
+.au i:nth-child(2){width:45vmax;height:45vmax;right:0;top:35%;background:radial-gradient(circle,rgba(150,90,255,.65),transparent 65%);animation-duration:23s;animation-delay:-6s}
+.au i:nth-child(3){width:40vmax;height:40vmax;left:30%;bottom:0;background:radial-gradient(circle,rgba(40,220,230,.5),transparent 65%);animation-duration:27s;animation-delay:-12s}
+@keyframes dr{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,5vh) scale(.92)}}
+.card{transition:transform .25s ease-out}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(127,184,255,.18),transparent 60%)}
+.ecode{display:inline-block;margin-top:14px;font:600 12px/1 ui-monospace,Menlo,monospace;color:#9fc6ff;background:rgba(62,145,255,.12);border:1px solid rgba(127,184,255,.25);padding:7px 10px;border-radius:9px;letter-spacing:.5px;cursor:pointer;transition:background .2s}
+.ecode:hover{background:rgba(62,145,255,.22)}
+.rp{position:fixed;border-radius:50%;border:2px solid rgba(127,200,255,.7);pointer-events:none;transform:translate(-50%,-50%);animation:rp .8s ease-out forwards;z-index:0}
+@keyframes rp{from{width:0;height:0;opacity:1}to{width:220px;height:220px;opacity:0}}
+.ic{transition:transform .3s cubic-bezier(.2,.8,.2,1.4)}.ic:hover{transform:scale(1.08) rotate(-6deg)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(127,184,255,.8),transparent 85%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes rot{to{--a:360deg}}
+.card{position:relative;z-index:1;width:min(92vw,420px);padding:34px 28px 26px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--bd);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);text-align:center;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.code{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;letter-spacing:3px;color:var(--ac2);text-transform:uppercase;opacity:.85}
+.ic{width:96px;height:96px;margin:16px auto 18px;border-radius:30px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(127,184,255,.35),rgba(62,145,255,.08) 70%);border:1px solid rgba(127,184,255,.3);box-shadow:0 0 50px rgba(62,145,255,.25);animation:fl 5s ease-in-out infinite}
+.ic svg{width:48px;height:48px;stroke:#cfe5ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{font-family:"Space Grotesk",sans-serif;font-size:24px;line-height:1.2;margin-bottom:10px}
+p{color:var(--mu);line-height:1.55;font-size:15px}
+.row{display:flex;gap:10px;margin-top:24px}
+.b{flex:1;padding:0 10px;font-size:14px!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:50px;border-radius:16px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;transition:transform .15s,filter .2s}
+.b:active{transform:scale(.97)}.b:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.p{background:linear-gradient(135deg,var(--ac),#2357d8);color:#fff;box-shadow:0 10px 28px rgba(62,145,255,.4)}
+.s{background:var(--gl);color:var(--tx);border:1px solid var(--bd)}
+.meter{margin:18px 0 0;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff6b6b,#ffb86b);border-radius:8px}
+.hint{margin-top:10px;font-size:13px;color:var(--mu)}
+small{display:block;margin-top:22px;color:#4f5a68;font-size:12px;letter-spacing:.3px}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}@keyframes fl{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<canvas id="c"></canvas>
-<div class="w">
-  <div class="big">4<span class="pl"><i></i><b></b></span>4</div>
-  <h1>Tahle stránka se ztratila ve vesmíru 🛰️</h1>
-  <p>Hledali jsme všude, i za Saturnem. Odkaz je asi špatně nebo stránka už neexistuje.</p>
-  <a class="b" href="./">🪐 Zpátky do AdrrexAI</a>
-  <small>⚡ Powered by AdrrexAI</small>
-</div>
+<div class="au"><i></i><i></i><i></i></div><canvas id="c"></canvas>
+<main class="card" id="card"></main>
 <script>
-const c=document.getElementById("c"),g=c.getContext("2d");let W,H;const r=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};r();addEventListener("resize",r);
-const s=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),z:Math.random()}));
-(function f(){g.clearRect(0,0,W,H);for(const p of s){p.x-=.0003*(p.z+.2);if(p.x<0)p.x=1;g.globalAlpha=.3+p.z*.7;g.fillStyle="#cfe8ff";g.fillRect(p.x*W,p.y*H,1+p.z*2,1+p.z*2)}requestAnimationFrame(f)})();
+const I={
+ lost:'<circle cx="12" cy="12" r="7"/><path d="M3 15c3 2 15 2 18-6"/><circle cx="18.5" cy="5" r="1"/>',
+ share:'<path d="M8 12h8M14 8l4 4-4 4"/><path d="M4 5v14"/><path d="M3 3l18 18" stroke-opacity=".7"/>',
+ bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6l1-8z"/>',
+ wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/><path d="M3 3l18 18"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+const E={
+ 404:{c:"Chyba 404",i:"lost",t:"Tahle stránka se ztratila ve vesmíru",p:"Odkaz je asi špatně napsaný, nebo stránka už neexistuje.",b:[["Zpět do AdrrexAI","./","p"]]},
+ share:{c:"Sdílení skončilo",i:"share",t:"Tohle sdílení už není aktivní",p:"Autor ho ukončil nebo vypršela jeho platnost. Požádej ho o nový odkaz.",b:[["Otevřít AdrrexAI","./","p"]]},
+ credit:{c:"Limit vyčerpán",i:"bolt",t:"Na dnešek ti došly zprávy",p:"Limit se obnoví zítra. Mezitím můžeš přepnout na model Rychlý.",m:1,b:[["Koupit vyšší tarif","?e=shop","p"],["Přepnout na Rychlý","./?model=fast","s"]]},
+ shop:{c:"Obchod",i:"bag",t:"Obchod je teď nedostupný",p:"Nákup vyšších tarifů zatím nejde. Brzy ho spustíme. Do té doby můžeš používat model Rychlý.",b:[["Přepnout na Rychlý","./?model=fast","p"],["Zpět","./","s"]]},
+ offline:{c:"Bez připojení",i:"wifi",t:"Jsi offline",p:"Zkontroluj Wi-Fi nebo data. Jakmile budeš online, stránka se načte sama.",b:[["Zkusit znovu","#r","p"]]},
+ 500:{c:"Chyba 500",i:"cog",t:"Něco se pokazilo u nás",p:"Není to tvoje chyba. Už se to opravuje, zkus to za chvilku.",b:[["Zkusit znovu","#r","p"],["Domů","./","s"]]},
+ auth:{c:"Přihlášení vypršelo",i:"lock",t:"Přihlas se prosím znovu",p:"Z bezpečnostních důvodů jsme tě po čase odhlásili. Tvoje chaty zůstaly uložené.",b:[["Přihlásit se","./","p"]]}};
+const EC={404:"ERR_NOT_FOUND",share:"ERR_SHARE_ENDED",credit:"ERR_QUOTA_EXCEEDED",offline:"ERR_OFFLINE",500:"ERR_SERVER",auth:"ERR_AUTH_EXPIRED",shop:"ERR_SHOP_UNAVAILABLE"};
+const k=new URLSearchParams(location.search).get("e")||"404",e=E[k]||E[404];
+document.title=e.c+" · AdrrexAI";
+document.getElementById("card").innerHTML=`<div class="code">${e.c}</div><div class="ic"><svg viewBox="0 0 24 24">${I[e.i]}</svg></div><h1>${e.t}</h1><p>${e.p}</p>${e.m?'<div class="meter"><i></i></div><div class="hint">Využito 100 %</div>':""}<div class="row">${e.b.map(([t,h,c])=>`<a class="b ${c}" href="${h}">${t}</a>`).join("")}</div><button class="ecode" title="Zkopírovat kód chyby">Kód: ${EC[k]||EC[404]}</button><small>Co kód znamená najdeš v Nastavení → Informace → Chyby</small>`;
+document.querySelector(".ecode").onclick=e=>{navigator.clipboard?.writeText(EC[k]||EC[404]);e.target.textContent="Zkopírováno ✓"};
+document.querySelectorAll('a[href="#r"]').forEach(a=>a.onclick=ev=>{ev.preventDefault();location.reload()});
+if(k==="offline")addEventListener("online",()=>location.reload());
+const c=document.getElementById("c"),g=c.getContext("2d"),D=devicePixelRatio||1;let W,H,mx=0,my=0;const r=()=>{W=c.width=innerWidth*D;H=c.height=innerHeight*D};r();addEventListener("resize",r);
+const card=document.getElementById("card");
+const mv=(x,y)=>{mx=x;my=y;card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`};
+addEventListener("pointerdown",e=>{const d=document.createElement("i");d.className="rp";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.append(d);setTimeout(()=>d.remove(),800);for(let i=0;i<6;i++)sh.push({x:e.clientX*D,y:e.clientY*D,l:.3+Math.random()*.3})});
+addEventListener("pointermove",e=>{const b=card.getBoundingClientRect();card.style.setProperty("--mx",e.clientX-b.left+"px");card.style.setProperty("--my",e.clientY-b.top+"px")});
+addEventListener("pointermove",e=>mv(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+addEventListener("deviceorientation",e=>{if(e.gamma!=null)mv(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60)))});
+const s=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),z:Math.random(),t:Math.random()*6}));let sh=[],T=0;
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function f(){T+=.016;g.clearRect(0,0,W,H);
+ for(const p of s){if(!red){p.x-=.00025*(p.z+.15);if(p.x<0)p.x=1}const tw=.55+.45*Math.sin(T*2+p.t),x=(p.x+mx*.02*p.z)*W,y=(p.y+my*.02*p.z)*H,sz=(0.6+p.z*1.8)*D;
+  g.globalAlpha=(.2+p.z*.7)*tw;g.fillStyle=p.z>.85?"#bfe0ff":"#e6f1ff";g.beginPath();g.arc(x,y,sz/2+.3,0,7);g.fill()}
+ if(!red&&Math.random()<.008)sh.push({x:Math.random()*W,y:Math.random()*H*.5,l:0});
+ for(const q of sh){q.l+=.025;const L=160*D,a=1-q.l,x=q.x+q.l*W*.35,y=q.y+q.l*W*.18;const gr=g.createLinearGradient(x,y,x-L,y-L*.5);gr.addColorStop(0,`rgba(200,230,255,${a})`);gr.addColorStop(1,"rgba(200,230,255,0)");g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=1.6*D;g.beginPath();g.moveTo(x,y);g.lineTo(x-L,y-L*.5);g.stroke()}
+ sh=sh.filter(q=>q.l<1);requestAnimationFrame(f)})();
 </script></body></html>

@@ -1194,6 +1194,11 @@ header{position:relative}header .mpick{position:absolute;left:50%;top:calc(100% 
 .live .lb.on{background:rgba(94,230,255,.28);border-color:#5ee6ff;color:#fff}
 .actw .alw{margin-left:6px;background:rgba(62,145,255,.18)!important;color:#cfe5ff!important;border:1px solid rgba(127,184,255,.35)!important}
 .errl{display:flex;flex-direction:column;gap:6px;padding:4px 2px}.errl details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}.errl summary{cursor:pointer;font:600 12.5px ui-monospace,Menlo,monospace;color:#9fc6ff;list-style:none}.errl p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+.composer::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;background:conic-gradient(from var(--ga),#4285f4,#9b72ff,#ea4335,#fbbc05,#34a853,#4285f4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .45s cubic-bezier(.2,.8,.2,1);animation:gspin 4s linear infinite}
+.composer:focus-within::after{opacity:1}.composer.has::after{animation-duration:2.2s}
+@keyframes gspin{to{--ga:360deg}}
+@media (prefers-reduced-motion:reduce){.composer::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1611,9 +1616,10 @@ async function shareChat(id,title){if(!id)return toast("Nejdřív napiš aspoň 
 }
 window.shareChat=shareChat;
 /* sdílený chat (veřejné zobrazení) */
+{const qm=new URLSearchParams(location.search).get("model");if(qm==="fast"){history.replaceState(null,"",location.pathname);setTimeout(()=>{try{PREF.model="fast";savePrefs();toast("Model: Adrrex Rychlý")}catch{}},2500)}}
 {const sid=new URLSearchParams(location.search).get("share");if(sid&&/^[0-9a-f-]{36}$/i.test(sid)){
   const v=document.createElement("div");v.className="shview";v.innerHTML='<div class="pempty">Načítám sdílený chat…</div>';document.body.append(v);
-  sb.rpc("get_shared_chat",{p_share:sid}).then(({data})=>{if(!data){v.innerHTML=`<div class="shtop"><b>AdrrexAI</b></div><div class="pempty">Tenhle odkaz už nefunguje 🛰️<br><a class="b" href="${location.pathname}">Otevřít AdrrexAI</a></div>`;return}
+  sb.rpc("get_shared_chat",{p_share:sid}).then(({data})=>{if(!data){location.replace(location.pathname.replace(/[^/]*$/,"")+"404.html?e=share");return}
     v.innerHTML=`<div class="shtop"><svg viewBox="0 0 200 200" width="30" height="30"><use href="#logo"/></svg><div><b>${esc(data.title||"Sdílený chat")}</b><small>Sdíleno z AdrrexAI · jen pro čtení</small></div></div>
      <div class="shmsgs">${data.messages.map(m=>`<div class="shm ${m.role==="user"?"u":"a"}">${m.role==="user"?esc(m.content):`<div class="md">${md(m.content)}</div>`}</div>`).join("")}</div>
      <a class="shcta" href="${location.pathname}">${ico("planet")} Vyzkoušej AdrrexAI</a>`})}}
@@ -2095,7 +2101,7 @@ function openSettings(){
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("lock")}Soukromí</div>
      <button class="st-row link danger" data-a="clear"><span>${ico("box")}Smazat všechny chaty</span><i>›</i></button>
      <button class="st-row link danger" data-a="clearmem"><span>${ico("book")}Smazat Znalosti o mně</span><i>›</i></button></div>
-   <div class="st-sec" style="--i:3"><div class="st-h">${ico("book")}Informace · Chyby</div><div class="errl"><details><summary>ERR_NOT_FOUND · 404</summary><p>Stránka nebo odkaz neexistuje. Zkontroluj adresu.</p></details><details><summary>ERR_SHARE_ENDED · Sdílení</summary><p>Autor sdílení ukončil nebo vypršelo. Požádej o nový odkaz.</p></details><details><summary>ERR_QUOTA_EXCEEDED · Limit</summary><p>Došly ti dnešní zprávy nebo kredit. Obnoví se zítra, nebo přepni na model Rychlý.</p></details><details><summary>ERR_OFFLINE · Offline</summary><p>Nemáš internet. Zapni Wi-Fi nebo data.</p></details><details><summary>ERR_SERVER · 500</summary><p>Chyba na serveru AdrrexAI. Není to tvoje chyba, zkus to za chvíli.</p></details><details><summary>ERR_AUTH_EXPIRED · 401</summary><p>Přihlášení vypršelo. Přihlas se znovu, chaty zůstanou.</p></details><details><summary>ERR_AI_BUSY · 503</summary><p>Všechny AI modely jsou vytížené. Počkej pár sekund a zkus to znovu.</p></details><details><summary>ERR_FILE_TOO_BIG · 413</summary><p>Příloha je moc velká (max asi 15 MB).</p></details><details><summary>ERR_PERMISSION · Oprávnění</summary><p>Appka nemá povolení (mikrofon, kamera, přístupnost). Povol ho v nastavení telefonu.</p></details></div>
+   <div class="st-sec" style="--i:3"><div class="st-h">${ico("book")}Informace · Chyby</div><div class="errl"><details><summary>ERR_NOT_FOUND · 404</summary><p>Stránka nebo odkaz neexistuje. Zkontroluj adresu.</p></details><details><summary>ERR_SHARE_ENDED · Sdílení</summary><p>Autor sdílení ukončil nebo vypršelo. Požádej o nový odkaz.</p></details><details><summary>ERR_QUOTA_EXCEEDED · Limit</summary><p>Došly ti dnešní zprávy nebo kredit. Obnoví se zítra, nebo přepni na model Rychlý.</p></details><details><summary>ERR_OFFLINE · Offline</summary><p>Nemáš internet. Zapni Wi-Fi nebo data.</p></details><details><summary>ERR_SERVER · 500</summary><p>Chyba na serveru AdrrexAI. Není to tvoje chyba, zkus to za chvíli.</p></details><details><summary>ERR_AUTH_EXPIRED · 401</summary><p>Přihlášení vypršelo. Přihlas se znovu, chaty zůstanou.</p></details><details><summary>ERR_AI_BUSY · 503</summary><p>Všechny AI modely jsou vytížené. Počkej pár sekund a zkus to znovu.</p></details><details><summary>ERR_FILE_TOO_BIG · 413</summary><p>Příloha je moc velká (max asi 15 MB).</p></details><details><summary>ERR_SHOP_UNAVAILABLE · Obchod</summary><p>Nákup vyšších tarifů zatím není spuštěný. Používej zatím model Rychlý nebo Chytrý.</p></details><details><summary>ERR_PERMISSION · Oprávnění</summary><p>Appka nemá povolení (mikrofon, kamera, přístupnost). Povol ho v nastavení telefonu.</p></details></div>
      <button class="st-row link" data-a="perms"><span>${ico("lock")}Zrušit trvalá povolení aplikací (${Object.keys(PREF.allow||{}).length})</span><i>›</i></button></div>
    <div class="st-sec" style="--i:3"><div class="st-h">${ico("core")}Účet</div>
      <button class="st-row link" data-a="out"><span>${ico("rocket")}Odhlásit se</span><i>›</i></button></div>
