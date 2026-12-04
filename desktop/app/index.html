@@ -1882,11 +1882,36 @@ async function micMeter(on){try{if(on&&!vAn){vStream=await navigator.mediaDevice
     vCtx=new (window.AudioContext||window.webkitAudioContext)();const src=vCtx.createMediaStreamSource(vStream);vAn=vCtx.createAnalyser();vAn.fftSize=512;vBuf=new Uint8Array(vAn.fftSize);src.connect(vAn)}
   if(!on&&vAn){vStream.getTracks().forEach(t=>t.stop());vCtx.close();vAn=null}}catch{vAn=null}}
 function readMic(){if(!vAn||document.querySelector('.lorb[data-s="speak"],.lorb[data-s="think"]'))return;vAn.getByteTimeDomainData(vBuf);let sum=0;for(const v of vBuf){const d=(v-128)/128;sum+=d*d}bumpLevel(Math.sqrt(sum/vBuf.length)*5)}
-function siriOrb(cv,getState){const o={cv,ctx:cv.getContext("2d"),getState,amp:.5,t:Math.random()*10};ORBS.add(o);return o}
+const ORB_FS=`precision highp float;uniform vec2 R;uniform float T,A;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/(.5*min(R.x,R.y));float r=length(uv),a=atan(uv.y,uv.x);
+ if(r>1.){gl_FragColor=vec4(0);return;}
+ float w=.5+.035*(1.+A)*sin(2.*a+T*.9)+.045*(1.+A)*sin(3.*a-T*.7+1.3)+.02*sin(5.*a+T*1.6)*A+.03*(n(vec2(a*1.5,T*.4))-.5)*(1.+A);
+ float d=r-w;
+ vec2 dir=normalize(uv+1e-5);float hot=clamp(dot(dir,normalize(vec2(-.75,-.65)))*.5+.5,0.,1.);hot=pow(hot,2.2);
+ vec3 rimC=mix(vec3(.08,.33,.5),vec3(.62,.55,1.),smoothstep(.25,.75,hot));rimC=mix(rimC,vec3(1.,.55,.92),smoothstep(.7,1.,hot));
+ vec3 col=vec3(0.);
+ float inside=smoothstep(.02,-.05,d);
+ vec3 inner=mix(vec3(.003,.01,.025),vec3(.03,.2,.32),pow(smoothstep(-.38,0.,d),1.6));col+=inner*inside;
+ float rim=exp(-pow(d/(.035+.015*A),2.));col+=rimC*rim*(.55+1.6*hot*hot)*(.85+.4*A);
+ float glowIn=exp(-pow(min(d,0.)/.09,2.))*inside;col+=rimC*glowIn*.45;
+ float halo=exp(-max(d,0.)/(.16+.06*A))*(1.-inside);col+=mix(vec3(.07,.05,.2),vec3(.6,.2,.55),hot)*halo*(.5+.9*hot);
+ col+=vec3(1.,.92,1.)*rim*smoothstep(.82,1.,hot)*.9;
+ float redTR=clamp(dot(dir,normalize(vec2(.6,.8))),0.,1.);col+=vec3(.22,.03,.08)*halo*pow(redTR,4.)*.8;
+ float disc=smoothstep(1.,.9,r);col*=disc;col+=mix(vec3(.02,.015,.05),vec3(.16,.06,.2),smoothstep(.2,.9,hot))*disc*(1.-inside)*smoothstep(1.,.6,r);
+ gl_FragColor=vec4(col,disc);}`;
+function orbGL(cv){try{const g=cv.getContext("webgl",{premultipliedAlpha:false,alpha:true});if(!g)return null;
+  const sh=(t,src)=>{const x=g.createShader(t);g.shaderSource(x,src);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};
+  const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"));g.attachShader(pr,sh(g.FRAGMENT_SHADER,ORB_FS));g.linkProgram(pr);g.useProgram(pr);
+  const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const loc=g.getAttribLocation(pr,"p");g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
+  return{g,uR:g.getUniformLocation(pr,"R"),uT:g.getUniformLocation(pr,"T"),uA:g.getUniformLocation(pr,"A")}}catch(e){console.warn("orb gl",e);return null}}
+function siriOrb(cv,getState){const gl=orbGL(cv);const o={cv,gl,ctx:gl?null:cv.getContext("2d"),getState,amp:.5,t:Math.random()*10};ORBS.add(o);return o}
 function drawOrb(o,dt){const D=devicePixelRatio||1,W=o.cv.clientWidth,H=o.cv.clientHeight;if(!W)return;
   if(o.cv.width!==Math.round(W*D)){o.cv.width=Math.round(W*D);o.cv.height=Math.round(H*D)}
   const c=o.ctx,w=o.cv.width,h=o.cv.height,R=w/2,st=o.getState?.()||"idle",Lv=vLevel;
   const target=({listen:.35,speak:.55,think:.45,idle:.25}[st]??.3)+Lv*.9;o.amp+=(target-o.amp)*Math.min(1,dt*(target>o.amp?10:3));
+  if(o.gl){const {g,uR,uT,uA}=o.gl;o.t+=dt*(({think:1.6,listen:.7,speak:1.0}[st]||.45)+Lv*1.5);g.viewport(0,0,w,h);g.uniform2f(uR,w,h);g.uniform1f(uT,o.t);g.uniform1f(uA,o.amp);g.drawArrays(g.TRIANGLE_STRIP,0,4);return}
   o.t+=dt*(({think:1.6,listen:.7,speak:1.0}[st]||.45)+Lv*1.5);const t=o.t,A=o.amp;
   // tvar: měkká deformovaná smyčka
   const shape=(sc)=>{c.beginPath();for(let k=0;k<=96;k++){const a=k/96*6.2832;
@@ -2976,6 +3001,11 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
       <div class="wmeta"><span>Vítr ${Math.round(w.current.wind_speed_10m)} km/h</span><span>Vlhkost ${w.current.relative_humidity_2m} %</span></div>
       <div class="wdays">${w.daily.time.map((x,i)=>`<div style="--i:${i}"><small>${i?dn[new Date(x).getDay()]:"Dnes"}</small>${sv(WCODE(w.daily.weather_code[i])[1])}<b>${Math.round(w.daily.temperature_2m_max[i])}°</b><small>${Math.round(w.daily.temperature_2m_min[i])}° · ${w.daily.precipitation_probability_max[i]??0} %</small></div>`).join("")}</div><div class="wsrc">Zdroj: Open-Meteo · živá data</div>`}
   catch{d.innerHTML='<div class="wl">Počasí se teď nepodařilo načíst.</div>'}})();return d}
+
+/* ===== Automatická aktualizace: když je na webu nová verze, appka se sama obnoví ===== */
+(()=>{let cur=null;const chk=async()=>{try{const v=(await (await fetch("version.txt?t="+Date.now(),{cache:"no-store"})).text()).trim();if(!v)return;if(cur===null){cur=v;return}
+  if(v!==cur&&!document.querySelector(".live,.sheet,#authForm:focus-within")&&!(document.getElementById("input")?.value)){toast("Nová verze AdrrexAI – aktualizuji…");setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(v)),900)}}catch{}};
+  chk();setInterval(chk,5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
