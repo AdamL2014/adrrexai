@@ -1726,7 +1726,7 @@ window.shareChat=shareChat;
 {const qm=new URLSearchParams(location.search).get("model");if(qm==="fast"){history.replaceState(null,"",location.pathname);setTimeout(()=>{try{PREF.model="fast";savePrefs();toast("Model: Adrrex Rychlý")}catch{}},2500)}}
 {const sid=new URLSearchParams(location.search).get("share");if(sid&&/^[0-9a-f-]{36}$/i.test(sid)){
   const v=document.createElement("div");v.className="shview";v.innerHTML='<div class="pempty">Načítám sdílený chat…</div>';document.body.append(v);
-  sb.rpc("get_shared_chat",{p_share:sid}).then(({data})=>{if(!data){location.replace(location.pathname.replace(/[^/]*$/,"")+"404.html?e=share");return}
+  sb.functions.invoke("history",{body:{action:"shared",share:sid}}).then(({data:res})=>{const data=res?.data;if(!data){location.replace(location.pathname.replace(/[^/]*$/,"")+"404.html?e=share");return}
     v.innerHTML=`<div class="shtop"><svg viewBox="0 0 200 200" width="30" height="30"><use href="#logo"/></svg><div><b>${esc(data.title||"Sdílený chat")}</b><small>Sdíleno z AdrrexAI · jen pro čtení</small></div></div>
      <div class="shmsgs">${data.messages.map(m=>`<div class="shm ${m.role==="user"?"u":"a"}">${m.role==="user"?esc(m.content):`<div class="md">${md(m.content)}</div>`}</div>`).join("")}</div>
      <a class="shcta" href="${location.pathname}">${ico("planet")} Vyzkoušej AdrrexAI</a>`})}}
@@ -1748,7 +1748,7 @@ function pickHello(M){const h=new Date().getHours(),day=h<10?"Dobré ráno! ":h>
   const T0=L(),day0=h<10?T0.morning+" ":h>=18?T0.evening+" ":"";const o=[M.hello,day0+T0.help,day0+M.hello];if(PREF.lang&&PREF.lang!=="cs"){return o[Math.floor(Math.random()*o.length)]}if(LAST_TOPIC&&mode==="chat")o.push(`Pokračujeme v „${LAST_TOPIC}“?`,`Ještě něco k „${LAST_TOPIC}“?`);
   return o[Math.floor(Math.random()*o.length)]}
 function bouncy(t){let k=0;return t.split(" ").map(w=>`<span class="hw">${[...w].map(c=>`<span class="hc" style="--k:${k++}">${esc(c)}</span>`).join("")}</span>`).join(" ")}
-async function loadTopic(){if(!user)return;try{const {data}=await sb.from("conversations").select("title").order("created_at",{ascending:false}).limit(1).maybeSingle();
+async function loadTopic(){if(!user)return;try{const {data:d0}=await sb.from("conversations").select("id,title").order("created_at",{ascending:false}).limit(1).maybeSingle();let data=d0;if(d0&&/^enc1:/.test(d0.title)){const {data:r}=await sb.functions.invoke("history",{body:{action:"titles",items:[{id:d0.id}]}});data={title:r?.titles?.[d0.id]||""}}
   const t=(data?.title||"").trim();if(t&&t.length<40&&!/^nový chat$/i.test(t)){LAST_TOPIC=t;const h=$(".empty .hello");if(h&&mode==="chat")h.innerHTML=bouncy(pickHello(MODES[mode]))}}catch{}}
 function renderEmpty(){const M=MODES[mode];$("#msgs").innerHTML=`<div class="empty"><div class="hlogo"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><h2 class="hello">${bouncy(pickHello(M))}</h2><div class="chips">${M.chips.map((c,i)=>`<button class="chip glass" data-q="${esc(c)}"><span class="cic">${["✦","✎","➜"][i%3]}</span><span class="roll"><span>${esc(c)}</span><span aria-hidden="true">${esc(c)}</span></span></button>`).join("")}</div></div>`;
   if(document.querySelector("nav.tabs .on")?.dataset.tab==="chat")$("#hTitle").textContent=M.name}
@@ -2277,7 +2277,7 @@ async function openHistory(){
     <div class="glist" id="hl"><div class="gsk"></div><div class="gsk"></div><div class="gsk"></div></div>
     <div class="gfoot"><div class="gav">${esc((user?.email||"A")[0].toUpperCase())}</div><div class="gmail">${esc(user?.email||"")}</div><button class="gout gset" data-a="settings" aria-label="Nastavení"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gout" data-a="out">Odhlásit</button></div>`;
   document.body.append(scrim,d);const close=()=>{d.classList.add("out");scrim.remove();setTimeout(()=>d.remove(),260)};scrim.onclick=close;
-  const {data}=await sb.from("conversations").select("id,title,updated_at,pinned").order("updated_at",{ascending:false}).limit(200);let list=data||[];
+  const {data}=await sb.from("conversations").select("id,title,updated_at,pinned").order("updated_at",{ascending:false}).limit(200);let list=data||[];if(list.some(c=>/^enc1:/.test(c.title||""))){list.forEach(c=>{if(/^enc1:/.test(c.title||""))c.title="…"});sb.functions.invoke("history",{body:{action:"titles",items:list.map(c=>({id:c.id}))}}).then(({data:r})=>{if(r?.titles){list.forEach(c=>{if(r.titles[c.id]!=null)c.title=r.titles[c.id]});try{draw(d.querySelector("#hq").value)}catch{}}})}
   const group=c=>{if(c.pinned)return"Připnuté";const t=new Date(c.updated_at),n=new Date(),day=864e5,st=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
     if(t>=st)return"Dnes";if(t>=st-day)return"Včera";if(t>=st-6*day)return"Posledních 7 dní";if(t>=st-29*day)return"Posledních 30 dní";return"Starší"};
   const rel=x=>{const m=(Date.now()-new Date(x))/6e4;if(m<1)return"teď";if(m<60)return Math.floor(m)+" min";if(m<1440)return Math.floor(m/60)+" h";if(m<10080)return Math.floor(m/1440)+" d";try{return new Date(x).toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric"})}catch{return""}};
@@ -2292,7 +2292,7 @@ async function openHistory(){
     m.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
       if(b.dataset.m==="pin"){c.pinned=!c.pinned;await sb.from("conversations").update({pinned:c.pinned}).eq("id",id);draw(d.querySelector("#hq").value)}
       if(b.dataset.m==="ren"){m.innerHTML=`<input value="${esc(c.title||"")}" maxlength="80"><button data-m="save" class="gsave">Uložit</button>`;const inp=m.querySelector("input");inp.focus();inp.select();
-        const save=async()=>{const v=inp.value.trim();if(v){c.title=v;await sb.from("conversations").update({title:v}).eq("id",id)}draw(d.querySelector("#hq").value)};
+        const save=async()=>{const v=inp.value.trim();if(v){c.title=v;await sb.functions.invoke("history",{body:{action:"rename",conv:id,title:v}})}draw(d.querySelector("#hq").value)};
         inp.onkeydown=e=>{if(e.key==="Enter")save()};m.querySelector(".gsave").onclick=save;return}
       if(b.dataset.m==="share"){m.remove();return shareChat(id,c.title)}
       if(b.dataset.m==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Opravdu smazat?";return}
@@ -2303,7 +2303,7 @@ async function openHistory(){
     if(b.dataset.a==="voice"){close();setTimeout(openVoices,280)}
     if(b.dataset.a==="settings"){close();setTimeout(openSettings,200)}
     if(b.dataset.more)menu(b.dataset.more,b);
-    if(b.dataset.id){close();convId=b.dataset.id;$("#msgs").innerHTML="";const {data:ms}=await sb.from("messages").select("role,content,provider").eq("conversation_id",convId).in("role",["user","assistant"]).order("created_at");
+    if(b.dataset.id){close();convId=b.dataset.id;$("#msgs").innerHTML="";const {data:hr}=await sb.functions.invoke("history",{body:{action:"messages",conv:convId}});const ms=hr?.messages||[];
       (ms||[]).forEach(m=>addMsg(m.role,m.content,m.provider||""));if(!(ms||[]).length)renderEmpty()}};
 }
 
@@ -2989,10 +2989,27 @@ function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t);return m
     const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="mi mi-${m.id} ${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><span class="mpl">${planet(m.id)}</span><div class="mtx"><b>${m.n.replace("Adrrex ","")}</b><small>${m.d}</small></div><div class="mside">${canUse(m)?(MTIER()===m.id?'<i class="mck"></i>':`<em>${m.cr}</em>`):`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"}</span>`}</div></button>`).join("");
     mm.onclick=ev=>{const x=ev.target.closest("button[data-id]");if(!x||x.disabled)return;PREF.model=x.dataset.id;savePrefs();lab();mm.remove();SND("ok");toast("Model: "+MODELS.find(m=>m.id===PREF.model).n)};w.append(mm)};
   document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(()=>{lab();const c=$("#chat");w.style.display=c&&getComputedStyle(c).display!=="none"&&!c.classList.contains("hidden")?"":"none"},800)})();
-let AC=null;function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
-  const P={send:[520,880,.09,.18],recv:[660,990,.07,.32],tap:[420,420,.04,.06],ok:[600,900,.06,.16],err:[300,180,.08,.28]}[k]||[500,500,.05,.1];
-  o.type="sine";o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[3]*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(P[2],t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+P[3]);
-  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+P[3]+.02)}catch{}}
+/* ===== Zvuky: měkké, „skleněné“ tóny se zvukem prostoru (syntéza, žádné soubory) ===== */
+let AC=null,SBUS=null,SLAST={};
+function sndBus(){if(SBUS)return SBUS;const out=AC.createGain();out.gain.value=.55;const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;
+  const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7000;
+  // malý „dozvuk“: dvě zpožďovací linky se zpětnou vazbou a tlumením
+  const wet=AC.createGain();wet.gain.value=.22;[[.11,.35],[.17,.3]].forEach(([dt,fb])=>{const d=AC.createDelay(.5);d.delayTime.value=dt;const f=AC.createGain();f.gain.value=fb;const damp=AC.createBiquadFilter();damp.type="lowpass";damp.frequency.value=2600;out.connect(d);d.connect(damp).connect(f).connect(d);damp.connect(wet)});
+  out.connect(lp);wet.connect(lp);lp.connect(comp).connect(AC.destination);SBUS=out;return out}
+function tone(t,f,{dur=.35,vol=.12,type="sine",bell=true,glide=0,pan=0}={}){const bus=sndBus(),g=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():null;
+  const parts=bell?[[1,1],[2.01,.28],[3.98,.08]]:[[1,1],[2,.12]];
+  parts.forEach(([m,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.type=type;o.frequency.setValueAtTime(f*m,t);if(glide)o.frequency.exponentialRampToValueAtTime(f*m*glide,t+dur*.5);og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)});
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  if(p){p.pan.value=pan;g.connect(p).connect(bus)}else g.connect(bus)}
+function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  const now=performance.now();if(SLAST[k]&&now-SLAST[k]<70)return;SLAST[k]=now;const t=AC.currentTime+.01,v=.9+Math.random()*.2,N=n=>440*2**((n-69)/12);
+  ({send:()=>{tone(t,N(76)*v**.02,{dur:.22,vol:.09,glide:1.06,pan:.2});tone(t+.06,N(83),{dur:.3,vol:.07,pan:.3})},
+    recv:()=>{[72,76,79].forEach((n,i)=>tone(t+i*.07,N(n),{dur:.55,vol:.08-.015*i,pan:-.2+i*.2}))},
+    tap:()=>tone(t,N(88)*v**.03,{dur:.09,vol:.05,bell:false}),
+    ok:()=>{tone(t,N(79),{dur:.3,vol:.08});tone(t+.08,N(86),{dur:.45,vol:.07})},
+    err:()=>{tone(t,N(64),{dur:.28,vol:.08,type:"triangle",bell:false});tone(t+.12,N(60),{dur:.4,vol:.07,type:"triangle",bell:false})},
+    on:()=>{[67,74,79,86].forEach((n,i)=>tone(t+i*.05,N(n),{dur:.5,vol:.06,pan:-.3+i*.2}))},
+    off:()=>{[79,72].forEach((n,i)=>tone(t+i*.07,N(n),{dur:.35,vol:.06}))}}[k]||(()=>tone(t,N(81),{dur:.2,vol:.06})))()}catch{}}
 
 /* ===== Lišta asistenta (jako Bixby): Hey Adrrex / smajlík ===== */
 async function bixBar({ctx}={}){if($("#bix"))return;const B=document.createElement("div");B.id="bix";
@@ -3061,6 +3078,10 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
       try{const r=await D.installUpdate({url:j.url});if(r?.needPermission){sm.textContent="Povol „Instalovat neznámé aplikace“ a klepni znovu";bt.disabled=false;bt.textContent="Instalovat"}else{sm.textContent="Potvrď instalaci v okně Androidu";bt.textContent="Instaluji…"}}
       catch{sm.textContent="Stažení se nepovedlo, zkus to znovu";bt.disabled=false;bt.textContent="Zkusit znovu"}L.remove?.()}}catch{}};
   setTimeout(run,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)run()})})();
+
+/* ===== Jednorázové zašifrování starých chatů ===== */
+setTimeout(async()=>{try{const {data}=await sb.auth.getSession();const u=data.session?.user;if(!u)return;const k="adrrex-enc-"+u.id;if(localStorage.getItem(k))return;
+  const {data:r}=await sb.functions.invoke("history",{body:{action:"migrate"}});if(r?.ok){localStorage.setItem(k,"1");if(r.n)toast("🔐 Tvoje chaty jsou teď zašifrované")}}catch{}},6000);
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
