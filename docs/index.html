@@ -3373,8 +3373,11 @@ Object.assign(window,{openAdmin,eduForm});
 /* ===== Živý překlad ===== */
 const TR={on:false,stream:null,rec:null,ctx:""};
 async function trStart(src,to,sh){const out=sh.querySelector("#trOut"),st=sh.querySelector("#trSt");
- if(src==="app"){const D=window.Capacitor?.Plugins?.AdrrexDevice;try{TR.l1?.remove?.();TR.l2?.remove?.();TR.l1=await D.addListener("capChunk",e=>TR.on&&trSend(e.audio,e.mime,to,sh));TR.l2=await D.addListener("capStop",e=>{if(TR.on&&e.why!=="stop")st.textContent="⚠️ "+e.why;if(TR.on)trStop(sh)});await D.startCapture();
-   TR.on=true;TR.native=true;TR.ctx="";sh.querySelector("#trGo").textContent="⏹ Zastavit";st.textContent="🎧 Poslouchám zvuk z mobilu…";sh.classList.add("tr-live")}catch(e){st.textContent="⚠️ "+(e.message||e)}return}
+ const D=window.Capacitor?.Plugins?.AdrrexDevice;if(window.Capacitor?.isNativePlatform?.()&&D?.startCapture){try{TR.l1?.remove?.();TR.l2?.remove?.();
+   TR.l1=await D.addListener("capText",j=>{const d=document.createElement("div");d.className="trl";d.innerHTML=`<b>${esc2(j.out)}</b>${j.out!==j.text?`<small>${esc2(j.text)}</small>`:""}`;out.append(d);out.scrollTop=1e9;if(out.children.length>60)out.firstChild.remove()});
+   TR.l2=await D.addListener("capStop",e=>{if(TR.on&&e.why!=="stop")st.textContent="⚠️ "+e.why;if(TR.on)trStop(sh)});
+   await D.startCapture({mode:src==="app"?"sys":"mic",to,speak:sh.querySelector("#trSpeak")?.checked!==false});
+   TR.on=true;TR.native=true;sh.querySelector("#trGo").textContent="⏹ Zastavit";st.textContent=src==="app"?"🎧 Překládám zvuk z mobilu":"🎙️ Poslouchám lidi kolem – překlad jde do sluchátek (funguje i se zhasnutým displejem)";sh.classList.add("tr-live")}catch(e){st.textContent="⚠️ "+(e.message||e)}return}
  try{if(src==="sys"){const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});s.getVideoTracks().forEach(t=>t.stop());if(!s.getAudioTracks().length)throw new Error("Nevybral jsi sdílení zvuku (zaškrtni „Sdílet zvuk“)");TR.stream=new MediaStream(s.getAudioTracks())}
   else TR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:src!=="sys",noiseSuppression:true}})}catch(e){st.textContent="⚠️ "+(e.message||"Přístup ke zvuku zamítnut");return}
  TR.on=true;TR.ctx="";sh.querySelector("#trGo").textContent="⏹ Zastavit";st.textContent="🎧 Poslouchám…";sh.classList.add("tr-live");
