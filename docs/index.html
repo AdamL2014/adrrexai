@@ -2354,6 +2354,10 @@ function openLangPicker(first){return new Promise(res=>{const T=L();const o=docu
 if(window.adrrexDesktop){document.documentElement.classList.add("desktop");const w=document.createElement("div");w.className="wbar";
   w.innerHTML=`<div class="wdrag"></div><div class="wbtns"><button data-w="min" aria-label="Minimalizovat"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button><button data-w="max" aria-label="Maximalizovat"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="2"/></svg></button><button data-w="close" class="wx" aria-label="Zavřít"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></div>`;
   document.body.append(w);w.onclick=e=>{const b=e.target.closest("[data-w]");if(b)adrrexDesktop.win(b.dataset.w)};
+  {const d=w.querySelector(".wdrag");let dr=null;if(adrrexDesktop.move){d.style.webkitAppRegion="no-drag";
+   d.addEventListener("pointerdown",async e=>{if(e.button!==0)return;d.setPointerCapture(e.pointerId);const [wx,wy]=await adrrexDesktop.pos();dr={sx:e.screenX,sy:e.screenY,wx,wy}});
+   d.addEventListener("pointermove",e=>{if(dr)adrrexDesktop.move(dr.wx+e.screenX-dr.sx,dr.wy+e.screenY-dr.sy)});
+   d.addEventListener("pointerup",()=>dr=null);d.addEventListener("dblclick",()=>adrrexDesktop.win("max"))}}
   adrrexDesktop.onMax?.(v=>{w.querySelector("[data-w=max]").innerHTML=v?'<svg viewBox="0 0 12 12"><rect x="1.5" y="3.5" width="7" height="7" rx="1.6"/><path d="M4 3.5V2.6c0-.6.5-1.1 1.1-1.1h4.3c.6 0 1.1.5 1.1 1.1v4.3c0 .6-.5 1.1-1.1 1.1h-.9"/></svg>':'<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="2"/></svg>'})}
 
 if(PREF.lang)applyLang();setTimeout(()=>{if(!PREF.lang)openLangPicker(true).then(()=>startTour())},500);
