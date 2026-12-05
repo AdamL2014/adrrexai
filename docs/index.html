@@ -1384,6 +1384,7 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 .sheet{border-top:1px solid rgba(127,184,255,.18)}.sheet .rl-h{padding-right:44px}
 .democ,.artc,.docc{transition:transform .25s,box-shadow .25s}.democ:hover,.artc:hover,.docc:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.25)}
 @media (min-width:900px){#msgs>*{width:100%;max-width:820px;margin-left:auto!important;margin-right:auto!important}#msgs>.m.user{width:auto;max-width:min(600px,72%);margin-left:auto!important;margin-right:max(0px,calc((100% - 820px)/2))!important}#composer{max-width:860px;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important}}
+.tr-sp{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px}.tr-sp input{width:18px;height:18px;accent-color:#3e91ff}
 </style>
 </head>
 <body>
@@ -3372,6 +3373,8 @@ Object.assign(window,{openAdmin,eduForm});
 /* ===== Živý překlad ===== */
 const TR={on:false,stream:null,rec:null,ctx:""};
 async function trStart(src,to,sh){const out=sh.querySelector("#trOut"),st=sh.querySelector("#trSt");
+ if(src==="app"){const D=window.Capacitor?.Plugins?.AdrrexDevice;try{TR.l1?.remove?.();TR.l2?.remove?.();TR.l1=await D.addListener("capChunk",e=>TR.on&&trSend(e.audio,e.mime,to,sh));TR.l2=await D.addListener("capStop",e=>{if(TR.on&&e.why!=="stop")st.textContent="⚠️ "+e.why;if(TR.on)trStop(sh)});await D.startCapture();
+   TR.on=true;TR.native=true;TR.ctx="";sh.querySelector("#trGo").textContent="⏹ Zastavit";st.textContent="🎧 Poslouchám zvuk z mobilu…";sh.classList.add("tr-live")}catch(e){st.textContent="⚠️ "+(e.message||e)}return}
  try{if(src==="sys"){const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});s.getVideoTracks().forEach(t=>t.stop());if(!s.getAudioTracks().length)throw new Error("Nevybral jsi sdílení zvuku (zaškrtni „Sdílet zvuk“)");TR.stream=new MediaStream(s.getAudioTracks())}
   else TR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:src!=="sys",noiseSuppression:true}})}catch(e){st.textContent="⚠️ "+(e.message||"Přístup ke zvuku zamítnut");return}
  TR.on=true;TR.ctx="";sh.querySelector("#trGo").textContent="⏹ Zastavit";st.textContent="🎧 Poslouchám…";sh.classList.add("tr-live");
@@ -3380,16 +3383,24 @@ async function trStart(src,to,sh){const out=sh.querySelector("#trOut"),st=sh.que
    const done=new Promise(res=>r.onstop=res);r.start();await new Promise(res=>setTimeout(res,5000));if(r.state!=="inactive")r.stop();await done;if(!chunks.length)continue;
    const blob=new Blob(chunks,{type:r.mimeType||mime||"audio/webm"});if(blob.size<3000)continue;
    const b64=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
-   (async()=>{try{const {data:{session}}=await sb.auth.getSession();const rr=await fetch(SB_URL+"/functions/v1/transl",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({audio:b64,mime:blob.type.split(";")[0],to,ctx:TR.ctx})});
-     const j=await rr.json();if(!rr.ok)throw new Error(j.error||rr.status);useCredit(j.cost||.2);if(!j.out)return;TR.ctx=(TR.ctx+" "+j.text).slice(-400);
-     const d=document.createElement("div");d.className="trl";d.innerHTML=`<b>${esc2(j.out)}</b>${j.out!==j.text?`<small>${esc2(j.lang?j.lang+": ":"")}${esc2(j.text)}</small>`:""}`;out.append(d);out.scrollTop=1e9;if(out.children.length>60)out.firstChild.remove()}
-    catch(e){st.textContent="⚠️ "+String(e.message||e).slice(0,80)}})()}};loop()}
-function trStop(sh){TR.on=false;try{TR.rec?.state!=="inactive"&&TR.rec?.stop()}catch{}TR.stream?.getTracks().forEach(t=>t.stop());TR.stream=null;if(sh){sh.querySelector("#trGo").textContent="▶ Spustit";sh.querySelector("#trSt").textContent="Zastaveno";sh.classList.remove("tr-live")}}
+   trSend(b64,blob.type.split(";")[0],to,sh)}};loop()}
+async function trSend(b64,mime,to,sh){const out=sh.querySelector("#trOut"),st=sh.querySelector("#trSt");
+ try{const {data:{session}}=await sb.auth.getSession();const rr=await fetch(SB_URL+"/functions/v1/transl",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({audio:b64,mime,to,ctx:TR.ctx})});
+  const j=await rr.json();if(!rr.ok)throw new Error(j.error||rr.status);useCredit(j.cost||.2);if(!j.out||!TR.on)return;TR.ctx=(TR.ctx+" "+j.text).slice(-400);
+  const d=document.createElement("div");d.className="trl";d.innerHTML=`<b>${esc2(j.out)}</b>${j.out!==j.text?`<small>${esc2(j.lang?j.lang+": ":"")}${esc2(j.text)}</small>`:""}`;out.append(d);out.scrollTop=1e9;if(out.children.length>60)out.firstChild.remove();
+  if(sh.querySelector("#trSpeak")?.checked)trSay(j.out,to);st.textContent="🎧 Poslouchám…"}
+ catch(e){st.textContent="⚠️ "+String(e.message||e).slice(0,80)}}
+const TRQ=[];let trBusy=false;
+function trSay(t,to){TRQ.push(t);if(TRQ.length>3)TRQ.splice(0,TRQ.length-3);if(trBusy)return;const next=()=>{const x=TRQ.shift();if(!x||!TR.on){trBusy=false;return}trBusy=true;
+ const D=window.Capacitor?.Plugins?.AdrrexDevice;const LG={cs:"cs-CZ",sk:"sk-SK",en:"en-US",de:"de-DE",uk:"uk-UA",pl:"pl-PL",es:"es-ES",fr:"fr-FR"}[to]||"cs-CZ";if(D?.speak){D.speak({text:x,lang:LG,rate:1.1}).catch(()=>{}).finally(next)}
+ else{const u=new SpeechSynthesisUtterance(x);u.lang={cs:"cs-CZ",sk:"sk-SK",en:"en-US",de:"de-DE",uk:"uk-UA",pl:"pl-PL",es:"es-ES",fr:"fr-FR"}[to]||"cs-CZ";u.rate=1.08;u.onend=u.onerror=next;speechSynthesis.speak(u)}};next()}
+function trStop(sh){TR.on=false;TRQ.length=0;try{speechSynthesis.cancel()}catch{}if(TR.native){TR.native=false;try{window.Capacitor?.Plugins?.AdrrexDevice?.stopCapture()}catch{}}try{TR.rec?.state!=="inactive"&&TR.rec?.stop()}catch{}TR.stream?.getTracks().forEach(t=>t.stop());TR.stream=null;if(sh){sh.querySelector("#trGo").textContent="▶ Spustit";sh.querySelector("#trSt").textContent="Zastaveno";sh.classList.remove("tr-live")}}
 function openTranslate(){const desk=!!window.adrrexDesktop,nat=!!window.Capacitor?.isNativePlatform?.();const canSys=!nat&&!!navigator.mediaDevices?.getDisplayMedia;
  const {sh,close}=sheet(`<h3 class="rl-h">Živý překlad 🎧🌍</h3><p class="rl-p">Překládá řeč v reálném čase jako titulky. Stojí <b>0,2 kreditu za každých 5 s</b> (≈ 2,4 kreditu/min).</p>
- <div class="tr-c"><label>Zdroj<select id="trSrc">${canSys?`<option value="sys">🔊 Zvuk z ${desk?"počítače (sluchátka)":"karty/obrazovky"}</option>`:""}<option value="mic">🎙️ Mikrofon</option></select></label>
+ <div class="tr-c"><label>Zdroj<select id="trSrc">${nat?`<option value="mic">🗣️ Lidé kolem mě (IRL)</option><option value="app">📱 Zvuk z mobilu (videa, hry)</option>`:`${canSys?`<option value="sys">🔊 Zvuk z ${desk?"počítače (sluchátka)":"karty/obrazovky"}</option>`:""}<option value="mic">🗣️ Lidé kolem mě (mikrofon)</option>`}</select></label>
  <label>Přeložit do<select id="trTo"><option value="cs">Čeština</option><option value="sk">Slovenština</option><option value="en">Angličtina</option><option value="de">Němčina</option><option value="uk">Ukrajinština</option><option value="pl">Polština</option><option value="es">Španělština</option><option value="fr">Francouzština</option></select></label></div>
- ${nat?`<p class="rl-p" style="font-size:12.5px">📱 Na mobilu Android nedovolí číst zvuk z jiných aplikací – použij mikrofon (např. na reproduktor) nebo překlad na PC.</p>`:""}
+ <label class="tr-sp"><input type="checkbox" id="trSpeak" ${nat?"checked":""}> 🎧 Číst překlad nahlas do sluchátek</label>
+ ${nat?`<p class="rl-p" style="font-size:12.5px">💡 IRL: nasaď sluchátka, mobil poslouchá lidi kolem a překlad ti čte do uší. „Zvuk z mobilu“ se zeptá na povolení nahrávání – některé aplikace (např. Netflix) zachytávání nedovolí.</p>`:""}
  <div id="trOut" class="tr-out"></div><div class="tr-f"><span id="trSt">Připraveno</span><button class="btn btn-primary" id="trGo">▶ Spustit</button></div>`);
  sh.querySelector("#trGo").onclick=()=>TR.on?trStop(sh):trStart(sh.querySelector("#trSrc").value,sh.querySelector("#trTo").value,sh);
  const mo=new MutationObserver(()=>{if(!sh.isConnected){trStop();mo.disconnect()}});mo.observe(document.body,{childList:true})}
