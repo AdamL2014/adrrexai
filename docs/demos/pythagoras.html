@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pythagorova věta – interaktivně</title><!-- Vytvořeno s AdrrexAI · AdrrexStudio -->
+<style>html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#e8eef5}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#ui{position:fixed;left:16px;top:16px;max-width:380px;padding:14px 16px;border-radius:18px;background:rgba(10,14,28,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1)}#ui h2{margin:0 0 6px;font-size:18px}#ui p{margin:0 0 8px;font-size:13.5px;line-height:1.5;opacity:.85}
+.eq{font:700 22px "Space Grotesk",Inter;letter-spacing:.5px}.eq .a{color:#5eead4}.eq .b{color:#a78bfa}.eq .c{color:#fbbf24}#n{font-size:14px;opacity:.9;margin-top:6px}#wm{position:fixed;right:10px;bottom:10px;font-size:11px;opacity:.5}</style></head><body>
+<canvas id="c"></canvas><div id="wm">Vytvořeno s AdrrexAI</div>
+<div id="ui"><h2>Pythagorova věta</h2><p>V pravoúhlém trojúhelníku platí: obsah čtverce nad přeponou = součet obsahů čtverců nad odvěsnami. <b>Táhni bílé body.</b></p><div class="eq"><span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span></div><div id="n"></div></div>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d");let W,H,D=Math.min(2,devicePixelRatio||1);const sz=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D};sz();addEventListener("resize",sz);
+const U=Math.max(18,Math.min(30,innerHeight/26));let A=4,B=3,drag=null;const O=()=>({x:W*.42+A*U*.8,y:H*.62+A*U*.35});
+const pts=()=>{const o=O();return{o,pa:{x:o.x,y:o.y-A*U},pb:{x:o.x+B*U,y:o.y}}};
+c.onpointerdown=e=>{const p=pts();if(Math.hypot(e.clientX-p.pa.x,e.clientY-p.pa.y)<26)drag="a";else if(Math.hypot(e.clientX-p.pb.x,e.clientY-p.pb.y)<26)drag="b"};
+c.onpointermove=e=>{if(!drag)return;const o=O();if(drag==="a")A=Math.max(1,Math.min(9,Math.round((o.y-e.clientY)/U)));else B=Math.max(1,Math.min(12,Math.round((e.clientX-o.x)/U)))};c.onpointerup=()=>drag=null;
+function sq(p1,p2,col,lab,val,cen){const dx=p2.x-p1.x,dy=p2.y-p1.y;let nx=-dy,ny=dx;const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;if(nx*(mx-cen.x)+ny*(my-cen.y)<0){nx=-nx;ny=-ny}
+ x.fillStyle=col+"33";x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(p1.x,p1.y);x.lineTo(p2.x,p2.y);x.lineTo(p2.x+nx,p2.y+ny);x.lineTo(p1.x+nx,p1.y+ny);x.closePath();x.fill();x.stroke();
+ x.fillStyle=col;x.font="700 18px Inter";x.textAlign="center";x.fillText(lab+" = "+val,mx+nx/2,my+ny/2+6)}
+(function f(){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.strokeStyle="rgba(255,255,255,.04)";for(let i=0;i<W;i+=U){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=U){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+ const {o,pa,pb}=pts(),C=Math.hypot(A,B);
+ const cen={x:(o.x+pa.x+pb.x)/3,y:(o.y+pa.y+pb.y)/3};sq(o,pa,"#5eead4","a²",A*A,cen);sq(pb,o,"#a78bfa","b²",B*B,cen);sq(pa,pb,"#fbbf24","c²",+(C*C).toFixed(2),cen);
+ x.fillStyle="#fff";x.strokeStyle="#fff";x.lineWidth=3;x.beginPath();x.moveTo(o.x,o.y);x.lineTo(pa.x,pa.y);x.lineTo(pb.x,pb.y);x.closePath();x.stroke();x.lineWidth=1.5;x.strokeRect(o.x,o.y-12,12,12);
+ [pa,pb].forEach(p=>{x.beginPath();x.arc(p.x,p.y,9,0,7);x.fill()});
+ document.getElementById("n").innerHTML=`a = ${A}, b = ${B} → c = √(${A*A} + ${B*B}) = <b>${C.toFixed(2)}</b>${Number.isInteger(C)?" 🎉 celé číslo!":""}`;requestAnimationFrame(f)})();
+</script></body></html>

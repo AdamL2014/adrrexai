@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grafy funkcí – interaktivně</title><!-- Vytvořeno s AdrrexAI · AdrrexStudio -->
+<style>html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#e8eef5}canvas{position:fixed;inset:0;width:100%;height:100%}
+#ui{position:fixed;left:16px;top:16px;width:min(360px,calc(100% - 32px));padding:14px 16px;border-radius:18px;background:rgba(10,14,28,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1)}#ui h2{margin:0 0 6px;font-size:18px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;font:600 13px Inter;cursor:pointer}.tabs button.on{background:#3e91ff;border-color:#3e91ff}
+label{display:grid;grid-template-columns:22px 1fr 44px;gap:8px;align-items:center;font:600 14px Inter;margin:6px 0}input{width:100%}#f{font:700 20px "Space Grotesk",Inter;margin:8px 0 4px;color:#7fb8ff}#e{font-size:13px;opacity:.8;line-height:1.5}#wm{position:fixed;right:10px;bottom:10px;font-size:11px;opacity:.5}</style></head><body>
+<canvas id="c"></canvas><div id="wm">Vytvořeno s AdrrexAI</div>
+<div id="ui"><h2>Grafy funkcí</h2><div class="tabs"><button data-k="lin" class="on">Přímka</button><button data-k="quad">Parabola</button><button data-k="sin">Sinus</button></div>
+<label>a<input id="a" type="range" min="-3" max="3" step=".1" value="1"><span id="va"></span></label><label>b<input id="b" type="range" min="-5" max="5" step=".1" value="0"><span id="vb"></span></label><label id="lc">c<input id="cc" type="range" min="-5" max="5" step=".1" value="0"><span id="vc"></span></label><div id="f"></div><div id="e"></div></div>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d");let W,H,D=Math.min(2,devicePixelRatio||1);const sz=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D};sz();addEventListener("resize",sz);
+let K="lin";document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{K=b.dataset.k;document.querySelectorAll(".tabs button").forEach(y=>y.classList.toggle("on",y===b))});
+const v=id=>+document.getElementById(id).value,F={lin:(X,a,b)=>a*X+b,quad:(X,a,b,cc)=>a*X*X+b*X+cc,sin:(X,a,b,cc)=>a*Math.sin(X+b)+cc};
+const fmt=n=>(n<0?"− ":"+ ")+Math.abs(n).toFixed(1);let shown=[];
+(function f(){const a=v("a"),b=v("b"),cc=v("cc");["a","b","cc"].forEach(k=>document.getElementById("v"+(k==="cc"?"c":k)).textContent=v(k).toFixed(1));document.getElementById("lc").style.display=K==="lin"?"none":"grid";
+ const t={lin:[`y = ${a.toFixed(1)}x ${fmt(b)}`,`a = sklon (jak strmě přímka stoupá${a<0?", teď klesá":""}), b = kde protne osu y (${b.toFixed(1)}).`],quad:[`y = ${a.toFixed(1)}x² ${fmt(b)}x ${fmt(cc)}`,`a určuje, jestli je parabola otevřená nahoru (${a>0?"ano":"ne"}) a jak je úzká. Vrchol je v x = ${a?(-b/(2*a)).toFixed(2):"–"}.`],sin:[`y = ${a.toFixed(1)}·sin(x ${fmt(b)}) ${fmt(cc)}`,`a = amplituda (výška vlny), b = posun do strany, c = posun nahoru/dolů.`]}[K];
+ document.getElementById("f").textContent=t[0];document.getElementById("e").textContent=t[1];
+ x.setTransform(D,0,0,D,0,0);x.fillStyle="#0b1020";x.fillRect(0,0,W,H);const S=Math.min(W,H)/14,ox=W*.6,oy=H/2;
+ x.strokeStyle="rgba(255,255,255,.06)";for(let i=-40;i<40;i++){x.beginPath();x.moveTo(ox+i*S,0);x.lineTo(ox+i*S,H);x.stroke();x.beginPath();x.moveTo(0,oy+i*S);x.lineTo(W,oy+i*S);x.stroke()}
+ x.strokeStyle="rgba(255,255,255,.5)";x.lineWidth=1.5;x.beginPath();x.moveTo(0,oy);x.lineTo(W,oy);x.moveTo(ox,0);x.lineTo(ox,H);x.stroke();x.fillStyle="rgba(255,255,255,.5)";x.font="11px Inter";for(let i=-10;i<=10;i++)if(i){x.fillText(i,ox+i*S-3,oy+14);x.fillText(-i,ox+5,oy+i*S+4)}
+ const pts=[];for(let px=0;px<=W;px+=2){const X=(px-ox)/S;pts.push([px,oy-F[K](X,a,b,cc)*S])}
+ if(shown.length!==pts.length)shown=pts.map(p=>p.slice());shown.forEach((p,i)=>{p[1]+=(pts[i][1]-p[1])*.18});
+ x.strokeStyle="#7fb8ff";x.lineWidth=3;x.shadowColor="#3e91ff";x.shadowBlur=12;x.beginPath();shown.forEach(([px,py],i)=>i?x.lineTo(px,py):x.moveTo(px,py));x.stroke();x.shadowBlur=0;requestAnimationFrame(f)})();
+</script></body></html>
