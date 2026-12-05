@@ -1388,6 +1388,14 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 .tr-me{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:end;margin:4px 0 10px}.tr-me label{display:grid;gap:4px;font-size:13px}.tr-me select{padding:10px;border-radius:12px;border:1px solid rgba(127,160,255,.2);background:rgba(0,0,0,.2);color:inherit;font:inherit}
 .tr-mebtn{height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#7c5cff,#3e91ff);color:#fff;font:700 14px Inter;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}.tr-mebtn.rec{background:linear-gradient(135deg,#ef4444,#f97316);transform:scale(.97);animation:cmp 1s infinite}
 .trl.me{align-self:flex-end;text-align:right;background:rgba(124,92,255,.14);padding:8px 12px;border-radius:14px}
+/* režimy nahoře vedle modelu */
+.mpick.wm{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.mpick.wm .modes{flex:0 0 auto!important;display:flex!important;gap:2px!important;padding:3px!important;border-radius:999px!important;background:rgba(20,28,48,.6)!important;border:1px solid rgba(127,160,255,.18);backdrop-filter:blur(10px)}
+.mpick.wm .modes button{height:30px!important;padding:0 9px!important;border:0!important;border-radius:999px!important;gap:5px!important;font-size:12.5px!important;background:transparent!important;color:var(--muted)!important;transition:background .25s,color .25s,padding .25s}
+.mpick.wm .modes button svg{width:16px!important;height:16px!important}
+.mpick.wm .modes button span{display:none!important}.mpick.wm .modes button.on span{display:inline-block!important;max-width:70px!important;opacity:1!important}#attachBtn{margin-left:auto}
+.mpick.wm .modes button.on{background:linear-gradient(135deg,#3e91ff,#6c7bff)!important;color:#fff!important;padding:0 12px 0 10px!important;gap:5px!important}
+#composer .tools,#composer .row2{gap:4px}
 </style>
 </head>
 <body>
@@ -3100,7 +3108,7 @@ const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné v
   {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro",sp:3,iq:4,cr:"1,5×"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra",sp:2,iq:5,cr:"2×"}];
 const canUse=m=>m.plan==="free"||(typeof UNL==="function"&&UNL());
 function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t),r=m&&canUse(m)?t:"smart";document.documentElement.classList.toggle("t-ultra",r==="ultra");return r}
-(()=>{const host=$("#hTitle");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);
+(()=>{const host=$("#hTitle");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);const md0=$("#modes");if(md0){w.append(md0);w.classList.add("wm")}
   const b=w.querySelector(".mbtn"),lab=()=>{const m=MODELS.find(x=>x.id===MTIER());if(b.dataset.m===m.id)return;b.dataset.m=m.id;b.innerHTML=`<span class="mpl mini">${window.__planet?__planet(m.id):""}</span><span class="mlab">${esc(m.n.replace("Adrrex ",""))}</span><i>▾</i>`;b.title=m.n};lab();
   b.onclick=e=>{e.stopPropagation();const old=w.querySelector(".mmenu");if(old){old.remove();return}SND("tap");
     const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="mi mi-${m.id} ${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><span class="mpl">${planet(m.id)}</span><div class="mtx"><b>${m.n.replace("Adrrex ","")}</b><small>${m.d}</small></div><div class="mside">${canUse(m)?(MTIER()===m.id?'<i class="mck"></i>':`<em>${m.cr}</em>`):`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"}</span>`}</div></button>`).join("");
