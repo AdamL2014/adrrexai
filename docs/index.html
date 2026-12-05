@@ -1484,6 +1484,7 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
     <div class="hud tl"></div><div class="hud tr"></div><div class="hud bl"></div><div class="hud br"></div>
     <div class="hint" id="hint">Ťukni na kouli · ťukni na čáru = odpojit</div>
     <div class="mvbar">
+      <button class="round glass" id="mvReset" aria-label="Obnovit původní" title="Obnovit původní"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
       <button class="round glass" id="fitBtn" aria-label="Vycentrovat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="round primary" id="addBtn" aria-label="Přidat blok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
@@ -2468,7 +2469,9 @@ function fit(){const r=mv.getBoundingClientRect();const W=r.width||innerWidth,H=
   cam.z=Math.max(.35,Math.min(1.2,W/bw,(H-200)/bh));cam.x=W/2-(Math.max(...xs)+Math.min(...xs))/2*cam.z;cam.y=H/2-(Math.max(...ys)+Math.min(...ys))/2*cam.z;applyCam()}
 $("#fitBtn").onclick=fit;
 
-async function createNode(type,x,y){if(RMV().has("node:"+type))markRemoved("node:"+type,false);
+async function createNode(type,x,y){if(RMV().has("node:"+type))await markRemoved("node:"+type,false);
+  if((type==="programming"||type==="wisdom")&&canvas&&nodes.size){await loadCanvas();const n=[...nodes.values()].find(q=>q.data.type===type);
+    if(n&&x!=null){n.data.pos_x=x;n.data.pos_y=y;sb.from("nodes").update({pos_x:x,pos_y:y}).eq("id",n.data.id);renderNode(n);drawEdges()}return n}
   const T=NODE_TYPES[type];
   const {data,error}=await sb.from("nodes").insert({canvas_id:canvas.id,user_id:user.id,type,label:T.label,pos_x:x,pos_y:y,config:APP_ITEMS[type]?{items:APP_ITEMS[type].map(i=>({id:crypto.randomUUID(),builtin:true,...i}))}:{}}).select().single();
   if(error){toast("Blok se nepodařilo uložit");return}mountNode(data);drawEdges();return nodes.get(data.id);
@@ -3437,6 +3440,13 @@ document.addEventListener("pointerdown",async e=>{const b=e.target.closest("#trM
   catch(x){st.textContent="⚠️ "+(x.message||x)}b.textContent="🎙️ Podrž – já mluvím"};
  document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)});
 document.addEventListener("click",e=>{if(e.target.closest("#trBtn")){e.preventDefault();openTranslate()}},true);
+
+/* Multiverse: obnovit do původního stavu */
+document.addEventListener("click",e=>{if(!e.target.closest("#mvReset"))return;const {sh,close}=sheet(`<h3 class="rl-h">Obnovit Multiverse? ↺</h3><p class="rl-p">Smažou se všechny tvoje bloky a propojení a vrátí se <b>původní</b> (Jádro, Mozek, Programování) se všemi výchozími položkami. Tvoje znalosti a dovednosti zůstanou.</p><div class="cl-f"><button class="btn" id="mrNo" style="flex:1;height:46px">Zrušit</button><button class="btn btn-primary" id="mrGo" style="flex:1;height:46px;background:#ef4444;border-color:#ef4444">Obnovit</button></div>`);
+ sh.querySelector("#mrNo").onclick=close;sh.querySelector("#mrGo").onclick=async ev=>{ev.target.disabled=true;ev.target.textContent="Obnovuji…";
+  try{const ids=[...nodes.values()].filter(n=>n.data.type!=="core").map(n=>n.data.id);if(ids.length){const {error}=await sb.from("nodes").delete().in("id",ids);if(error)throw error}
+   await sb.from("edges").delete().eq("canvas_id",canvas.id);try{localStorage.removeItem("mv_rm_"+user.id)}catch{}const {data}=await sb.auth.updateUser({data:{mv_removed:[]}});if(data?.user)user=data.user;
+   await loadCanvas();close();toast("✅ Multiverse obnoven do původního stavu");SND?.("ok")}catch(x){ev.target.disabled=false;ev.target.textContent="Obnovit";toast("Obnovení selhalo: "+(x.message||x))}}},true);
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
