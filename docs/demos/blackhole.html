@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Černá díra – interaktivně</title>
+<!-- Vytvořeno s AdrrexAI · AdrrexStudio -->
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#f3eadf}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#ui{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;padding:16px 18px;border-radius:18px;background:rgba(10,8,6,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,220,180,.15)}
+#ui h2{margin:0 0 6px;font-size:18px}#ui p{margin:0 0 12px;font-size:14px;line-height:1.5;opacity:.85}
+.row{display:flex;gap:8px;align-items:center}.row button{height:38px;padding:0 14px;border-radius:12px;border:0;font:600 14px Inter,system-ui;cursor:pointer}
+#next{background:linear-gradient(135deg,#ffcf8a,#f08a3c);color:#2a1406}#prev{background:rgba(255,255,255,.1);color:#fff}
+.dots{margin-left:auto;display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.on{background:#ffcf8a}
+#tip{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:13px;padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);transition:opacity .4s}
+#wm{position:fixed;right:10px;top:10px;font-size:11px;opacity:.55}
+</style></head><body>
+<canvas id="gl"></canvas><canvas id="fx"></canvas>
+<div id="tip">Táhni prstem nebo myší a hoď do černé díry planetku ☄️</div><div id="wm">Vytvořeno s AdrrexAI</div>
+<div id="ui"><h2 id="t"></h2><p id="d"></p><div class="row"><button id="prev">Zpět</button><button id="next">Další</button><div class="dots" id="dots"></div></div></div>
+<script>
+const STEPS=[
+["Co je černá díra","Je to místo, kde je hmota tak natěsno, že gravitace nepustí ven nic – ani světlo. Proto uprostřed vidíš úplnou tmu."],
+["Horizont událostí","Tmavý kruh je hranice bez návratu. Co jej překročí, už se nikdy nevrátí. Zkus tam hodit planetku!"],
+["Akreční disk","Kolem díry krouží rozžhavený plyn rychlostí blízkou světlu. Tře se a září – proto je disk tak jasný."],
+["Ohyb světla","Gravitace ohýbá světlo. Proto vidíš i zadní část disku – jako oblouk nad i pod dírou. Hvězdy kolem jsou zdeformované."],
+["Proč je jedna strana jasnější","Plyn, který letí k tobě, září víc (Dopplerův jev). Proto je levá strana disku jasnější než pravá."],
+["Špagetizace","Čím blíž objekt je, tím víc ho gravitace natahuje. Hoď planetku a sleduj, jak se protáhne a zmizí."]];
+let step=0;const T=document.getElementById("t"),D=document.getElementById("d"),dots=document.getElementById("dots");
+dots.innerHTML=STEPS.map(()=>"<i></i>").join("");
+function show(){T.textContent=(step+1)+". "+STEPS[step][0];D.textContent=STEPS[step][1];[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===step));document.getElementById("prev").style.visibility=step?"visible":"hidden";document.getElementById("next").textContent=step<STEPS.length-1?"Další":"Znovu"}
+document.getElementById("next").onclick=()=>{step=(step+1)%STEPS.length;show()};document.getElementById("prev").onclick=()=>{step=Math.max(0,step-1);show()};show();
+
+const cv=document.getElementById("gl"),g=cv.getContext("webgl");
+const FS=`precision highp float;uniform vec2 R;uniform float T;uniform float S;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+vec3 temp(float x){return mix(mix(vec3(.55,.18,.04),vec3(1.,.62,.28),smoothstep(0.,.5,x)),vec3(1.,.95,.86),smoothstep(.5,1.,x));}
+float stars(vec2 p){vec2 q=p*90.,c=floor(q),f=fract(q)-.5;float s=h(c);vec2 o=vec2(h(c+3.1),h(c+7.7))-.5;float d=length(f-o*.6);return step(.985,s)*smoothstep(.12,0.,d)*(.45+.35*sin(T*1.5+s*50.));}
+// disk density in its own plane (polar r, angle a)
+float disk(float r,float a,float rin,float rout){if(r<rin||r>rout)return 0.;float edge=smoothstep(rin,rin*1.25,r)*smoothstep(rout,rout*.55,r);
+  float sw=a+T*.35/(r*r+.2)-r*3.;float turb=fbm(vec2(sw*3.,r*14.))*.7+fbm(vec2(sw*9.,r*40.))*.45;return edge*(.35+turb);}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/min(R.x,R.y)*1.15;uv-=vec2(.18,.02);
+  float rs=.17*S,r=length(uv);
+  // pozadí: hvězdy ohnuté gravitací
+  vec2 lens=uv*(1.+rs*rs*1.6/(r*r+1e-4));vec3 col=vec3(stars(lens))*vec3(.9,.9,1.)+vec3(.015,.012,.01);
+  float tilt=.16;vec2 dp=vec2(uv.x,uv.y/tilt);vec2 rot=vec2(dp.x*cos(.08)-dp.y*sin(.08),dp.x*sin(.08)+dp.y*cos(.08));
+  float dr=length(rot)/1.,da=atan(rot.y,rot.x);
+  float dop=1.+.75*(-rot.x/(dr+1e-3))*smoothstep(0.,.3,dr);
+  // zadní disk ohnutý přes horní a dolní okraj stínu (Einsteinův oblouk)
+  float ang=atan(uv.y,uv.x);float rr=r/rs;
+  float arc=0.;if(rr>1.02&&rr<3.2){float dens=disk(.22+(rr-1.05)*.28,ang*1.,.2,.9);arc=dens*exp(-(rr-1.08)*2.4)*(.55+.45*smoothstep(-.2,1.,abs(sin(ang))));}
+  vec3 arcC=temp(.6+.4*arc)*arc*2.3*(1.+.5*(-uv.x/(r+1e-3)));
+  // přední disk
+  float dd=disk(dr,da,rs*1.12,1.25);vec3 diskC=temp(clamp(dd*dop*.9,0.,1.))*dd*dop*1.7;
+  float front=step(0.,-uv.y+.0)+step(rs*1.02,r);front=clamp(front,0.,1.);
+  // fotonový prstenec
+  float ring=exp(-pow((r-rs*1.06)/(.006+.002*S),2.))*1.6+exp(-pow((r-rs*1.06)/.03,2.))*.35;
+  float shadow=smoothstep(rs*.98,rs*1.02,r);
+  col=col*shadow*smoothstep(rs*1.05,rs*1.6,r)+arcC*shadow;
+  col+=vec3(1.,.86,.68)*ring;
+  col=col*shadow+diskC*front;
+  // záře
+  col+=temp(.6)*.12*exp(-length(uv*vec2(1.,3.))*2.2)*shadow;
+  col=1.-exp(-col*1.25);col=pow(col,vec3(.95));
+  gl_FragColor=vec4(col,1.);}`;
+const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};
+const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const L=g.getAttribLocation(pr,"p");g.enableVertexAttribArray(L);g.vertexAttribPointer(L,2,g.FLOAT,false,0,0);
+const uR=g.getUniformLocation(pr,"R"),uT=g.getUniformLocation(pr,"T"),uS=g.getUniformLocation(pr,"S");
+const fx=document.getElementById("fx"),c2=fx.getContext("2d");let W,H,DPR=Math.min(2,devicePixelRatio||1);
+const size=()=>{W=innerWidth;H=innerHeight;for(const c of[cv,fx]){c.width=W*DPR;c.height=H*DPR}};size();addEventListener("resize",size);
+let mass=1,bump=0;const obj=[];
+// převod: střed díry v pixelech
+const center=()=>{const m=Math.min(W,H)/1.15;return{x:W/2+.18*m,y:H/2-.02*m,m}};
+let drag=null;
+fx.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,t:performance.now()};document.getElementById("tip").style.opacity=0});
+fx.addEventListener("pointerup",e=>{if(!drag)return;const dt=Math.max(16,performance.now()-drag.t);obj.push({x:drag.x,y:drag.y,vx:(e.clientX-drag.x)/dt*14,vy:(e.clientY-drag.y)/dt*14,r:6+Math.random()*6,hue:Math.random()*360,trail:[]});drag=null});
+let last=performance.now(),t0=last;
+(function f(now){const dt=Math.min(.033,(now-last)/1000);last=now;bump*=.94;
+  g.viewport(0,0,cv.width,cv.height);g.uniform2f(uR,cv.width,cv.height);g.uniform1f(uT,(now-t0)/1000);g.uniform1f(uS,mass+bump*.08);g.drawArrays(g.TRIANGLE_STRIP,0,4);
+  c2.setTransform(DPR,0,0,DPR,0,0);c2.clearRect(0,0,W,H);const C=center(),rs=.17*C.m*(mass+bump*.08);
+  for(const o of obj){const dx=C.x-o.x,dy=C.y-o.y,d=Math.hypot(dx,dy),a=900000*mass/(d*d+400);o.vx+=dx/d*a*dt;o.vy+=dy/d*a*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;
+    o.trail.push([o.x,o.y]);if(o.trail.length>26)o.trail.shift();
+    const stretch=Math.min(6,1+rs*3/Math.max(d-rs,4)),ang=Math.atan2(dy,dx);
+    c2.strokeStyle=`hsla(${o.hue},90%,70%,.35)`;c2.lineWidth=2;c2.beginPath();o.trail.forEach(([x,y],i)=>i?c2.lineTo(x,y):c2.moveTo(x,y));c2.stroke();
+    c2.save();c2.translate(o.x,o.y);c2.rotate(ang);c2.scale(stretch,1/Math.sqrt(stretch));const gr=c2.createRadialGradient(-o.r*.3,-o.r*.3,1,0,0,o.r);gr.addColorStop(0,`hsl(${o.hue},70%,80%)`);gr.addColorStop(1,`hsl(${o.hue},60%,30%)`);c2.fillStyle=gr;c2.beginPath();c2.arc(0,0,o.r,0,7);c2.fill();c2.restore();
+    if(d<rs*1.02){o.dead=true;bump=1;mass=Math.min(1.25,mass+.01)}
+    if(d>Math.max(W,H)*2)o.dead=true}
+  for(let i=obj.length-1;i>=0;i--)if(obj[i].dead)obj.splice(i,1);
+  if(drag){c2.strokeStyle="rgba(255,220,180,.5)";c2.setLineDash([4,6]);c2.beginPath();c2.arc(drag.x,drag.y,10,0,7);c2.stroke();c2.setLineDash([])}
+  requestAnimationFrame(f)})(last);
+</script></body></html>
