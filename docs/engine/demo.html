@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Sběrač krystalů</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<script src="adrrex-engine.js"></script>
+<script>
+const g = AE.create({ sky: "sunset", bloom: 0.5 });
+const land = g.ground({ size: 220, texture: "grass", hills: true });
+g.forest({ count: 60, area: 160, ground: land });
+g.water({ level: -0.6 });
+for (let i = 0; i < 6; i++) g.box({ pos: [6, 0.5 + i * 1.01, -6], size: [1, 1, 1], material: "wood", mass: 2 });
+g.box({ pos: [-6, 1.5, -8], size: [4, 3, 4], material: "brick" });
+const p = g.player({ type: "third", pos: [0, 3, 6] });
+let score = 0; g.ui.text("s", "💎 0 / 8");
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const c = g.sphere({ pos: [Math.cos(a) * 14, 1.5, Math.sin(a) * 14], radius: 0.4, material: "neon", color: "#7fd3ff", mass: 0, name: "gem" }); }
+g.onCollide("player", "gem", (pl, gem) => { gem.remove(); score++; g.sound("coin"); g.particles({ pos: [gem.mesh.position.x, gem.mesh.position.y, gem.mesh.position.z], color: "#7fd3ff" }); g.ui.text("s", "💎 " + score + " / 8"); if (score === 8) g.ui.text("w", "🎉 Vyhrál jsi!", "center"); });
+g.on("update", (dt, t) => g.objects.filter(o => o.name === "gem").forEach(o => { o.mesh.rotation.y += dt * 2; o.mesh.position.y = 1.5 + Math.sin(t * 2) * 0.2; }));
+g.start();
+</script></body></html>
