@@ -1460,6 +1460,14 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 .wmx{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font:700 12px Inter,system-ui;color:#fff;opacity:.6;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}.wmx img{width:20px;height:20px;border-radius:5px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}.imgc-fig,.aimg{position:relative}
 .polcap{font-size:11.5px;opacity:.6;margin:4px 2px 2px}.polcap a{color:inherit;text-decoration:underline}
 @media (min-width:700px){#mvbar{left:0;right:0;margin:0 auto;width:min(520px,90vw);bottom:28px}}
+.agx{display:flex;flex-direction:column;gap:14px}.agx-hero{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,rgba(139,92,255,.35),rgba(62,145,255,.12) 50%,transparent 80%);border:1px solid rgba(139,92,255,.35)}
+.agx-hero h3{margin:0 0 4px;font-size:20px}.agx-hero p{margin:0;font-size:13.5px;opacity:.85;line-height:1.45}
+.agx-face{flex:none;width:70px;height:70px;animation:agf 3s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(139,92,255,.5))}.agx-face svg{width:100%;height:100%}@keyframes agf{50%{transform:translateY(-5px) rotate(-3deg)}}
+.agx-e{animation:age 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes age{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.agx-ex{display:flex;flex-wrap:wrap;gap:8px}.agx-ex button{border:1px solid rgba(139,92,255,.35);background:rgba(139,92,255,.1);color:inherit;border-radius:99px;padding:7px 12px;font:600 13px inherit;cursor:pointer}
+#agT{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;padding:12px;font:15px inherit;resize:vertical}
+.agx-go{height:50px;border:0;border-radius:16px;color:#fff;font:700 15.5px inherit;cursor:pointer;background:linear-gradient(135deg,#3e91ff,#8b5cff);box-shadow:0 10px 30px rgba(124,92,255,.4)}
+.agx-safe{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;opacity:.75}.agx-note{font-size:12.5px;opacity:.7;margin:0}
 </style>
 </head>
 <body>
@@ -1695,6 +1703,7 @@ const NODE_TYPES={
   programming:{icon:"terminal",label:"Programování",sub:"Jak AdrrexAI programuje",color:"#7cf5c9"},
   youtube:{icon:"film",label:"YouTube",sub:"Videa a kanály na YouTube",color:"#ff4e4e",conn:true},
   vidrift:{icon:"rocket",label:"VidRift",sub:"Česká video platforma",color:"#c56bff",conn:true},
+  agent:{icon:"robot",label:"Agent Pepík",sub:"Nakupuje a dělá věci za tebe",color:"#8b5cff"},
   custom:{icon:"planet",label:"Vlastní blok",sub:"Popiš, co dělá",color:"#5ee6ff"},
 };
 const SPACE_DEFAULT={style:"deep",stars:80,nebula:80,motion:true};
@@ -2595,7 +2604,7 @@ function bindNode(n){
     const s=toWorld(e.clientX,e.clientY),o={x:n.data.pos_x,y:n.data.pos_y};let moved=false;
     const mvh=ev=>{const p=toWorld(ev.clientX,ev.clientY);if(!moved&&Math.hypot(p.x-s.x,p.y-s.y)<6/cam.z)return;moved=true;n.data.pos_x=o.x+p.x-s.x;n.data.pos_y=o.y+p.y-s.y;place(n);drawEdges()};
     const up=async()=>{n.el.removeEventListener("pointermove",mvh);n.el.removeEventListener("pointerup",up);
-      if(moved)await sb.from("nodes").update({pos_x:n.data.pos_x,pos_y:n.data.pos_y}).eq("id",n.data.id);else{select(n);n.data.type==="core"?openNodeSheet(n):n.data.type==="robot"?openRobot(n):n.data.type==="higgsfield"?openHiggsfield(n):n.data.type==="programming"?openSubverse(n):openPanel(n)}};
+      if(moved)await sb.from("nodes").update({pos_x:n.data.pos_x,pos_y:n.data.pos_y}).eq("id",n.data.id);else{select(n);n.data.type==="core"?openNodeSheet(n):n.data.type==="agent"?openAgent(n):n.data.type==="robot"?openRobot(n):n.data.type==="higgsfield"?openHiggsfield(n):n.data.type==="programming"?openSubverse(n):openPanel(n)}};
     n.el.addEventListener("pointermove",mvh);n.el.addEventListener("pointerup",up);
   });
 }
@@ -2771,7 +2780,7 @@ async function openPanel(n){
   document.body.append(scrim,p);
   let items=[];
   const map=r=>table==="skills"?{id:r.id,title:r.name,content:r.instructions}:{id:r.id,title:r.title,content:r.content};
-  let hidden=[];if(table){const {data}=await sb.from(table).select("*").order("created_at",{ascending:false});items=(data||[]).map(map)}else{items=(n.data.config?.items||[]);hidden=[]}
+  let hidden=[];if(table){const {data}=await sb.from(table).select("*").order("created_at",{ascending:false});items=(data||[]).map(map)}else{const all=n.data.config?.items||[];items=all.filter(i=>!i.builtin);hidden=all.filter(i=>i.builtin)}
   const plural=k=>k===1?"položka":k>1&&k<5?"položky":"položek";
   const draw=(q="",newId)=>{const f=items.filter(i=>(i.title+i.content).toLowerCase().includes(q.toLowerCase()));
     p.querySelector("#pcount").textContent=`${items.length} ${plural(items.length)} · ${c.sub}`;
@@ -3703,6 +3712,19 @@ function autoTest(html,card){const k=Math.random().toString(36).slice(2),errs=[]
   if(!u.length){if(sm)sm.textContent="✅ Otestováno – funguje · "+old;return}
   if(AUTOFIX_N>=2){if(sm)sm.textContent="⚠️ Pořád tam je chyba: "+u[0];return}AUTOFIX_N++;if(sm)sm.textContent="🛠 Našel jsem chybu, opravuju…";
   const go=()=>{if(busy)return setTimeout(go,800);ask("🛠 Automatická kontrola našla v kódu chyby:\n- "+u.join("\n- ")+"\n\nNajdi příčinu, oprav ji a pošli CELÝ opravený soubor znovu (stejný design, ať všechno funguje: start, ovládání, skóre, prohra, restart).",{autofix:true})};setTimeout(go,600)},5200)}
+
+/* ===== Agent Pepík – samostatný blok v Multiverse ===== */
+function openAgent(n){const desk=!!window.adrrexDesktop?.agentRun;
+ const EX=[["🥛 Rohlík","Dej mi do košíku na Rohlíku mléko, chleba, 10 vajec a banány – co nejlevněji"],["✈️ Letenka","Najdi nejlevnější letenku Praha–Londýn na příští víkend"],["🎧 Alza","Najdi na Alze nejlepší bezdrátová sluchátka do 1500 Kč a dej je do košíku"],["📊 Porovnání","Porovnej ceny PS5 v českých e-shopech"]];
+ const {sh,close}=sheet(`<div class="agx"><div class="agx-hero"><div class="agx-face"><svg viewBox="0 0 64 64"><rect x="6" y="9" width="52" height="46" rx="16" fill="#141b2d" stroke="rgba(139,92,255,.8)" stroke-width="2"/><ellipse class="agx-e" cx="24" cy="30" rx="4.5" ry="6" fill="#9fd8ff"/><ellipse class="agx-e" cx="40" cy="30" rx="4.5" ry="6" fill="#9fd8ff"/><path d="M23 43q9 6 18 0" stroke="#9fd8ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+ <div><h3>Agent Pepík</h3><p>Otevře si prohlížeč, najde, porovná ceny a dá věci do košíku. <b>Zaplatíš jen ty.</b></p></div></div>
+ <div class="agx-ex">${EX.map(e=>`<button type="button" data-t="${esc(e[1])}">${e[0]}</button>`).join("")}</div>
+ <textarea id="agT" rows="3" placeholder="Co mám udělat? Např. dej do košíku na Rohlíku…"></textarea>
+ <button class="agx-go" id="agGo">${desk?"🛒 Pustit Pepíka":"🖥️ Zatím jen v aplikaci na PC"}</button>
+ <div class="agx-safe"><span>🔒 Nikdy nezadá heslo ani kartu</span><span>🛑 U platby se zastaví</span><span>👀 Vidíš každý krok</span></div>
+ ${desk?"":`<p class="agx-note">Na mobilu a webu Pepík nakupovat zatím neumí – stáhni si AdrrexAI pro Windows nebo Linux a pusť ho tam.</p>`}</div>`);
+ sh.querySelectorAll(".agx-ex button").forEach(b=>b.onclick=()=>{const t=sh.querySelector("#agT");t.value=b.dataset.t;t.focus()});
+ sh.querySelector("#agGo").onclick=()=>{const t=sh.querySelector("#agT").value.trim();if(!desk)return toast("Agent Pepík zatím běží jen v aplikaci na PC");if(t.length<4)return toast("Napiš, co mám udělat");window.adrrexDesktop.agentRun(t);close();toast("Pepík vyráží 🛒")}}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
