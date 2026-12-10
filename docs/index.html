@@ -1479,6 +1479,17 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 .pcs-own{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid rgba(139,92,255,.3);background:rgba(139,92,255,.07)}.pcs-own textarea{border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;padding:10px;font:14px inherit;resize:vertical}
 .pcs-go{height:42px;border:0;border-radius:12px;color:#fff;font:700 14px inherit;cursor:pointer;background:linear-gradient(135deg,#3e91ff,#8b5cff);padding:0 14px}.pcs-p{display:flex;gap:10px;align-items:center}.pcs-p .pcs-sw{width:52px;height:52px;flex:none;margin:0}.pcs-p div{flex:1;display:flex;flex-direction:column}.pcs-p small{opacity:.7;font-size:12px}
 .pcs-ck{display:flex;gap:8px;align-items:center;font-size:13px;margin:12px 0 6px}.pcs-st{font-size:13px;min-height:18px;margin:6px 0}.pcs-back{width:100%;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:inherit;font:600 13px inherit;cursor:pointer}
+.pv{position:relative;margin:12px 0 6px;border-radius:16px;padding:3px;background:rgba(255,255,255,.06);animation:pvIn .5s cubic-bezier(.2,.8,.2,1)}@keyframes pvIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.pv.glow{background:conic-gradient(from var(--a,0deg),#3e91ff,#8b5cff,#ff5ac8,#ffb020,#5ee6ff,#3e91ff);animation:pvIn .5s,pvSpin 2.4s linear infinite}.pv.glow:before{content:"";position:absolute;inset:-6px;border-radius:20px;background:inherit;filter:blur(14px);opacity:.55;z-index:-1}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes pvSpin{to{--a:360deg}}.pv.ready{box-shadow:0 10px 40px rgba(124,92,255,.35)}
+.pv-scr{position:relative;aspect-ratio:16/9;border-radius:13px;overflow:hidden;transition:background .6s}.pv.glow .pv-scr{filter:saturate(1.1)}
+.pv-tb{position:absolute;left:0;right:0;bottom:0;height:9%;display:flex;align-items:center;gap:2.2%;padding:0 2.5%}.pv-win{font-size:min(3.4vw,15px)}.pv-s{font-size:min(1.9vw,9px);padding:.4% 3%;border-radius:99px}
+.pv-ic{width:3.2%;aspect-ratio:1;border-radius:22%;animation:pvIc .5s backwards var(--d)}@keyframes pvIc{from{transform:translateY(120%);opacity:0}}.pv-clk{position:absolute;right:2.5%;font-size:min(1.9vw,9px);opacity:.85}
+.pv-start{position:absolute;bottom:11%;left:50%;width:44%;transform:translate(-50%,8%);opacity:0;border-radius:8px;padding:2%;display:flex;flex-direction:column;gap:3%;font-size:min(1.7vw,8px);transition:.5s .3s}.pv-start.on{opacity:1;transform:translate(-50%,0)}
+.pv-srch{border-radius:99px;padding:2% 4%}.pv-pins{display:grid;grid-template-columns:repeat(6,1fr);gap:6%}.pv-pins i{aspect-ratio:1;border-radius:22%}.pv-rec{display:grid;grid-template-columns:1fr 1fr;gap:4%}.pv-rec i{height:9px;border-radius:3px;background:rgba(127,127,127,.35)}
+.pv-pw{position:absolute;right:2.5%;bottom:12%;font-size:min(1.8vw,9px);color:#fff;opacity:.65;text-shadow:0 1px 3px #000}.pv-cap{display:flex;flex-direction:column;padding:8px 6px 4px;font-size:12.5px}.pv-cap span{opacity:.7}
+.pv-sum{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;opacity:.9}.pv-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.pv-act{display:flex;gap:8px;margin-bottom:8px}.pv-act>*{flex:1}
 </style>
 </head>
 <body>
@@ -3752,6 +3763,18 @@ function pepikChat(text){addMsg("user",text);const desk=!!window.adrrexDesktop?.
  if(!window.__pepHook){window.__pepHook=1;window.adrrexDesktop.onAgent?.(e=>PEP?.on(e))}
  window.adrrexDesktop.agentRun(text)}
 
+
+function pcsSummary(c,wp){const L=[];if(c.dark!==undefined)L.push(c.dark?"🌙 Tmavý režim":"☀️ Světlý režim");if(c.accent)L.push(`🎨 Barva <span class="pv-dot" style="background:${esc(c.accent)}"></span> ${esc(c.accent)}`);if(c.transparency)L.push("✨ Průhledné efekty");
+ if(c.translucentTB)L.push("🪟 Úplně průhledný hlavní panel (nainstaluje TranslucentTB)");if(c.colorTaskbar)L.push("🎨 Barevný hlavní panel");if(c.center!==undefined)L.push(c.center?"⬆️ Ikony uprostřed":"⬅️ Ikony vlevo");if(c.hideSearch)L.push("🔍 Schované hledání");
+ if(c.start==="pins")L.push("🚀 Start s víc připnutými aplikacemi");if(c.noRecs)L.push("🧹 Start bez doporučení");if(wp)L.push("🖼️ Nová tapeta s „Powered by AdrrexAI“");L.push("↩️ Všechno jde vrátit jedním klikem");return L}
+/* náhled vzhledu PC: realistická plocha s hlavním panelem, Startem a tapetou + zářivý okraj při tvorbě */
+function pcsPreview(host,cfg,wp,name){const acc=cfg.accent||"#8b5cff",dk=cfg.dark!==false;const tb=cfg.translucentTB?"rgba(0,0,0,.05)":cfg.colorTaskbar?acc+(cfg.transparency?"cc":""):dk?(cfg.transparency?"rgba(28,30,38,.78)":"#1c1e26"):(cfg.transparency?"rgba(243,244,248,.8)":"#f3f4f8");
+ const fg=dk?"#fff":"#111";const ic=n=>`<i class="pv-ic" style="--d:${n*60}ms;background:${["#3e91ff","#ffb020","#22c55e","#e94560","#8b5cff"][n]}"></i>`;
+ host.innerHTML=`<div class="pv glow"><div class="pv-scr" style="background:${wp?`center/cover url(${wp})`:`linear-gradient(135deg,${dk?"#0b1020":"#e9eefb"},${acc})`}">
+ <div class="pv-start${cfg.start||cfg.noRecs?" on":""}" style="${cfg.center?"":"left:28%;"}background:${dk?"rgba(32,34,44,.92)":"rgba(250,250,252,.94)"};color:${fg}"><div class="pv-srch" style="background:${dk?"#2a2d38":"#e8e9ef"}">🔍 Hledat</div><small>Připnuté</small><div class="pv-pins">${Array.from({length:cfg.start==="pins"?12:6},(_,i)=>`<i style="background:hsl(${i*47},70%,60%)"></i>`).join("")}</div>${cfg.noRecs?"":`<small>Doporučené</small><div class="pv-rec"><i></i><i></i></div>`}</div>
+ <div class="pv-pw">✦ Powered by AdrrexAI</div>
+ <div class="pv-tb" style="background:${tb};justify-content:${cfg.center?"center":"flex-start"};${cfg.transparency||cfg.translucentTB?"backdrop-filter:blur(8px)":""}"><span class="pv-win" style="color:${cfg.colorTaskbar?"#fff":acc}">⊞</span>${cfg.hideSearch?"":`<span class="pv-s" style="background:${dk?"rgba(255,255,255,.12)":"rgba(0,0,0,.07)"};color:${fg}">🔍 Hledat</span>`}${[0,1,2,3,4].map(ic).join("")}<span class="pv-clk" style="color:${fg}">22:45</span></div></div>
+ <div class="pv-cap"><b>${esc(name||"Náhled")}</b><span id="pvSt">Takhle bude vypadat tvoje plocha</span><ul class="pv-sum">${pcsSummary(cfg,wp).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;return host.querySelector(".pv")}
 /* ===== Vzhled tvého PC (jen aplikace pro Windows/Linux): šablony + vlastní styl od AI + tapeta „Powered by AdrrexAI“ ===== */
 const PCS_T=[
  {n:"Průhledný panel",d:"Průhledný hlavní panel a jemné sklo",i:"🪟",c:["#0d1117","#5ee6ff"],cfg:{dark:true,transparency:true,translucentTB:true}},
@@ -3772,16 +3795,21 @@ function openPcStyle(){const win=window.adrrexDesktop?.platform!=="linux";
  const {sh}=sheet(`<h3 class="rl-h">Vzhled tvého PC 🎨</h3><p class="rl-p">Vyber šablonu, nebo popiš vlastní styl a AI ho navrhne. Všechno jde vrátit jedním klikem.${win?"":" Na Linuxu jde měnit barvy, tmavý režim a tapetu (GNOME)."}</p>
  <div class="pcs-g">${PCS_T.map((t,i)=>`<button class="pcs-t" data-i="${i}"><span class="pcs-sw" style="background:linear-gradient(135deg,${t.c[0]} 55%,${t.c[1]})">${t.i}</span><b>${t.n}</b><small>${t.d}</small></button>`).join("")}</div>
  <div class="pcs-own"><b>✨ Vlastní styl</b><textarea id="pcsW" rows="2" placeholder="Např. zimní les, modré barvy, průhledný panel…"></textarea><button class="pcs-go" id="pcsAI">✨ Navrhni styl (0,3 kr.)</button><div id="pcsPrev"></div></div>
- <label class="pcs-ck"><input type="checkbox" id="pcsWp" checked> Nová tapeta s nápisem „Powered by AdrrexAI“</label>
+ <div id="pcsPv"></div><label class="pcs-ck"><input type="checkbox" id="pcsWp" checked> Nová tapeta s nápisem „Powered by AdrrexAI“</label>
  <div class="pcs-st" id="pcsSt"></div><button class="pcs-back" id="pcsBack">↩️ Vrátit původní vzhled</button>`);
  const st=sh.querySelector("#pcsSt"),wpOn=()=>sh.querySelector("#pcsWp").checked;
  const tbNote=cfg=>cfg.translucentTB?confirm("Průhledný hlavní panel potřebuje malou aplikaci TranslucentTB (zdarma, open-source). Mám ji nainstalovat?"):true;
- sh.querySelectorAll(".pcs-t").forEach(b=>b.onclick=()=>{const t=PCS_T[+b.dataset.i];const cfg={...t.cfg};if(!tbNote(cfg))delete cfg.translucentTB;pcsApply(cfg,wpOn()&&t.wp,st,b)});
+ const pvHost=sh.querySelector("#pcsPv");
+ const preview=async(cfg,wpPrompt,name)=>{pvHost.scrollIntoView({behavior:"smooth",block:"center"});let pv=pcsPreview(pvHost,cfg,null,name);let wp=null;
+  if(wpPrompt){pv.querySelector("#pvSt").textContent="🖼️ Maluju tapetu…";try{wp=await pcsWallpaper(wpPrompt);pv=pcsPreview(pvHost,cfg,wp,name)}catch{pv.querySelector("#pvSt").textContent="Tapetu se nepovedlo namalovat"}}
+  pv.classList.remove("glow");pv.classList.add("ready");const bar=document.createElement("div");bar.className="pv-act";bar.innerHTML=`<button class="pcs-go">✅ Použít na PC</button><button class="pcs-back">Zkusit jiný</button>`;pv.after(bar);
+  bar.children[0].onclick=e=>{const c={...cfg};if(!tbNote(c))delete c.translucentTB;if(wp)c.wallpaper=wp;pcsApply(c,null,st,e.target)};bar.children[1].onclick=()=>{pvHost.innerHTML="";bar.remove()}};
+ sh.querySelectorAll(".pcs-t").forEach(b=>b.onclick=()=>{const t=PCS_T[+b.dataset.i];sh.querySelector(".pv-act")?.remove();preview({...t.cfg},wpOn()&&t.wp,t.n)});
  sh.querySelector("#pcsAI").onclick=async e=>{const want=sh.querySelector("#pcsW").value.trim();if(want.length<3)return toast("Popiš, jaký styl chceš");const b=e.target;b.disabled=true;b.textContent="⏳ Navrhuju…";
   try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/pcstyle",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({want})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);useCredit(j.cost||.3);
    const s=j.style,cfg={dark:!!s.dark,accent:s.accent,transparency:!!s.transparency,colorTaskbar:!!s.colorTaskbar,center:!!s.center,hideSearch:!!s.hideSearch,start:s.start||undefined,noRecs:!!s.noRecs,translucentTB:!!s.translucentTB};
    sh.querySelector("#pcsPrev").innerHTML=`<div class="pcs-p"><span class="pcs-sw" style="background:linear-gradient(135deg,${s.dark?"#0d1117":"#f4f6fb"} 55%,${esc(s.accent||"#8b5cff")})"></span><div><b>${esc(s.name)}</b><small>${esc(s.desc||"")}</small></div><button class="pcs-go" id="pcsUse">Použít</button></div>`;
-   sh.querySelector("#pcsUse").onclick=ev=>{if(!tbNote(cfg))delete cfg.translucentTB;pcsApply(cfg,wpOn()&&s.wallpaper,st,ev.target)}}catch(x){toast("⚠️ "+(x.message||x))}finally{b.disabled=false;b.textContent="✨ Navrhni styl (0,3 kr.)"}};
+   sh.querySelector("#pcsUse").textContent="👀 Náhled";sh.querySelector("#pcsUse").onclick=()=>{sh.querySelector(".pv-act")?.remove();preview(cfg,wpOn()&&s.wallpaper,s.name)}}catch(x){toast("⚠️ "+(x.message||x))}finally{b.disabled=false;b.textContent="✨ Navrhni styl (0,3 kr.)"}};
  sh.querySelector("#pcsBack").onclick=async e=>{e.target.disabled=true;st.textContent="↩️ Vracím…";try{st.textContent=(await window.adrrexDesktop.pcStyleRestore()).join(" ")}finally{e.target.disabled=false}}}
 document.addEventListener("click",e=>{if(e.target.closest('[data-a="pcstyle"]')){e.stopPropagation();openPcStyle()}},true);window.openPcStyle=openPcStyle;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
