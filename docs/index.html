@@ -1505,6 +1505,8 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 #modes button.mpop svg{animation:mpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes mpop{30%{transform:scale(1.35) rotate(-8deg)}}#modes button.on span{animation:mspan .35s ease-out}@keyframes mspan{from{opacity:0;transform:translateX(-4px)}}
 .mfade{animation:mfade .45s cubic-bezier(.2,.8,.2,1)}@keyframes mfade{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
 html,body{overscroll-behavior:none!important}*{overscroll-behavior-y:contain}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:99999;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transition:opacity .2s;pointer-events:none}.ptr svg{width:38px;height:38px;filter:drop-shadow(0 4px 12px rgba(139,92,255,.5))}.ptr span{font:600 11.5px Inter,system-ui;color:#cfd6ff;background:rgba(20,26,42,.8);padding:3px 9px;border-radius:99px}
+.ptr.go svg{filter:drop-shadow(0 0 14px #8b5cff)}.ptr.spin svg{animation:ptrs .7s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -3867,6 +3869,16 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-a="phstyle"]'))
     const h=document.querySelector(".hello h1,.hello h2,#hello,.empty h2");if(h){h.classList.remove("mfade");void h.offsetWidth;h.classList.add("mfade")}document.body.dataset.mode=b.dataset.m}}).observe(md,{subtree:true,attributes:true,attributeFilter:["class"]});
   addEventListener("resize",()=>place(false));setTimeout(()=>place(false),60);setTimeout(()=>place(false),600)};
  if(document.readyState!=="loading")setTimeout(init,300);else addEventListener("DOMContentLoaded",()=>setTimeout(init,300));setInterval(init,2000)})();
+
+/* táhni dolů = obnovit aplikaci i chaty (jen na mobilu) */
+(()=>{if(!matchMedia("(pointer:coarse)").matches)return;let y0=null,dy=0,ind=null;
+ const scTop=el=>{for(let e=el;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2)return e.scrollTop<=0}return (document.scrollingElement?.scrollTop||0)<=0};
+ addEventListener("touchstart",e=>{if(e.touches.length!==1||document.querySelector(".sheet,.panel,.settings,.pv")||!scTop(e.target)){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+ addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0){ind&&(ind.style.opacity=0);return}
+  if(!ind){ind=document.createElement("div");ind.className="ptr";ind.innerHTML='<svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="8" fill="#141b2d" stroke="#8b5cff" stroke-width="1.6"/><ellipse cx="11" cy="14" rx="2.2" ry="3" fill="#9fd8ff"/><ellipse cx="21" cy="14" rx="2.2" ry="3" fill="#9fd8ff"/><path d="M10 20q6 4.5 12 0" stroke="#9fd8ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span></span>';document.body.append(ind)}
+  const k=Math.min(1,dy/110);ind.style.opacity=k;ind.style.transform=`translate(-50%,${Math.min(dy*.6,80)}px) rotate(${k*360}deg)`;ind.querySelector("span").textContent=k>=1?"Pusť pro obnovení":"Táhni dolů";ind.classList.toggle("go",k>=1)},{passive:true});
+ addEventListener("touchend",()=>{if(y0===null||!ind){y0=null;return}const go=dy>=110;y0=null;
+  if(go){ind.classList.add("spin");ind.querySelector("span").textContent="Obnovuju…";setTimeout(()=>location.reload(),450)}else{ind.style.opacity=0;setTimeout(()=>{ind?.remove();ind=null},250)}},{passive:true})})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
