@@ -1459,6 +1459,7 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 .trx-st{font-size:13.5px;opacity:.85;text-align:center;min-height:18px}
 .wmx{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font:700 12px Inter,system-ui;color:#fff;opacity:.6;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}.wmx img{width:20px;height:20px;border-radius:5px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}.imgc-fig,.aimg{position:relative}
 .polcap{font-size:11.5px;opacity:.6;margin:4px 2px 2px}.polcap a{color:inherit;text-decoration:underline}
+@media (min-width:700px){#mvbar{left:50%;right:auto;transform:translateX(-50%);width:min(520px,90vw);bottom:28px}}
 </style>
 </head>
 <body>
@@ -2582,7 +2583,7 @@ async function delNode(n){if(!n||n.data.type==="core")return;await markRemoved("
 function select(n){const prev=selected;selected=n;if(prev){renderNode(prev);prev.el.querySelector(".ndel")?.remove()}if(n){renderNode(n);if(n.data.type!=="core"){const d=document.createElement("button");d.type="button";d.className="ndel";d.setAttribute("aria-label","Smazat blok");d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   ["pointerdown","pointerup","mousedown","touchstart"].forEach(ev=>d.addEventListener(ev,e=>e.stopPropagation()));d.onclick=e=>{e.stopPropagation();if(d.dataset.sure){delNode(n)}else{d.dataset.sure=1;d.classList.add("sure");d.title="Klepni znovu pro smazání";toast("Klepni znovu pro smazání");setTimeout(()=>{delete d.dataset.sure;d.classList.remove("sure")},2500)}};n.el.append(d)}}
   document.getElementById("mvbar")?.remove();
-  if(n&&n.data.type!=="core"&&matchMedia("(pointer:coarse)").matches){const bar=document.createElement("div");bar.id="mvbar";
+  if(n&&n.data.type!=="core"){const bar=document.createElement("div");bar.id="mvbar";
     bar.innerHTML=`<span>${esc(n.data.label)}</span><button type="button" data-b="edit">Upravit</button><button type="button" data-b="del" class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Smazat</button><button type="button" data-b="x" aria-label="Zavřít">✕</button>`;
     bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.b==="x"){bar.remove();return select(null)}if(b.dataset.b==="edit"){bar.remove();return openNodeSheet(n)}
       if(b.dataset.b==="del"){if(!b.dataset.sure){b.dataset.sure=1;b.classList.add("sure");b.lastChild.textContent="Opravdu smazat?";return}bar.remove();delNode(n)}};document.body.append(bar)}}
