@@ -3469,28 +3469,32 @@ async function trStart(src,to,sh){const out=sh.querySelector("#trOut"),st=sh.que
   else TR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:src!=="sys",noiseSuppression:true}})}catch(e){st.textContent="⚠️ "+(e.message||"Přístup ke zvuku zamítnut");return}
  TR.on=true;TR.ctx="";sh.querySelector("#trGo .trx-ic").textContent="■";st.textContent="🎧 Poslouchám…";sh.classList.add("tr-live");
  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
- const loop=async()=>{while(TR.on&&TR.stream){const chunks=[];const r=new MediaRecorder(TR.stream,mime?{mimeType:mime}:{});TR.rec=r;r.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-   const done=new Promise(res=>r.onstop=res);r.start();await new Promise(res=>setTimeout(res,5000));if(r.state!=="inactive")r.stop();await done;if(!chunks.length)continue;
-   const blob=new Blob(chunks,{type:r.mimeType||mime||"audio/webm"});if(blob.size<3000)continue;
-   const b64=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
+ // chytré dělení: posílá celé věty po pauze (ne useknuté po 5 s) a ukazuje hlasitost
+ const ac=new (window.AudioContext||window.webkitAudioContext)();TR.ac=ac;const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(TR.stream).connect(an);const buf=new Float32Array(an.fftSize);const rg=sh.querySelector(".trx-ring");
+ let noise=.006;const cut=()=>new Promise(res=>{const chunks=[];const r=new MediaRecorder(TR.stream,mime?{mimeType:mime}:{});TR.rec=r;r.ondataavailable=e=>e.data.size&&chunks.push(e.data);let sp=0,si=0,t=0,on=false;
+   const iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let e=0;for(const v of buf)e+=v*v;e=Math.sqrt(e/buf.length);const quiet=TR.saying;const voice=!quiet&&e>Math.max(.012,noise*2.4);if(!voice)noise=noise*.95+e*.05;
+    rg&&rg.style.setProperty("--l",Math.min(1.8,.15+e*14).toFixed(2));sh.classList.toggle("tr-voice",voice);t+=100;if(voice){on=true;sp+=100;si=0}else si+=100;
+    if(!TR.on||(on&&sp>=600&&si>=600)||t>=9000||(!on&&t>=4000)){clearInterval(iv);r.onstop=()=>res(on&&sp>=500?new Blob(chunks,{type:r.mimeType||mime||"audio/webm"}):null);try{r.stop()}catch{res(null)}}},100);r.start()});
+ const loop=async()=>{while(TR.on&&TR.stream){const blob=await cut();if(!blob||blob.size<2500||!TR.on)continue;
+   const b64=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.readAsDataURL(blob)});st.textContent="⏳ Překládám…";
    trSend(b64,blob.type.split(";")[0],to,sh)}};loop()}
 async function trSend(b64,mime,to,sh){const out=sh.querySelector("#trOut"),st=sh.querySelector("#trSt");
  try{const {data:{session}}=await sb.auth.getSession();const rr=await fetch(SB_URL+"/functions/v1/transl",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({audio:b64,mime,to,ctx:TR.ctx})});
-  const j=await rr.json();if(!rr.ok)throw new Error(j.error||rr.status);useCredit(j.cost||.2);if(!j.out||!TR.on)return;TR.ctx=(TR.ctx+" "+j.text).slice(-400);
+  const j=await rr.json();if(!rr.ok)throw new Error(rr.status==401?"Přihlas se znovu":j.error||rr.status);useCredit(j.cost||.2);st.textContent="🎧 Poslouchám…";const LN={cs:"czech",sk:"slovak",en:"english",de:"german",pl:"polish",es:"spanish",fr:"french",uk:"ukrainian"};const lg=String(j.lang||"").toLowerCase();if(!j.out||!TR.on||lg===to||lg===LN[to])return;TR.ctx=(TR.ctx+" "+j.text).slice(-400);
   const d=document.createElement("div");d.className="trl";d.innerHTML=`<b>${esc2(j.out)}</b>${j.out!==j.text?`<small>${esc2(j.lang?j.lang+": ":"")}${esc2(j.text)}</small>`:""}`;out.append(d);out.scrollTop=1e9;if(out.children.length>60)out.firstChild.remove();
   if(sh.querySelector("#trSpeak")?.checked)trSay(j.out,to);st.textContent="🎧 Poslouchám…"}
  catch(e){st.textContent="⚠️ "+String(e.message||e).slice(0,80)}}
 const TRQ=[];let trBusy=false;
-function trSay(t,to){TRQ.push(t);if(TRQ.length>3)TRQ.splice(0,TRQ.length-3);if(trBusy)return;const next=()=>{const x=TRQ.shift();if(!x||!TR.on){trBusy=false;return}trBusy=true;
+function trSay(t,to){TRQ.push(t);if(TRQ.length>3)TRQ.splice(0,TRQ.length-3);if(trBusy)return;const next=()=>{const x=TRQ.shift();if(!x||!TR.on){trBusy=false;setTimeout(()=>{if(!trBusy)TR.saying=false},300);return}trBusy=true;TR.saying=!window.Capacitor?.isNativePlatform?.();
  const D=window.Capacitor?.Plugins?.AdrrexDevice;const LG={cs:"cs-CZ",sk:"sk-SK",en:"en-US",de:"de-DE",uk:"uk-UA",pl:"pl-PL",es:"es-ES",fr:"fr-FR"}[to]||"cs-CZ";if(D?.speak){D.speak({text:x,lang:LG,rate:1.1}).catch(()=>{}).finally(next)}
  else{const u=new SpeechSynthesisUtterance(x);u.lang={cs:"cs-CZ",sk:"sk-SK",en:"en-US",de:"de-DE",uk:"uk-UA",pl:"pl-PL",es:"es-ES",fr:"fr-FR"}[to]||"cs-CZ";u.rate=1.08;u.onend=u.onerror=next;speechSynthesis.speak(u)}};next()}
-function trStop(sh){TR.on=false;TRQ.length=0;try{speechSynthesis.cancel()}catch{}if(TR.native){TR.native=false;try{window.Capacitor?.Plugins?.AdrrexDevice?.stopCapture()}catch{}}try{TR.rec?.state!=="inactive"&&TR.rec?.stop()}catch{}TR.stream?.getTracks().forEach(t=>t.stop());TR.stream=null;if(sh){sh.querySelector("#trGo .trx-ic").textContent="▶";sh.querySelector("#trSt").textContent="Zastaveno";sh.classList.remove("tr-live")}}
+function trStop(sh){TR.on=false;try{TR.ac?.close()}catch{}TR.ac=null;TRQ.length=0;try{speechSynthesis.cancel()}catch{}if(TR.native){TR.native=false;try{window.Capacitor?.Plugins?.AdrrexDevice?.stopCapture()}catch{}}try{TR.rec?.state!=="inactive"&&TR.rec?.stop()}catch{}TR.stream?.getTracks().forEach(t=>t.stop());TR.stream=null;if(sh){sh.querySelector("#trGo .trx-ic").textContent="▶";sh.querySelector("#trSt").textContent="Zastaveno";sh.classList.remove("tr-live")}}
 function openTranslate(){const desk=!!window.adrrexDesktop,nat=!!window.Capacitor?.isNativePlatform?.();const canSys=!nat&&!!navigator.mediaDevices?.getDisplayMedia;
  const M=nat?[["mic","🗣️","Lidé kolem","IRL do sluchátek"],["call","📞","Hovor","hlasitý odposlech"],["app","📱","Zvuk z mobilu","videa, hry"]]:[...(canSys?[["sys","🔊",desk?"Zvuk z PC":"Zvuk karty","co slyšíš"]]:[]),["mic","🗣️","Lidé kolem","mikrofon"]];
  const L=[["cs","🇨🇿 Čeština"],["sk","🇸🇰 Slovenština"],["en","🇬🇧 Angličtina"],["de","🇩🇪 Němčina"],["uk","🇺🇦 Ukrajinština"],["pl","🇵🇱 Polština"],["es","🇪🇸 Španělština"],["fr","🇫🇷 Francouzština"]];
  const {sh,close}=sheet(`<h3 class="rl-h">Živý překlad 🎧</h3><p class="rl-p trx-sub">Cizí řeč → tvůj jazyk, do sluchátek i jako titulky · ≈ 2,4 kreditu/min</p>
  <input type="hidden" id="trSrc" value="${M[0][0]}"><div class="trx-modes">${M.map((m,i)=>`<button type="button" class="trx-m${i?"":" on"}" data-v="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join("")}</div>
- <div class="trx-row tr-c"><label class="trx-to">Přeložit do<select id="trTo">${L.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("")}</select></label><label class="trx-sw"><input type="checkbox" id="trSpeak" ${nat?"checked":""}><i></i>🎧 Číst nahlas</label></div>
+ <div class="trx-row tr-c"><label class="trx-to">Přeložit do<select id="trTo">${L.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("")}</select></label><label class="trx-sw"><input type="checkbox" id="trSpeak" checked><i></i>🎧 Číst nahlas</label></div>
  <div class="trx-stage"><button class="trx-go" id="trGo" aria-label="Spustit"><span class="trx-ring"></span><span class="trx-ic">▶</span></button><div class="trx-st" id="trSt">Klepni a začni překládat</div></div>
  <div id="trOut" class="tr-out"></div>
  <div class="tr-me"><label><span class="tr-lab">🗣️ Odpovídám v</span><select id="trHis">${L.slice(2).concat([["it","🇮🇹 Italština"]]).map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("")}</select></label><button type="button" id="trMe" class="tr-mebtn">🎙️ Podrž – já mluvím</button></div>`);
