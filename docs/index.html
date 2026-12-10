@@ -1507,6 +1507,8 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 html,body{overscroll-behavior:none!important}*{overscroll-behavior-y:contain}
 .ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:99999;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transition:opacity .2s;pointer-events:none}.ptr svg{width:38px;height:38px;filter:drop-shadow(0 4px 12px rgba(139,92,255,.5))}.ptr span{font:600 11.5px Inter,system-ui;color:#cfd6ff;background:rgba(20,26,42,.8);padding:3px 9px;border-radius:99px}
 .ptr.go svg{filter:drop-shadow(0 0 14px #8b5cff)}.ptr.spin svg{animation:ptrs .7s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
+#hTitle .tl{display:inline-block;animation:tl .6s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*35ms)}@keyframes tl{from{opacity:0;transform:translateY(60%) rotateX(80deg);filter:blur(6px)}}
+#hTitle.tpulse{animation:tpu .6s ease-out}@keyframes tpu{40%{text-shadow:0 0 24px rgba(139,92,255,.9)}}
 </style>
 </head>
 <body>
@@ -3879,6 +3881,12 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-a="phstyle"]'))
   const k=Math.min(1,dy/110);ind.style.opacity=k;ind.style.transform=`translate(-50%,${Math.min(dy*.6,80)}px) rotate(${k*360}deg)`;ind.querySelector("span").textContent=k>=1?"Pusť pro obnovení":"Táhni dolů";ind.classList.toggle("go",k>=1)},{passive:true});
  addEventListener("touchend",()=>{if(y0===null||!ind){y0=null;return}const go=dy>=110;y0=null;
   if(go){ind.classList.add("spin");ind.querySelector("span").textContent="Obnovuju…";setTimeout(()=>location.reload(),450)}else{ind.style.opacity=0;setTimeout(()=>{ind?.remove();ind=null},250)}},{passive:true})})();
+
+/* nadpis nahoře: při přepnutí režimu se písmena „přelijí“ (každé s malým zpožděním) */
+(()=>{let busy=false,last="";const fx=()=>{const h=document.getElementById("hTitle");if(!h||busy)return;const t=h.textContent;if(t===last||h.querySelector(".tl"))return;const first=!last;last=t;if(first)return;
+  busy=true;h.setAttribute("aria-label",t);h.innerHTML=[...t].map((c,i)=>`<span class="tl" style="--i:${i}">${c===" "?"&nbsp;":c.replace(/[<&]/g,"")}</span>`).join("");setTimeout(()=>{if(h.querySelector(".tl"))h.textContent=t;busy=false},[...t].length*35+650)};
+ const go=()=>{const h=document.getElementById("hTitle");if(!h)return setTimeout(go,800);last=h.textContent;new MutationObserver(()=>{if(!busy)fx()}).observe(h,{childList:true,characterData:true,subtree:true})};go();
+ document.addEventListener("click",e=>{if(e.target.closest("#modes button")){const h=document.getElementById("hTitle");if(h){h.classList.remove("tpulse");void h.offsetWidth;h.classList.add("tpulse")}}},true)})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
