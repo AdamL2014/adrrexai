@@ -1468,6 +1468,12 @@ body[data-mode=code] .tk-wave i{background:#86efac}html.t-ultra .tk-wave i{backg
 #agT{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;padding:12px;font:15px inherit;resize:vertical}
 .agx-go{height:50px;border:0;border-radius:16px;color:#fff;font:700 15.5px inherit;cursor:pointer;background:linear-gradient(135deg,#3e91ff,#8b5cff);box-shadow:0 10px 30px rgba(124,92,255,.4)}
 .agx-safe{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;opacity:.75}.agx-note{font-size:12.5px;opacity:.7;margin:0}
+.pep{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid rgba(139,92,255,.35);background:linear-gradient(160deg,rgba(62,145,255,.08),rgba(139,92,255,.1))}
+.pep-h{display:flex;align-items:center;gap:8px}.pep-ic{font-size:20px;animation:agf 2.4s ease-in-out infinite}.pep-dots{display:inline-flex;gap:3px}.pep-dots i{width:5px;height:5px;border-radius:50%;background:#8b5cff;animation:p 1s infinite}.pep-dots i:nth-child(2){animation-delay:.15s}.pep-dots i:nth-child(3){animation-delay:.3s}.pep.done .pep-dots{display:none}
+.pep-plan{margin:0;padding-left:20px;font-size:13px;opacity:.85}.pep-plan:empty{display:none}.pep-log{display:flex;flex-direction:column;gap:6px}.pep-l{font-size:13.5px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.pep-l p{margin:0}
+.pep-l.ask{background:rgba(250,204,21,.12)}.pep-l.done{background:rgba(74,222,128,.12)}.pep-l.err{background:rgba(239,68,68,.12)}
+.pep-act{display:flex;gap:8px}.pep-act button{border:0;border-radius:10px;padding:8px 12px;font:600 13px inherit;color:#fff;cursor:pointer;background:rgba(255,255,255,.08)}.pep-go{background:linear-gradient(135deg,#3e91ff,#8b5cff)!important}
+@keyframes p{50%{opacity:.2}}
 </style>
 </head>
 <body>
@@ -1865,7 +1871,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>setTab(b.d
 let mode="chat";
 const MODES={chat:{name:"AdrrexAI",hello:"Ahoj! Na co se chceš zeptat?",chips:["Vysvětli mi černé díry","Vymysli název pro hru","Pomoz mi s úkolem"]},
   code:{name:"Code",hello:"Co dnes naprogramujeme?",chips:["Udělej hru had v HTML","Kalkulačka s hezkým designem","Oprav mi tenhle kód"]},
-  agent:{name:"Agent",hello:"Co mám zjistit nebo zařídit?",chips:["Najdi nejnovější zprávy o Minecraftu","Porovnej ceny Galaxy S26 a iPhone","Zapamatuj si, že mám rád vesmír"]},
+  agent:{name:"Agent",hello:"Co mám zjistit nebo zařídit?",chips:["Dej mi do košíku na Rohlíku mléko a chleba","Najdi nejlevnější letenku Praha–Londýn","Najdi nejnovější zprávy o Minecraftu"]},
   work:{name:"Work",hello:"Na čem budeme pracovat?",chips:["Naplánuj mi týden","Napiš e-mail učiteli","Udělej osnovu prezentace"]}};
 
 /* ---------- sdílení chatu ---------- */
@@ -2009,6 +2015,7 @@ function endGame(manual){if(!GAME)return;const {box,S}=GAME;cancelAnimationFrame
 async function ask(text,opt={}){
   if(!text||busy)return null;
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
+  if(!(opt.att||[]).length&&mode==="agent"&&PEP_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}pepikChat(text);return null}
   if(!(opt.att||[]).length&&presEditWanted(text)){try{$('#composer textarea,#composer input')&&($('#composer textarea,#composer input').value='')}catch{}presEdit(text);return null}
   if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":/audio/.test(a.mime)?"🎵":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
@@ -3698,7 +3705,7 @@ function polImg(url){const job=POLQ.then(async()=>{for(let t=0;t<60;t++){try{con
   if(r.ok&&(r.headers.get("content-type")||"").startsWith("image/"))return URL.createObjectURL(await r.blob());
   await new Promise(z=>setTimeout(z,Math.min(20,Math.max(4,+r.headers.get("retry-after")||8))*1000))}catch{await new Promise(z=>setTimeout(z,5000))}}throw new Error("busy")});
  POLQ=job.catch(()=>{});return job}
-window.polImg=polImg;window.autoTest=autoTest;
+window.polImg=polImg;window.autoTest=autoTest;window.pepikChat=pepikChat;
 
 /* Automatická kontrola her/webů z AI: spustí kód potají, „zahraje“ si (klik, klávesy, dotyk) a když spadne, AI ho sama opraví (max 2×) */
 let AUTOFIX_N=0;window.AUTOFIX_ARM=false;
@@ -3725,6 +3732,20 @@ function openAgent(n){const desk=!!window.adrrexDesktop?.agentRun;
  ${desk?"":`<p class="agx-note">Na mobilu a webu Pepík nakupovat zatím neumí – stáhni si AdrrexAI pro Windows nebo Linux a pusť ho tam.</p>`}</div>`);
  sh.querySelectorAll(".agx-ex button").forEach(b=>b.onclick=()=>{const t=sh.querySelector("#agT");t.value=b.dataset.t;t.focus()});
  sh.querySelector("#agGo").onclick=()=>{const t=sh.querySelector("#agT").value.trim();if(!desk)return toast("Agent Pepík zatím běží jen v aplikaci na PC");if(t.length<4)return toast("Napiš, co mám udělat");window.adrrexDesktop.agentRun(t);close();toast("Pepík vyráží 🛒")}}
+
+/* ===== Agent Pepík v chatu (jako agent u GPT): režim Agent + úkol typu nákup/letenky → Pepík pracuje v prohlížeči a kroky píše sem ===== */
+const PEP_RE=/košík|kosik|\bkup|nakup|objednej|rohl[ií]k|\balz|letenk|rezervuj|zarezervuj|porovnej cen|nejlevnějš|najdi .{0,40}(cen|levn|e-?shop)|vyplň formulář/i;let PEP=null;
+function pepikChat(text){addMsg("user",text);const desk=!!window.adrrexDesktop?.agentRun;
+ const w=addMsg("assistant",desk?"":"Na mobilu a webu zatím nakupovat neumím 😕 Pusť mi tenhle úkol v **aplikaci AdrrexAI pro PC** (režim Agent) – tam si otevřu prohlížeč, najdu to, dám to do košíku a zaplatíš už jen ty.","Agent Pepík",false);if(!desk)return;
+ const host=(w.m||w).querySelector(".md")||w.m||w;host.innerHTML=`<div class="pep"><div class="pep-h"><span class="pep-ic">🙂</span><b>Pepík pracuje</b><span class="pep-dots"><i></i><i></i><i></i></span></div><ol class="pep-plan"></ol><div class="pep-log"></div><div class="pep-act"><button class="pep-go" style="display:none">✅ Hotovo, pokračuj</button><button class="pep-st">⏹ Zastavit</button></div></div>`;
+ const box=host.querySelector(".pep"),plan=box.querySelector(".pep-plan"),log=box.querySelector(".pep-log"),go=box.querySelector(".pep-go"),st=box.querySelector(".pep-st");
+ go.onclick=()=>{window.adrrexDesktop.agentResume();go.style.display="none"};st.onclick=()=>window.adrrexDesktop.agentStop();
+ PEP={on(e){if(e.type==="plan")plan.innerHTML=e.data.map(x=>`<li>${esc(x)}</li>`).join("");
+  else if(e.type==="log"){const d=document.createElement("div");d.className="pep-l "+(e.data.kind||"");d.innerHTML=md(String(e.data.msg||""));log.append(d);if(log.children.length>40)log.firstChild.remove();try{stick()}catch{}}
+  else if(e.type==="wait")go.style.display=e.data?"":"none";
+  else if(e.type==="end"){box.classList.add("done");box.querySelector(".pep-h b").textContent="Pepík skončil";go.style.display="none";st.remove();PEP=null;SND?.("done")}}};
+ if(!window.__pepHook){window.__pepHook=1;window.adrrexDesktop.onAgent?.(e=>PEP?.on(e))}
+ window.adrrexDesktop.agentRun(text)}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
