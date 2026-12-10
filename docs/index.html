@@ -1928,7 +1928,7 @@ el.querySelectorAll("pre code.language-adrrex-demo").forEach(c=>{try{const x=dem
 el.querySelectorAll("pre code.language-adrrex-doc").forEach(c=>{try{c.closest("pre").replaceWith(docCard(JSON.parse(c.textContent)))}catch{}});
 el.querySelectorAll("pre").forEach(pre=>{const code=pre.querySelector("code");if(!code)return;
   const lang=(code.className.match(/language-(\w+)/)||[])[1]||"kód",runnable=/^(html|htm|svg)$/i.test(lang)||/<html|<body|<script|<canvas/i.test(code.textContent);
-  if(runnable&&!pre.dataset.art){pre.dataset.art=1;const t=(code.textContent.match(/<title>([^<]{1,60})<\/title>/i)||[])[1]||"Interaktivní ukázka",ca=document.createElement("div");ca.className="artc";ca.innerHTML=`<span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><div><b>${esc(t)}</b><small>Klepni pro otevření${/<canvas/i.test(code.textContent)?" · jde uložit jako video":""}</small></div><button class="aexe" type="button" title="Stáhnout jako program pro Windows">📦 .exe</button><button class="acode" type="button">Kód</button>`;ca.onclick=e=>{if(e.target.closest(".acode")){pre.classList.toggle("open");return}if(e.target.closest(".aexe")){makeExe(code.textContent,t,e.target.closest(".aexe"));return}openPreview(code.textContent,t)};pre.before(ca)}
+  if(runnable&&!pre.dataset.art){pre.dataset.art=1;const t=(code.textContent.match(/<title>([^<]{1,60})<\/title>/i)||[])[1]||"Interaktivní ukázka",ca=document.createElement("div");ca.className="artc";ca.innerHTML=`<span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><div><b>${esc(t)}</b><small>Klepni pro otevření${/<canvas/i.test(code.textContent)?" · jde uložit jako video":""}</small></div><button class="aexe" type="button" title="Stáhnout jako program pro Windows">📦 .exe</button><button class="acode" type="button">Kód</button>`;ca.onclick=e=>{if(e.target.closest(".acode")){pre.classList.toggle("open");return}if(e.target.closest(".aexe")){makeExe(code.textContent,t,e.target.closest(".aexe"));return}openPreview(code.textContent,t)};pre.before(ca);if(window.AUTOFIX_ARM&&/<script/i.test(code.textContent)){window.AUTOFIX_ARM=false;autoTest(code.textContent,ca)}}
   const bar=document.createElement("div");bar.className="cbar";bar.innerHTML=`<span>${esc(lang)}</span>${runnable?'<button class="run" data-act="run">▶ Spustit</button>':""}<button data-act="ccopy">Kopírovat</button>`;pre.prepend(bar)})}
 /* ===== Artefakty: náhled vedle chatu (PC) / přes celou obrazovku (mobil) + nahrávání videa ===== */
 const REC_JS=`<script>(()=>{addEventListener("message",async e=>{if(e.data?.adrrexRec==null)return;const cv=document.querySelector("canvas");
@@ -2001,7 +2001,7 @@ async function ask(text,opt={}){
   if(!text||busy)return null;
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
   if(!(opt.att||[]).length&&presEditWanted(text)){try{$('#composer textarea,#composer input')&&($('#composer textarea,#composer input').value='')}catch{}presEdit(text);return null}
-  busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
+  if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":/audio/.test(a.mime)?"🎵":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const fullText=text+att.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("");
   const files=att.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));
@@ -3689,7 +3689,20 @@ function polImg(url){const job=POLQ.then(async()=>{for(let t=0;t<60;t++){try{con
   if(r.ok&&(r.headers.get("content-type")||"").startsWith("image/"))return URL.createObjectURL(await r.blob());
   await new Promise(z=>setTimeout(z,Math.min(20,Math.max(4,+r.headers.get("retry-after")||8))*1000))}catch{await new Promise(z=>setTimeout(z,5000))}}throw new Error("busy")});
  POLQ=job.catch(()=>{});return job}
-window.polImg=polImg;
+window.polImg=polImg;window.autoTest=autoTest;
+
+/* Automatická kontrola her/webů z AI: spustí kód potají, „zahraje“ si (klik, klávesy, dotyk) a když spadne, AI ho sama opraví (max 2×) */
+let AUTOFIX_N=0;window.AUTOFIX_ARM=false;
+function autoTest(html,card){const k=Math.random().toString(36).slice(2),errs=[];const hook=`<script>(()=>{const k="${k}",s=m=>{try{parent.postMessage({adxT:k,e:String(m).slice(0,200)},"*")}catch{}};onerror=(m,u,l,c)=>{s(m+(l?" (řádek "+l+")":""))};addEventListener("unhandledrejection",e=>s(e.reason&&e.reason.message||e.reason));
+ setTimeout(()=>{try{const b=[...document.querySelectorAll("button,[role=button],.btn,#start,#play")].find(x=>x.offsetParent!==null);b&&b.click();const c=document.querySelector("canvas")||document.body;["pointerdown","pointerup","click"].forEach(t=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:120,clientY:120})));
+  ["Enter"," ","ArrowRight","ArrowUp","ArrowLeft","ArrowDown","w","d"].forEach((x,i)=>setTimeout(()=>{dispatchEvent(new KeyboardEvent("keydown",{key:x,code:x===" "?"Space":x,bubbles:true}));document.dispatchEvent(new KeyboardEvent("keydown",{key:x,bubbles:true}))},i*150))}catch(e){s(e.message)}},900)})()<\/script>`;
+ const doc=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+hook):hook+html;const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.style.cssText="position:fixed;left:-9999px;top:0;width:800px;height:600px;opacity:0;pointer-events:none";f.srcdoc=doc;
+ const on=e=>{if(e.data?.adxT===k&&!/localStorage|sessionStorage|SecurityError|AudioContext|Script error\.?$|ResizeObserver/i.test(e.data.e))errs.push(e.data.e)};addEventListener("message",on);document.body.append(f);
+ const sm=card.querySelector("small"),old=sm?.textContent;if(sm)sm.textContent="🧪 Testuju, jestli to funguje…";
+ setTimeout(()=>{removeEventListener("message",on);f.remove();const u=[...new Set(errs)].slice(0,4);
+  if(!u.length){if(sm)sm.textContent="✅ Otestováno – funguje · "+old;return}
+  if(AUTOFIX_N>=2){if(sm)sm.textContent="⚠️ Pořád tam je chyba: "+u[0];return}AUTOFIX_N++;if(sm)sm.textContent="🛠 Našel jsem chybu, opravuju…";
+  const go=()=>{if(busy)return setTimeout(go,800);ask("🛠 Automatická kontrola našla v kódu chyby:\n- "+u.join("\n- ")+"\n\nNajdi příčinu, oprav ji a pošli CELÝ opravený soubor znovu (stejný design, ať všechno funguje: start, ovládání, skóre, prohra, restart).",{autofix:true})};setTimeout(go,600)},5200)}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
