@@ -1604,6 +1604,13 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .pcl-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:10px}.pcl-seg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;padding:8px;border-radius:9px}.pcl-seg button.on{background:rgba(255,255,255,.14);font-weight:600}
 .pcl-l{display:block;margin:4px 0 6px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;opacity:.55;font-weight:600}
 .pcl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-bottom:10px}.pcl-g button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);color:inherit;font:inherit;font-size:13px;padding:10px 8px;border-radius:12px}.pcl-g button.on{background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(34,211,238,.3));border-color:rgba(99,102,241,.9);font-weight:600}
+.ex-pv{flex:0 0 auto;border-radius:12px;overflow:hidden;background:#1f1f1f;color:#eee;margin-bottom:12px;font-size:12px;border:1px solid rgba(255,255,255,.08);transition:background .3s,color .3s}
+.ex-pv.light{background:#f3f3f3;color:#1b1b1b}.ex-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(127,127,127,.12)}.ex-bar i{width:9px;height:9px;border-radius:50%;background:rgba(127,127,127,.5)}.ex-bar b{margin-left:8px;font-weight:600}
+.ex-body{display:flex;min-height:150px}.ex-side{display:flex;flex-direction:column;gap:6px;padding:10px;width:32%;border-right:1px solid rgba(127,127,127,.2);opacity:.8}
+.ex-files{flex:1;padding:8px;display:flex;flex-direction:column;gap:4px}.ex-pv.compact .ex-files{gap:0}.ex-f{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px}.ex-pv.compact .ex-f{padding:2px 6px}.ex-f:hover{background:rgba(127,127,127,.12)}.ex-f.hid{opacity:.5}
+.ex-f i{width:14px;height:11px;border-radius:2px;flex:none}.ex-f i.d{background:#f6c445}.ex-f i.f{background:#6aa7ff;height:14px;width:11px}
+.ex-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.ex-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);color:inherit;font:inherit;text-align:left}
+.ex-row span{display:flex;flex-direction:column;gap:2px}.ex-row b{font-size:14px}.ex-row small{font-size:12px;opacity:.6}.ex-row .tgl{pointer-events:none;flex:none}
 </style>
 </head>
 <body>
@@ -3903,6 +3910,7 @@ const PCS_T=[
  {n:"Neon gamer",d:"Neonové barvy a barevný panel",i:"",c:["#05060f","#00e5ff"],cfg:{dark:true,accent:"#00E5FF",transparency:true,colorTaskbar:true},wp:"cyberpunk neon city at night, rain reflections, cyan and magenta lights, cinematic, 4k wallpaper"},
  {n:"Světlý čistý",d:"Světlý, vzdušný a přehledný",i:"",c:["#f4f6fb","#2f7bff"],cfg:{dark:false,accent:"#2F7BFF",transparency:true,center:true},wp:"soft pastel minimal landscape, morning light, calm clouds, 4k wallpaper"},
  {n:"AdrrexAI vesmír",d:"Vesmír a fialová jako AdrrexAI",i:"",c:["#070a1a","#8b5cff"],cfg:{dark:true,accent:"#8B5CFF",transparency:true,colorTaskbar:true},wp:"beautiful deep space with a glowing ringed planet and violet nebula, stars, cinematic, 4k wallpaper"},
+ {n:"Jako macOS",d:"Dock dole jako na Macu, průhledný panel, ikony uprostřed",i:"",c:["#1b1d2a","#ff9f6b"],cfg:{transparency:true,translucentTB:true,center:true,hideSearch:true,hideTaskView:true,dock:true},wp:"smooth colorful abstract gradient waves in warm sunset orange, pink and deep purple, soft light, minimal, 4k wallpaper"},
  {n:"Lepší Start",d:"Víc připnutých aplikací, bez doporučení",i:"",c:["#151a24","#7cf5c9"],cfg:{start:"pins",noRecs:true,hideSearch:true}}];
 async function pcsWallpaper(prompt,st){const dpr=Math.min(2,devicePixelRatio||1),W=Math.min(2560,Math.round(screen.width*dpr)),H=Math.min(1440,Math.round(screen.height*dpr));if(st)st.textContent="Maluju tapetu… (může chvíli trvat)";
  const url=await polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt.slice(0,400))+`?width=${W}&height=${H}&nologo=true&safe=true&model=flux&seed=1`);
@@ -4045,10 +4053,11 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   ["wg","Widgety","Vlastní widgety na plochu, navržené s AI","#0ea5e9","#8b5cff",'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'],
   ...(nat?[["ph","Vzhled telefonu","Hlasitost, zamykací obrazovka, Good Lock, světýlka","#f59e0b","#ef4444",'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>']]:[]),
   ...(desk&&window.adrrexDesktop?.volStyle?[["ph","Hlasitost a světýlka","Vlastní panel hlasitosti a vánoční světýlka na ploše","#f59e0b","#ef4444",'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>']]:[]),
+  ...(desk&&window.adrrexDesktop?.platform!=="linux"?[["ex","Průzkumník souborů","Tmavý vzhled, přípony, kompaktní zobrazení","#f59e0b","#eab308",'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>']]:[]),
   ...(desk&&window.adrrexDesktop?.platform!=="linux"?[["pcl","Zamykací obrazovka","Obrázek od AI při zamčení a přihlášení do Windows","#6366f1","#22d3ee",'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>']]:[]),
   ...(desk?[["pc","Vzhled PC","Šablony, hlavní panel, Start, tapeta","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="pcl"?openPcLock():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -4140,6 +4149,20 @@ function openPcLock(){if(!window.adrrexDesktop?.pcLock)return toast("Tohle fungu
   catch(x){st.textContent="Obrázek se nepovedl: "+(x.message||x)}finally{b.disabled=false}};
  $("#pclGo").onclick=async e=>{const b=e.target;b.disabled=true;st.textContent="Nastavuju…";try{const r=await window.adrrexDesktop.pcLock({image:img,noTips:opt.noTips,blur:opt.blur?"on":"off"});st.innerHTML="Hotovo: "+r.map(esc).join(" · ")+". Vyzkoušej to klávesami Win + L."}catch(x){st.textContent=""+(x.message||x)}finally{b.disabled=false}}}
 window.openPcLock=openPcLock;
+
+/* ===== Windows: Průzkumník souborů ===== */
+function openExplorer(){if(!window.adrrexDesktop?.pcStyle)return toast("Tohle funguje jen v aplikaci AdrrexAI pro Windows");const o={dark:true,ext:true,hidden:false,compact:false,thisPC:true};
+ const T=[["dark","Tmavý vzhled","Tmavá okna Průzkumníku i aplikací"],["ext","Ukazovat přípony",".exe, .png, .mp4 u názvů souborů"],["hidden","Skryté soubory","Ukáže i skryté složky a soubory"],["compact","Kompaktní zobrazení","Menší mezery, víc souborů na obrazovce"],["thisPC","Otevírat Tento počítač","Místo Domů se otevřou disky"]];
+ const {sh}=sheet(`<h3 class="rl-h">Průzkumník souborů</h3><p class="rl-p">Vyber, jak má Průzkumník vypadat a co má ukazovat. Změny se projeví v nově otevřeném okně a jdou vrátit ve Vzhledu PC.</p>
+ <div class="ex-pv"><div class="ex-bar"><i></i><i></i><i></i><b>Tento počítač</b></div><div class="ex-body"><div class="ex-side"><span>Domů</span><span>Plocha</span><span>Stažené</span><span>Obrázky</span></div><div class="ex-files"></div></div></div>
+ <div class="ex-list">${T.map(t=>`<button class="ex-row" data-k="${t[0]}"><span><b>${t[1]}</b><small>${t[2]}</small></span><i class="tgl"></i></button>`).join("")}</div>
+ <button class="pcs-go" id="exGo">Použít</button><div class="wg-st" id="exSt"></div>`);
+ const pv=sh.querySelector(".ex-pv"),draw=()=>{pv.classList.toggle("light",!o.dark);pv.classList.toggle("compact",o.compact);sh.querySelectorAll(".ex-row").forEach(r=>r.querySelector(".tgl").classList.toggle("on",!!o[r.dataset.k]));
+  const F=[["Projekt","dir"],["Fotky z výletu","dir"],["AdrrexAI-Setup",".exe"],["tapeta",".png"],["video",".mp4"],...(o.hidden?[[".skryta-slozka","dir h"]]:[])];
+  pv.querySelector(".ex-files").innerHTML=F.map(f=>`<div class="ex-f ${f[1].includes("h")?"hid":""}"><i class="${f[1].startsWith("dir")?"d":"f"}"></i><span>${f[0]}${o.ext&&!f[1].startsWith("dir")?f[1]:""}</span></div>`).join("");pv.querySelector(".ex-bar b").textContent=o.thisPC?"Tento počítač":"Domů"};draw();
+ sh.querySelectorAll(".ex-row").forEach(r=>r.onclick=()=>{o[r.dataset.k]=!o[r.dataset.k];draw()});
+ sh.querySelector("#exGo").onclick=async e=>{const b=e.target,st=sh.querySelector("#exSt");b.disabled=true;st.textContent="Nastavuju…";try{const r=await window.adrrexDesktop.pcStyle({dark:o.dark,explorer:{ext:o.ext,hidden:o.hidden,compact:o.compact,thisPC:o.thisPC}});st.textContent="Hotovo: "+r.join(" · ")}catch(x){st.textContent=""+(x.message||x)}finally{b.disabled=false}}}
+window.openExplorer=openExplorer;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
