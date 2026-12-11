@@ -1613,6 +1613,20 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .ex-row span{display:flex;flex-direction:column;gap:2px}.ex-row b{font-size:14px}.ex-row small{font-size:12px;opacity:.6}.ex-row .tgl{pointer-events:none;flex:none}
 .thk{margin:0 0 8px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:12px;padding:6px 10px;font-size:13px;opacity:.85}.thk summary{cursor:pointer;display:flex;gap:6px;align-items:center;list-style:none;font-weight:600}.thk summary::-webkit-details-marker{display:none}.thk-b{margin-top:6px;line-height:1.5;opacity:.85}
 .vm-in{min-height:46px;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit}.vm-l{font-size:12px;font-weight:700;opacity:.7;margin:10px 0 4px}.vm-c{width:100%;max-height:46vh;object-fit:contain;border-radius:14px;background:#05060a;margin-top:10px;display:block}.vm-r{display:flex;gap:8px}
+#vsx{position:fixed;inset:0;z-index:9000;background:#040406;color:#f4f4f0;opacity:0;transition:opacity .3s;font-family:inherit;overflow:auto}#vsx.in{opacity:1}
+.vs-bg{position:fixed;inset:0;width:100%;height:100%}.vs-bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:1}.vs-bar.t{top:0}.vs-bar.b{bottom:0}
+.vs-close{position:fixed;top:calc(7vh + 12px);right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.vs-hero{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px calc(7vh + 48px);max-width:760px;transition:opacity .35s,transform .35s}.vs-hero.out{opacity:0;transform:translateY(-20px)}.vs-hero[hidden],.vs-pick[hidden]{display:none}
+.vs-tag{font-size:12px;letter-spacing:.3em;font-weight:700;color:#d4ff3a;margin-bottom:12px}.vs-hero h1{font-size:clamp(40px,9vw,88px);line-height:.95;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}.vs-hero p{font-size:17px;opacity:.75;margin:0 0 26px}
+.vs-go{align-self:flex-start;height:54px;padding:0 30px;border-radius:999px;border:0;background:#d4ff3a;color:#0a0a0a;font:800 17px inherit;font-family:inherit;box-shadow:0 0 40px rgba(212,255,58,.35);transition:transform .2s}.vs-go:active{transform:scale(.96)}
+.vs-pick{position:relative;z-index:2;padding:calc(7vh + 70px) 20px 9vh;max-width:900px;margin:0 auto;animation:vsIn .4s ease-out}.vs-pick h2{font-size:28px;letter-spacing:-.02em;margin:0 0 18px}
+.vs-card{display:block;width:100%;text-align:left;margin:0 0 14px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d0d10;color:#fff;padding:0;transition:transform .2s,border-color .2s}.vs-card:hover,.vs-card:active{border-color:#d4ff3a;transform:translateY(-2px)}
+.vs-card canvas{display:block;width:100%;height:170px}.vs-card span{display:block;padding:14px 16px}.vs-card b{font-size:18px;display:block}.vs-card small{opacity:.65;font-size:14px}
+@keyframes vsIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sheet.vs-theme{background:#0a0a0c!important;color:#f4f4f0;max-height:96vh;border:1px solid rgba(255,255,255,.08)}.vs-theme .rl-h{font-size:26px;letter-spacing:-.02em}
+.vs-theme .pcl-g button{background:#16161a;border:1px solid rgba(255,255,255,.08);color:#ddd;border-radius:999px}.vs-theme .pcl-g button.on{background:#d4ff3a!important;color:#0a0a0a!important;border-color:#d4ff3a;font-weight:700}
+.vs-theme .pcs-go{background:#d4ff3a!important;color:#0a0a0a!important;font-weight:800;border-radius:999px}.vs-theme .vm-in{background:#121215;border-color:rgba(255,255,255,.1)}.vs-theme .vm-c{border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vs-back{background:none;border:0;color:#d4ff3a;font-weight:700;padding:4px 0;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -4050,6 +4064,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["video","AI Video","Scéna od AI v pohybu, uloží se jako video","#ef4444","#f59e0b",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
+  ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
   ["a3d","3D animace","Model z internetu, svět, světla a pohyb jako v Blenderu","#8b5cff","#22d3ee",'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
@@ -4059,7 +4074,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -4302,6 +4317,31 @@ function openAnim3D(){let stop=false,rec=null,R=null;const S={char:"robot",act:"
   rec.stop();await done;rec=null;b.disabled=false;const blob=new Blob(chunks,{type:type||"video/webm"});if(!blob.size){st.textContent="Video se nepovedlo nahrát.";return}
   st.textContent="Video je hotové. "+A3.chars[S.char].credit;await saveOut(blob,"adrrexai-3d-"+Date.now()+"."+(/mp4/.test(blob.type)?"mp4":"webm"))}}
 window.openAnim3D=openAnim3D;
+
+/* ===== Video studio: filmová úvodní scéna + „Začni tvořit“ ===== */
+function openVideoStudio(){document.getElementById("vsx")?.remove();
+ const o=document.createElement("div");o.id="vsx";o.innerHTML=`<canvas class="vs-bg"></canvas><div class="vs-bar t"></div><div class="vs-bar b"></div>
+ <button class="vs-close" aria-label="Zavřít"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="vs-hero"><div class="vs-tag">ADRREXAI VIDEO</div><h1>Tvoje scéna.<br>Tvůj film.</h1><p>Napiš nápad a AdrrexAI z něj udělá video. Zdarma.</p><button class="vs-go">Začni tvořit</button></div>
+ <div class="vs-pick" hidden><h2>Co chceš vytvořit?</h2>
+  <button class="vs-card" data-m="v"><canvas></canvas><span><b>Filmová scéna</b><small>AI nakreslí scénu a rozpohybuje ji kamerou a efekty</small></span></button>
+  <button class="vs-card" data-m="3"><canvas></canvas><span><b>3D animace</b><small>3D postava v živém světě se světlem a stíny</small></span></button></div>`;
+ document.body.append(o);requestAnimationFrame(()=>o.classList.add("in"));
+ const C=o.querySelector(".vs-bg"),x=C.getContext("2d");let stop=false;const rs=()=>{C.width=innerWidth*Math.min(2,devicePixelRatio);C.height=innerHeight*Math.min(2,devicePixelRatio)};rs();addEventListener("resize",rs);
+ const ST=Array.from({length:500},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}));
+ const scene=(x,W,H,t)=>{x.fillStyle="#040406";x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W*.62,H*.42,0,W*.62,H*.42,Math.max(W,H)*.7);g.addColorStop(0,"rgba(255,140,60,.35)");g.addColorStop(.35,"rgba(120,40,90,.18)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(const s of ST){let z=(s.z-t*.05)%1;if(z<0)z+=1;const k=.15/z,X=W/2+s.x*W*k*.5,Y=H/2+s.y*H*k*.5;if(X<0||X>W||Y<0||Y>H)continue;x.fillStyle=`rgba(255,255,255,${Math.min(1,(1-z)*1.3)})`;x.fillRect(X,Y,1+(1-z)*2,1+(1-z)*2)}
+  const R=Math.min(W,H)*.42,px=W*.68+Math.sin(t*.1)*W*.02,py=H*.95+R*.35;const pg=x.createRadialGradient(px-R*.35,py-R*.5,R*.1,px,py,R);pg.addColorStop(0,"#ffb070");pg.addColorStop(.45,"#9a3a2a");pg.addColorStop(1,"#120608");x.fillStyle=pg;x.beginPath();x.arc(px,py,R,0,7);x.fill();
+  x.strokeStyle="rgba(255,190,120,.55)";x.lineWidth=Math.max(1,R*.01);x.beginPath();x.arc(px,py,R*1.01,Math.PI*1.05,Math.PI*1.95);x.stroke();
+  const sx=W*(.15+((t*.03)%1)*.9),sy=H*.3+Math.sin(t*.5)*H*.03;x.save();x.translate(sx,sy);x.rotate(-.08);x.fillStyle="#d8dde6";x.beginPath();x.moveTo(26,0);x.lineTo(-18,-7);x.lineTo(-12,0);x.lineTo(-18,7);x.closePath();x.fill();const fl=x.createLinearGradient(-12,0,-70,0);fl.addColorStop(0,"rgba(120,200,255,.9)");fl.addColorStop(1,"rgba(120,200,255,0)");x.fillStyle=fl;x.fillRect(-70,-2.5,58,5);x.restore();
+  for(let i=0;i<900;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.04})`;x.fillRect(Math.random()*W,Math.random()*H,2,2)}};
+ (function f(){if(stop||!o.isConnected)return;scene(x,C.width,C.height,performance.now()/1000);o.querySelectorAll(".vs-card canvas").forEach((c,i)=>{if(!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;const t=performance.now()/1000+i*7;if(i===0)scene(c.getContext("2d"),c.width,c.height,t);else{const y=c.getContext("2d"),W=c.width,H=c.height;const g=y.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ff9a62");g.addColorStop(1,"#3a1a3a");y.fillStyle=g;y.fillRect(0,0,W,H);y.fillStyle="#c9925a";y.fillRect(0,H*.62,W,H);for(let k=0;k<6;k++){const X=((k*97+t*30)%(W+40))-20;y.fillStyle="#2f5a35";y.fillRect(X,H*.45,6,H*.18)}const bx=W/2+Math.sin(t*2)*W*.15,by=H*.62-Math.abs(Math.sin(t*4))*10;y.fillStyle="#e8742a";y.beginPath();y.ellipse(bx,by-14,22,12,0,0,7);y.fill();y.beginPath();y.arc(bx+20,by-24,9,0,7);y.fill()}});requestAnimationFrame(f)})();
+ const close=()=>{stop=true;removeEventListener("resize",rs);o.classList.remove("in");setTimeout(()=>o.remove(),300)};
+ o.querySelector(".vs-close").onclick=close;
+ o.querySelector(".vs-go").onclick=()=>{o.querySelector(".vs-hero").classList.add("out");setTimeout(()=>{o.querySelector(".vs-hero").hidden=true;o.querySelector(".vs-pick").hidden=false},350)};
+ o.querySelectorAll(".vs-card").forEach(b=>b.onclick=()=>{close();setTimeout(()=>{b.dataset.m==="3"?openAnim3D():openVideoMaker();const sh=[...document.querySelectorAll(".sheet")].pop();if(sh){sh.classList.add("vs-theme");const bk=document.createElement("button");bk.className="vs-back";bk.textContent="← Studio";bk.onclick=()=>{sh.querySelector(".shx")?.click();setTimeout(openVideoStudio,250)};sh.querySelector(".rl-h")?.before(bk)}},320)})}
+window.openVideoStudio=openVideoStudio;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
