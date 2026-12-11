@@ -1568,26 +1568,28 @@ body.fold-o #app{animation:foldO .62s cubic-bezier(.2,.8,.2,1)}body.fold-c #app{
 .vp-tg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.vp-tg button:not(.on){color:rgba(255,255,255,.55)}
 .ph-row:has(.vp-stage) .ph-c{display:flex;flex-wrap:wrap;gap:8px}.ph-row:has(.vp-stage) .ph-c>*{width:30px!important;height:30px!important;border-radius:50%}
 .vp-sl{grid-template-columns:1fr 1fr;gap:10px 14px!important;margin-top:12px!important}.vp-sl label{font-size:12px!important}
-#pepTop{position:fixed;left:50%;top:calc(var(--safe-t,0px) + 122px);z-index:30;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3);display:flex;flex-direction:column;align-items:center}
-#pepTop.on{opacity:1;transform:translateX(-50%) scale(1)}
-.pt-glow{position:absolute;top:-6px;width:96px;height:60px;border-radius:50%;background:radial-gradient(#d65ce0aa,transparent 70%);filter:blur(10px);animation:ptGlow 3s ease-in-out infinite}
-.pt-body{position:relative;width:58px;height:52px;border-radius:22px;background:radial-gradient(circle at 32% 28%,#f39cf5,#d14fd8 45%,#8f2fb8 100%);box-shadow:inset -4px -6px 10px rgba(70,10,90,.45),inset 3px 4px 8px rgba(255,255,255,.35),0 10px 22px rgba(209,79,216,.45);animation:ptFloat 3.2s ease-in-out infinite}
-.pt-e{position:absolute;top:17px;width:9px;height:12px;border-radius:50%;background:#160a1d;transition:transform .12s}.pt-e.l{left:15px}.pt-e.r{right:15px}
-.pt-e:after{content:"";position:absolute;left:2px;top:2px;width:3px;height:3px;border-radius:50%;background:#fff}
-#pepTop.blink .pt-e{transform:scaleY(.12)}
-.pt-m{position:absolute;left:50%;bottom:10px;width:16px;height:7px;margin-left:-8px;border-radius:0 0 12px 12px;background:#160a1d}
-.pt-s{position:absolute;left:9px;top:6px;width:16px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px);transform:rotate(-20deg)}
-.pt-n{margin-top:6px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.92);color:#1a1020;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@keyframes ptFloat{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes ptGlow{50%{opacity:.6;transform:scale(1.15)}}
-body[data-mode="agent"] #msgs{padding-top:calc(232px + var(--safe-t))!important}
-body[data-mode="agent"] .arow .av{display:none!important}
-body[data-mode="agent"] .m.assistant{background:rgba(255,255,255,.075)!important;border-radius:26px!important;padding:13px 18px!important;max-width:86%;font-size:16px;line-height:1.5}
-html.light body[data-mode="agent"] .m.assistant{background:#efeff2!important}
-body[data-mode="agent"] .m.user{background:linear-gradient(160deg,#e06be6,#c04fdc)!important;box-shadow:0 8px 22px rgba(192,79,220,.3)!important;border-radius:26px!important;padding:12px 18px;margin-bottom:18px;position:relative;overflow:visible}
-body[data-mode="agent"] .m.user[data-t]:after{content:"Přečteno " attr(data-t);position:absolute;right:6px;bottom:-19px;font-size:11.5px;opacity:.55;color:var(--text,#fff);white-space:nowrap}
-body[data-mode="agent"] .m.assistant .acts{gap:14px;margin-top:8px}
-body[data-mode="agent"] .m.assistant .acts button{background:none!important;border:0!important;padding:0!important;text-decoration:underline;text-underline-offset:3px;font-size:14px;opacity:.85;color:inherit}
-@media (prefers-reduced-motion:reduce){.pt-body,.pt-glow{animation:none}}
+.agchip{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:left;cursor:pointer;flex-wrap:wrap}
+.agchip b{font-size:14.5px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agchip small{font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}.agchip em{flex-basis:100%;font-style:normal;font-size:12px;opacity:.5;padding-left:28px}
+.agspin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--blue,#3e91ff);animation:agsp .8s linear infinite;flex:none}@keyframes agsp{to{transform:rotate(360deg)}}
+#agTab{position:fixed;left:0;top:50%;z-index:40;width:22px;height:64px;margin-top:-32px;border:1px solid rgba(255,255,255,.1);border-left:0;border-radius:0 14px 14px 0;background:rgba(30,34,48,.75);backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;padding:0;opacity:0;pointer-events:none;transform:translateX(-100%);transition:.3s}
+#agTab.on{opacity:.8;pointer-events:auto;transform:none}#agTab svg{width:16px;height:16px}
+#agScrim{position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}#agScrim.on{opacity:1;pointer-events:auto}
+#agPanel{position:fixed;left:0;top:0;bottom:0;z-index:90;width:min(380px,88vw);display:flex;flex-direction:column;padding:calc(var(--safe-t,0px) + 14px) 14px calc(var(--safe-b,0px) + 14px);box-sizing:border-box;
+ background:rgba(18,20,28,.92);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-right:1px solid rgba(255,255,255,.08);transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.9,.2,1);box-shadow:12px 0 40px rgba(0,0,0,.4)}
+#agPanel.open{transform:none}
+.agp-h{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px}.agp-h b{font-size:18px}.agp-h button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px}
+.agp-l{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.agp-empty{display:flex;flex-direction:column;gap:6px;padding:30px 10px;text-align:center;opacity:.75;font-size:14px}
+.agp-t{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);border-radius:16px;padding:12px}
+.agp-t header{display:flex;gap:10px;align-items:flex-start;background:none!important;position:static!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;height:auto!important;backdrop-filter:none!important}.agp-t header div{display:flex;flex-direction:column;gap:2px;min-width:0}.agp-t header b{font-size:14.5px;line-height:1.3}.agp-t header small{font-size:12px;opacity:.6}
+.agp-t header i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:#22c55e}.agp-t.run header i{background:#3e91ff;box-shadow:0 0 0 4px rgba(62,145,255,.2);animation:agpu 1.2s ease-in-out infinite}@keyframes agpu{50%{box-shadow:0 0 0 7px rgba(62,145,255,.05)}}
+.agp-tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px 20px}.agp-tools span{font-size:11.5px;padding:4px 9px;border-radius:999px;background:rgba(62,145,255,.14);border:1px solid rgba(62,145,255,.3)}
+.agp-t ol{list-style:none;margin:10px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:7px}.agp-t li{display:flex;gap:9px;font-size:13px;line-height:1.35;opacity:.85}
+.agp-t li i{width:14px;height:14px;flex:none;margin-top:1px;border-radius:50%;border:1.6px solid #22c55e;position:relative}.agp-t li.ok i:after{content:"";position:absolute;left:3.5px;top:1px;width:3px;height:6px;border:solid #22c55e;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.agp-t li.run i{border-color:rgba(255,255,255,.2);border-top-color:#3e91ff;animation:agsp .8s linear infinite}
+.agp-t li q{font-style:italic}.agp-t li img{width:12px;height:12px;vertical-align:-1px;margin-right:3px}.agp-t li small{margin-left:6px;opacity:.55}
+html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agchip{border-color:rgba(0,0,0,.1)}
+@media (prefers-reduced-motion:reduce){#agPanel{transition:none}}
 </style>
 </head>
 <body>
@@ -2146,7 +2148,7 @@ async function ask(text,opt={}){
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,40}(hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;
-  const runId=sendMode==="agent"?Math.random().toString(36).slice(2)+Date.now().toString(36):"";const liveStop=runId?agentLive(t,runId):null;
+  const runId=sendMode==="agent"?Math.random().toString(36).slice(2)+Date.now().toString(36):"";const liveStop=runId?agentLive(t,runId,String(text)):null;
   try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
@@ -4003,18 +4005,18 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-a="phstyle"]'))
  document.addEventListener("click",e=>{if(e.target.closest("#modes button")){const h=document.getElementById("hTitle");if(h){h.classList.remove("tpulse");void h.offsetWidth;h.classList.add("tpulse")}}},true)})();
 
 /* ===== Agent živě: co agent právě dělá (kroky z tabulky agent_live) ===== */
-function agentLive(t,runId){const host=t.m.querySelector(".md");let last=0,stop=false,t0=Date.now(),cur=null;
- host.innerHTML=`<div class="alv"><div class="alv-h"><span class="alv-pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5" stroke-width="2.6"/><path d="M8.5 15q3.5 2.6 7 0"/></svg></span><b>Agent pracuje</b><small class="alv-t">0 s</small></div><div class="alv-th"></div><ol class="alv-l"></ol></div>`;
+function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last=0,stop=false,t0=Date.now(),cur=null;const TK={id:runId,goal,t0,steps:[],done:false};AGT.unshift(TK);AGT.length=Math.min(AGT.length,20);agDraw();
+ host.innerHTML=`<button class="agchip" type="button"><span class="agspin"></span><b>Pracuju na tom</b><small class="alv-t">0 s</small><em>Detaily: přejeď doprava</em></button><div class="alv" hidden><div class="alv-th"></div><ol class="alv-l"></ol></div>`;host.querySelector(".agchip").onclick=()=>agOpen(true);
  const L=host.querySelector(".alv-l"),TH=host.querySelector(".alv-th"),TT=host.querySelector(".alv-t");
  const fav=u=>{try{const h=new URL(u).hostname;return `<img src="https://www.google.com/s2/favicons?domain=${h}&sz=32" alt="">${esc(h.replace(/^www\./,""))}`}catch{return esc(u)}};
  const lab=(a,inp)=>a==="search"?`Hledám <q>${esc(inp)}</q>`:a==="fetch"?`Čtu stránku <span class="alv-site">${fav(inp)}</span>`:a==="remember"?"Ukládám do paměti":a==="robot"?"Posílám příkaz robotovi":a==="final"?"Píšu odpověď":esc(a);
- const add=(cls,html)=>{const li=document.createElement("li");li.className="alv-i "+cls;li.innerHTML=`<i class="alv-dot"></i><span>${html}</span>`;L.append(li);try{stick()}catch{}return li};
+ const add=(cls,html,a)=>{const li=document.createElement("li");li.className="alv-i "+cls;li.innerHTML=`<i class="alv-dot"></i><span>${html}</span>`;L.append(li);const st={html,state:cls,a:a||""};TK.steps.push(st);li._st=st;const ch=host.querySelector(".agchip b");if(ch)ch.textContent=html.replace(/<[^>]+>/g,"").slice(0,48);agDraw();return li};
  const on=st=>{if(st.kind==="start"){add("ok","Rozumím úkolu");return}
-  if(st.kind==="think"){if(st.thought){TH.textContent=st.thought;TH.classList.remove("in");void TH.offsetWidth;TH.classList.add("in")}cur?.classList.replace("run","ok");cur=add("run",lab(st.action,st.input||""))}
-  if(st.kind==="done"&&cur){cur.classList.replace("run","ok");const n=(String(st.result||"").match(/https?:\/\//g)||[]).length;if(st.action==="search")cur.querySelector("span").insertAdjacentHTML("beforeend",`<small>${n?n+" zdrojů":"hotovo"}</small>`);cur=null}};
+  if(st.kind==="think"){if(st.thought){TH.textContent=st.thought;TH.classList.remove("in");void TH.offsetWidth;TH.classList.add("in")}cur?.classList.replace("run","ok");if(cur?._st)cur._st.state="ok";cur=add("run",lab(st.action,st.input||""),st.action)}
+  if(st.kind==="done"&&cur){cur.classList.replace("run","ok");if(cur._st)cur._st.state="ok";agDraw();const n=(String(st.result||"").match(/https?:\/\//g)||[]).length;if(st.action==="search")cur.querySelector("span").insertAdjacentHTML("beforeend",`<small>${n?n+" zdrojů":"hotovo"}</small>`);cur=null}};
  const tick=setInterval(()=>{TT.textContent=Math.round((Date.now()-t0)/1000)+" s"},500);
  setTimeout(()=>{stop=true;clearInterval(tick)},240000);(async function poll(){while(!stop&&t.isConnected){try{const {data}=await sb.from("agent_live").select("id,step").eq("run_id",runId).gt("id",last).order("id");for(const r of data||[]){last=r.id;on(r.step)}}catch{}await new Promise(z=>setTimeout(z,900))}})();
- return()=>{stop=true;clearInterval(tick);setTimeout(()=>sb.from("agent_live").delete().eq("run_id",runId).then(()=>{},()=>{}),1500)}}
+ return()=>{stop=true;clearInterval(tick);TK.done=true;TK.t1=Date.now();TK.steps.forEach(x=>{if(x.state==="run")x.state="ok"});agDraw();setTimeout(()=>sb.from("agent_live").delete().eq("run_id",runId).then(()=>{},()=>{}),1500)}}
 
 /* ===== Nástroje: vlastní záložka dole (Studio, překlad, vzhled, agent) ===== */
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
@@ -4069,16 +4071,30 @@ function openWidgets(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!
 (()=>{let w0=innerWidth,tm=0;addEventListener("resize",()=>{const w=innerWidth,big=Math.abs(w-w0)/Math.max(w,w0)>.25;if(!big){w0=w;return}
  const open=w>w0;w0=w;const b=document.body;b.classList.remove("fold-o","fold-c");void b.offsetWidth;b.classList.add(open?"fold-o":"fold-c");clearTimeout(tm);tm=setTimeout(()=>b.classList.remove("fold-o","fold-c"),700)})})();
 
-/* ===== Agent: plovoucí Pepík nahoře a chat ve stylu zpráv ===== */
-(()=>{const p=document.createElement("div");p.id="pepTop";p.setAttribute("aria-hidden","true");
- p.innerHTML='<div class="pt-glow"></div><div class="pt-body"><i class="pt-e l"></i><i class="pt-e r"></i><i class="pt-m"></i><i class="pt-s"></i></div><span class="pt-n">Pepík</span>';
- document.body.append(p);
- const sync=()=>{const on=document.body.dataset.mode==="agent"&&!document.querySelector("#chat")?.classList.contains("hidden");p.classList.toggle("on",!!on)};
- new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["data-mode"]});setInterval(sync,800);sync();
- setInterval(()=>{if(!p.classList.contains("on"))return;p.classList.add("blink");setTimeout(()=>p.classList.remove("blink"),160)},3800);})();
+
 
 /* hra bez ovládání -> nejdřív se zeptej (WASD / šipky / obojí) */
 function gameNeedsAsk(t){t=String(t);return t.length<400&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)/i.test(t)&&/\b(had[a]?|hru|hra|snake|tetris|flappy|pong|pi[šs]kvork|pacman|platform[oó]vk|st[řr][íi]le[čc]k|z[áa]vod)/i.test(t)&&!/(wasd|[šs]ipk|obojí|ovl[áa]d[áa]n|dotyk|upřesnění)/i.test(t)}
+
+/* ===== Agent: panel s úkoly a nástroji (přejeď prstem doprava) ===== */
+const AGT=[];window.AGT=AGT;
+const AG_TOOL={search:"Hledání na webu",fetch:"Čtení stránek",remember:"Ukládání do paměti",robot:"Ovládání robota",final:"Psaní odpovědi"};
+function agDraw(){const p=document.getElementById("agPanel");if(!p||!p.classList.contains("open"))return;
+ const L=p.querySelector(".agp-l");if(!AGT.length){L.innerHTML='<div class="agp-empty"><b>Zatím žádné úkoly</b><span>Napiš Agentovi, co má udělat. Tady pak uvidíš každý krok a nástroje, které použil.</span></div>';return}
+ L.innerHTML=AGT.map(k=>{const tools={};k.steps.forEach(x=>{if(x.a&&x.a!=="final")tools[x.a]=(tools[x.a]||0)+1});const sec=Math.round(((k.t1||Date.now())-k.t0)/1000);
+  return `<section class="agp-t ${k.done?"done":"run"}"><header><i></i><div><b>${esc(k.goal.slice(0,90)||"Úkol")}</b><small>${k.done?"Hotovo":"Pracuje"} · ${sec} s · ${new Date(k.t0).toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}</small></div></header>
+  ${Object.keys(tools).length?`<div class="agp-tools">${Object.entries(tools).map(([a,n])=>`<span>${AG_TOOL[a]||esc(a)}${n>1?" ×"+n:""}</span>`).join("")}</div>`:""}
+  <ol>${k.steps.map(x=>`<li class="${x.state}"><i></i><span>${x.html}</span></li>`).join("")}</ol></section>`}).join("")}
+function agOpen(on){let p=document.getElementById("agPanel");
+ if(!p){p=document.createElement("aside");p.id="agPanel";p.innerHTML='<div class="agp-h"><b>Úkoly agenta</b><button type="button" aria-label="Zavřít">Zavřít</button></div><div class="agp-l"></div>';document.body.append(p);
+  const sc=document.createElement("div");sc.id="agScrim";document.body.append(sc);sc.onclick=()=>agOpen(false);p.querySelector(".agp-h button").onclick=()=>agOpen(false);
+  let x0=0,y0=0;p.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});p.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(dx<-60&&Math.abs(dy)<50)agOpen(false)},{passive:true})}
+ p.classList.toggle("open",on);document.getElementById("agScrim").classList.toggle("on",on);if(on){agDraw();clearInterval(agOpen.t);agOpen.t=setInterval(agDraw,1000)}else clearInterval(agOpen.t)}
+(()=>{let x0=0,y0=0,ok=false;const tab=document.createElement("button");tab.id="agTab";tab.type="button";tab.setAttribute("aria-label","Úkoly agenta");tab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';tab.onclick=()=>agOpen(true);document.body.append(tab);
+ const inAgent=()=>document.body.dataset.mode==="agent"&&!document.querySelector("#chat")?.classList.contains("hidden");
+ setInterval(()=>tab.classList.toggle("on",inAgent()),700);
+ document.addEventListener("touchstart",e=>{ok=inAgent()&&!e.target.closest(".sheet,.panel,#agPanel,textarea,input,pre,.cv,canvas");if(ok){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+ document.addEventListener("touchend",e=>{if(!ok)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(dx>70&&Math.abs(dy)<45)agOpen(true)},{passive:true});})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
