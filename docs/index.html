@@ -4050,6 +4050,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["video","AI Video","Scéna od AI v pohybu, uloží se jako video","#ef4444","#f59e0b",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
+  ["a3d","3D animace","Model z internetu, svět, světla a pohyb jako v Blenderu","#8b5cff","#22d3ee",'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
@@ -4058,7 +4059,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="video"?openVideoMaker():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -4230,6 +4231,77 @@ function openVideoMaker(){let img=null,raf=0,rec=null;
   if(!blob.size){st.textContent="Video se nepovedlo nahrát.";return}
   st.textContent="Video je hotové.";const ext=/mp4/.test(blob.type)?"mp4":"webm";await saveOut(blob,"adrrexai-video-"+Date.now()+"."+ext)}}
 window.openVideoMaker=openVideoMaker;
+
+/* ===== 3D animace (jako v Blenderu): stáhne 3D model z internetu, postaví svět, rozpohybuje a nahraje video ===== */
+const A3={chars:{robot:{n:"Robot",u:"https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/RobotExpressive/RobotExpressive.glb",s:1,credit:"Robot: Tomás Laulhé (CC0)",a:{stand:"Idle",walk:"Walking",run:"Running",dance:"Dance",jump:"Jump",wave:"Wave"}},
+ fox:{n:"Liška",u:"https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/Fox/glTF-Binary/Fox.glb",s:.035,credit:"Liška: PixelMannen, tomkranis (CC BY 4.0)",a:{stand:"Survey",walk:"Walk",run:"Run",dance:"Survey",jump:"Run",wave:"Survey"}}},
+ acts:{stand:"Stojí",walk:"Chodí",run:"Běží",dance:"Tančí",jump:"Skáče",wave:"Mává"},
+ worlds:{forest:"Les",desert:"Poušť",snow:"Sníh",city:"Město",space:"Vesmír",sea:"Ostrov u moře"},
+ times:{day:"Den",sunset:"Západ slunce",night:"Noc"},cams:{orbit:"Kroužení",follow:"Sledování",fly:"Průlet",close:"Detail"}};
+function a3parse(t){t=t.toLowerCase();const f=(o,m)=>{for(const k in m)if(m[k].test(t))return k;return o};
+ return{char:f(null,{fox:/lišk|lisk|fox|zvíř/,robot:/robot|android|stroj/}),act:f(null,{run:/běh|běž|utík|run/,walk:/chod|jde|procház|kráč/,dance:/tanc|tanč|dance/,jump:/skák|skoč|jump/,wave:/máv|pozdrav/,stand:/stoj|čeká/}),
+  world:f(null,{space:/vesm|planet|měsíc|mars/,snow:/sníh|sněh|zim|led/,desert:/poušť|pouš|písek|sahar/,city:/měst|ulic|budov/,sea:/moř|ostrov|pláž|ocean/,forest:/les|strom|příroda/}),time:f(null,{night:/noc|večer|tma/,sunset:/západ|soumrak|ráno/,day:/den|poledn|sluníč/})}}
+function openAnim3D(){let stop=false,rec=null,R=null;const S={char:"robot",act:"dance",world:"forest",time:"day",cam:"orbit"};
+ const grp=(id,obj,key)=>`<div class="vm-l">${id}</div><div class="pcl-g" data-k="${key}">${Object.entries(obj).map(([k,v])=>`<button data-v="${k}" class="${S[key]===k?"on":""}">${typeof v==="string"?v:v.n}</button>`).join("")}</div>`;
+ const {sh}=sheet(`<h3 class="rl-h">3D animace</h3><p class="rl-p">Napiš, co se má dít. AdrrexAI stáhne 3D model z internetu, postaví kolem něj svět se světlem a stíny, rozpohybuje ho a nahraje video. Jako v Blenderu, jen samo.</p>
+ <textarea id="a3P" class="vm-in" style="min-height:64px" placeholder="Např. robot tancuje v zasněženém lese v noci"></textarea><button class="pcs-back" id="a3Use">Nastavit podle textu</button>
+ ${grp("Postava",A3.chars,"char")}${grp("Co dělá",A3.acts,"act")}${grp("Svět",A3.worlds,"world")}${grp("Čas",A3.times,"time")}${grp("Kamera",A3.cams,"cam")}
+ <div class="vm-l">Délka</div><div class="pcl-g" data-k="len"><button data-v="5">5 s</button><button data-v="8" class="on">8 s</button><button data-v="12">12 s</button></div>
+ <div class="a3-w"><canvas id="a3C" class="vm-c"></canvas></div><div class="wg-st" id="a3S">Načítám 3D engine…</div>
+ <button class="pcs-go" id="a3Rec">Nahrát video</button>`);
+ const $=q=>sh.querySelector(q),st=$("#a3S"),C=$("#a3C");C.width=1280;C.height=720;
+ const setOn=()=>sh.querySelectorAll(".pcl-g[data-k]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",(g.dataset.k==="len"?b.classList.contains("on"):S[g.dataset.k]===b.dataset.v))));
+ sh.querySelectorAll(".pcl-g[data-k]").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(g.dataset.k==="len"){g.querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));return}S[g.dataset.k]=b.dataset.v;setOn();build()});
+ $("#a3Use").onclick=()=>{const p=a3parse($("#a3P").value);for(const k in p)if(p[k])S[k]=p[k];setOn();build()};
+ const new_=new MutationObserver(()=>{if(!sh.isConnected){stop=true;new_.disconnect();R?.renderer.dispose()}});new_.observe(document.body,{childList:true,subtree:true});
+ let T,GL,cache={};
+ async function init(){T=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/+esm");GL=(await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm")).GLTFLoader;
+  const renderer=new T.WebGLRenderer({canvas:C,antialias:true,preserveDrawingBuffer:true});renderer.setSize(1280,720,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.outputColorSpace=T.SRGBColorSpace;
+  R={renderer,camera:new T.PerspectiveCamera(45,16/9,.1,600),clock:new T.Clock()};await build();loop()}
+ const noise=(x,z)=>Math.sin(x*.08)*Math.cos(z*.07)*2.2+Math.sin(x*.023+z*.031)*4;
+ async function build(){if(!T)return;const my=Symbol();R.cur=my;st.textContent="Stahuju 3D model…";
+  const sc=new T.Scene(),W=S.world,tm=S.time;
+  const skyC={day:0x8ec5ff,sunset:0xff9a62,night:0x0a1030}[tm];sc.background=new T.Color(W==="space"?0x02030a:skyC);if(W!=="space")sc.fog=new T.Fog(skyC,40,190);
+  sc.add(new T.HemisphereLight(tm==="night"?0x6677ff:0xffffff,W==="snow"?0xffffff:0x445533,tm==="night"?.35:.9));
+  const sun=new T.DirectionalLight({day:0xffffff,sunset:0xffb070,night:0x9fb4ff}[tm],tm==="night"?.8:2.6);sun.position.set(tm==="sunset"?-40:25,tm==="sunset"?12:45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:150});sc.add(sun);
+  const gCol={forest:0x4f8a3a,desert:0xe0b878,snow:0xf2f6ff,city:0x55585f,sea:0xe8d29a,space:0x7a7f8c}[W];
+  const geo=new T.PlaneGeometry(W==="sea"?60:260,W==="sea"?60:260,120,120);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,W==="city"?0:W==="sea"?Math.max(-2,1.2-d*d*.004):d<14?0:noise(x,z)*Math.min(1,(d-14)/30)*(W==="space"?.6:1))}geo.computeVertexNormals();
+  const ground=new T.Mesh(geo,new T.MeshStandardMaterial({color:gCol,roughness:W==="snow"?.6:.95,flatShading:W==="space"}));ground.receiveShadow=true;sc.add(ground);
+  const hAt=(x,z)=>W==="city"?0:Math.hypot(x,z)<14?0:noise(x,z)*Math.min(1,(Math.hypot(x,z)-14)/30);
+  const rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(7);const add=m=>{m.castShadow=true;m.receiveShadow=true;sc.add(m);return m};
+  if(W==="forest"||W==="snow")for(let i=0;i<140;i++){const a=rnd()*6.28,r=16+rnd()*90,x=Math.cos(a)*r,z=Math.sin(a)*r,h=4+rnd()*6;const tr=add(new T.Mesh(new T.CylinderGeometry(.25,.35,h*.35),new T.MeshStandardMaterial({color:0x5a3a22})));tr.position.set(x,hAt(x,z)+h*.17,z);const cn=add(new T.Mesh(new T.ConeGeometry(h*.3,h,7),new T.MeshStandardMaterial({color:W==="snow"?0xe8f0ff:0x2f6b2f,flatShading:true})));cn.position.set(x,hAt(x,z)+h*.75,z)}
+  if(W==="desert")for(let i=0;i<40;i++){const a=rnd()*6.28,r=16+rnd()*80,x=Math.cos(a)*r,z=Math.sin(a)*r,c=add(new T.Mesh(new T.CapsuleGeometry(.5,3,4,8),new T.MeshStandardMaterial({color:0x3f8a4a})));c.position.set(x,hAt(x,z)+2,z)}
+  if(W==="city")for(let i=0;i<70;i++){const a=rnd()*6.28,r=18+rnd()*70,x=Math.cos(a)*r,z=Math.sin(a)*r,h=6+rnd()*30;const b=add(new T.Mesh(new T.BoxGeometry(6,h,6),new T.MeshStandardMaterial({color:new T.Color().setHSL(.6,.1,.25+rnd()*.3),emissive:tm==="night"?0x332200:0,emissiveIntensity:.6})));b.position.set(x,h/2,z)}
+  if(W==="sea"){const w=new T.Mesh(new T.PlaneGeometry(600,600,1,1).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x1d6fa5,roughness:.15,metalness:.2,transparent:true,opacity:.92}));w.position.y=-.3;sc.add(w);R.water=w;for(let i=0;i<5;i++){const a=i*1.3+.4,x=Math.cos(a)*9,z=Math.sin(a)*9,pl=add(new T.Mesh(new T.CylinderGeometry(.2,.3,6),new T.MeshStandardMaterial({color:0x8a6a40})));pl.position.set(x,3,z);const lf=add(new T.Mesh(new T.ConeGeometry(2.2,1,6),new T.MeshStandardMaterial({color:0x2e8b3d,flatShading:true})));lf.position.set(x,6.2,z)}}else R.water=null;
+  if(W==="space"||tm==="night"){const g=new T.BufferGeometry(),v=[];for(let i=0;i<3000;i++){const a=rnd()*6.28,b=Math.acos(2*rnd()-1),r=400;v.push(r*Math.sin(b)*Math.cos(a),Math.abs(r*Math.cos(b)),r*Math.sin(b)*Math.sin(a))}g.setAttribute("position",new T.Float32BufferAttribute(v,3));sc.add(new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false})))}
+  if(W==="space"){const pl=new T.Mesh(new T.SphereGeometry(60,48,48),new T.MeshStandardMaterial({color:0x3a6cff,emissive:0x0a1a55,roughness:.7}));pl.position.set(-120,70,-220);sc.add(pl)}
+  R.snow=null;if(W==="snow"){const g=new T.BufferGeometry(),v=[];for(let i=0;i<2500;i++)v.push((rnd()-.5)*80,rnd()*40,(rnd()-.5)*80);g.setAttribute("position",new T.Float32BufferAttribute(v,3));R.snow=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.18}));sc.add(R.snow)}
+  const ch=A3.chars[S.char];let gltf=cache[S.char];
+  try{if(!gltf)gltf=cache[S.char]=await new GL().loadAsync(ch.u)}catch{if(R.cur===my)st.textContent="Model se nepodařilo stáhnout. Zkontroluj internet.";return}
+  if(R.cur!==my)return;
+  const model=(await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js/+esm")).clone(gltf.scene);model.scale.setScalar(ch.s);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});sc.add(model);
+  const mix=new T.AnimationMixer(model),clip=gltf.animations.find(c=>c.name===ch.a[S.act])||gltf.animations[0];if(clip)mix.clipAction(clip).play();
+  Object.assign(R,{scene:sc,model,mix,t0:performance.now()});st.textContent="Hotovo. Takhle bude video vypadat. Klepni na Nahrát video. Model: "+ch.credit}
+ function frame(t){if(!R?.scene)return;const {model,camera:c}=R,moving=S.act==="walk"||S.act==="run",sp=S.act==="run"?.5:.22;
+  R.mix.update(1/30);let px=0,pz=0,ry=0;if(moving){const a=t*sp;px=Math.cos(a)*8;pz=Math.sin(a)*8;ry=-a}if(S.act==="jump")model.position.y=Math.abs(Math.sin(t*3))*.4;else model.position.y=0;model.position.x=px;model.position.z=pz;model.rotation.y=ry;
+  const f=new T.Vector3(px,1.6,pz);
+  if(S.cam==="orbit"){const a=t*.35;c.position.set(px+Math.cos(a)*11,4.5,pz+Math.sin(a)*11)}
+  if(S.cam==="follow"){c.position.set(px-Math.sin(ry+1.57)*-9+0,4,pz+Math.cos(ry+1.57)*-9);if(!moving)c.position.set(px+2,3,pz+10)}
+  if(S.cam==="fly"){c.position.set(-30+t*5,9-t*.4,22-t*1.5)}
+  if(S.cam==="close"){c.position.set(px+Math.cos(t*.2)*4.5,2.4,pz+Math.sin(t*.2)*4.5);f.y=1.9}
+  c.lookAt(f);if(R.water)R.water.position.y=-.3+Math.sin(t*1.2)*.08;if(R.snow){const p=R.snow.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-.06;if(y<0)y=40;p.setY(i,y)}p.needsUpdate=true}
+  R.renderer.render(R.scene,c)}
+ function loop(){if(stop)return;if(!rec)frame((performance.now()-(R.t0||0))/1000);requestAnimationFrame(loop)}
+ init().catch(e=>st.textContent="3D se nepodařilo spustit: "+(e.message||e));
+ $("#a3Rec").onclick=async e=>{if(!R?.scene||!window.MediaRecorder)return toast("Počkej, až se načte scéna");const b=e.target;b.disabled=true;const D=+sh.querySelector('[data-k="len"] .on').dataset.v;
+  const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"],type=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const out=document.createElement("canvas");out.width=1280;out.height=720;const o=out.getContext("2d");
+  const chunks=[];rec=new MediaRecorder(out.captureStream(30),{mimeType:type,videoBitsPerSecond:9e6});rec.ondataavailable=v=>v.data.size&&chunks.push(v.data);const done=new Promise(r=>rec.onstop=r);rec.start(250);
+  const n=D*30;for(let i=0;i<n;i++){frame(i/30);o.drawImage(C,0,0);o.font="600 16px system-ui,sans-serif";o.fillStyle="rgba(255,255,255,.75)";o.textAlign="right";o.fillText("Vytvořeno s AdrrexAI",1264,704);o.textAlign="left";o.font="500 13px system-ui,sans-serif";o.fillText("3D model: "+A3.chars[S.char].credit.replace(/^[^:]+: /,""),16,704);st.textContent="Nahrávám… "+Math.round(i/n*100)+" %";await new Promise(r=>setTimeout(r,1000/30))}
+  rec.stop();await done;rec=null;b.disabled=false;const blob=new Blob(chunks,{type:type||"video/webm"});if(!blob.size){st.textContent="Video se nepovedlo nahrát.";return}
+  st.textContent="Video je hotové. "+A3.chars[S.char].credit;await saveOut(blob,"adrrexai-3d-"+Date.now()+"."+(/mp4/.test(blob.type)?"mp4":"webm"))}}
+window.openAnim3D=openAnim3D;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
