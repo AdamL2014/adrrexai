@@ -1627,6 +1627,21 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .vs-theme .pcl-g button{background:#16161a;border:1px solid rgba(255,255,255,.08);color:#ddd;border-radius:999px}.vs-theme .pcl-g button.on{background:#d4ff3a!important;color:#0a0a0a!important;border-color:#d4ff3a;font-weight:700}
 .vs-theme .pcs-go{background:#d4ff3a!important;color:#0a0a0a!important;font-weight:800;border-radius:999px}.vs-theme .vm-in{background:#121215;border-color:rgba(255,255,255,.1)}.vs-theme .vm-c{border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .vs-back{background:none;border:0;color:#d4ff3a;font-weight:700;padding:4px 0;margin-bottom:4px}
+#vcx{position:fixed;inset:0;z-index:9000;background:var(--bg,#0f0f11);color:var(--text,#eee);display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:.25s}#vcx.in{opacity:1;transform:none}
+.vc-h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}.vc-h b{flex:1;font-size:18px}.vc-b{width:42px;height:42px;border-radius:50%;border:0;background:var(--card,#1b1b1e);color:inherit;display:grid;place-items:center}
+.vc-seg{display:flex;background:var(--card,#1b1b1e);border-radius:999px;padding:3px}.vc-seg button{border:0;background:none;color:inherit;opacity:.7;padding:7px 14px;border-radius:999px;font:600 14px var(--font)}.vc-seg button.on{background:var(--card-2,#26262a);opacity:1}
+.vc-l{flex:1;overflow-y:auto;padding:10px 16px 20px;display:flex;flex-direction:column;gap:16px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+.vc-w{margin:auto 0;padding:10px 4px}.vc-w h2{font-size:clamp(26px,6vw,36px);letter-spacing:-.02em;margin:0 0 8px;background:linear-gradient(90deg,#5ea0ff,#b78bff,#ff8fa3);-webkit-background-clip:text;background-clip:text;color:transparent}.vc-w p{opacity:.7;margin:0 0 18px}
+.vc-ex{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vc-ex button{text-align:left;border:0;border-radius:16px;background:var(--card,#1b1b1e);color:inherit;padding:14px;min-height:72px;font:500 14px var(--font);line-height:1.35}.vc-ex button:active{transform:scale(.97)}
+.vc-m.u{align-self:flex-end;max-width:85%}.vc-ub{background:#f0eee6;color:#1f1e1d;padding:10px 14px;border-radius:20px 20px 6px 20px}
+.vc-m.a{display:flex;gap:10px;align-items:flex-start}.vc-av{flex:0 0 28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,#5ea0ff,#b78bff,#ff8fa3,#5ea0ff);margin-top:2px}.vc-ab{flex:1;min-width:0}.vc-ab p{margin:4px 0 10px}
+.vc-st{display:flex;align-items:center;gap:10px;opacity:.8;padding-top:4px}.vc-dots{display:flex;gap:4px}.vc-dots i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:vcd 1s infinite}.vc-dots i:nth-child(2){animation-delay:.15s}.vc-dots i:nth-child(3){animation-delay:.3s}@keyframes vcd{0%,100%{opacity:.25}50%{opacity:1}}
+.vc-v{width:100%;border-radius:18px;display:block;background:#000}.vc-v.tall{max-width:300px}
+.vc-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.vc-act button{display:flex;gap:6px;align-items:center;border:0;border-radius:999px;background:var(--card,#1b1b1e);color:inherit;padding:9px 14px;font:600 14px var(--font)}.vc-act small{opacity:.55;font-size:11px;width:100%}
+.vc-f{padding:8px 12px calc(env(safe-area-inset-bottom) + 12px)}.vc-box{max-width:760px;margin:0 auto;background:var(--card,#1b1b1e);border-radius:26px;padding:12px 12px 10px 16px}
+.vc-box textarea{width:100%;border:0;background:none;color:inherit;font:400 16px var(--font);resize:none;outline:none;max-height:140px}
+.vc-row{display:flex;gap:8px;align-items:center;margin-top:6px}.vc-opts{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.vc-opts::-webkit-scrollbar{display:none}.vc-row select{border:1px solid rgba(127,127,127,.25);background:transparent;color:inherit;border-radius:999px;padding:6px 10px;font:500 13px var(--font)}.vc-row select option{color:#000}.vc-row select[hidden]{display:none}
+.vc-send{margin-left:auto;flex:0 0 40px;height:40px;border-radius:50%;border:0;background:var(--text,#eee);color:var(--bg,#111);display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -4340,8 +4355,89 @@ function openVideoStudio(){document.getElementById("vsx")?.remove();
  const close=()=>{stop=true;removeEventListener("resize",rs);o.classList.remove("in");setTimeout(()=>o.remove(),300)};
  o.querySelector(".vs-close").onclick=close;
  o.querySelector(".vs-go").onclick=()=>{o.querySelector(".vs-hero").classList.add("out");setTimeout(()=>{o.querySelector(".vs-hero").hidden=true;o.querySelector(".vs-pick").hidden=false},350)};
- o.querySelectorAll(".vs-card").forEach(b=>b.onclick=()=>{close();setTimeout(()=>{b.dataset.m==="3"?openAnim3D():openVideoMaker();const sh=[...document.querySelectorAll(".sheet")].pop();if(sh){sh.classList.add("vs-theme");const bk=document.createElement("button");bk.className="vs-back";bk.textContent="← Studio";bk.onclick=()=>{sh.querySelector(".shx")?.click();setTimeout(openVideoStudio,250)};sh.querySelector(".rl-h")?.before(bk)}},320)})}
+ o.querySelectorAll(".vs-card").forEach(b=>b.onclick=()=>{close();setTimeout(()=>openVideoChat(b.dataset.m),280)})}
 window.openVideoStudio=openVideoStudio;
+
+/* ===== Video studio jako chat (styl Gemini): zprávy, dole pole na text, videa přímo v chatu ===== */
+async function recCanvas(C,D,step,stat){const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"],type=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+ const chunks=[],r=new MediaRecorder(C.captureStream(30),{mimeType:type,videoBitsPerSecond:9e6});r.ondataavailable=v=>v.data.size&&chunks.push(v.data);const done=new Promise(z=>r.onstop=z);r.start(250);
+ for(let i=0,n=D*30;i<n;i++){step(i/30);stat?.(Math.round(i/n*100));await new Promise(z=>setTimeout(z,1000/30))}r.stop();await done;return new Blob(chunks,{type:type||"video/webm"})}
+function sceneDraw(C,img,o){const x=C.getContext("2d");const P=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),z:Math.random(),r:Math.random()}));
+ return t=>{const W=C.width,H=C.height,D=o.len,k=(t%D)/D,m=o.move,e=o.fx,ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;x.fillStyle="#05060a";x.fillRect(0,0,W,H);
+  const base=Math.max(W/img.width,H/img.height)*1.18;let sc=base,dx=0,dy=0,rot=0;
+  if(m==0)sc=base*(1+.22*ease);if(m==1)sc=base*(1.22-.22*ease);if(m==2)dx=(.5-ease)*W*.14;if(m==3)dx=(ease-.5)*W*.14;if(m==4)dy=(.5-ease)*H*.14;if(m==5){rot=Math.sin(k*Math.PI*2)*.03;dx=Math.cos(k*Math.PI*2)*W*.04;dy=Math.sin(k*Math.PI*2)*H*.04;sc=base*1.06}
+  x.save();x.translate(W/2+dx,H/2+dy);x.rotate(rot);x.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc);x.restore();
+  for(const p of P){if(e==1){const y=(p.y+k*(.3+p.z*.5))%1;x.fillStyle=`rgba(255,255,255,${.5+p.z*.5})`;x.beginPath();x.arc((p.x+Math.sin(t+p.r*9)*.01)*W,y*H,1+p.z*3,0,7);x.fill()}
+   if(e==2){const y=1-((p.y+k*(.4+p.z))%1);x.fillStyle=`rgba(255,${150+p.z*90|0},60,${(.4+p.z*.6)*Math.abs(Math.sin(t*3+p.r*9))})`;x.beginPath();x.arc(p.x*W+Math.sin(t*2+p.r*9)*14,y*H,1+p.z*2.5,0,7);x.fill()}
+   if(e==3){const y=(p.y+k*(2+p.z*2))%1;x.strokeStyle="rgba(180,200,255,.45)";x.beginPath();x.moveTo(p.x*W,y*H);x.lineTo(p.x*W-4,y*H+18+p.z*16);x.stroke()}
+   if(e==4){x.fillStyle=`rgba(255,255,255,${(.3+.7*Math.abs(Math.sin(t*1.5+p.r*20)))*p.z})`;x.fillRect(p.x*W,p.y*H,1.5+p.z,1.5+p.z)}}
+  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.5)");x.fillStyle=vg;x.fillRect(0,0,W,H);
+  x.font=`600 ${Math.round(Math.min(W,H)*.022)}px system-ui,sans-serif`;x.textAlign="right";x.fillStyle="rgba(255,255,255,.7)";x.fillText("Vytvořeno s AdrrexAI",W-16,H-14)}}
+async function make3D(C,S){const T=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/+esm"),GL=(await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm")).GLTFLoader,SU=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js/+esm");
+ const ren=new T.WebGLRenderer({canvas:C,antialias:true,preserveDrawingBuffer:true});ren.setSize(C.width,C.height,false);ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.toneMapping=T.ACESFilmicToneMapping;ren.outputColorSpace=T.SRGBColorSpace;
+ const cam=new T.PerspectiveCamera(45,C.width/C.height,.1,600),sc=new T.Scene(),W=S.world,tm=S.time;
+ const skyC={day:0x8ec5ff,sunset:0xff9a62,night:0x0a1030}[tm];sc.background=new T.Color(W==="space"?0x02030a:skyC);if(W!=="space")sc.fog=new T.Fog(skyC,40,190);
+ sc.add(new T.HemisphereLight(tm==="night"?0x6677ff:0xffffff,W==="snow"?0xffffff:0x445533,tm==="night"?.35:.9));
+ const sun=new T.DirectionalLight({day:0xffffff,sunset:0xffb070,night:0x9fb4ff}[tm],tm==="night"?.8:2.6);sun.position.set(tm==="sunset"?-40:25,tm==="sunset"?12:45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:150});sc.add(sun);
+ const noise=(x,z)=>Math.sin(x*.08)*Math.cos(z*.07)*2.2+Math.sin(x*.023+z*.031)*4,hAt=(x,z)=>W==="city"?0:Math.hypot(x,z)<14?0:noise(x,z)*Math.min(1,(Math.hypot(x,z)-14)/30);
+ const geo=new T.PlaneGeometry(W==="sea"?60:260,W==="sea"?60:260,120,120);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,W==="sea"?Math.max(-2,1.2-d*d*.004):hAt(x,z)*(W==="space"?.6:1))}geo.computeVertexNormals();
+ const gr=new T.Mesh(geo,new T.MeshStandardMaterial({color:{forest:0x4f8a3a,desert:0xe0b878,snow:0xf2f6ff,city:0x55585f,sea:0xe8d29a,space:0x7a7f8c}[W],roughness:.9,flatShading:W==="space"}));gr.receiveShadow=true;sc.add(gr);
+ const rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(7),add=m=>{m.castShadow=true;m.receiveShadow=true;sc.add(m);return m},M=c=>new T.MeshStandardMaterial({color:c,flatShading:true});
+ if(W==="forest"||W==="snow")for(let i=0;i<140;i++){const a=rnd()*6.28,r=16+rnd()*90,x=Math.cos(a)*r,z=Math.sin(a)*r,h=4+rnd()*6;add(new T.Mesh(new T.CylinderGeometry(.25,.35,h*.35),M(0x5a3a22))).position.set(x,hAt(x,z)+h*.17,z);add(new T.Mesh(new T.ConeGeometry(h*.3,h,7),M(W==="snow"?0xe8f0ff:0x2f6b2f))).position.set(x,hAt(x,z)+h*.75,z)}
+ if(W==="desert")for(let i=0;i<40;i++){const a=rnd()*6.28,r=16+rnd()*80,x=Math.cos(a)*r,z=Math.sin(a)*r;add(new T.Mesh(new T.CapsuleGeometry(.5,3,4,8),M(0x3f8a4a))).position.set(x,hAt(x,z)+2,z)}
+ if(W==="city")for(let i=0;i<70;i++){const a=rnd()*6.28,r=18+rnd()*70,h=6+rnd()*30;add(new T.Mesh(new T.BoxGeometry(6,h,6),new T.MeshStandardMaterial({color:new T.Color().setHSL(.6,.1,.25+rnd()*.3),emissive:tm==="night"?0x332200:0}))).position.set(Math.cos(a)*r,h/2,Math.sin(a)*r)}
+ let water=null,snow=null;if(W==="sea"){water=new T.Mesh(new T.PlaneGeometry(600,600).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x1d6fa5,roughness:.15,metalness:.2}));water.position.y=-.3;sc.add(water);for(let i=0;i<5;i++){const a=i*1.3+.4,x=Math.cos(a)*9,z=Math.sin(a)*9;add(new T.Mesh(new T.CylinderGeometry(.2,.3,6),M(0x8a6a40))).position.set(x,3,z);add(new T.Mesh(new T.ConeGeometry(2.2,1,6),M(0x2e8b3d))).position.set(x,6.2,z)}}
+ if(W==="space"||tm==="night"){const g=new T.BufferGeometry(),v=[];for(let i=0;i<3000;i++){const a=rnd()*6.28,b=Math.acos(2*rnd()-1);v.push(400*Math.sin(b)*Math.cos(a),Math.abs(400*Math.cos(b)),400*Math.sin(b)*Math.sin(a))}g.setAttribute("position",new T.Float32BufferAttribute(v,3));sc.add(new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false})))}
+ if(W==="space"){const pl=new T.Mesh(new T.SphereGeometry(60,48,48),new T.MeshStandardMaterial({color:0x3a6cff,emissive:0x0a1a55}));pl.position.set(-120,70,-220);sc.add(pl)}
+ if(W==="snow"){const g=new T.BufferGeometry(),v=[];for(let i=0;i<2500;i++)v.push((rnd()-.5)*80,rnd()*40,(rnd()-.5)*80);g.setAttribute("position",new T.Float32BufferAttribute(v,3));snow=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.18}));sc.add(snow)}
+ const ch=A3.chars[S.char];make3D.cache=make3D.cache||{};const gltf=make3D.cache[S.char]=make3D.cache[S.char]||await new GL().loadAsync(ch.u);
+ const model=SU.clone(gltf.scene);model.scale.setScalar(ch.s);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});sc.add(model);
+ const mix=new T.AnimationMixer(model),clip=gltf.animations.find(c=>c.name===ch.a[S.act])||gltf.animations[0];clip&&mix.clipAction(clip).play();let last=0;
+ return {credit:ch.credit,dispose:()=>ren.dispose(),frame:t=>{mix.update(Math.max(0,Math.min(.1,t-last)));last=t;const mv=S.act==="walk"||S.act==="run",sp=S.act==="run"?.5:.22;let px=0,pz=0,ry=0;if(mv){const a=t*sp;px=Math.cos(a)*8;pz=Math.sin(a)*8;ry=-a}
+  model.position.set(px,S.act==="jump"?Math.abs(Math.sin(t*3))*.4:0,pz);model.rotation.y=ry;const f=new T.Vector3(px,1.6,pz);
+  if(S.cam==="orbit"){const a=t*.35;cam.position.set(px+Math.cos(a)*7.5,3.2,pz+Math.sin(a)*7.5)}if(S.cam==="follow")cam.position.set(px+(mv?-Math.cos(ry)*0+Math.sin(-ry)*-9:2),4,pz+(mv?Math.cos(-ry)*-9:10));if(S.cam==="fly")cam.position.set(-30+t*5,9-t*.4,22-t*1.5);if(S.cam==="close"){cam.position.set(px+Math.cos(t*.2)*4.5,2.4,pz+Math.sin(t*.2)*4.5);f.y=1.9}
+  cam.lookAt(f);if(water)water.position.y=-.3+Math.sin(t*1.2)*.08;if(snow){const q=snow.geometry.attributes.position;for(let i=0;i<q.count;i++){let y=q.getY(i)-.06;if(y<0)y=40;q.setY(i,y)}q.needsUpdate=true}ren.render(sc,cam)}}}
+const VS_MOVE=["Přiblížení","Oddálení","Průlet doleva","Průlet doprava","Nahoru","Kroužení"],VS_FX=["Bez efektu","Sníh","Jiskry","Déšť","Hvězdy"];
+function vsParse(t){t=t.toLowerCase();const o={};if(/sněží|sníh|zim/.test(t))o.fx=1;else if(/jisk|oheň|ohn/.test(t))o.fx=2;else if(/déšť|prš/.test(t))o.fx=3;else if(/vesm|noc|hvězd/.test(t))o.fx=4;
+ if(/oddál/.test(t))o.move=1;else if(/průlet|letí|let /.test(t))o.move=3;else if(/krouž|kolem/.test(t))o.move=5;else if(/nahoru|vzhůru/.test(t))o.move=4;return o}
+function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();const O={mode,ratio:"w",len:8,move:0,fx:0};const live=new Set();
+ const o=document.createElement("div");o.id="vcx";o.innerHTML=`<header class="vc-h"><button class="vc-b" data-a="back" aria-label="Zpět"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Video studio</b><div class="vc-seg"><button data-m="v">Scéna</button><button data-m="3">3D</button></div></header>
+ <main class="vc-l"></main>
+ <footer class="vc-f"><div class="vc-box"><textarea rows="1" placeholder="Popiš video, které chceš vytvořit"></textarea>
+ <div class="vc-row"><div class="vc-opts"><select data-k="ratio"><option value="w">16:9</option><option value="t">9:16</option></select><select data-k="len"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="12">12 s</option></select><select data-k="move" class="vc-sc">${VS_MOVE.map((m,i)=>`<option value="${i}">${m}</option>`).join("")}</select><select data-k="fx" class="vc-sc">${VS_FX.map((m,i)=>`<option value="${i}">${m}</option>`).join("")}</select></div>
+ <button class="vc-send" aria-label="Vytvořit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div></footer>`;
+ document.body.append(o);requestAnimationFrame(()=>o.classList.add("in"));
+ const L=o.querySelector(".vc-l"),ta=o.querySelector("textarea");
+ const seg=()=>{o.querySelectorAll(".vc-seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===O.mode));o.querySelectorAll(".vc-sc").forEach(s=>s.hidden=O.mode==="3");ta.placeholder=O.mode==="3"?"Např. robot tancuje v zasněženém lese v noci":"Popiš video, které chceš vytvořit"};
+ const welcome=()=>{L.innerHTML="";const w=document.createElement("div");w.className="vc-w";const ex=O.mode==="3"?["Robot tancuje v lese při západu slunce","Liška běží po poušti","Robot mává ve vesmíru","Liška chodí po zasněženém lese v noci"]:["Vesmírná loď letí kolem obří planety","Drak nad hradem v bouřce","Neonové město v dešti","Zasněžená chata v horách"];
+  w.innerHTML=`<h2>${O.mode==="3"?"Co má 3D postava dělat?":"Jaké video vytvoříme?"}</h2><p>${O.mode==="3"?"Stáhnu 3D model, postavím kolem něj svět a rozpohybuju ho.":"AI nakreslí scénu a já ji rozpohybuju kamerou a efekty."}</p><div class="vc-ex">${ex.map(e=>`<button>${e}</button>`).join("")}</div>`;
+  w.querySelectorAll(".vc-ex button").forEach(b=>b.onclick=()=>{ta.value=b.textContent;send()});L.append(w)};
+ seg();welcome();
+ o.querySelectorAll(".vc-seg button").forEach(b=>b.onclick=()=>{if(O.mode===b.dataset.m)return;O.mode=b.dataset.m;seg();if(L.querySelector(".vc-w"))welcome()});
+ o.querySelectorAll(".vc-row select").forEach(s=>s.onchange=()=>O[s.dataset.k]=s.dataset.k==="ratio"?s.value:+s.value);
+ ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+ const close=()=>{live.forEach(f=>f.stop=true);o.classList.remove("in");setTimeout(()=>o.remove(),250)};
+ o.querySelector('[data-a="back"]').onclick=()=>{close();setTimeout(openVideoStudio,200)};
+ o.querySelector(".vc-send").onclick=send;
+ const bubble=(cls,html)=>{L.querySelector(".vc-w")?.remove();const d=document.createElement("div");d.className="vc-m "+cls;d.innerHTML=html;L.append(d);L.scrollTop=L.scrollHeight;return d};
+ async function send(){const text=ta.value.trim();if(!text)return;ta.value="";ta.oninput();const cfg={...O,...(O.mode==="v"?vsParse(text):{})};
+  bubble("u",`<div class="vc-ub">${esc(text)}</div>`);
+  const a=bubble("a",`<div class="vc-av"></div><div class="vc-ab"><div class="vc-st"><span class="vc-dots"><i></i><i></i><i></i></span><span class="vc-stt">${cfg.mode==="3"?"Stahuju 3D model a stavím svět…":"Kreslím scénu…"}</span></div></div>`);
+  const ab=a.querySelector(".vc-ab"),stt=a.querySelector(".vc-stt"),t=cfg.ratio==="t";
+  const C=document.createElement("canvas");C.className="vc-v"+(t?" tall":"");C.width=t?720:1280;C.height=t?1280:720;
+  let draw,credit="",R3=null;
+  try{if(cfg.mode==="3"){const S={char:"robot",act:"dance",world:"forest",time:"day",cam:"orbit"};const p=a3parse(text);for(const k in p)if(p[k])S[k]=p[k];R3=await make3D(C,S);draw=R3.frame;credit="3D model: "+R3.credit.replace(/^[^:]+: /,"")}
+   else{const u=await polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent("cinematic film still, "+text.slice(0,380)+", dramatic lighting, highly detailed, 4k")+`?width=${t?1080:1920}&height=${t?1920:1080}&nologo=true&model=flux&safe=true&seed=1`);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});draw=sceneDraw(C,img,cfg)}}
+  catch(e){stt.textContent=cfg.mode==="3"?"3D model se nepodařilo stáhnout. Zkontroluj internet a zkus to znovu.":"AI je teď přetížená, zkus to za chvíli znovu.";a.querySelector(".vc-dots").remove();return}
+  ab.innerHTML=`<p>${cfg.mode==="3"?"Tady je tvoje 3D animace.":"Tady je tvoje video."} Klepni na Uložit a stáhne se jako video.</p>`;ab.append(C);
+  const bar=document.createElement("div");bar.className="vc-act";bar.innerHTML=`<button data-a="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Uložit video</button><button data-a="again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Znovu</button>${credit?`<small>${esc(credit)}</small>`:""}`;ab.append(bar);L.scrollTop=L.scrollHeight;
+  const F={stop:false,rec:false};live.add(F);const t0=performance.now();(function lp(){if(F.stop||!o.isConnected){R3?.dispose();return}if(!F.rec)draw((performance.now()-t0)/1000);requestAnimationFrame(lp)})();
+  bar.querySelector('[data-a="again"]').onclick=()=>{ta.value=text;send()};
+  bar.querySelector('[data-a="save"]').onclick=async e=>{if(!window.MediaRecorder)return toast("Tady se video uložit nedá");const b=e.currentTarget;b.disabled=true;F.rec=true;const lab=b.lastChild;
+   const out=document.createElement("canvas");out.width=C.width;out.height=C.height;const ox=out.getContext("2d");
+   const blob=await recCanvas(out,cfg.len,tt=>{draw(tt);ox.drawImage(C,0,0);if(cfg.mode==="3"){ox.font="600 16px system-ui,sans-serif";ox.fillStyle="rgba(255,255,255,.75)";ox.textAlign="right";ox.fillText("Vytvořeno s AdrrexAI",out.width-16,out.height-16);ox.textAlign="left";ox.font="500 13px system-ui,sans-serif";ox.fillText(credit,16,out.height-16)}},p=>lab.textContent="Nahrávám "+p+" %");
+   F.rec=false;b.disabled=false;lab.textContent="Uložit video";if(!blob.size)return toast("Video se nepovedlo nahrát");await saveOut(blob,"adrrexai-video-"+Date.now()+"."+(/mp4/.test(blob.type)?"mp4":"webm"))}}}
+window.openVideoChat=openVideoChat;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
