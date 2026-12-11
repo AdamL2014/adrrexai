@@ -1528,6 +1528,22 @@ html,body{overscroll-behavior:none!important}
 .wg-tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.wg-tpl button,.wg-row button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 .wg-ed{display:grid;gap:8px;margin:10px 0}.wg-ed label{display:flex;flex-direction:column;gap:4px;font-size:12px;opacity:.85}.wg-ed input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;color:inherit;font:inherit;color-scheme:dark}
 .wg-st{font-size:13px;opacity:.8;margin-top:8px}.wg-h{display:block;margin:14px 0 6px;font-size:13px}.wg-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+body.fold-o #app{animation:foldO .62s cubic-bezier(.2,.8,.2,1)}body.fold-c #app{animation:foldC .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes foldO{0%{transform:scaleX(.55) perspective(900px) rotateY(14deg);filter:blur(10px) brightness(.7);opacity:.4}60%{filter:blur(0)}100%{transform:none;opacity:1}}
+@keyframes foldC{0%{transform:scaleX(1.5);filter:blur(10px) brightness(.7);opacity:.4}100%{transform:none;filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){body.fold-o #app,body.fold-c #app{animation:none}}
+.ph-row:has(.vp-stage){flex-direction:column!important;align-items:stretch!important}.ph-row:has(.vp-stage) .ph-opts{min-width:0;width:100%}.ph-row:has(.vp-stage) .ph-k{flex-wrap:wrap}.vp-stage{width:100%;min-height:220px;margin-bottom:8px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.06),transparent 70%)}
+.ph-prev.vp{position:relative;overflow:hidden;color:var(--fg);transition:width .25s,height .25s,border-radius .25s;background:rgba(26,30,46,.75);border:0}
+.ph-prev.vp.neon{background:#050814!important;box-shadow:inset 0 0 0 2px var(--c)}.ph-prev.vp.solid{background:#1c1f2a}.ph-prev.vp.minimal{background:rgba(0,0,0,.35)}.ph-prev.vp.gradient{background:#10121a}
+.ph-prev.vp.glow{box-shadow:0 0 18px color-mix(in srgb,var(--c),transparent 40%),inset 0 0 0 1.5px var(--c)}
+.ph-prev.vp i{border-radius:0!important;position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,var(--c),var(--c2));transition:height .3s,width .3s}.ph-prev.vp.hor i{top:0;right:auto;background:linear-gradient(90deg,var(--c),var(--c2))}
+.ph-prev.vp.minimal i{left:calc(50% - 4px);right:auto;width:8px;border-radius:8px}.ph-prev.vp.minimal.hor i{left:0;top:calc(50% - 4px);height:8px;bottom:auto}
+.ph-prev.vp span{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;z-index:1}.ph-prev.vp.hor span{top:auto;left:auto;right:10px;line-height:1;top:calc(50% - 6px)}
+.ph-prev.vp svg{position:absolute;width:14px;height:14px;left:calc(50% - 7px);bottom:8px;z-index:1}.ph-prev.vp.hor svg{left:8px;bottom:auto;top:calc(50% - 7px)}
+.vp-cc{position:relative;width:26px;height:26px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer;overflow:hidden}.vp-cc.two{outline:2px dashed rgba(255,255,255,.35);outline-offset:-2px}.vp-cc input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.vp-sl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}.vp-sl label{display:flex;flex-direction:column;font-size:11px;opacity:.8;gap:2px}.vp-sl input{width:100%;accent-color:#8b5cff}
+.vp-tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vp-tg button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;opacity:.6}.vp-tg button.on{opacity:1;background:rgba(139,92,255,.25);border-color:#8b5cff}
+.vp-ai{display:grid;gap:6px;margin:6px 0 8px}.vp-ai textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;color:inherit;font:inherit;font-size:13px;resize:none}
 </style>
 </head>
 <body>
@@ -3757,9 +3773,9 @@ window.brandImg=brandImg;
 
 /* Pollinations: když je služba vytížená (503/402/429 vrací obrázek „Busy“), počkej a zkus znovu – nikdy neukazuj jejich chybový obrázek */
 let POLQ=Promise.resolve();
-function polImg(url){const job=POLQ.then(async()=>{for(let t=0;t<60;t++){try{const r=await fetch(url.replace(/seed=\d+/,"seed="+(Math.random()*1e6|0)),{cache:"no-store"});
+function polImg(url){const job=POLQ.then(async()=>{for(let t=0;t<60;t++){try{let u=url.replace(/seed=\d+/,"seed="+(Math.random()*1e6|0));if(t>=1)u=u.replace(/&model=flux/,"");const r=await fetch(u,{cache:"no-store"});
   if(r.ok&&(r.headers.get("content-type")||"").startsWith("image/"))return URL.createObjectURL(await r.blob());
-  await new Promise(z=>setTimeout(z,Math.min(20,Math.max(4,+r.headers.get("retry-after")||8))*1000))}catch{await new Promise(z=>setTimeout(z,5000))}}throw new Error("busy")});
+  await new Promise(z=>setTimeout(z,(t<1?1.5:Math.min(20,Math.max(4,+r.headers.get("retry-after")||8)))*1000))}catch{await new Promise(z=>setTimeout(z,5000))}}throw new Error("busy")});
  POLQ=job.catch(()=>{});return job}
 window.polImg=polImg;window.autoTest=autoTest;window.pepikChat=pepikChat;
 
@@ -3859,11 +3875,16 @@ async function phLockWp(prompt){const W=1080,H=2340;const url=await polImg("http
  const bm=await createImageBitmap(await (await fetch(url)).blob());const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(bm,0,0,W,H);
  const lg=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="icon-192.png"}).catch(()=>null);const u=30;x.font=`600 ${u}px Inter,system-ui,sans-serif`;const t="Powered by AdrrexAI",tw=x.measureText(t).width,lw=u*1.4,X=(W-tw-lw-u*.5)/2,Y=H-300;
  x.globalAlpha=.6;x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=14;if(lg)x.drawImage(lg,X,Y,lw,lw);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,X+lw+u*.5,Y+lw/2);return c.toDataURL("image/jpeg",.9)}
-function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let kind=localStorage.getItem("vkind")||"glass",col=localStorage.getItem("vcolor")||"#8B5CFF",on=localStorage.getItem("vstyle")==="1",wp=null;
+function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let on=localStorage.getItem("vstyle")==="1",wp=null,V={kind:localStorage.getItem("vkind")||"glass",c1:localStorage.getItem("vcolor")||"#8B5CFF",c2:"",fg:"#FFFFFF",pos:"right",thick:54,len:210,radius:1,pct:true,icon:true,glow:true,haptic:true,delay:1800};try{Object.assign(V,JSON.parse(localStorage.getItem("vcfg")||"{}"))}catch{}
  const {sh}=sheet(`<h3 class="rl-h">Vzhled telefonu </h3><p class="rl-p">Přímo z AdrrexAI, bez Good Locku. Funguje přes Asistenta v telefonu (Usnadnění).</p>
  <div class="ph-sec"><div class="ph-h"><b>Panel hlasitosti</b><button class="tgl${on?" on":""}" id="phOn" aria-label="Zapnout"></button></div>
-  <div class="ph-row"><div class="ph-prev" id="phPrev"></div><div class="ph-opts"><small>Styl</small><div class="ph-k">${[["glass","Sklo"],["neon","Neon"],["solid","Plný"]].map(k=>`<button data-k="${k[0]}">${k[1]}</button>`).join("")}</div>
-  <small>Barva</small><div class="ph-c">${PH_C.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join("")}</div><button class="pcs-back" id="phTry">Ukázat na telefonu</button></div></div></div>
+  <div class="ph-row"><div class="vp-stage"><div class="ph-prev" id="phPrev"></div></div><div class="ph-opts"><small>Styl</small><div class="ph-k">${[["glass","Sklo"],["neon","Neon"],["solid","Plný"],["gradient","Přechod"],["minimal","Minimal"]].map(k=>`<button data-k="${k[0]}">${k[1]}</button>`).join("")}</div>
+  <small>Barva</small><div class="ph-c">${PH_C.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join("")}<label class="vp-cc" title="Vlastní barva"><input type="color" id="vpC1"></label><label class="vp-cc two" title="Druhá barva"><input type="color" id="vpC2"></label></div>
+  <small>Poloha</small><div class="ph-k" id="vpPos">${[["right","Vpravo"],["left","Vlevo"],["top","Nahoře"],["bottom","Dole"]].map(k=>`<button data-p="${k[0]}">${k[1]}</button>`).join("")}</div>
+  <div class="vp-sl"><label>Šířka<input type="range" id="vpTh" min="36" max="90"></label><label>Délka<input type="range" id="vpLe" min="140" max="320"></label><label>Zaoblení<input type="range" id="vpRa" min="0" max="100"></label><label>Schovat po<input type="range" id="vpDe" min="800" max="5000" step="100"></label></div>
+  <div class="vp-tg">${[["pct","Číslo"],["icon","Ikona"],["glow","Záře"],["haptic","Vibrace"]].map(k=>`<button data-t="${k[0]}">${k[1]}</button>`).join("")}</div>
+  <div class="vp-ai"><textarea id="vpW" rows="2" placeholder="Popiš vlastní design, např. tenký zlatý pruh nahoře jako u iPhonu"></textarea><button class="pcs-go" id="vpAI">Navrhni s AI (0,2 kr.)</button></div>
+  <button class="pcs-back" id="phTry">Ukázat na telefonu</button></div></div></div>
  <div class="ph-sec"><b>Zamykací obrazovka</b><textarea id="phW" rows="2" placeholder="Např. noční Praha v dešti, neon…"></textarea>
   <div class="ph-lock" id="phLock"><div class="ph-time">22:48</div><div class="ph-date">čtvrtek 10. prosince</div><div class="ph-pw">Powered by AdrrexAI</div></div>
   <button class="pcs-go" id="phGen">Vytvořit tapetu</button><div class="ph-set" id="phSet" style="display:none"><button class="pcs-go" data-w="lock">Zamykací</button><button class="pcs-back" data-w="home">Plocha</button><button class="pcs-back" data-w="both">Obojí</button></div><div class="pcs-st" id="phSt"></div></div>
@@ -3875,11 +3896,25 @@ function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let kind=
   L.innerHTML=GL.map(g=>`<div class="gl-i"><span class="gl-e">${g[2]}</span><div><b>${g[1]}</b><small>${g[3]}</small></div><button class="${have[g[0]]?"pcs-back":"pcs-go"}" data-p="${g[0]}" data-h="${have[g[0]]?1:0}">${have[g[0]]?"Otevřít":"Nainstalovat"}</button></div>`).join("")+`<small class="gl-by">Úpravy přes Samsung Good Lock · spravuje AdrrexAI</small>`;
   L.querySelectorAll("button").forEach(b=>b.onclick=async()=>{try{if(b.dataset.h==="1")await D.openPkg({pkg:b.dataset.p});else{await D.openStore({pkg:b.dataset.p});toast("V Galaxy Store klepni na Instalovat, pak se vrať sem")}}catch{toast("Tohle jde jen na telefonech Samsung")}})};
  glDraw();document.addEventListener("visibilitychange",function v(){if(!sh.isConnected)return document.removeEventListener("visibilitychange",v);if(!document.hidden)glDraw()});
- const prev=()=>{const p=sh.querySelector("#phPrev");p.className="ph-prev "+kind;p.style.setProperty("--c",col);p.innerHTML=`<span>62</span><i style="height:62%"></i><em></em>`;sh.querySelectorAll(".ph-k button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));sh.querySelectorAll(".ph-c button").forEach(b=>b.classList.toggle("on",b.dataset.c===col))};prev();
- const save=async(preview)=>{localStorage.setItem("vkind",kind);localStorage.setItem("vcolor",col);localStorage.setItem("vstyle",on?"1":"0");try{const r=await D.setVolStyle({on,kind,color:col,preview});if(!r.a11y)toast("Zapni v Nastavení Asistent v telefonu, ať panel funguje")}catch{toast("Potřebuješ nejnovější verzi aplikace")}};
+ const prev=()=>{const p=sh.querySelector("#phPrev"),h=V.pos==="top"||V.pos==="bottom",L=V.len*.62,T=V.thick*.62,c2=V.c2||V.c1;p.className="ph-prev vp "+V.kind+(h?" hor":"")+(V.glow?" glow":"");
+  Object.assign(p.style,{width:(h?L:T)+"px",height:(h?T:L)+"px",borderRadius:(Math.min(L,T)/2*V.radius)+"px"});p.style.setProperty("--c",V.c1);p.style.setProperty("--c2",c2);p.style.setProperty("--fg",V.fg||"#fff");
+  p.innerHTML=`${V.pct?"<span>62</span>":""}<i style="${h?"width":"height"}:62%"></i>${V.icon?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':""}`;
+  sh.querySelectorAll(".ph-k button[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===V.kind));sh.querySelectorAll(".ph-c button").forEach(b=>b.classList.toggle("on",b.dataset.c.toLowerCase()===V.c1.toLowerCase()));
+  sh.querySelectorAll("#vpPos button").forEach(b=>b.classList.toggle("on",b.dataset.p===V.pos));sh.querySelectorAll(".vp-tg button").forEach(b=>b.classList.toggle("on",!!V[b.dataset.t]));
+  sh.querySelector("#vpC1").value=V.c1;sh.querySelector("#vpC2").value=c2;sh.querySelector("#vpTh").value=V.thick;sh.querySelector("#vpLe").value=V.len;sh.querySelector("#vpRa").value=Math.round(V.radius*100);sh.querySelector("#vpDe").value=V.delay};prev();
+ let svT=0;const save=async(preview)=>{localStorage.setItem("vkind",V.kind);localStorage.setItem("vcolor",V.c1);localStorage.setItem("vstyle",on?"1":"0");localStorage.setItem("vcfg",JSON.stringify(V));clearTimeout(svT);
+  svT=setTimeout(async()=>{try{const r=await D.setVolStyle({on,kind:V.kind,color:V.c1,cfg:JSON.stringify(V),preview});if(!r.a11y)toast("Zapni v Nastavení Asistent v telefonu, ať panel funguje")}catch{toast("Potřebuješ nejnovější verzi aplikace")}},preview?0:250)};
+ const ch=()=>{prev();save(false)};
+ sh.querySelectorAll(".ph-k button[data-k]").forEach(b=>b.onclick=()=>{V.kind=b.dataset.k;ch()});sh.querySelectorAll(".ph-c button").forEach(b=>b.onclick=()=>{V.c1=b.dataset.c;V.c2="";ch()});
+ sh.querySelectorAll("#vpPos button").forEach(b=>b.onclick=()=>{V.pos=b.dataset.p;ch()});sh.querySelectorAll(".vp-tg button").forEach(b=>b.onclick=()=>{V[b.dataset.t]=!V[b.dataset.t];ch()});
+ sh.querySelector("#vpC1").oninput=e=>{V.c1=e.target.value;ch()};sh.querySelector("#vpC2").oninput=e=>{V.c2=e.target.value;ch()};
+ [["#vpTh","thick",1],["#vpLe","len",1],["#vpRa","radius",.01],["#vpDe","delay",1]].forEach(([q,k,m])=>sh.querySelector(q).oninput=e=>{V[k]=+e.target.value*m;ch()});
+ sh.querySelector("#vpAI").onclick=async e=>{const want=sh.querySelector("#vpW").value.trim();if(want.length<3)return toast("Popiš, jak má panel vypadat");const b=e.target;b.disabled=true;b.textContent="Navrhuju…";
+  try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/volstyle",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({want})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);useCredit(j.cost||.2);
+   const o=j.style;for(const k of Object.keys(V))if(o[k]!==undefined&&o[k]!==null)V[k]=o[k];V.thick=Math.max(36,Math.min(90,+V.thick||54));V.len=Math.max(140,Math.min(320,+V.len||210));V.radius=Math.max(0,Math.min(1,+V.radius));V.delay=Math.max(800,Math.min(5000,+V.delay||1800));
+   on=true;sh.querySelector("#phOn").classList.add("on");prev();save(true);toast("Návrh: "+(o.name||"vlastní styl"))}catch(x){toast(""+(x.message||x))}finally{b.disabled=false;b.textContent="Navrhni s AI (0,2 kr.)"}};
  sh.querySelector("#phX").onclick=async e=>{const on=localStorage.getItem("xmas")!=="1";localStorage.setItem("xmas",on?"1":"0");e.target.classList.toggle("on",on);try{const r=await D.setXmas({on});if(!r.a11y)toast("Zapni Asistenta v telefonu, ať světýlka svítí")}catch{toast("Potřebuješ nejnovější verzi aplikace")}};
  sh.querySelector("#phOn").onclick=e=>{on=!on;e.target.classList.toggle("on",on);save(false)};
- sh.querySelectorAll(".ph-k button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;prev();save(false)});sh.querySelectorAll(".ph-c button").forEach(b=>b.onclick=()=>{col=b.dataset.c;prev();save(false)});
  sh.querySelector("#phTry").onclick=()=>save(true);
  const st=sh.querySelector("#phSt");sh.querySelector("#phGen").onclick=async e=>{const w=sh.querySelector("#phW").value.trim();if(w.length<3)return toast("Popiš, jakou tapetu chceš");const L=sh.querySelector("#phLock");e.target.disabled=true;L.classList.add("glow");st.textContent="Maluju tapetu…";
   try{wp=await phLockWp(w+", vertical phone wallpaper, high detail, no text");L.style.backgroundImage=`url(${wp})`;sh.querySelector("#phSet").style.display="flex";st.textContent="Takhle bude vypadat tvoje zamykací obrazovka "}catch{st.textContent="Tapetu se nepodařilo namalovat, zkus to znovu"}finally{L.classList.remove("glow");e.target.disabled=false}};
@@ -3973,6 +4008,10 @@ function openWidgets(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!
    else if(nat){const D=window.Capacitor.Plugins.AdrrexDevice;const r=await D.pinWidget({w:JSON.stringify(w)});
     st.textContent=r?.pinned?"Potvrď přidání v okně telefonu.":"Telefon nepodporuje přidání z aplikace. Podrž prst na ploše, zvol Widgety a najdi AdrrexAI. Použije se tenhle návrh."}
    else st.textContent="Widgety na plochu fungují jen v aplikaci pro PC nebo Android."}catch(x){st.textContent="Nepovedlo se: "+(x.message||x)}}}
+
+/* ===== Ohebné telefony (Fold): plynulá animace při otevření a zavření ===== */
+(()=>{let w0=innerWidth,tm=0;addEventListener("resize",()=>{const w=innerWidth,big=Math.abs(w-w0)/Math.max(w,w0)>.25;if(!big){w0=w;return}
+ const open=w>w0;w0=w;const b=document.body;b.classList.remove("fold-o","fold-c");void b.offsetWidth;b.classList.add(open?"fold-o":"fold-c");clearTimeout(tm);tm=setTimeout(()=>b.classList.remove("fold-o","fold-c"),700)})})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
