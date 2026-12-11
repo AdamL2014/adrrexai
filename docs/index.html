@@ -1621,7 +1621,7 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .vs-go{align-self:flex-start;height:54px;padding:0 30px;border-radius:999px;border:0;background:#d4ff3a;color:#0a0a0a;font:800 17px inherit;font-family:inherit;box-shadow:0 0 40px rgba(212,255,58,.35);transition:transform .2s}.vs-go:active{transform:scale(.96)}
 .vs-pick{position:relative;z-index:2;padding:calc(7vh + 70px) 20px 9vh;max-width:900px;margin:0 auto;animation:vsIn .4s ease-out}.vs-pick h2{font-size:28px;letter-spacing:-.02em;margin:0 0 18px}
 .vs-card{display:block;width:100%;text-align:left;margin:0 0 14px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d0d10;color:#fff;padding:0;transition:transform .2s,border-color .2s}.vs-card:hover,.vs-card:active{border-color:#d4ff3a;transform:translateY(-2px)}
-.vs-card canvas{display:block;width:100%;height:170px}.vs-card span{display:block;padding:14px 16px}.vs-card b{font-size:18px;display:block}.vs-card small{opacity:.65;font-size:14px}
+.vs-card i{display:block;height:190px;background-size:cover;background-position:center;position:relative;animation:vsKB 14s ease-in-out infinite alternate}.vs-card i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#0d0d10)}.vs-card{position:relative}@keyframes vsKB{from{transform:scale(1)}to{transform:scale(1.08) translateX(-2%)}}.vs-card i{will-change:transform}.vs-card{overflow:hidden}.vs-card span{display:block;padding:14px 16px}.vs-card b{font-size:18px;display:block}.vs-card small{opacity:.65;font-size:14px}
 @keyframes vsIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sheet.vs-theme{background:#0a0a0c!important;color:#f4f4f0;max-height:96vh;border:1px solid rgba(255,255,255,.08)}.vs-theme .rl-h{font-size:26px;letter-spacing:-.02em}
 .vs-theme .pcl-g button{background:#16161a;border:1px solid rgba(255,255,255,.08);color:#ddd;border-radius:999px}.vs-theme .pcl-g button.on{background:#d4ff3a!important;color:#0a0a0a!important;border-color:#d4ff3a;font-weight:700}
@@ -4248,7 +4248,7 @@ function openVideoMaker(){let img=null,raf=0,rec=null;
 window.openVideoMaker=openVideoMaker;
 
 /* ===== 3D animace (jako v Blenderu): stáhne 3D model z internetu, postaví svět, rozpohybuje a nahraje video ===== */
-const A3={chars:{robot:{n:"Robot",u:"https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/RobotExpressive/RobotExpressive.glb",s:1,credit:"Robot: Tomás Laulhé (CC0)",a:{stand:"Idle",walk:"Walking",run:"Running",dance:"Dance",jump:"Jump",wave:"Wave"}},
+const A3={chars:{robot:{n:"Robot",u:"https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/RobotExpressive/RobotExpressive.glb",s:.65,credit:"Robot: Tomás Laulhé (CC0)",a:{stand:"Idle",walk:"Walking",run:"Running",dance:"Dance",jump:"Jump",wave:"Wave"}},
  fox:{n:"Liška",u:"https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/Fox/glTF-Binary/Fox.glb",s:.035,credit:"Liška: PixelMannen, tomkranis (CC BY 4.0)",a:{stand:"Survey",walk:"Walk",run:"Run",dance:"Survey",jump:"Run",wave:"Survey"}}},
  acts:{stand:"Stojí",walk:"Chodí",run:"Běží",dance:"Tančí",jump:"Skáče",wave:"Mává"},
  worlds:{forest:"Les",desert:"Poušť",snow:"Sníh",city:"Město",space:"Vesmír",sea:"Ostrov u moře"},
@@ -4301,7 +4301,7 @@ function openAnim3D(){let stop=false,rec=null,R=null;const S={char:"robot",act:"
  function frame(t){if(!R?.scene)return;const {model,camera:c}=R,moving=S.act==="walk"||S.act==="run",sp=S.act==="run"?.5:.22;
   R.mix.update(1/30);let px=0,pz=0,ry=0;if(moving){const a=t*sp;px=Math.cos(a)*8;pz=Math.sin(a)*8;ry=-a}if(S.act==="jump")model.position.y=Math.abs(Math.sin(t*3))*.4;else model.position.y=0;model.position.x=px;model.position.z=pz;model.rotation.y=ry;
   const f=new T.Vector3(px,1.6,pz);
-  if(S.cam==="orbit"){const a=t*.35;c.position.set(px+Math.cos(a)*11,4.5,pz+Math.sin(a)*11)}
+  if(S.cam==="orbit"){const a=t*.35;c.position.set(px+Math.cos(a)*7.5,3.2,pz+Math.sin(a)*7.5)}
   if(S.cam==="follow"){c.position.set(px-Math.sin(ry+1.57)*-9+0,4,pz+Math.cos(ry+1.57)*-9);if(!moving)c.position.set(px+2,3,pz+10)}
   if(S.cam==="fly"){c.position.set(-30+t*5,9-t*.4,22-t*1.5)}
   if(S.cam==="close"){c.position.set(px+Math.cos(t*.2)*4.5,2.4,pz+Math.sin(t*.2)*4.5);f.y=1.9}
@@ -4324,8 +4324,8 @@ function openVideoStudio(){document.getElementById("vsx")?.remove();
  <button class="vs-close" aria-label="Zavřít"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="vs-hero"><div class="vs-tag">ADRREXAI VIDEO</div><h1>Tvoje scéna.<br>Tvůj film.</h1><p>Napiš nápad a AdrrexAI z něj udělá video. Zdarma.</p><button class="vs-go">Začni tvořit</button></div>
  <div class="vs-pick" hidden><h2>Co chceš vytvořit?</h2>
-  <button class="vs-card" data-m="v"><canvas></canvas><span><b>Filmová scéna</b><small>AI nakreslí scénu a rozpohybuje ji kamerou a efekty</small></span></button>
-  <button class="vs-card" data-m="3"><canvas></canvas><span><b>3D animace</b><small>3D postava v živém světě se světlem a stíny</small></span></button></div>`;
+  <button class="vs-card" data-m="v"><i style="background-image:url(https://adaml2014.github.io/adrrexai/vs/scene.jpg)"></i><span><b>Filmová scéna</b><small>AI nakreslí scénu a rozpohybuje ji kamerou a efekty</small></span></button>
+  <button class="vs-card" data-m="3"><i style="background-image:url(https://adaml2014.github.io/adrrexai/vs/3d.jpg)"></i><span><b>3D animace</b><small>3D postava v živém světě se světlem a stíny</small></span></button></div>`;
  document.body.append(o);requestAnimationFrame(()=>o.classList.add("in"));
  const C=o.querySelector(".vs-bg"),x=C.getContext("2d");let stop=false;const rs=()=>{C.width=innerWidth*Math.min(2,devicePixelRatio);C.height=innerHeight*Math.min(2,devicePixelRatio)};rs();addEventListener("resize",rs);
  const ST=Array.from({length:500},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}));
@@ -4336,7 +4336,7 @@ function openVideoStudio(){document.getElementById("vsx")?.remove();
   x.strokeStyle="rgba(255,190,120,.55)";x.lineWidth=Math.max(1,R*.01);x.beginPath();x.arc(px,py,R*1.01,Math.PI*1.05,Math.PI*1.95);x.stroke();
   const sx=W*(.15+((t*.03)%1)*.9),sy=H*.3+Math.sin(t*.5)*H*.03;x.save();x.translate(sx,sy);x.rotate(-.08);x.fillStyle="#d8dde6";x.beginPath();x.moveTo(26,0);x.lineTo(-18,-7);x.lineTo(-12,0);x.lineTo(-18,7);x.closePath();x.fill();const fl=x.createLinearGradient(-12,0,-70,0);fl.addColorStop(0,"rgba(120,200,255,.9)");fl.addColorStop(1,"rgba(120,200,255,0)");x.fillStyle=fl;x.fillRect(-70,-2.5,58,5);x.restore();
   for(let i=0;i<900;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.04})`;x.fillRect(Math.random()*W,Math.random()*H,2,2)}};
- (function f(){if(stop||!o.isConnected)return;scene(x,C.width,C.height,performance.now()/1000);o.querySelectorAll(".vs-card canvas").forEach((c,i)=>{if(!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;const t=performance.now()/1000+i*7;if(i===0)scene(c.getContext("2d"),c.width,c.height,t);else{const y=c.getContext("2d"),W=c.width,H=c.height;const g=y.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ff9a62");g.addColorStop(1,"#3a1a3a");y.fillStyle=g;y.fillRect(0,0,W,H);y.fillStyle="#c9925a";y.fillRect(0,H*.62,W,H);for(let k=0;k<6;k++){const X=((k*97+t*30)%(W+40))-20;y.fillStyle="#2f5a35";y.fillRect(X,H*.45,6,H*.18)}const bx=W/2+Math.sin(t*2)*W*.15,by=H*.62-Math.abs(Math.sin(t*4))*10;y.fillStyle="#e8742a";y.beginPath();y.ellipse(bx,by-14,22,12,0,0,7);y.fill();y.beginPath();y.arc(bx+20,by-24,9,0,7);y.fill()}});requestAnimationFrame(f)})();
+ (function f(){if(stop||!o.isConnected)return;scene(x,C.width,C.height,performance.now()/1000);requestAnimationFrame(f)})();
  const close=()=>{stop=true;removeEventListener("resize",rs);o.classList.remove("in");setTimeout(()=>o.remove(),300)};
  o.querySelector(".vs-close").onclick=close;
  o.querySelector(".vs-go").onclick=()=>{o.querySelector(".vs-hero").classList.add("out");setTimeout(()=>{o.querySelector(".vs-hero").hidden=true;o.querySelector(".vs-pick").hidden=false},350)};
