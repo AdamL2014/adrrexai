@@ -1612,6 +1612,7 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .ex-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.ex-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);color:inherit;font:inherit;text-align:left}
 .ex-row span{display:flex;flex-direction:column;gap:2px}.ex-row b{font-size:14px}.ex-row small{font-size:12px;opacity:.6}.ex-row .tgl{pointer-events:none;flex:none}
 .thk{margin:0 0 8px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:12px;padding:6px 10px;font-size:13px;opacity:.85}.thk summary{cursor:pointer;display:flex;gap:6px;align-items:center;list-style:none;font-weight:600}.thk summary::-webkit-details-marker{display:none}.thk-b{margin-top:6px;line-height:1.5;opacity:.85}
+.vm-in{min-height:46px;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit}.vm-l{font-size:12px;font-weight:700;opacity:.7;margin:10px 0 4px}.vm-c{width:100%;max-height:46vh;object-fit:contain;border-radius:14px;background:#05060a;margin-top:10px;display:block}.vm-r{display:flex;gap:8px}
 </style>
 </head>
 <body>
@@ -4048,6 +4049,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 /* ===== Nástroje: vlastní záložka dole (Studio, překlad, vzhled, agent) ===== */
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
+  ["video","AI Video","Scéna od AI v pohybu, uloží se jako video","#ef4444","#f59e0b",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
@@ -4056,7 +4058,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="video"?openVideoMaker():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -4183,6 +4185,51 @@ function openMyPC(){const D=window.adrrexDesktop||{};
  const {sh,close}=sheet(`<h3 class="rl-h">Úprava mého PC</h3><p class="rl-p">Všechno pro vzhled tvého počítače na jednom místě.</p><div class="ex-list">${R.map(r=>`<button class="ex-row" data-k="${r[0]}"><span><b>${r[1]}</b><small>${r[2]}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`).join("")}</div>`);
  sh.querySelectorAll(".ex-row").forEach(b=>b.onclick=()=>{const r=R.find(x=>x[0]===b.dataset.k);close?.();setTimeout(r[3],140)})}
 window.openMyPC=openMyPC;
+
+/* ===== AI Video: obrázek od AI (nebo vlastní fotka) rozpohybovaný kamerou a efekty, uloží se jako video ===== */
+function openVideoMaker(){let img=null,raf=0,rec=null;
+ const {sh}=sheet(`<h3 class="rl-h">AI Video</h3><p class="rl-p">Napiš, co má být ve videu. AI nakreslí scénu a AdrrexAI ji rozpohybuje kamerou a efekty. Není to plně hrané video jako u placených AI, ale funguje zdarma.</p>
+ <textarea id="vmP" class="vm-in" style="min-height:72px" rows="2" placeholder="Např. vesmírná loď letí kolem obří modré planety"></textarea>
+ <div class="vm-r"><button class="pcs-back" id="vmUp">Nebo vlastní fotka</button><input type="file" id="vmF" accept="image/*" hidden></div>
+ <div class="vm-l">Pohyb kamery</div><div class="pcl-g" id="vmM">${["Přiblížení","Oddálení","Průlet doleva","Průlet doprava","Nahoru","Kroužení"].map((t,i)=>`<button data-v="${i}" class="${i?"":"on"}">${t}</button>`).join("")}</div>
+ <div class="vm-l">Efekt</div><div class="pcl-g" id="vmE">${["Žádný","Sníh","Jiskry","Déšť","Hvězdy","Paprsky světla"].map((t,i)=>`<button data-v="${i}" class="${i==4?"on":""}">${t}</button>`).join("")}</div>
+ <div class="vm-l">Formát a délka</div><div class="pcl-g" id="vmA"><button data-v="w" class="on">Na šířku 16:9</button><button data-v="t">Na výšku 9:16</button></div><div class="pcl-g" id="vmD">${[5,8,12].map((d,i)=>`<button data-v="${d}" class="${i==1?"on":""}">${d} s</button>`).join("")}</div>
+ <input id="vmT" class="vm-in" placeholder="Nápis ve videu (nepovinné)">
+ <canvas id="vmC" class="vm-c"></canvas><div class="wg-st" id="vmS"></div>
+ <button class="pcs-go" id="vmGo">Vytvořit scénu</button><button class="pcs-back" id="vmSave" disabled>Uložit video</button>`);
+ const $=q=>sh.querySelector(q),C=$("#vmC"),x=C.getContext("2d"),st=$("#vmS");
+ const pick=id=>sh.querySelector(id+" .on")?.dataset.v;
+ sh.querySelectorAll(".pcl-g").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b));size()});
+ const size=()=>{const t=pick("#vmA")==="t";C.width=t?720:1280;C.height=t?1280:720};size();
+ let P=[];const seedP=()=>{P=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),z:Math.random(),r:Math.random()}))};seedP();
+ function draw(t){const W=C.width,H=C.height,D=+pick("#vmD"),k=(t%D)/D,m=+pick("#vmM"),e=+pick("#vmE"),ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  x.fillStyle="#05060a";x.fillRect(0,0,W,H);
+  if(img){const base=Math.max(W/img.width,H/img.height)*1.18;let sc=base,dx=0,dy=0,rot=0;
+   if(m==0)sc=base*(1+.22*ease);if(m==1)sc=base*(1.22-.22*ease);if(m==2)dx=(.5-ease)*W*.14;if(m==3)dx=(ease-.5)*W*.14;if(m==4)dy=(.5-ease)*H*.14;if(m==5){rot=Math.sin(k*Math.PI*2)*.03;dx=Math.cos(k*Math.PI*2)*W*.04;dy=Math.sin(k*Math.PI*2)*H*.04;sc=base*1.06}
+   x.save();x.translate(W/2+dx,H/2+dy);x.rotate(rot);x.drawImage(img,-img.width*sc/2,-img.height*sc/2,img.width*sc,img.height*sc);x.restore()}
+  for(const p of P){if(e==1){const y=(p.y+k*(.3+p.z*.5))%1;x.fillStyle=`rgba(255,255,255,${.5+p.z*.5})`;x.beginPath();x.arc((p.x+Math.sin(t+p.r*9)*.01)*W,y*H,1+p.z*3,0,7);x.fill()}
+   if(e==2){const y=1-((p.y+k*(.4+p.z))%1);x.fillStyle=`rgba(255,${150+p.z*90|0},60,${(.4+p.z*.6)*Math.abs(Math.sin(t*3+p.r*9))})`;x.beginPath();x.arc(p.x*W+Math.sin(t*2+p.r*9)*14,y*H,1+p.z*2.5,0,7);x.fill()}
+   if(e==3){const y=(p.y+k*(2+p.z*2))%1;x.strokeStyle="rgba(180,200,255,.45)";x.lineWidth=1;x.beginPath();x.moveTo(p.x*W,y*H);x.lineTo(p.x*W-4,y*H+18+p.z*16);x.stroke()}
+   if(e==4){x.fillStyle=`rgba(255,255,255,${(.3+.7*Math.abs(Math.sin(t*1.5+p.r*20)))*p.z})`;x.fillRect(p.x*W,p.y*H,1.5+p.z,1.5+p.z)}}
+  if(e==5){x.save();x.globalCompositeOperation="screen";for(let i=0;i<5;i++){const a=-.6+i*.18+Math.sin(t*.5+i)*.03,g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"rgba(255,230,170,.16)");g.addColorStop(1,"rgba(255,230,170,0)");x.fillStyle=g;x.beginPath();x.moveTo(W*.1,-10);x.lineTo(W*.1+Math.cos(a)*W*1.6-60,Math.sin(a+1.6)*H*1.6);x.lineTo(W*.1+Math.cos(a)*W*1.6+60,Math.sin(a+1.6)*H*1.6);x.fill()}x.restore()}
+  const vg=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.55)");x.fillStyle=vg;x.fillRect(0,0,W,H);
+  const T=$("#vmT").value.trim();if(T){const a=Math.min(1,k*4,(1-k)*4);x.globalAlpha=a;x.fillStyle="#fff";x.textAlign="center";x.font=`800 ${Math.round(Math.min(W,H)*.075)}px system-ui,sans-serif`;x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=18;x.fillText(T,W/2,H*.82+(1-a)*20);x.shadowBlur=0;x.globalAlpha=1}
+  x.font=`600 ${Math.round(Math.min(W,H)*.022)}px system-ui,sans-serif`;x.textAlign="right";x.fillStyle="rgba(255,255,255,.7)";x.fillText("Vytvořeno s AdrrexAI",W-16,H-14)}
+ const t0=performance.now();(function loop(){if(!sh.isConnected)return;if(!rec)draw((performance.now()-t0)/1000);raf=requestAnimationFrame(loop)})();
+ const useImg=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>{img=i;$("#vmSave").disabled=false;ok()};i.onerror=no;i.src=src});
+ $("#vmUp").onclick=()=>$("#vmF").click();
+ $("#vmF").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>useImg(r.result).then(()=>st.textContent="Fotka nahraná. Vyber pohyb a ulož video.");r.readAsDataURL(f)};
+ $("#vmGo").onclick=async e=>{const p=$("#vmP").value.trim();if(!p)return toast("Napiš, co má být ve videu");const b=e.target;b.disabled=true;st.textContent="AI kreslí scénu… (může to trvat až minutu)";
+  try{const t=pick("#vmA")==="t";const u=await polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent("cinematic film still, "+p.slice(0,380)+", dramatic lighting, highly detailed, 4k")+`?width=${t?1080:1920}&height=${t?1920:1080}&nologo=true&model=flux&safe=true&seed=1`);await useImg(u);st.textContent="Hotovo. Podívej se na náhled a klepni na Uložit video."}catch{st.textContent="AI je teď přetížená, zkus to za chvíli znovu."}finally{b.disabled=false}};
+ $("#vmSave").onclick=async e=>{if(!img||!window.MediaRecorder)return toast("Tady se video uložit nedá");const b=e.target;b.disabled=true;const D=+pick("#vmD");
+  const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"],type=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const chunks=[];rec=new MediaRecorder(C.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6});rec.ondataavailable=v=>v.data.size&&chunks.push(v.data);
+  const done=new Promise(r=>rec.onstop=r);rec.start(250);const s0=performance.now();
+  await new Promise(r=>{(function f(){const t=(performance.now()-s0)/1000;draw(Math.min(t,D-.001));st.textContent="Nahrávám video… "+Math.min(100,Math.round(t/D*100))+" %";t<D?requestAnimationFrame(f):r()})()});
+  rec.stop();await done;rec=null;const blob=new Blob(chunks,{type:type||"video/webm"});b.disabled=false;
+  if(!blob.size){st.textContent="Video se nepovedlo nahrát.";return}
+  st.textContent="Video je hotové.";const ext=/mp4/.test(blob.type)?"mp4":"webm";await saveOut(blob,"adrrexai-video-"+Date.now()+"."+ext)}}
+window.openVideoMaker=openVideoMaker;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
