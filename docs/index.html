@@ -1568,6 +1568,26 @@ body.fold-o #app{animation:foldO .62s cubic-bezier(.2,.8,.2,1)}body.fold-c #app{
 .vp-tg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.vp-tg button:not(.on){color:rgba(255,255,255,.55)}
 .ph-row:has(.vp-stage) .ph-c{display:flex;flex-wrap:wrap;gap:8px}.ph-row:has(.vp-stage) .ph-c>*{width:30px!important;height:30px!important;border-radius:50%}
 .vp-sl{grid-template-columns:1fr 1fr;gap:10px 14px!important;margin-top:12px!important}.vp-sl label{font-size:12px!important}
+#pepTop{position:fixed;left:50%;top:calc(var(--safe-t,0px) + 122px);z-index:30;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3);display:flex;flex-direction:column;align-items:center}
+#pepTop.on{opacity:1;transform:translateX(-50%) scale(1)}
+.pt-glow{position:absolute;top:-6px;width:96px;height:60px;border-radius:50%;background:radial-gradient(#d65ce0aa,transparent 70%);filter:blur(10px);animation:ptGlow 3s ease-in-out infinite}
+.pt-body{position:relative;width:58px;height:52px;border-radius:22px;background:radial-gradient(circle at 32% 28%,#f39cf5,#d14fd8 45%,#8f2fb8 100%);box-shadow:inset -4px -6px 10px rgba(70,10,90,.45),inset 3px 4px 8px rgba(255,255,255,.35),0 10px 22px rgba(209,79,216,.45);animation:ptFloat 3.2s ease-in-out infinite}
+.pt-e{position:absolute;top:17px;width:9px;height:12px;border-radius:50%;background:#160a1d;transition:transform .12s}.pt-e.l{left:15px}.pt-e.r{right:15px}
+.pt-e:after{content:"";position:absolute;left:2px;top:2px;width:3px;height:3px;border-radius:50%;background:#fff}
+#pepTop.blink .pt-e{transform:scaleY(.12)}
+.pt-m{position:absolute;left:50%;bottom:10px;width:16px;height:7px;margin-left:-8px;border-radius:0 0 12px 12px;background:#160a1d}
+.pt-s{position:absolute;left:9px;top:6px;width:16px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px);transform:rotate(-20deg)}
+.pt-n{margin-top:6px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.92);color:#1a1020;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@keyframes ptFloat{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes ptGlow{50%{opacity:.6;transform:scale(1.15)}}
+body[data-mode="agent"] #msgs{padding-top:calc(232px + var(--safe-t))!important}
+body[data-mode="agent"] .arow .av{display:none!important}
+body[data-mode="agent"] .m.assistant{background:rgba(255,255,255,.075)!important;border-radius:26px!important;padding:13px 18px!important;max-width:86%;font-size:16px;line-height:1.5}
+html.light body[data-mode="agent"] .m.assistant{background:#efeff2!important}
+body[data-mode="agent"] .m.user{background:linear-gradient(160deg,#e06be6,#c04fdc)!important;box-shadow:0 8px 22px rgba(192,79,220,.3)!important;border-radius:26px!important;padding:12px 18px;margin-bottom:18px;position:relative;overflow:visible}
+body[data-mode="agent"] .m.user[data-t]:after{content:"Přečteno " attr(data-t);position:absolute;right:6px;bottom:-19px;font-size:11.5px;opacity:.55;color:var(--text,#fff);white-space:nowrap}
+body[data-mode="agent"] .m.assistant .acts{gap:14px;margin-top:8px}
+body[data-mode="agent"] .m.assistant .acts button{background:none!important;border:0!important;padding:0!important;text-decoration:underline;text-underline-offset:3px;font-size:14px;opacity:.85;color:inherit}
+@media (prefers-reduced-motion:reduce){.pt-body,.pt-glow{animation:none}}
 </style>
 </head>
 <body>
@@ -2058,10 +2078,10 @@ function openPreview(code,title){document.querySelector(".preview")?.remove();co
     if(a==="dl"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([code],{type:"text/html"}));l.download=(title||"adrrexai")+".html";l.click()}
     if(a==="rec"){rc.hidden=false;let s=6;rc.textContent="● Nahrávám 6 s…";const iv=setInterval(()=>{s--;rc.textContent=s>0?`● Nahrávám ${s} s…`:"Ukládám video…";if(s<=0)clearInterval(iv)},1000);fr.contentWindow.postMessage({adrrexRec:6},"*")}}}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function addMsg(role,text,meta,animate){$(".empty")?.remove();const d=document.createElement("div");d.className="m "+role+(role==="assistant"?" glass":"");d.dataset.raw=text;
+function addMsg(role,text,meta,animate){$(".empty")?.remove();const d=document.createElement("div");d.className="m "+role+(role==="assistant"?" glass":"");d.dataset.raw=text;if(role==="user")d.dataset.t=new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"});
   let wrap=d;
   if(role==="assistant"){wrap=document.createElement("div");wrap.className="arow";wrap.innerHTML='<div class="av idle"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div>';wrap.append(d);
-    const finish=()=>{d.innerHTML=`<div class="md">${md(text)}</div>`+(meta?`<div class="meta">${esc(meta)}</div>`:"")+(text?'<div class="acts"><button data-act="copy">⧉ Kopírovat</button><button data-act="speak">🔊 Přečíst</button></div>':"");enhance(d);wrap.querySelector(".av").classList.add("idle");stick()};
+    const finish=()=>{d.innerHTML=`<div class="md">${md(text)}</div>`+(meta?`<div class="meta">${esc(meta)}</div>`:"")+(text?'<div class="acts"><button data-act="copy">Kopírovat</button><button data-act="speak">Přečíst</button></div>':"");enhance(d);wrap.querySelector(".av").classList.add("idle");stick()};
     finish();if(animate&&text&&!reduce)wordFade(d)}
   else d.innerHTML=meta==="voice"?`<span class="vtag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>Hlasová zpráva</span>${esc(text)}`:esc(text);
   $("#msgs").append(wrap);$("#msgs").scrollTop=1e9;wrap.m=d;return wrap}
@@ -2112,6 +2132,10 @@ async function ask(text,opt={}){
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
   if(!(opt.att||[]).length&&mode==="agent"&&PEP_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}pepikChat(text);return null}
   if(!(opt.att||[]).length&&presEditWanted(text)){try{$('#composer textarea,#composer input')&&($('#composer textarea,#composer input').value='')}catch{}presEdit(text);return null}
+  if(window.GAME_PEND&&/^Moje odpovědi:/.test(text)){text=window.GAME_PEND+"\n\nUpřesnění od uživatele:\n"+text.replace(/^Moje odpovědi:\n?/,"");window.GAME_PEND=null;opt.hideUser=opt.hideUser}
+  else if(!(opt.att||[]).length&&!opt.autofix&&gameNeedsAsk(text)){window.GAME_PEND=text;try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}
+   addMsg("user",text);const row=document.createElement("div");row.className="arow";const box=document.createElement("div");box.className="m assistant";box.innerHTML='<div class="md"><p>Než to postavím, vyber pár věcí, ať je hra přesně podle tebe:</p></div>';
+   box.append(askCard({title:"Nastavení hry",questions:[{q:"Ovládání",options:["WASD","Šipky","Obojí","Obojí + dotyk na mobilu"]},{q:"Vzhled",options:["Neon","Retro pixel art","Čistý a moderní","Kreslený"]},{q:"Obtížnost",options:["Pohodová","Normální","Těžká","Postupně těžší"]}]}));row.append(box);$("#msgs").append(row);try{stick()}catch{}return null}
   if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":/audio/.test(a.mime)?"🎵":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const fullText=text+att.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("");
@@ -3639,18 +3663,18 @@ document.addEventListener("click",e=>{if(!e.target.closest("#mvReset"))return;co
 
 /* ===== Dotazník od AI: klikací otázky ===== */
 function askCard(o){const qs=(o.questions||[]).slice(0,4),card=document.createElement("div");card.className="askc";const quiz=qs.some(q=>Number.isInteger(q.answer));
- card.innerHTML=`<div class="ask-h"><span class="ask-ico">${quiz?"🧠":"📝"}</span><b>${esc2(o.title||(quiz?"Kvíz":"Pár otázek"))}</b><small>${qs.length} ${qs.length===1?"otázka":qs.length<5?"otázky":"otázek"}</small></div>`+
+ card.innerHTML=`<div class="ask-h"><span class="ask-ico">${quiz?"?":"i"}</span><b>${esc2(o.title||(quiz?"Kvíz":"Pár otázek"))}</b><small>${qs.length} ${qs.length===1?"otázka":qs.length<5?"otázky":"otázek"}</small></div>`+
   qs.map((q,i)=>`<div class="ask-q" data-i="${i}" style="--i:${i}"><p>${esc2(q.q)}${q.multi?' <em>(víc možností)</em>':""}</p><div class="ask-o">${(q.options||[]).slice(0,6).map((t,k)=>`<button type="button" data-k="${k}">${esc2(t)}</button>`).join("")}</div>${quiz?"":`<input class="ask-own" maxlength="200" placeholder="…nebo napiš vlastní">`}<div class="ask-why"></div></div>`).join("")+
   (quiz?`<div class="ask-score"></div>`:`<button type="button" class="ask-send" disabled>Odeslat odpovědi ➤</button>`);
  const sel=qs.map(()=>new Set());
  const upd=()=>{const b=card.querySelector(".ask-send");if(b)b.disabled=!qs.every((q,i)=>sel[i].size||card.querySelector(`.ask-q[data-i="${i}"] .ask-own`).value.trim())};
  card.addEventListener("click",e=>{const b=e.target.closest(".ask-o button");if(b){const qd=b.closest(".ask-q"),i=+qd.dataset.i,k=+b.dataset.k,q=qs[i];if(qd.classList.contains("done"))return;
-   if(quiz){qd.classList.add("done");const ok=k===q.answer;b.classList.add(ok?"good":"bad");qd.querySelectorAll("button")[q.answer]?.classList.add("good");qd.querySelector(".ask-why").textContent=(ok?"✅ Správně! ":"❌ Ne tak úplně. ")+(q.why||"");SND?.(ok?"ok":"tap");try{navigator.vibrate?.(ok?15:[20,30,20])}catch{}
-     const done=card.querySelectorAll(".ask-q.done").length;if(done===qs.length){const good=card.querySelectorAll(".ask-o .good.chosen,.ask-o button.good").length;const sc=[...card.querySelectorAll(".ask-q")].filter(x=>x.querySelector("button.good")&&!x.querySelector("button.bad")).length;card.querySelector(".ask-score").innerHTML=`<b>${sc} / ${qs.length}</b> ${sc===qs.length?"🎉 Paráda, všechno správně!":sc?"👍 Dobrá práce!":"💪 Nevadí, zkus to znovu!"}`}return}
+   if(quiz){qd.classList.add("done");const ok=k===q.answer;b.classList.add(ok?"good":"bad");qd.querySelectorAll("button")[q.answer]?.classList.add("good");qd.querySelector(".ask-why").textContent=(ok?"Správně! ":"Ne tak úplně. ")+(q.why||"");SND?.(ok?"ok":"tap");try{navigator.vibrate?.(ok?15:[20,30,20])}catch{}
+     const done=card.querySelectorAll(".ask-q.done").length;if(done===qs.length){const good=card.querySelectorAll(".ask-o .good.chosen,.ask-o button.good").length;const sc=[...card.querySelectorAll(".ask-q")].filter(x=>x.querySelector("button.good")&&!x.querySelector("button.bad")).length;card.querySelector(".ask-score").innerHTML=`<b>${sc} / ${qs.length}</b> ${sc===qs.length?"Paráda, všechno správně!":sc?"Dobrá práce!":"Nevadí, zkus to znovu!"}`}return}
    if(!q.multi){sel[i].clear();qd.querySelectorAll("button").forEach(x=>x.classList.remove("on"))}
    sel[i].has(k)?sel[i].delete(k):sel[i].add(k);b.classList.toggle("on",sel[i].has(k));SND?.("tap");upd();return}
   if(e.target.closest(".ask-send")){const lines=qs.map((q,i)=>{const own=card.querySelector(`.ask-q[data-i="${i}"] .ask-own`).value.trim();const ch=[...sel[i]].map(k=>q.options[k]);if(own)ch.push(own);return `${q.q} → ${ch.join(", ")}`});
-   card.classList.add("sent");card.querySelector(".ask-send").textContent="✓ Odesláno";card.querySelectorAll("button,input").forEach(x=>x.disabled=true);ask("Moje odpovědi:\n"+lines.join("\n"))}});
+   card.classList.add("sent");card.querySelector(".ask-send").textContent="Odesláno";card.querySelectorAll("button,input").forEach(x=>x.disabled=true);ask("Moje odpovědi:\n"+lines.join("\n"))}});
  card.addEventListener("input",upd);return card}
 
 /* ===== Parťák: jméno, schované aplikace, vlastní emoji ===== */
@@ -4044,6 +4068,17 @@ function openWidgets(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!
 /* ===== Ohebné telefony (Fold): plynulá animace při otevření a zavření ===== */
 (()=>{let w0=innerWidth,tm=0;addEventListener("resize",()=>{const w=innerWidth,big=Math.abs(w-w0)/Math.max(w,w0)>.25;if(!big){w0=w;return}
  const open=w>w0;w0=w;const b=document.body;b.classList.remove("fold-o","fold-c");void b.offsetWidth;b.classList.add(open?"fold-o":"fold-c");clearTimeout(tm);tm=setTimeout(()=>b.classList.remove("fold-o","fold-c"),700)})})();
+
+/* ===== Agent: plovoucí Pepík nahoře a chat ve stylu zpráv ===== */
+(()=>{const p=document.createElement("div");p.id="pepTop";p.setAttribute("aria-hidden","true");
+ p.innerHTML='<div class="pt-glow"></div><div class="pt-body"><i class="pt-e l"></i><i class="pt-e r"></i><i class="pt-m"></i><i class="pt-s"></i></div><span class="pt-n">Pepík</span>';
+ document.body.append(p);
+ const sync=()=>{const on=document.body.dataset.mode==="agent"&&!document.querySelector("#chat")?.classList.contains("hidden");p.classList.toggle("on",!!on)};
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["data-mode"]});setInterval(sync,800);sync();
+ setInterval(()=>{if(!p.classList.contains("on"))return;p.classList.add("blink");setTimeout(()=>p.classList.remove("blink"),160)},3800);})();
+
+/* hra bez ovládání -> nejdřív se zeptej (WASD / šipky / obojí) */
+function gameNeedsAsk(t){t=String(t);return t.length<400&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)/i.test(t)&&/\b(had[a]?|hru|hra|snake|tetris|flappy|pong|pi[šs]kvork|pacman|platform[oó]vk|st[řr][íi]le[čc]k|z[áa]vod)/i.test(t)&&!/(wasd|[šs]ipk|obojí|ovl[áa]d[áa]n|dotyk|upřesnění)/i.test(t)}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
