@@ -3910,7 +3910,9 @@ async function pcsWallpaper(prompt,st){const dpr=Math.min(2,devicePixelRatio||1)
  const lg=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src="icon-192.png"}).catch(()=>null);const u=Math.round(H/60),bot=Math.round(H*.075);
  x.font=`600 ${u}px Inter,system-ui,sans-serif`;const t="Powered by AdrrexAI",tw=x.measureText(t).width,lw=u*1.4,X=W-u*1.5-tw-lw-u*.5,Y=H-bot-lw;x.globalAlpha=.6;x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=u*.5;if(lg)x.drawImage(lg,X,Y,lw,lw);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,X+lw+u*.5,Y+lw/2);
  return c.toDataURL("image/jpeg",.92)}
-async function pcsApply(cfg,wp,st,btn){btn&&(btn.disabled=true);try{const c={...cfg};if(wp)c.wallpaper=await pcsWallpaper(wp,st);if(st)st.textContent="Nastavuju vzhled… (hlavní panel na chvilku problikne)";
+async function imgLum(src){const i=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=src});const c=document.createElement("canvas");c.width=48;c.height=27;const g=c.getContext("2d");g.drawImage(i,0,0,48,27);
+ const d=g.getImageData(0,Math.round(27*.82),48,5).data;let L=0;for(let k=0;k<d.length;k+=4)L+=.2126*d[k]+.7152*d[k+1]+.0722*d[k+2];return L/(d.length/4)/255}
+async function pcsApply(cfg,wp,st,btn){btn&&(btn.disabled=true);try{const c={...cfg};if(wp){c.wallpaper=await pcsWallpaper(wp,st);try{c.sysDark=(await imgLum(c.wallpaper))<.55}catch{}}if(st)st.textContent="Nastavuju vzhled… (hlavní panel na chvilku problikne)";
  const r=await window.adrrexDesktop.pcStyle(c);if(st)st.innerHTML="Hotovo: "+r.map(esc).join(" · ")}catch(e){if(st)st.textContent=""+(e.message||e)}finally{btn&&(btn.disabled=false)}}
 function openPcStyle(){const win=window.adrrexDesktop?.platform!=="linux";
  const {sh}=sheet(`<h3 class="rl-h">Vzhled tvého PC </h3><p class="rl-p">Vyber šablonu, nebo popiš vlastní styl a AI ho navrhne. Všechno jde vrátit jedním klikem.${win?"":" Na Linuxu jde měnit barvy, tmavý režim a tapetu (GNOME)."}</p>
