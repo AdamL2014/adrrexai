@@ -1556,6 +1556,18 @@ body.fold-o #app{animation:foldO .62s cubic-bezier(.2,.8,.2,1)}body.fold-c #app{
 @keyframes vpSh{from{background-position:0 100%}to{background-position:0 -200%}}@keyframes vpShH{from{background-position:-200% 0}to{background-position:100% 0}}
 .ph-prev.vp.an-pulse{animation:vpPu 1.6s ease-in-out infinite}@keyframes vpPu{50%{box-shadow:0 0 26px var(--c),inset 0 0 0 2px var(--c)}}
 .ph-prev.vp.an-rainbow i{animation:vpRb 6s linear infinite}@keyframes vpRb{to{filter:hue-rotate(360deg)}}
+.vp-stat{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin:10px 0 4px;font-size:12.5px;line-height:1.35;border:1px solid rgba(255,255,255,.08)}
+.vp-stat.ok{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.35)}.vp-stat.bad{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4)}
+.vp-stat>div{flex:1}.vp-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#f59e0b;box-shadow:0 0 8px #f59e0b}.vp-stat.ok .vp-dot{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.vp-stat button{flex:none;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;font-size:12.5px;color:#fff;background:linear-gradient(135deg,#3e91ff,#8b5cff)}
+.ph-row:has(.vp-stage) .ph-opts>small{display:block;margin:12px 0 6px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;opacity:.55;font-weight:600}
+.ph-row:has(.vp-stage) .ph-k{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.ph-row:has(.vp-stage) .ph-k button,.vp-tg button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 8px!important;font-size:13px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.045)!important;color:inherit;opacity:1!important;transition:background .2s,border-color .2s,transform .1s}
+.ph-row:has(.vp-stage) .ph-k button:active,.vp-tg button:active{transform:scale(.96)}
+.ph-row:has(.vp-stage) .ph-k button.on,.vp-tg button.on{background:linear-gradient(135deg,rgba(62,145,255,.35),rgba(139,92,255,.35))!important;border-color:rgba(139,92,255,.9)!important;font-weight:600}
+.vp-tg{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.vp-tg button:not(.on){color:rgba(255,255,255,.55)}
+.ph-row:has(.vp-stage) .ph-c{display:flex;flex-wrap:wrap;gap:8px}.ph-row:has(.vp-stage) .ph-c>*{width:30px!important;height:30px!important;border-radius:50%}
+.vp-sl{grid-template-columns:1fr 1fr;gap:10px 14px!important;margin-top:12px!important}.vp-sl label{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -3889,7 +3901,7 @@ async function phLockWp(prompt){const W=1080,H=2340;const url=await polImg("http
  x.globalAlpha=.6;x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=14;if(lg)x.drawImage(lg,X,Y,lw,lw);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,X+lw+u*.5,Y+lw/2);return c.toDataURL("image/jpeg",.9)}
 function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let on=localStorage.getItem("vstyle")==="1",wp=null,V={kind:localStorage.getItem("vkind")||"liquid",c1:localStorage.getItem("vcolor")||"#8B5CFF",c2:"",fg:"#FFFFFF",pos:"right",thick:54,len:210,radius:1,pct:true,icon:true,glow:true,haptic:true,delay:1800,anim:"none"};try{Object.assign(V,JSON.parse(localStorage.getItem("vcfg")||"{}"))}catch{}
  const {sh}=sheet(`<h3 class="rl-h">Vzhled telefonu </h3><p class="rl-p">Přímo z AdrrexAI, bez Good Locku. Funguje přes Asistenta v telefonu (Usnadnění).</p>
- <div class="ph-sec"><div class="ph-h"><b>Panel hlasitosti</b><button class="tgl${on?" on":""}" id="phOn" aria-label="Zapnout"></button></div>
+ <div class="ph-sec"><div class="ph-h"><b>Panel hlasitosti</b><button class="tgl${on?" on":""}" id="phOn" aria-label="Zapnout"></button></div><div class="vp-stat" id="vpStat"></div>
   <div class="ph-row"><div class="vp-stage"><div class="ph-prev" id="phPrev"></div></div><div class="ph-opts"><small>Styl</small><div class="ph-k">${[["liquid","Liquid glass"],["glass","Sklo"],["neon","Neon"],["solid","Plný"],["gradient","Přechod"],["minimal","Minimal"]].map(k=>`<button data-k="${k[0]}">${k[1]}</button>`).join("")}</div>
   <small>Barva</small><div class="ph-c">${PH_C.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join("")}<label class="vp-cc" title="Vlastní barva"><input type="color" id="vpC1"></label><label class="vp-cc two" title="Druhá barva"><input type="color" id="vpC2"></label></div>
   <small>Animace</small><div class="ph-k" id="vpAn">${[["none","Žádná"],["wave","Vlna"],["shimmer","Odlesk"],["pulse","Pulz"],["rainbow","Duha"]].map(k=>`<button data-a="${k[0]}">${k[1]}</button>`).join("")}</div>
@@ -3916,8 +3928,15 @@ function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let on=lo
   sh.querySelectorAll("#vpPos button").forEach(b=>b.classList.toggle("on",b.dataset.p===V.pos));sh.querySelectorAll("#vpAn button").forEach(b=>b.classList.toggle("on",b.dataset.a===(V.anim||"none")));sh.querySelectorAll(".vp-tg button").forEach(b=>b.classList.toggle("on",!!V[b.dataset.t]));
   sh.querySelector("#vpC1").value=V.c1;sh.querySelector("#vpC2").value=c2;sh.querySelector("#vpTh").value=V.thick;sh.querySelector("#vpLe").value=V.len;sh.querySelector("#vpRa").value=Math.round(V.radius*100);sh.querySelector("#vpDe").value=V.delay};prev();
  let svT=0;const save=async(preview)=>{localStorage.setItem("vkind",V.kind);localStorage.setItem("vcolor",V.c1);localStorage.setItem("vstyle",on?"1":"0");localStorage.setItem("vcfg",JSON.stringify(V));clearTimeout(svT);
-  svT=setTimeout(async()=>{try{const r=await D.setVolStyle({on,kind:V.kind,color:V.c1,cfg:JSON.stringify(V),preview});if(!r.a11y)toast("Zapni v Nastavení Asistent v telefonu, ať panel funguje")}catch{toast("Potřebuješ nejnovější verzi aplikace")}},preview?0:250)};
- const ch=()=>{prev();save(false)};
+  svT=setTimeout(async()=>{try{const r=await D.setVolStyle({on,kind:V.kind,color:V.c1,cfg:JSON.stringify(V),preview});if(!r.a11y)toast("Zapni v Nastavení Asistent v telefonu, ať panel funguje")}catch{toast("Potřebuješ nejnovější verzi aplikace")}},preview?450:250)};
+ const ch=()=>{if(!on){on=true;sh.querySelector("#phOn").classList.add("on")}prev();save(true);stat()};
+ const stat=async()=>{const el=sh.querySelector("#vpStat");if(!el)return;let r={};try{r=await D.status()}catch{}
+  const row=(ok,t,btn,fn)=>{el.className="vp-stat "+(ok?"ok":"bad");el.innerHTML=`<span class="vp-dot"></span><div>${t}</div>${btn?`<button>${btn}</button>`:""}`;if(btn)el.querySelector("button").onclick=fn};
+  if(!r.a11y)row(0,"<b>Asistent v telefonu je vypnutý.</b> Bez něj se panel na telefonu neukáže.","Zapnout",()=>D.openA11y());
+  else if(r.keys===false)row(0,"<b>Telefon ještě nepustil AdrrexAI k tlačítkům hlasitosti.</b> V Usnadnění vypni a znovu zapni AdrrexAI asistent.","Otevřít",()=>D.openA11y());
+  else if(!on)row(0,"<b>Panel je vypnutý.</b> Zapni ho a zmáčkni tlačítko hlasitosti.","Zapnout",()=>{on=true;sh.querySelector("#phOn").classList.add("on");save(true);stat()});
+  else row(1,"<b>Funguje.</b> Zmáčkni tlačítko hlasitosti na telefonu.","Ukázat",()=>save(true))};
+ stat();document.addEventListener("visibilitychange",function vs(){if(!sh.isConnected)return document.removeEventListener("visibilitychange",vs);if(!document.hidden)stat()});
  sh.querySelectorAll(".ph-k button[data-k]").forEach(b=>b.onclick=()=>{V.kind=b.dataset.k;ch()});sh.querySelectorAll(".ph-c button").forEach(b=>b.onclick=()=>{V.c1=b.dataset.c;V.c2="";ch()});
  sh.querySelectorAll("#vpPos button").forEach(b=>b.onclick=()=>{V.pos=b.dataset.p;ch()});sh.querySelectorAll("#vpAn button").forEach(b=>b.onclick=()=>{V.anim=b.dataset.a;ch()});sh.querySelectorAll(".vp-tg button").forEach(b=>b.onclick=()=>{V[b.dataset.t]=!V[b.dataset.t];ch()});
  sh.querySelector("#vpC1").oninput=e=>{V.c1=e.target.value;ch()};sh.querySelector("#vpC2").oninput=e=>{V.c2=e.target.value;ch()};
@@ -3927,7 +3946,7 @@ function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let on=lo
    const o=j.style;for(const k of Object.keys(V))if(o[k]!==undefined&&o[k]!==null)V[k]=o[k];V.thick=Math.max(36,Math.min(90,+V.thick||54));V.len=Math.max(140,Math.min(320,+V.len||210));V.radius=Math.max(0,Math.min(1,+V.radius));V.delay=Math.max(800,Math.min(5000,+V.delay||1800));
    on=true;sh.querySelector("#phOn").classList.add("on");prev();save(true);toast("Návrh: "+(o.name||"vlastní styl"))}catch(x){toast(""+(x.message||x))}finally{b.disabled=false;b.textContent="Navrhni s AI (0,2 kr.)"}};
  sh.querySelector("#phX").onclick=async e=>{const on=localStorage.getItem("xmas")!=="1";localStorage.setItem("xmas",on?"1":"0");e.target.classList.toggle("on",on);try{const r=await D.setXmas({on});if(!r.a11y)toast("Zapni Asistenta v telefonu, ať světýlka svítí")}catch{toast("Potřebuješ nejnovější verzi aplikace")}};
- sh.querySelector("#phOn").onclick=e=>{on=!on;e.target.classList.toggle("on",on);save(false)};
+ sh.querySelector("#phOn").onclick=e=>{on=!on;e.target.classList.toggle("on",on);save(on);stat()};
  sh.querySelector("#phTry").onclick=()=>save(true);
  const st=sh.querySelector("#phSt");sh.querySelector("#phGen").onclick=async e=>{const w=sh.querySelector("#phW").value.trim();if(w.length<3)return toast("Popiš, jakou tapetu chceš");const L=sh.querySelector("#phLock");e.target.disabled=true;L.classList.add("glow");st.textContent="Maluju tapetu…";
   try{wp=await phLockWp(w+", vertical phone wallpaper, high detail, no text");L.style.backgroundImage=`url(${wp})`;sh.querySelector("#phSet").style.display="flex";st.textContent="Takhle bude vypadat tvoje zamykací obrazovka "}catch{st.textContent="Tapetu se nepodařilo namalovat, zkus to znovu"}finally{L.classList.remove("glow");e.target.disabled=false}};
