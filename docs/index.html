@@ -1520,6 +1520,14 @@ html,body{overscroll-behavior:none!important}
 .tl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}.tl-c{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:left;cursor:pointer;animation:mfade .45s backwards calc(var(--i)*60ms);transition:transform .15s}
 .tl-c:before{content:""!important;pointer-events:none;position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(var(--ta),transparent 70%);opacity:.25}.tl-c:active{transform:scale(.97)}
 .tl-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff!important;background:linear-gradient(135deg,var(--ta),var(--tb))!important;box-shadow:0 6px 18px color-mix(in srgb,var(--ta),transparent 55%)}.tl-ic svg{width:22px;height:22px}.tl-c b{font-size:15px}.tl-c small{font-size:12px;opacity:.65;line-height:1.35}
+.wg-sub{opacity:.7;font-size:13px;margin:0 0 10px}.wg-prev{display:grid;place-items:center;padding:18px;border-radius:20px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px),rgba(0,0,0,.25);margin-bottom:10px}
+.wgp{position:relative;overflow:hidden;width:160px;height:160px;border-radius:26px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;color:var(--wf);background:linear-gradient(140deg,var(--w1),var(--w2));box-shadow:0 10px 28px rgba(0,0,0,.4);animation:mfade .35s}
+.wgp.wide{width:300px}.wgp.glass{background:linear-gradient(140deg,color-mix(in srgb,var(--w1),transparent 30%),color-mix(in srgb,var(--w2),transparent 40%));border:1px solid rgba(255,255,255,.2)}
+.wgp.neon{background:#0b0d14;border:2px solid var(--w1);box-shadow:0 0 18px var(--w1)}.wgp i{position:absolute;right:12px;bottom:8px;font-size:9px;opacity:.45;font-style:normal}
+.wgp .wq-t{font-size:12px;font-weight:600;opacity:.85;letter-spacing:0;margin:0}.wgp .wq-b{font-size:40px;font-weight:700;line-height:1}.wgp .wq-b small{font-size:14px;font-weight:500}.wgp .wq-s{font-size:11px;opacity:.75}.wgp .wq-m{font-size:14px;line-height:1.35}
+.wg-tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.wg-tpl button,.wg-row button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.wg-ed{display:grid;gap:8px;margin:10px 0}.wg-ed label{display:flex;flex-direction:column;gap:4px;font-size:12px;opacity:.85}.wg-ed input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;color:inherit;font:inherit;color-scheme:dark}
+.wg-st{font-size:13px;opacity:.8;margin-top:8px}.wg-h{display:block;margin:14px 0 6px;font-size:13px}.wg-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
 </style>
 </head>
 <body>
@@ -3923,11 +3931,48 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
+  ["wg","Widgety","Vlastní widgety na plochu, navržené s AI","#0ea5e9","#8b5cff",'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'],
   ...(nat?[["ph","Vzhled telefonu","Hlasitost, zamykací obrazovka, Good Lock, světýlka","#f59e0b","#ef4444",'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>']]:[]),
   ...(desk?[["pc","Vzhled PC","Šablony, hlavní panel, Start, tapeta","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
+
+/* ===== Vlastní widgety (PC + Android) ===== */
+const WG_T=[{type:"clock",title:"Čas",c1:"#3e91ff",c2:"#8b5cff",fg:"#ffffff",style:"glass",size:"small"},
+ {type:"countdown",title:"Do Vánoc",date:new Date().getFullYear()+"-12-24T00:00",c1:"#ef4444",c2:"#16a34a",fg:"#ffffff",style:"solid",size:"small"},
+ {type:"weather",title:"Počasí",c1:"#0ea5e9",c2:"#22d3ee",fg:"#ffffff",style:"glass",size:"small"},
+ {type:"note",title:"Poznámka",text:"Napiš si sem, co nechceš zapomenout.",c1:"#f59e0b",c2:"#ef4444",fg:"#ffffff",style:"solid",size:"wide"},
+ {type:"quote",title:"Motivace",text:"Malý krok každý den je pořád krok dopředu.",c1:"#8b5cff",c2:"#d946ef",fg:"#ffffff",style:"neon",size:"wide"}];
+function wgHTML(c){const d=new Date(),e=esc;let h="";
+ if(c.type==="clock")h=`<div class="wq-t">${e(c.title||"Čas")}</div><div class="wq-b">${d.toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}</div><div class="wq-s">${d.toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long"})}</div>`;
+ else if(c.type==="countdown"){const ms=Math.max(0,new Date(c.date)-d)||0;h=`<div class="wq-t">${e(c.title||"Odpočet")}</div><div class="wq-b">${Math.floor(ms/864e5)}<small> dní</small></div><div class="wq-s">${Math.floor(ms/36e5)%24} hod</div>`}
+ else if(c.type==="weather")h=`<div class="wq-t">${e(c.title||"Počasí")}</div><div class="wq-b">--°</div><div class="wq-s">Podle tvé polohy</div>`;
+ else h=`<div class="wq-t">${e(c.title||"Poznámka")}</div><div class="wq-m">${e(c.text||"")}</div><div></div>`;
+ return `<div class="wgp ${c.style||"glass"} ${c.size==="wide"?"wide":""}" style="--w1:${c.c1};--w2:${c.c2};--wf:${c.fg}">${h}<i>AdrrexAI</i></div>`}
+function openWidgets(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop?.widgetAdd;let cur={...WG_T[0]};
+ const {sh,close}=sheet(`<h3 class="rl-h">Widgety</h3><p class="wg-sub">Vyber šablonu nebo popiš vlastní widget a AI ho navrhne.</p>
+ <div class="wg-prev" id="wgPv"></div>
+ <div class="wg-tpl">${WG_T.map((t,i)=>`<button data-i="${i}">${esc(t.title)}</button>`).join("")}</div>
+ <div class="pcs-own"><b>Vlastní widget</b><textarea id="wgW" rows="2" placeholder="Např. odpočet do mých narozenin 3. 5., fialový neon"></textarea><button class="pcs-go" id="wgAI">Navrhni widget (0,2 kr.)</button></div>
+ <div class="wg-ed"><label>Nadpis<input id="wgTi" maxlength="30"></label><label id="wgTxL">Text<input id="wgTx" maxlength="160"></label><label id="wgDaL">Datum<input id="wgDa" type="datetime-local"></label></div>
+ <button class="pcs-go" id="wgAdd">${desk?"Přidat na plochu PC":nat?"Přidat na plochu telefonu":"Funguje jen v aplikaci"}</button><div class="wg-st" id="wgSt"></div><div id="wgMine"></div>`);
+ const $=q=>sh.querySelector(q),st=$("#wgSt");
+ const paint=()=>{$("#wgPv").innerHTML=wgHTML(cur);$("#wgTi").value=cur.title||"";$("#wgTx").value=cur.text||"";$("#wgDa").value=(cur.date||"").slice(0,16);
+  $("#wgTxL").style.display=["note","quote"].includes(cur.type)?"":"none";$("#wgDaL").style.display=cur.type==="countdown"?"":"none"};
+ paint();
+ sh.querySelectorAll(".wg-tpl button").forEach(b=>b.onclick=()=>{cur={...WG_T[+b.dataset.i]};paint()});
+ $("#wgTi").oninput=e=>{cur.title=e.target.value;$("#wgPv").innerHTML=wgHTML(cur)};$("#wgTx").oninput=e=>{cur.text=e.target.value;$("#wgPv").innerHTML=wgHTML(cur)};$("#wgDa").oninput=e=>{cur.date=e.target.value;$("#wgPv").innerHTML=wgHTML(cur)};
+ $("#wgAI").onclick=async e=>{const want=$("#wgW").value.trim();if(want.length<3)return toast("Popiš, jaký widget chceš");const b=e.target;b.disabled=true;b.textContent="Navrhuju…";
+  try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+"/functions/v1/widget",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(session?.access_token||"")},body:JSON.stringify({want})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);useCredit(j.cost||.2);cur={...j.widget};paint()}
+  catch(x){toast(""+(x.message||x))}finally{b.disabled=false;b.textContent="Navrhni widget (0,2 kr.)"}};
+ const mine=async()=>{if(!desk)return;const a=await window.adrrexDesktop.widgetList();$("#wgMine").innerHTML=a.length?`<b class="wg-h">Na ploše</b>${a.map(w=>`<div class="wg-row"><span>${esc(w.title||w.type)}</span><button data-id="${esc(w.id)}">Odebrat</button></div>`).join("")}`:"";
+  $("#wgMine").querySelectorAll("button").forEach(b=>b.onclick=()=>{window.adrrexDesktop.widgetDel(b.dataset.id);setTimeout(mine,300)})};mine();
+ $("#wgAdd").onclick=async()=>{const w={...cur,id:Date.now().toString(36)};
+  try{if(desk){await window.adrrexDesktop.widgetAdd(w);st.textContent="Widget je na ploše. Přetáhni ho myší, pravým tlačítkem ho odebereš.";mine()}
+   else if(nat){const D=window.Capacitor.Plugins.AdrrexDevice;const r=await D.pinWidget({w:JSON.stringify(w)});
+    st.textContent=r?.pinned?"Potvrď přidání v okně telefonu.":"Telefon nepodporuje přidání z aplikace. Podrž prst na ploše, zvol Widgety a najdi AdrrexAI. Použije se tenhle návrh."}
+   else st.textContent="Widgety na plochu fungují jen v aplikaci pro PC nebo Android."}catch(x){st.textContent="Nepovedlo se: "+(x.message||x)}}}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
