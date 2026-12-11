@@ -1590,6 +1590,7 @@ body.fold-o #app{animation:foldO .62s cubic-bezier(.2,.8,.2,1)}body.fold-c #app{
 .agp-t li q{font-style:italic}.agp-t li img{width:12px;height:12px;vertical-align:-1px;margin-right:3px}.agp-t li small{margin-left:6px;opacity:.55}
 html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agchip{border-color:rgba(0,0,0,.1)}
 @media (prefers-reduced-motion:reduce){#agPanel{transition:none}}
+.preview .prec{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:5;padding:9px 16px;border-radius:999px;background:rgba(220,38,38,.92);color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}.preview .prec[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -2065,20 +2066,21 @@ el.querySelectorAll("pre").forEach(pre=>{const code=pre.querySelector("code");if
 /* ===== Artefakty: náhled vedle chatu (PC) / přes celou obrazovku (mobil) + nahrávání videa ===== */
 const REC_JS=`<script>(()=>{addEventListener("message",async e=>{if(e.data?.adrrexRec==null)return;const cv=document.querySelector("canvas");
 if(!cv){parent.postMessage({adrrexRecErr:"Animace nemá canvas"},"*");return}const st=cv.captureStream(30);
-const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"],type=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
-const mr=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:6e6}),ch=[];mr.ondataavailable=x=>x.data.size&&ch.push(x.data);
-mr.onstop=()=>parent.postMessage({adrrexVideo:new Blob(ch,{type:type||"video/webm"})},"*");mr.start(200);setTimeout(()=>mr.stop(),(e.data.adrrexRec||6)*1000)})})()<\/script>`;
+if(typeof MediaRecorder==="undefined"){parent.postMessage({adrrexRecErr:"Tohle zařízení neumí nahrávat video z animace."},"*");return}
+const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];let mr=null,type="";for(const t of types){try{if(MediaRecorder.isTypeSupported(t)){mr=new MediaRecorder(st,{mimeType:t,videoBitsPerSecond:6e6});type=t;break}}catch{}}
+if(!mr)try{mr=new MediaRecorder(st)}catch(x){parent.postMessage({adrrexRecErr:"Nahrávání nejde spustit: "+x.message},"*");return}const ch=[];mr.onerror=x=>parent.postMessage({adrrexRecErr:"Nahrávání selhalo"},"*");mr.ondataavailable=x=>x.data.size&&ch.push(x.data);
+mr.onstop=()=>{const b=new Blob(ch,{type:(type||mr.mimeType||"video/webm").split(";")[0]});if(!b.size)parent.postMessage({adrrexRecErr:"Video vyšlo prázdné. Zkus to znovu."},"*");else parent.postMessage({adrrexVideo:b},"*")};mr.start(200);setTimeout(()=>mr.stop(),(e.data.adrrexRec||6)*1000)})})()<\/script>`;
 function openPreview(code,title){document.querySelector(".preview")?.remove();const side=innerWidth>=1000;const p=document.createElement("div");p.className="preview glass"+(side?" side":"");
   const isCanvas=/<canvas/i.test(code);
   p.innerHTML=`<div class="ph"><span class="ptl">${esc(title||"Náhled")}</span><div class="pact">${isCanvas?'<button class="hbtn glass" data-p="rec" title="Uložit jako video">● Video .mp4</button>':""}<button class="hbtn glass" data-p="dl" title="Stáhnout HTML">⤓</button><button class="hbtn glass" data-p="full" title="Celá obrazovka">⤢</button><button class="hbtn glass" data-p="x" aria-label="Zavřít">✕</button></div></div><iframe sandbox="allow-scripts allow-modals allow-pointer-lock"></iframe><div class="prec" hidden></div>`;
   document.body.append(p);if(side)document.body.classList.add("has-art");const fr=p.querySelector("iframe");fr.srcdoc=code.replace(/<\/body>/i,REC_JS+"</body>")+(/<\/body>/i.test(code)?"":REC_JS);
-  const rc=p.querySelector(".prec");const onMsg=e=>{if(e.source!==fr.contentWindow)return;if(e.data?.adrrexRecErr){rc.hidden=true;toast(e.data.adrrexRecErr)}
-    if(e.data?.adrrexVideo){const b=e.data.adrrexVideo,ext=/mp4/.test(b.type)?"mp4":"webm",a=document.createElement("a");a.href=URL.createObjectURL(b);if(window.Capacitor?.isNativePlatform?.()){saveOut(b,"AdrrexAI-animace."+ext);rc.hidden=true;return}a.download="AdrrexAI-animace."+ext;a.click();rc.hidden=true;toast(ext==="mp4"?"Video .mp4 uloženo":"Video uloženo (.webm – tvůj prohlížeč neumí mp4)")}};addEventListener("message",onMsg);
+  const rc=p.querySelector(".prec");const onMsg=e=>{if(e.source!==fr.contentWindow)return;if(e.data?.adrrexRecErr){clearTimeout(p._wd);rc.hidden=true;toast(e.data.adrrexRecErr)}
+    if(e.data?.adrrexVideo){clearTimeout(p._wd);rc.textContent="Ukládám video…";const b=e.data.adrrexVideo,ext=/mp4/.test(b.type)?"mp4":"webm",a=document.createElement("a");a.href=URL.createObjectURL(b);if(window.Capacitor?.isNativePlatform?.()||window.adrrexDesktop){saveOut(b,"AdrrexAI-animace."+ext).finally(()=>{rc.hidden=true});return}a.download="AdrrexAI-animace."+ext;a.click();rc.hidden=true;toast(ext==="mp4"?"Video .mp4 uloženo":"Video uloženo (.webm – tvůj prohlížeč neumí mp4)")}};addEventListener("message",onMsg);
   const close=()=>{removeEventListener("message",onMsg);p.classList.add("out");document.body.classList.remove("has-art");setTimeout(()=>p.remove(),280)};
   p.querySelector(".ph").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.p;if(a==="x")close();
     if(a==="full"){p.classList.toggle("side");document.body.classList.toggle("has-art",p.classList.contains("side"))}
-    if(a==="dl"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([code],{type:"text/html"}));l.download=(title||"adrrexai")+".html";l.click()}
-    if(a==="rec"){rc.hidden=false;let s=6;rc.textContent="● Nahrávám 6 s…";const iv=setInterval(()=>{s--;rc.textContent=s>0?`● Nahrávám ${s} s…`:"Ukládám video…";if(s<=0)clearInterval(iv)},1000);fr.contentWindow.postMessage({adrrexRec:6},"*")}}}
+    if(a==="dl")saveOut(new Blob([code],{type:"text/html"}),(title||"adrrexai").replace(/[\\/:*?"<>|]/g,"_")+".html")
+    if(a==="rec"){rc.hidden=false;let s=6;rc.textContent="● Nahrávám 6 s…";const iv=setInterval(()=>{s--;rc.textContent=s>0?`● Nahrávám ${s} s…`:"Ukládám video…";if(s<=0)clearInterval(iv)},1000);fr.contentWindow.postMessage({adrrexRec:6},"*");clearTimeout(p._wd);p._wd=setTimeout(()=>{rc.hidden=true;toast("Video se nepovedlo uložit. Animace možná nemá canvas, nebo to tohle zařízení neumí.")},16000)}}}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function addMsg(role,text,meta,animate){$(".empty")?.remove();const d=document.createElement("div");d.className="m "+role+(role==="assistant"?" glass":"");d.dataset.raw=text;if(role==="user")d.dataset.t=new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"});
   let wrap=d;
@@ -3700,7 +3702,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
 /* ===== Ukládání souborů (Android: Stažené soubory) ===== */
 async function saveOut(blob,name){const D=window.Capacitor?.Plugins?.AdrrexDevice;
  if(window.Capacitor?.isNativePlatform?.()&&D?.saveFile){const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
-  try{const r=await D.saveFile({name,mime:blob.type||"application/octet-stream",data:b64});toast("✅ Uloženo: "+r.path);return}catch(e){toast("Uložení selhalo: "+(e.message||e));return}}
+  try{const r=await D.saveFile({name,mime:blob.type||"application/octet-stream",data:b64});toast("Uloženo do: "+r.path);return}catch(e){toast("Uložení selhalo: "+(e.message||e));return}}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 /* ===== Studio: obrázky, úprava fotek, hlas ===== */
 function openStudio(tab="edit"){const {sh}=sheet(`<h3 class="rl-h">Studio ✨</h3><div class="stu-tabs"><button data-st="edit">🪄 Úprava fotky</button><button data-st="voice">🗣️ Hlas</button></div><div class="stu-body"></div>`);
