@@ -2149,7 +2149,7 @@ async function ask(text,opt={}){
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
-  const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
+  const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
   const runId=sendMode==="agent"?Math.random().toString(36).slice(2)+Date.now().toString(36):"";const liveStop=runId?agentLive(t,runId,String(text)):null;
   try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
