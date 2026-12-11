@@ -1509,6 +1509,14 @@ html,body{overscroll-behavior:none!important}
 .ptr.go svg{filter:drop-shadow(0 0 14px #8b5cff)}.ptr.spin svg{animation:ptrs .7s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
 #hTitle .tl{display:inline-block;animation:tl .6s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*35ms)}@keyframes tl{from{opacity:0;transform:translateY(60%) rotateX(80deg);filter:blur(6px)}}
 #hTitle.tpulse{animation:tpu .6s ease-out}@keyframes tpu{40%{text-shadow:0 0 24px rgba(139,92,255,.9)}}
+.alv{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid rgba(139,92,255,.3);background:linear-gradient(160deg,rgba(62,145,255,.07),rgba(139,92,255,.1));min-width:min(320px,80vw)}
+.alv-h{display:flex;align-items:center;gap:8px}.alv-h b{font-size:14px}.alv-t{margin-left:auto;opacity:.6;font-variant-numeric:tabular-nums}.alv-pk{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cff,#d946ef);color:#fff;animation:agf 2.4s ease-in-out infinite}.alv-pk svg{width:17px;height:17px}
+.alv-th{font-size:12.5px;font-style:italic;opacity:.75;min-height:0}.alv-th:empty{display:none}.alv-th.in{animation:mfade .4s}
+.alv-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;position:relative}.alv-i{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:4px 0;animation:mfade .35s}
+.alv-i span{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.alv-i q{quotes:"„" "“";font-weight:600}.alv-i small{opacity:.55;font-size:11.5px}
+.alv-dot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:1px;position:relative}.alv-i.ok .alv-dot{background:#22c55e}.alv-i.ok .alv-dot:after{content:"";position:absolute;left:5px;top:2.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.alv-i.run .alv-dot{border:2px solid rgba(139,92,255,.3);border-top-color:#8b5cff;animation:ptrs .8s linear infinite}.alv-i.run span{background:linear-gradient(90deg,currentColor 30%,rgba(139,92,255,1) 50%,currentColor 70%);background-size:200%;-webkit-background-clip:text;color:transparent;animation:alvs 1.6s linear infinite}@keyframes alvs{to{background-position:-200%}}
+.alv-site{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08)}.alv-site img{width:14px;height:14px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -2062,14 +2070,15 @@ async function ask(text,opt={}){
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,40}(hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;
-  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,files,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
+  const runId=sendMode==="agent"?Math.random().toString(36).slice(2)+Date.now().toString(36):"";const liveStop=runId?agentLive(t,runId):null;
+  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
-      if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
+      if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
       throw new Error(msg)}
     convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);w.m.querySelector(".md")?.classList.add("fresh");try{if(/^(uk[aá]zky|interaktivn[ií] uk[aá]zky|u[čc]en[ií])\s*\??$/i.test(String(text||"").trim()))w.m.querySelector(".md").append(demoGallery());else if(!w.m.querySelector(".democ")){const qq=String(text||"")+" "+data.reply;for(const id in DEMOS)if(DEMOS[id].re.test(qq)){const dc=demoCard(id);if(dc)w.m.querySelector(".md").append(dc);break}}}catch{}try{presHook(text,data.reply,w.m)}catch{}if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
-  clearTimeout(gT);endGame();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
+  clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
 $("#composer").onsubmit=e=>{e.preventDefault();let text=input.value.trim();EGG(text);if((!text&&!ATT.length)||busy)return;
   if(!text)text=ATT.some(a=>a.data)?"Podívej se na přílohu a řekni mi, co v ní je.":"Projdi tenhle soubor a shrň ho.";
@@ -3846,6 +3855,7 @@ function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let kind=
  <div class="ph-sec"><b>Zamykací obrazovka</b><textarea id="phW" rows="2" placeholder="Např. noční Praha v dešti, neon…"></textarea>
   <div class="ph-lock" id="phLock"><div class="ph-time">22:48</div><div class="ph-date">čtvrtek 10. prosince</div><div class="ph-pw">Powered by AdrrexAI</div></div>
   <button class="pcs-go" id="phGen">Vytvořit tapetu</button><div class="ph-set" id="phSet" style="display:none"><button class="pcs-go" data-w="lock">Zamykací</button><button class="pcs-back" data-w="home">Plocha</button><button class="pcs-back" data-w="both">Obojí</button></div><div class="pcs-st" id="phSt"></div></div>
+ <div class="ph-sec"><div class="ph-h"><b>Vánoční světýlka</b><button class="tgl${localStorage.getItem("xmas")==="1"?" on":""}" id="phX" aria-label="Světýlka"></button></div><small style="opacity:.75">Blikající řetěz světýlek nahoře přes celou obrazovku. Nejde na ně klepnout, nic neblokují.</small></div>
  <div class="ph-sec"><div class="ph-h"><b>Samsung Good Lock</b><small style="opacity:.6">od Samsungu</small></div><small style="opacity:.75">Klávesnice, zamykací obrazovka, hlasitost a rychlý panel jdou na Samsungu upravit jen přes Good Lock. AdrrexAI ti ho nainstaluje (1 klepnutí v Galaxy Store) a otevře správný modul.</small><div class="gl-l" id="glL"></div></div>`);
 
  const GL=[["com.samsung.android.goodlock","Good Lock","","základ – nainstaluj první"],["com.samsung.systemui.lockstar","LockStar","","zamykací obrazovka a hodiny"],["com.samsung.android.keyscafe","Keys Cafe","","vlastní vzhled klávesnice"],["com.samsung.android.soundassistant","SoundAssistant","","styl panelu hlasitosti"],["com.samsung.android.qstuner","QuickStar","","horní lišta a rychlý panel"],["com.samsung.android.themedesigner","Theme Park","","barvy a motivy celého telefonu"],["com.samsung.android.app.homestar","Home Up","","plocha a přepínání aplikací"],["com.samsung.systemui.navillera","NavStar","","navigační lišta a gesta"]];
@@ -3855,6 +3865,7 @@ function openPhStyle(){const D=window.Capacitor?.Plugins?.AdrrexDevice;let kind=
  glDraw();document.addEventListener("visibilitychange",function v(){if(!sh.isConnected)return document.removeEventListener("visibilitychange",v);if(!document.hidden)glDraw()});
  const prev=()=>{const p=sh.querySelector("#phPrev");p.className="ph-prev "+kind;p.style.setProperty("--c",col);p.innerHTML=`<span>62</span><i style="height:62%"></i><em></em>`;sh.querySelectorAll(".ph-k button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));sh.querySelectorAll(".ph-c button").forEach(b=>b.classList.toggle("on",b.dataset.c===col))};prev();
  const save=async(preview)=>{localStorage.setItem("vkind",kind);localStorage.setItem("vcolor",col);localStorage.setItem("vstyle",on?"1":"0");try{const r=await D.setVolStyle({on,kind,color:col,preview});if(!r.a11y)toast("Zapni v Nastavení Asistent v telefonu, ať panel funguje")}catch{toast("Potřebuješ nejnovější verzi aplikace")}};
+ sh.querySelector("#phX").onclick=async e=>{const on=localStorage.getItem("xmas")!=="1";localStorage.setItem("xmas",on?"1":"0");e.target.classList.toggle("on",on);try{const r=await D.setXmas({on});if(!r.a11y)toast("Zapni Asistenta v telefonu, ať světýlka svítí")}catch{toast("Potřebuješ nejnovější verzi aplikace")}};
  sh.querySelector("#phOn").onclick=e=>{on=!on;e.target.classList.toggle("on",on);save(false)};
  sh.querySelectorAll(".ph-k button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;prev();save(false)});sh.querySelectorAll(".ph-c button").forEach(b=>b.onclick=()=>{col=b.dataset.c;prev();save(false)});
  sh.querySelector("#phTry").onclick=()=>save(true);
@@ -3887,6 +3898,20 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-a="phstyle"]'))
   busy=true;h.setAttribute("aria-label",t);h.innerHTML=[...t].map((c,i)=>`<span class="tl" style="--i:${i}">${c===" "?"&nbsp;":c.replace(/[<&]/g,"")}</span>`).join("");setTimeout(()=>{if(h.querySelector(".tl"))h.textContent=t;busy=false},[...t].length*35+650)};
  const go=()=>{const h=document.getElementById("hTitle");if(!h)return setTimeout(go,800);last=h.textContent;new MutationObserver(()=>{if(!busy)fx()}).observe(h,{childList:true,characterData:true,subtree:true})};go();
  document.addEventListener("click",e=>{if(e.target.closest("#modes button")){const h=document.getElementById("hTitle");if(h){h.classList.remove("tpulse");void h.offsetWidth;h.classList.add("tpulse")}}},true)})();
+
+/* ===== Agent živě: co agent právě dělá (kroky z tabulky agent_live) ===== */
+function agentLive(t,runId){const host=t.m.querySelector(".md");let last=0,stop=false,t0=Date.now(),cur=null;
+ host.innerHTML=`<div class="alv"><div class="alv-h"><span class="alv-pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5" stroke-width="2.6"/><path d="M8.5 15q3.5 2.6 7 0"/></svg></span><b>Agent pracuje</b><small class="alv-t">0 s</small></div><div class="alv-th"></div><ol class="alv-l"></ol></div>`;
+ const L=host.querySelector(".alv-l"),TH=host.querySelector(".alv-th"),TT=host.querySelector(".alv-t");
+ const fav=u=>{try{const h=new URL(u).hostname;return `<img src="https://www.google.com/s2/favicons?domain=${h}&sz=32" alt="">${esc(h.replace(/^www\./,""))}`}catch{return esc(u)}};
+ const lab=(a,inp)=>a==="search"?`Hledám <q>${esc(inp)}</q>`:a==="fetch"?`Čtu stránku <span class="alv-site">${fav(inp)}</span>`:a==="remember"?"Ukládám do paměti":a==="robot"?"Posílám příkaz robotovi":a==="final"?"Píšu odpověď":esc(a);
+ const add=(cls,html)=>{const li=document.createElement("li");li.className="alv-i "+cls;li.innerHTML=`<i class="alv-dot"></i><span>${html}</span>`;L.append(li);try{stick()}catch{}return li};
+ const on=st=>{if(st.kind==="start"){add("ok","Rozumím úkolu");return}
+  if(st.kind==="think"){if(st.thought){TH.textContent=st.thought;TH.classList.remove("in");void TH.offsetWidth;TH.classList.add("in")}cur?.classList.replace("run","ok");cur=add("run",lab(st.action,st.input||""))}
+  if(st.kind==="done"&&cur){cur.classList.replace("run","ok");const n=(String(st.result||"").match(/https?:\/\//g)||[]).length;if(st.action==="search")cur.querySelector("span").insertAdjacentHTML("beforeend",`<small>${n?n+" zdrojů":"hotovo"}</small>`);cur=null}};
+ const tick=setInterval(()=>{TT.textContent=Math.round((Date.now()-t0)/1000)+" s"},500);
+ setTimeout(()=>{stop=true;clearInterval(tick)},240000);(async function poll(){while(!stop&&t.isConnected){try{const {data}=await sb.from("agent_live").select("id,step").eq("run_id",runId).gt("id",last).order("id");for(const r of data||[]){last=r.id;on(r.step)}}catch{}await new Promise(z=>setTimeout(z,900))}})();
+ return()=>{stop=true;clearInterval(tick);setTimeout(()=>sb.from("agent_live").delete().eq("run_id",runId).then(()=>{},()=>{}),1500)}}
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
