@@ -3347,7 +3347,7 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
     const u=document.createElement("div");u.className="upd";u.innerHTML=`<img src="${PAGES}icon-192.png" alt="" onerror="this.remove()"><div><b>Nová verze AdrrexAI</b><small>${esc(j.note||"Opravy a vylepšení")}</small><div class="pb" hidden><i></i></div></div><button type="button">Stáhnout aktualizaci</button>`;
     document.body.append(u);const bt=u.querySelector("button"),pb=u.querySelector(".pb"),pi=pb.firstChild,sm=u.querySelector("small");
     bt.onclick=async()=>{bt.disabled=true;bt.textContent="Stahuji…";pb.hidden=false;const L=await D.addListener("updateProgress",e=>{pi.style.width=e.p+"%";bt.textContent=e.p+" %"});
-      try{const r=await D.installUpdate({url:j.url});if(r?.needPermission){sm.textContent="Povol „Instalovat neznámé aplikace“ a klepni znovu";bt.disabled=false;bt.textContent="Instalovat"}else{sm.textContent="Potvrď instalaci v okně Androidu";bt.textContent="Instaluji…"}}
+      try{const r=await D.installUpdate({url:j.url||PAGES+"AdrrexAI.apk"});if(r?.needPermission){sm.textContent="Povol „Instalovat neznámé aplikace“ a klepni znovu";bt.disabled=false;bt.textContent="Instalovat"}else{sm.textContent="Potvrď instalaci v okně Androidu";bt.textContent="Instaluji…"}}
       catch{sm.textContent="Stažení se nepovedlo, zkus to znovu";bt.disabled=false;bt.textContent="Zkusit znovu"}L.remove?.()}}catch{}};
   setTimeout(run,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)run()})})();
 
