@@ -4078,9 +4078,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 /* ===== Nástroje: vlastní záložka dole (Studio, překlad, vzhled, agent) ===== */
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
-  ["video","AI Video","Scéna od AI v pohybu, uloží se jako video","#ef4444","#f59e0b",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
   ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
-  ["a3d","3D animace","Model z internetu, svět, světla a pohyb jako v Blenderu","#8b5cff","#22d3ee",'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
