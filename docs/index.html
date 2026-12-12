@@ -4454,6 +4454,40 @@ async function hordeImg(prompt,w,h,onStat){const H={"apikey":"0000000000","Conte
  const st=await(await fetch("https://aihorde.net/api/v2/generate/status/"+j.id,{headers:{"Client-Agent":H["Client-Agent"]}})).json();const g=st.generations?.[0];if(!g?.img||g.censored)throw new Error("horde empty");
  const b64=g.img.startsWith("http")?null:g.img;if(b64)return "data:image/webp;base64,"+b64;const bl=await(await fetch(g.img)).blob();return URL.createObjectURL(bl)}
 window.hordeImg=hordeImg;
+
+/* Postava od AI + svět a pohyb kódem: zelené pozadí se vyřízne, kód kreslí krajinu, cestu, stín, míčky a pohupování */
+async function keySprite(src){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});const c=document.createElement("canvas");c.width=im.width;c.height=im.height;const x=c.getContext("2d");x.drawImage(im,0,0);
+ const W=c.width,H=c.height,d=x.getImageData(0,0,W,H),p=d.data,seen=new Uint8Array(W*H),q=new Int32Array(W*H);let qh=0,qt=0;
+ // pozadí = vše, co je od okraje dosažitelné po plynulých (podobných) barvách; funguje i pro přechody a šedé studio pozadí
+ const push=k=>{if(!seen[k]){seen[k]=1;q[qt++]=k}};for(let X=0;X<W;X++){push(X);push((H-1)*W+X)}for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+ const diff=(a,b)=>Math.abs(p[a*4]-p[b*4])+Math.abs(p[a*4+1]-p[b*4+1])+Math.abs(p[a*4+2]-p[b*4+2]);
+ const g0=(k)=>{const r=p[k*4],g=p[k*4+1],b=p[k*4+2];return g>100&&g>r*1.3&&g>b*1.3};
+ while(qh<qt){const k=q[qh++],X=k%W,y=(k/W)|0;p[k*4+3]=0;for(const n of [X>0?k-1:-1,X<W-1?k+1:-1,y>0?k-W:-1,y<H-1?k+W:-1]){if(n<0||seen[n])continue;if(diff(k,n)<14||g0(n)){seen[n]=1;q[qt++]=n}}}
+ // uzavřená místa (mezi dráty kol apod.) stejné barvy jako pozadí
+ {let r=0,g=0,b=0,n=0;for(let X=0;X<W;X+=4){for(const k of [X,(H-1)*W+X]){r+=p[k*4];g+=p[k*4+1];b+=p[k*4+2];n++}}r/=n;g/=n;b/=n;for(let k=0;k<W*H;k++)if(p[k*4+3]&&Math.abs(p[k*4]-r)+Math.abs(p[k*4+1]-g)+Math.abs(p[k*4+2]-b)<30)p[k*4+3]=0}
+ // měkký okraj: pixely sousedící s pozadím trochu zprůhlednit
+ for(let k=0;k<W*H;k++){if(p[k*4+3]&&((k%W>0&&!p[(k-1)*4+3])||(k%W<W-1&&!p[(k+1)*4+3])))p[k*4+3]=150}
+ x.putImageData(d,0,0);let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let X=0;X<W;X+=2)if(p[(y*W+X)*4+3]>20){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(qt<W*H*.15)return im; // pozadí se nepodařilo najít – vrať obrázek celý
+ const o=document.createElement("canvas");o.width=Math.max(1,x1-x0);o.height=Math.max(1,y1-y0);o.getContext("2d").drawImage(c,-x0,-y0);return o}
+function codeScene(C,spr,o){const x=C.getContext("2d"),W=C.width,H=C.height,R=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(11);
+ const night=/noc|ve[čc]er/i.test(o.text),snow=/sn[ěí]h|zim/i.test(o.text),jug=/[žz]ongl/i.test(o.text),move=/jede|b[ěe][žh]|let[íi]|kole|auto|plave|pluje/i.test(o.text);
+ const clouds=Array.from({length:6},()=>({x:R()*W,y:R()*H*.35,s:.6+R()*.8})),trees=Array.from({length:14},()=>({x:R()*W*1.5,h:60+R()*80})),fl=Array.from({length:40},()=>({x:R()*W,y:H*.72+R()*H*.25,c:["#ff6b8a","#ffd166","#ffffff","#b78bff"][R()*4|0]}));
+ return t=>{const sp=move?220:0,g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,night?"#0b1030":"#7ec8ff");g.addColorStop(1,night?"#2a2a5a":"#d8f1ff");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=night?"#f5f3ce":"#fff6b0";x.beginPath();x.arc(W*.82,H*.18,night?34:46,0,7);x.fill();
+  for(const c of clouds){const cx=((c.x-t*sp*.08)%(W+300)+W+300)%(W+300)-150;x.fillStyle=night?"rgba(255,255,255,.15)":"rgba(255,255,255,.9)";for(let k=0;k<4;k++){x.beginPath();x.arc(cx+k*30*c.s,c.y+(k%2)*-12*c.s,32*c.s,0,7);x.fill()}}
+  const hill=(col,amp,yb,f,off)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let X=0;X<=W;X+=16)x.lineTo(X,yb-Math.sin((X+off)*f)*amp-Math.sin((X+off)*f*2.3)*amp*.4);x.lineTo(W,H);x.fill()};
+  hill(night?"#1d2b4a":snow?"#e8eef7":"#8fcf7a",40,H*.62,.004,t*sp*.15);hill(night?"#16223a":snow?"#d7e2f0":"#6db85c",30,H*.7,.007,t*sp*.3);
+  for(const tr of trees){const tx=((tr.x-t*sp*.45)%(W*1.5)+W*1.5)%(W*1.5)-100,ty=H*.74;x.fillStyle="#6b4a2b";x.fillRect(tx-5,ty-tr.h*.35,10,tr.h*.35);x.fillStyle=snow?"#f4f8ff":night?"#1f3d2a":"#3f9a4a";x.beginPath();x.moveTo(tx,ty-tr.h);x.lineTo(tx-tr.h*.35,ty-tr.h*.3);x.lineTo(tx+tr.h*.35,ty-tr.h*.3);x.fill()}
+  x.fillStyle=snow?"#f2f6fb":"#5fae55";x.fillRect(0,H*.76,W,H*.24);for(const f of fl){const fx=((f.x-t*sp)%W+W)%W;x.fillStyle=f.c;x.beginPath();x.arc(fx,f.y,3,0,7);x.fill()}
+  x.fillStyle="#555b66";x.fillRect(0,H*.8,W,H*.1);x.fillStyle="#f4f4f4";for(let k=-1;k<W/80+2;k++){const sx=((k*80-t*sp)%80+80)%80+k*0;x.fillRect((k*80-(t*sp)%80),H*.85,40,5)}
+  const sh=H*.62,sw=sh*spr.width/spr.height,bob=Math.sin(t*(move?9:3))*(move?4:6),cx=W*.45,base=H*.86;
+  x.fillStyle="rgba(0,0,0,.25)";x.beginPath();x.ellipse(cx,base+4,sw*.38,12,0,0,7);x.fill();
+  x.save();x.translate(cx,base+bob);x.rotate(Math.sin(t*2)*.015);x.drawImage(spr,-sw/2,-sh,sw,sh);x.restore();
+  if(move){x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=3;x.lineCap="round";for(let k=0;k<4;k++){const ly=base-sh*(.2+k*.15),lx=cx-sw*.55-((t*400+k*60)%120);x.beginPath();x.moveTo(lx,ly);x.lineTo(lx-50,ly);x.stroke()}}
+  if(jug){const cols=["#ff4d6d","#ffd166","#4cc9f0"];for(let k=0;k<3;k++){const ph=((t*1.3+k/3)%1),bx=cx-sw*.25+ph*sw*.5,by=base-sh*.85-Math.sin(ph*Math.PI)*sh*.35;x.fillStyle=cols[k];x.beginPath();x.arc(bx,by+bob,13,0,7);x.fill();x.fillStyle="rgba(255,255,255,.6)";x.beginPath();x.arc(bx-4,by+bob-4,4,0,7);x.fill()}}
+  if(snow){x.fillStyle="#fff";for(let k=0;k<90;k++){const sx=(k*137+t*30)%W,sy=(k*89+t*80)%H;x.fillRect(sx,sy,3,3)}}
+  x.font="600 15px system-ui,sans-serif";x.textAlign="right";x.fillStyle="rgba(0,0,0,.45)";x.fillText("Vytvořeno s AdrrexAI",W-14,H-12)}}
 /* ===== Animace postav v chatu: AI nakreslí hezkou scénu a AdrrexAI ji rozpohybuje (místo kreslení kódem) ===== */
 function charAnimWanted(t){t=String(t);return t.length<300&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)/i.test(t)&&/(anima|video|jede |jedou |b[ěe][žh][íi]|let[íi] |tan[čc]|[žz]ongl|sk[áa][čc]|pluje|plave|chod[íi]|hraje si)/i.test(t)&&!/(hr[uy]\b|hra\b|web|str[áa]nk|aplikac|k[óo]d|html|program|snake|had[a]?\b|graf|simulac)/i.test(t)}
 async function enPrompt(t){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Write one detailed English prompt for an AI image generator (max 70 words, output only the prompt, no quotes) for this scene: "+t.replace(/^(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)( mi)?( animaci| video)?/i,"").trim()+". Describe the main character precisely (correct species anatomy and colors), exactly what it does with which body parts, side view, simple clean background. Style: polished Pixar-like 3D render."),{signal:AbortSignal.timeout(20000)});const x=(await r.text()).trim();if(r.ok&&x&&x.length<900&&!/[<{]/.test(x))return x}catch{}return t}
@@ -4462,10 +4496,10 @@ async function animChat(text){try{const t=document.querySelector("#composer text
  const box=document.createElement("div");box.className="m assistant glass";box.innerHTML='<div class="md"><p class="an-st">Kreslím hezkou scénu přes kvalitní AI zdarma. Trvá to klidně 2–6 minut, ale vyplatí se to.</p><div class="an-load"><i></i><i></i><i></i><b>0 s</b></div></div>';row.append(box);$("#msgs").append(row);stick();
  const st=box.querySelector(".an-st"),ld=box.querySelector(".an-load"),ts=performance.now(),tk=setInterval(()=>{if(!ld.isConnected)return clearInterval(tk);const s=Math.round((performance.now()-ts)/1000);ld.querySelector("b").textContent=s+" s"+(s>8?" · "+["Skicuju postavu","Přidávám barvy","Nastavuju světlo","Dolaďuju detaily"][Math.floor(s/8)%4]:"")},500);
  try{const en=await enPrompt(text);
-  let hs="";const u=await hordeImg(en.slice(0,600)+", full body visible, high detail, soft cinematic lighting, masterpiece",1024,576,m=>{hs=m;st.textContent="Kreslím hezkou scénu přes kvalitní AI zdarma. Trvá to klidně 2–6 minut. "+m}).catch(()=>{st.textContent="Kvalitní AI je teď moc vytížená, kreslím rychlejší verzí…";return polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(en.slice(0,600)+", full body visible, high detail")+"?width=1920&height=1080&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0))});
-  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});clearInterval(tk);ld.remove();
-  const C=document.createElement("canvas");C.className="vc-v";C.width=1280;C.height=720;const cfg={move:0,fx:/sn[ěí]h|zim/i.test(text)?1:/jisk|oh[eň]/i.test(text)?2:0,len:8};const draw=sceneDraw(C,img,cfg);
-  st.textContent="Tady je tvoje animace. Hýbe se kamera a scéna, postava sama ne (to umí jen placené AI na video).";box.querySelector(".md").append(C);
+  let hs="";const u=await hordeImg(en.slice(0,600)+", full body visible, centered, isolated character on a plain flat light grey studio background, no ground, no scenery, no shadow, high detail, soft lighting, masterpiece",768,768,m=>{hs=m;st.textContent="Kreslím hezkou scénu přes kvalitní AI zdarma. Trvá to klidně 2–6 minut. "+m}).catch(()=>{st.textContent="Kvalitní AI je teď moc vytížená, kreslím rychlejší verzí…";return polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(en.slice(0,500)+", full body, isolated on plain flat light grey background")+"?width=1024&height=1024&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0))});
+  const spr=await keySprite(u);clearInterval(tk);ld.remove();
+  const C=document.createElement("canvas");C.className="vc-v";C.width=1280;C.height=720;const draw=codeScene(C,spr,{text});
+  st.textContent="Hotovo! Postavu nakreslila AI, svět, cestu, míčky a pohyb dělá kód.";box.querySelector(".md").append(C);
   const bar=document.createElement("div");bar.className="vc-act";bar.innerHTML='<button data-a="s">Uložit video</button><button data-a="r">Jiná verze</button><button data-a="o">Otevřít ve Video studiu</button>';box.querySelector(".md").append(bar);stick();
   let rec=false;const t0=performance.now();(function lp(){if(!C.isConnected)return;if(!rec)draw((performance.now()-t0)/1000);requestAnimationFrame(lp)})();
   bar.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="r")return animChat(text);if(b.dataset.a==="o")return openVideoChat("v");
