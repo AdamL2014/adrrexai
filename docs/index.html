@@ -4509,7 +4509,12 @@ async function animChat(text){try{const t=document.querySelector("#composer text
  catch{clearInterval(tk);ld.remove();st.textContent="AI na obrázky je teď přetížená. Zkus to za chvíli znovu."}}
 window.animChat=animChat;
 
-document.addEventListener("input",e=>{if(e.target?.id!=="instr")return;PREF.instr=e.target.value.slice(0,1500);savePrefs();const n=document.getElementById("instrN");if(n)n.textContent=PREF.instr.length});
+let INSTR_T=0;document.addEventListener("input",e=>{if(e.target?.id!=="instr")return;PREF.instr=e.target.value.slice(0,1500);savePrefs();const n=document.getElementById("instrN");if(n)n.textContent=PREF.instr.length;
+ clearTimeout(INSTR_T);INSTR_T=setTimeout(()=>{try{sb.auth.updateUser({data:{instr:PREF.instr}}).catch(()=>{})}catch{}},1200)});
+/* pokyny jsou uložené u účtu: po přihlášení se načtou na každém zařízení */
+setTimeout(()=>{try{const pull=u=>{const v=u?.user_metadata?.instr;if(typeof v==="string"&&v!==PREF.instr){PREF.instr=v.slice(0,1500);savePrefs();const t=document.getElementById("instr");if(t&&document.activeElement!==t)t.value=PREF.instr}};
+ sb.auth.getSession().then(({data})=>{const u=data?.session?.user;if(!u)return;if(u.user_metadata?.instr===undefined&&PREF.instr)sb.auth.updateUser({data:{instr:PREF.instr}}).catch(()=>{});else pull(u)}).catch(()=>{});
+ sb.auth.onAuthStateChange((_e,s)=>pull(s?.user))}catch{}},0);
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
