@@ -1642,6 +1642,12 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 .vc-box textarea{width:100%;border:0;background:none;color:inherit;font:400 16px var(--font);resize:none;outline:none;max-height:140px}
 .vc-row{display:flex;gap:8px;align-items:center;margin-top:6px}.vc-opts{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.vc-opts::-webkit-scrollbar{display:none}.vc-row select{border:1px solid rgba(127,127,127,.25);background:transparent;color:inherit;border-radius:999px;padding:6px 10px;font:500 13px var(--font)}.vc-row select option{color:#000}.vc-row select[hidden]{display:none}
 .vc-send{margin-left:auto;flex:0 0 40px;height:40px;border-radius:50%;border:0;background:var(--text,#eee);color:var(--bg,#111);display:grid;place-items:center}
+.an-load{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#1b1b2e,#2a2140,#14243a,#1b1b2e);background-size:300% 300%;animation:anBg 4s ease-in-out infinite;margin-top:8px}
+.an-load:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);animation:anSh 1.6s linear infinite}
+.an-load i{position:absolute;width:10px;height:10px;border-radius:50%;background:#b78bff;box-shadow:0 0 18px #b78bff;top:45%;left:46%;animation:anOrb 1.8s ease-in-out infinite}.an-load i:nth-child(2){background:#5ea0ff;box-shadow:0 0 18px #5ea0ff;animation-delay:.6s}.an-load i:nth-child(3){background:#ff8fa3;box-shadow:0 0 18px #ff8fa3;animation-delay:1.2s}
+.an-load b{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 13px var(--font);opacity:.8}
+@keyframes anBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes anSh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes anOrb{0%,100%{transform:translate(-26px,0) scale(.7);opacity:.5}50%{transform:translate(26px,-14px) scale(1.3);opacity:1}}
 </style>
 </head>
 <body>
@@ -4443,18 +4449,18 @@ function charAnimWanted(t){t=String(t);return t.length<300&&/(ud[eě]lej|vytvo[�
 async function enPrompt(t){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Translate to English, output only the translation, no quotes: "+t.replace(/^(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)( mi)?( animaci| video)?/i,"").trim()),{signal:AbortSignal.timeout(15000)});const x=(await r.text()).trim();if(r.ok&&x&&x.length<400&&!/[<{]/.test(x))return x}catch{}return t}
 async function animChat(text){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}
  addMsg("user",text);const row=document.createElement("div");row.className="arow";row.innerHTML='<div class="av"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div>';
- const box=document.createElement("div");box.className="m assistant glass";box.innerHTML='<div class="md"><p class="an-st">Kreslím scénu… (AI na obrázky, může to trvat i minutu)</p></div>';row.append(box);$("#msgs").append(row);stick();
- const st=box.querySelector(".an-st");
+ const box=document.createElement("div");box.className="m assistant glass";box.innerHTML='<div class="md"><p class="an-st">Kreslím scénu… (AI na obrázky, může to trvat i minutu)</p><div class="an-load"><i></i><i></i><i></i><b>0 s</b></div></div>';row.append(box);$("#msgs").append(row);stick();
+ const st=box.querySelector(".an-st"),ld=box.querySelector(".an-load"),ts=performance.now(),tk=setInterval(()=>{if(!ld.isConnected)return clearInterval(tk);const s=Math.round((performance.now()-ts)/1000);ld.querySelector("b").textContent=s+" s"+(s>8?" · "+["Skicuju postavu","Přidávám barvy","Nastavuju světlo","Dolaďuju detaily"][Math.floor(s/8)%4]:"")},500);
  try{const en=await enPrompt(text);
   const u=await polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent("beautiful detailed cartoon illustration, 3D animated movie style, "+en.slice(0,300)+", full body, dynamic pose, motion, vibrant colors, soft cinematic lighting, detailed background, 4k")+"?width=1920&height=1080&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0));
-  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});clearInterval(tk);ld.remove();
   const C=document.createElement("canvas");C.className="vc-v";C.width=1280;C.height=720;const cfg={move:/jede|jedou|b[ěe][žh]|let[íi]|pluje|plave/i.test(text)?3:5,fx:/sn[ěí]h|zim/i.test(text)?1:/jisk|oh[eň]/i.test(text)?2:0,len:8};const draw=sceneDraw(C,img,cfg);
   st.textContent="Tady je tvoje animace. Hýbe se kamera a scéna, postava sama ne (to umí jen placené AI na video).";box.querySelector(".md").append(C);
   const bar=document.createElement("div");bar.className="vc-act";bar.innerHTML='<button data-a="s">Uložit video</button><button data-a="r">Jiná verze</button><button data-a="o">Otevřít ve Video studiu</button>';box.querySelector(".md").append(bar);stick();
   let rec=false;const t0=performance.now();(function lp(){if(!C.isConnected)return;if(!rec)draw((performance.now()-t0)/1000);requestAnimationFrame(lp)})();
   bar.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="r")return animChat(text);if(b.dataset.a==="o")return openVideoChat("v");
    if(!window.MediaRecorder)return toast("Tady se video uložit nedá");b.disabled=true;rec=true;const blob=await recCanvas(C,8,tt=>draw(tt),p=>b.textContent="Nahrávám "+p+" %");rec=false;b.disabled=false;b.textContent="Uložit video";if(blob.size)saveOut(blob,"adrrexai-animace-"+Date.now()+"."+(/mp4/.test(blob.type)?"mp4":"webm"));else toast("Video se nepovedlo nahrát")}}
- catch{st.textContent="AI na obrázky je teď přetížená. Zkus to za chvíli znovu."}}
+ catch{clearInterval(tk);ld.remove();st.textContent="AI na obrázky je teď přetížená. Zkus to za chvíli znovu."}}
 window.animChat=animChat;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
