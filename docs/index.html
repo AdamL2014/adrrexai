@@ -3892,7 +3892,7 @@ function autoTest(html,card){const k=Math.random().toString(36).slice(2),errs=[]
  const sm=card.querySelector("small"),old=sm?.textContent;if(sm)sm.textContent="🧪 Testuju, jestli to funguje…";
  setTimeout(()=>{removeEventListener("message",on);f.remove();const u=[...new Set(errs)].slice(0,4);
   if(!u.length){if(sm)sm.textContent="✅ Otestováno – funguje · "+old;return}
-  if(AUTOFIX_N>=2){if(sm)sm.textContent="⚠️ Pořád tam je chyba: "+u[0];return}AUTOFIX_N++;if(sm)sm.textContent="🛠 Našel jsem chybu, opravuju…";
+  if(AUTOFIX_N>=4){if(sm)sm.textContent="⚠️ Pořád tam je chyba: "+u[0];return}AUTOFIX_N++;if(sm)sm.textContent="🛠 Našel jsem chybu, opravuju…";
   const go=()=>{if(busy)return setTimeout(go,800);ask("🛠 Automatická kontrola našla v kódu chyby:\n- "+u.join("\n- ")+"\n\nNajdi příčinu, oprav ji a pošli CELÝ opravený soubor znovu (stejný design, ať všechno funguje: start, ovládání, skóre, prohra, restart).",{autofix:true})};setTimeout(go,600)},5200)}
 
 /* ===== Agent Pepík – samostatný blok v Multiverse ===== */
