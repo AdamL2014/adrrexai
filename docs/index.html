@@ -1669,6 +1669,7 @@ body.vc-open #app,body.vc-open #vsx{visibility:hidden}
 #aiIntro .is{display:block;margin-top:18px;font:600 clamp(11px,1.6vw,14px)/1 var(--font,system-ui);letter-spacing:.42em;text-transform:uppercase;color:rgba(235,235,245,.6);opacity:0;transition:opacity 1s ease .5s}
 #aiIntro.t .is{opacity:1}
 #aiIntro .isk{position:absolute;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));font:600 12px var(--font,system-ui);color:rgba(255,255,255,.4);letter-spacing:.08em}
+.st-btn{border:0;border-radius:999px;padding:8px 16px;background:var(--glass-2,rgba(127,127,127,.18));color:inherit;font:600 14px var(--font,system-ui);cursor:pointer}.st-btn:hover{filter:brightness(1.15)}
 </style>
 </head>
 <body>
@@ -2221,8 +2222,9 @@ async function ask(text,opt={}){
    box.append(askCard({title:"Nastavení hry",questions:[{q:"Ovládání",options:["WASD","Šipky","Obojí","Obojí + dotyk na mobilu"]},{q:"Vzhled",options:["Neon","Retro pixel art","Čistý a moderní","Kreslený"]},{q:"Obtížnost",options:["Pohodová","Normální","Těžká","Postupně těžší"]}]}));row.append(box);$("#msgs").append(row);try{stick()}catch{}return null}
   if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":/audio/.test(a.mime)?"🎵":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
-  const fullText=text+att.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("");
-  const files=att.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));
+  const known=att.filter(a=>FMAP.get(a.hash)),fresh=att.filter(a=>!FMAP.get(a.hash));
+  const fullText=text+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
+  const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
   const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;
   const TKW=MTIER()==="ultra"?["Ultra čte zadání","Hluboce přemýšlí","Zvažuje možnosti","Ověřuje fakta","Kontroluje odpověď","Ladí detaily"]:MTIER()==="pro"?["Čtu zadání","Přemýšlím do hloubky","Kontroluju odpověď"]:mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
@@ -2235,7 +2237,7 @@ async function ask(text,opt={}){
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
       throw new Error(msg)}
-    convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply;const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);w.m.querySelector(".md")?.classList.add("fresh");try{if(/^(uk[aá]zky|interaktivn[ií] uk[aá]zky|u[čc]en[ií])\s*\??$/i.test(String(text||"").trim()))w.m.querySelector(".md").append(demoGallery());else if(!w.m.querySelector(".democ")){const qq=String(text||"")+" "+data.reply;for(const id in DEMOS)if(DEMOS[id].re.test(qq)){const dc=demoCard(id);if(dc)w.m.querySelector(".md").append(dc);break}}}catch{}try{presHook(text,data.reply,w.m)}catch{}if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.thinking){const th=document.createElement("details");th.className="thk";th.innerHTML=`<summary><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Přemýšlení · ${Math.max(1,Math.round((data.think_ms||0)/1000))} s</summary><div class="thk-b">${esc(data.thinking).replace(/\n/g,"<br>")}</div>`;w.m.querySelector(".md")?.before(th)}if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
+    convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply;try{fresh.forEach(a=>a.hash&&FMAP.put(a,data.reply))}catch{}const w=addMsg("assistant",data.reply,MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);w.m.querySelector(".md")?.classList.add("fresh");try{if(/^(uk[aá]zky|interaktivn[ií] uk[aá]zky|u[čc]en[ií])\s*\??$/i.test(String(text||"").trim()))w.m.querySelector(".md").append(demoGallery());else if(!w.m.querySelector(".democ")){const qq=String(text||"")+" "+data.reply;for(const id in DEMOS)if(DEMOS[id].re.test(qq)){const dc=demoCard(id);if(dc)w.m.querySelector(".md").append(dc);break}}}catch{}try{presHook(text,data.reply,w.m)}catch{}if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.thinking){const th=document.createElement("details");th.className="thk";th.innerHTML=`<summary><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Přemýšlení · ${Math.max(1,Math.round((data.think_ms||0)/1000))} s</summary><div class="thk-b">${esc(data.thinking).replace(/\n/g,"<br>")}</div>`;w.m.querySelector(".md")?.before(th)}if(data.steps?.length)renderSteps(w.m,data.steps);if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
   clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
@@ -2253,10 +2255,10 @@ function drawTray(){const t=$("#atray");t.innerHTML=ATT.map((a,i)=>{const [lab,c
 $("#atray").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const c=b.closest(".achip");c.classList.add("out");setTimeout(()=>{ATT.splice(+b.dataset.rm,1);drawTray()},220)};
 async function addFiles(list){for(const f of [...list]){if(ATT.length>=4){toast("Max 4 přílohy najednou");break}
   const mime=f.type==="audio/x-wav"?"audio/wav":f.type;
-  if(TXT.test(f.name)||/^text\//.test(f.type)){if(f.size>400000){toast(f.name+": textový soubor je moc velký (max 400 kB)");continue}ATT.push({name:f.name,size:f.size,text:await f.text()})}
+  if(TXT.test(f.name)||/^text\//.test(f.type)){if(f.size>400000){toast(f.name+": textový soubor je moc velký (max 400 kB)");continue}{const tx=await f.text();ATT.push({name:f.name,size:f.size,text:tx,hash:await FMAP.hash(tx)})}}
   else if(BIN.test(mime)){if(f.size>14e6){toast(f.name+": max 14 MB");continue}
     const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
-    ATT.push({name:f.name,size:f.size,mime,data,prev:/^image\//.test(mime)?URL.createObjectURL(f):null,vprev:/^video\//.test(mime)?URL.createObjectURL(f):null})}
+    ATT.push({name:f.name,size:f.size,mime,data,hash:await FMAP.hash(data),prev:/^image\//.test(mime)?URL.createObjectURL(f):null,vprev:/^video\//.test(mime)?URL.createObjectURL(f):null})}
   else toast(f.name+": tenhle typ souboru zatím neumím")}drawTray();input.focus()}
 $("#attachBtn").onclick=()=>$("#fileIn").click();$("#fileIn").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 input.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
@@ -2623,6 +2625,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
    <button class="st-plan glowcard" data-a="plans"><span class="spl">${ico("gem")}</span><span class="spt"><b>${UNL()?"Tarif Tvůrce 👑":"Tarif Start"}</b><small>${UNL()?"Neomezeně kreditů":`<span class="crnum">${credits().left}</span> kreditů zbývá dnes`}</small></span><span class="spgo">Vylepšit ›</span></button>
    <div class="st-sec" style="--i:0"><div class="st-h">${ico("core")}Pokyny pro AdrrexAI</div>
      <div class="st-row col"><span>Jak má AdrrexAI odpovídat <small style="opacity:.6">(platí ve všech chatech)</small></span><textarea id="instr" maxlength="1500" rows="6" placeholder="Např.\nVždy odpovídej česky.\nPoužívej emoji.\nVždy si věci ověř.\nPiš kód profesionálně.\nNikdy si nic nedomýšlej." style="width:100%;box-sizing:border-box;border-radius:14px;padding:10px 12px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;resize:vertical">${esc(PREF.instr||"")}</textarea><small style="opacity:.6"><span id="instrN">${(PREF.instr||"").length}</span>/1500 · ukládá se samo</small></div></div>
+   <div class="st-sec" style="--i:0"><div class="st-h">${ico("core")}Mapa souborů</div><div class="st-row"><span>Soubory, které AdrrexAI už zná <small style="opacity:.6">(stejný soubor nečte znovu)</small></span><button type="button" class="st-btn" onclick="openFileMap()">Otevřít</button></div></div>
    <div class="st-sec" style="--i:0"><div class="st-h">${ico("gem")}Vzhled</div>
      <div class="st-row col"><span>Barva aplikace</span><div class="swatches">${ACC.map(c=>`<button class="sw${c===PREF.accent?" on":""}" style="--c:${c}" data-acc="${c}" aria-label="Barva"></button>`).join("")}</div></div>
      <div class="st-row col"><span>Styl aplikace</span><div class="skins">${SKINS.map(([k,n,pv])=>`<button type="button" data-skin="${k}" class="${(PREF.skin||"space")===k?"on":""}"><i style="--pv:${pv}"></i>${n}</button>`).join("")}</div></div>
@@ -4584,6 +4587,20 @@ window.openProtect=openProtect;
    if(t>2.0)o.classList.add("t")}
   if(!done)requestAnimationFrame(f)}
  requestAnimationFrame(f)})();
+
+/* ===== Mapa souborů: stejný soubor se nečte znovu, AI dostane jen jeho shrnutí ===== */
+const FMAP=(()=>{const K="adrrex_fmap";let M={};try{M=JSON.parse(localStorage.getItem(K)||"{}")}catch{}
+ const save=()=>{try{M=Object.fromEntries(Object.entries(M).sort((a,b)=>b[1].t-a[1].t).slice(0,200));localStorage.setItem(K,JSON.stringify(M))}catch{}};
+ return{async hash(str){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{return""}},
+  get:h=>h&&M[h]&&M[h].sum?M[h]:null,
+  put(a,reply){const sum=String(reply||"").replace(/```[\s\S]*?```/g," [kód] ").replace(/\s+/g," ").trim().slice(0,900);if(!sum)return;M[a.hash]={name:a.name,size:a.size,sum,t:Date.now()};save()},
+  list:()=>Object.entries(M).sort((a,b)=>b[1].t-a[1].t),del(h){delete M[h];save()},clear(){M={};save()}}})();
+window.FMAP=FMAP;
+function openFileMap(){const {sh}=sheet(`<h3 class="rl-h">Mapa souborů</h3><p class="rl-p">Když pošleš soubor, který už AdrrexAI četl, nečte ho znovu. Najde ho tady a použije jeho shrnutí. Ukládá se jen v tomhle zařízení.</p><div id="fmL" class="ex-list"></div><button class="ex-row" id="fmC"><span><b>Smazat celou mapu</b></span></button>`);
+ const L=sh.querySelector("#fmL");const draw=()=>{const l=FMAP.list();L.innerHTML=l.length?l.map(([h,f])=>`<div class="ex-row" style="cursor:default"><span><b>${esc(f.name)}</b><small>${esc(f.sum.slice(0,140))}…</small></span><button class="vc-b" data-h="${h}" aria-label="Smazat">✕</button></div>`).join(""):'<p class="rl-p">Zatím tu nic není.</p>';
+  L.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{FMAP.del(b.dataset.h);draw()})};draw();
+ sh.querySelector("#fmC").onclick=()=>{if(confirm("Smazat celou mapu souborů?")){FMAP.clear();draw()}}}
+window.openFileMap=openFileMap;
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
