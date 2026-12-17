@@ -1661,6 +1661,14 @@ body.vc-open #app,body.vc-open #vsx{visibility:hidden}
 .vc-w h2{background:linear-gradient(90deg,#ff5e5e,#ffb84d,#ffe94d,#5eff8a,#4dd2ff,#7a6bff,#d36bff,#ff5e5e)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:vcRain 6s linear infinite}
 @keyframes vcRain{to{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.vc-w h2{animation:none}}
+#aiIntro{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;cursor:pointer;transition:opacity .7s ease}
+#aiIntro.out{opacity:0;pointer-events:none}
+#aiIntro canvas{position:absolute;inset:0;width:100%;height:100%}
+#aiIntro .it{position:relative;text-align:center;color:#fff;font:800 clamp(44px,9vw,96px)/1 var(--font,system-ui);letter-spacing:.5em;opacity:0;transform:translateY(80px);transition:letter-spacing 1.6s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease;text-shadow:0 0 40px rgba(90,150,255,.55)}
+#aiIntro.t .it{opacity:1;letter-spacing:-.02em}
+#aiIntro .is{display:block;margin-top:18px;font:600 clamp(11px,1.6vw,14px)/1 var(--font,system-ui);letter-spacing:.42em;text-transform:uppercase;color:rgba(235,235,245,.6);opacity:0;transition:opacity 1s ease .5s}
+#aiIntro.t .is{opacity:1}
+#aiIntro .isk{position:absolute;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));font:600 12px var(--font,system-ui);color:rgba(255,255,255,.4);letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -4542,6 +4550,40 @@ function openProtect(){const D=window.adrrexDesktop;
      if(/HROZBU/.test(f.defender||""))a={...a,verdict:"danger"}}out.push(card(f,a));R.innerHTML=out.join("")}
   }catch(e){R.innerHTML=`<div class="av-box warn">Kontrola se nepovedla.</div>`}busy=0})}
 window.openProtect=openProtect;
+
+/* ===== Filmové intro při spuštění (jednou za spuštění, klik = přeskočit) ===== */
+(function adrrexIntro(){
+ try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const o=document.createElement("div");o.id="aiIntro";o.innerHTML='<canvas></canvas><div class="it">AdrrexAI<span class="is">Powered by AdrrexAI · AdrrexStudio</span></div><div class="isk">Klepni pro přeskočení</div>';
+ document.body.appendChild(o);const c=o.querySelector("canvas"),x=c.getContext("2d");let W,H,dpr;
+ const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr};fit();addEventListener("resize",fit);
+ const S=Array.from({length:420},()=>({a:Math.random()*6.283,d:Math.random()*.9+.02,v:Math.random()*.6+.4,h:Math.random()<.2?210:Math.random()<.5?260:0}));
+ const t0=performance.now();let done=false;
+ const end=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>{o.remove();removeEventListener("resize",fit)},750)};
+ o.onclick=end;setTimeout(end,4600);
+ const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+ function f(now){if(done&&!o.isConnected)return;const t=(now-t0)/1000,cx=W/2,cy=H/2,R=Math.hypot(W,H)/2;
+  x.fillStyle="rgba(0,0,0,"+(t<1.9?.28:.5)+")";x.fillRect(0,0,W,H);
+  // hyperprostor: hvězdy zrychlují k okrajům, pak se zastaví
+  const sp=t<1.6?.004+t*t*.012:Math.max(0,.04-(t-1.6)*.05);
+  for(const s of S){const d0=s.d;s.d+=sp*s.v*(.3+s.d);if(s.d>1.2)s.d=.02+Math.random()*.05;
+   const r0=d0*R,r1=s.d*R;x.strokeStyle=s.h?"hsla("+s.h+",90%,75%,"+Math.min(1,s.d*1.6)+")":"rgba(255,255,255,"+Math.min(1,s.d*1.6)+")";
+   x.lineWidth=(1+s.d*2.2)*dpr;x.beginPath();x.moveTo(cx+Math.cos(s.a)*r0,cy+Math.sin(s.a)*r0);x.lineTo(cx+Math.cos(s.a)*(r1+.6*dpr),cy+Math.sin(s.a)*(r1+.6*dpr));x.stroke()}
+  // záblesk
+  if(t>1.5&&t<2.3){const k=1-Math.abs(t-1.75)/.55;x.fillStyle="rgba(170,200,255,"+(Math.max(0,k)*.55)+")";x.fillRect(0,0,W,H)}
+  // planeta s prstencem (logo)
+  if(t>1.6){const p=ease((t-1.6)/1.1),pr=Math.min(W,H)*.11*p,py=cy-Math.min(W,H)*.2;
+   const g=x.createRadialGradient(cx,py,pr*.2,cx,py,pr*3.2);g.addColorStop(0,"rgba(80,140,255,.35)");g.addColorStop(1,"rgba(80,140,255,0)");x.fillStyle=g;x.beginPath();x.arc(cx,py,pr*3.2,0,6.283);x.fill();
+   const b=x.createRadialGradient(cx-pr*.35,py-pr*.4,pr*.1,cx,py,pr);b.addColorStop(0,"#bfe0ff");b.addColorStop(.45,"#3d7dff");b.addColorStop(1,"#0b1d5a");
+   x.save();x.translate(cx,py);x.rotate(-.35);x.strokeStyle="rgba(200,225,255,.9)";x.lineWidth=pr*.09;x.beginPath();x.ellipse(0,0,pr*1.75,pr*.42,0,Math.PI,6.283);x.stroke();x.restore();
+   x.fillStyle=b;x.beginPath();x.arc(cx,py,pr,0,6.283);x.fill();
+   x.save();x.translate(cx,py);x.rotate(-.35);x.strokeStyle="rgba(200,225,255,.95)";x.lineWidth=pr*.09;x.beginPath();x.ellipse(0,0,pr*1.75,pr*.42,0,0,Math.PI);x.stroke();x.restore();
+   // světelný přejezd
+   const sw=(t-2.2)*1.4;if(sw>0&&sw<1){const lx=cx-pr*2+sw*pr*4;const lg=x.createLinearGradient(lx-pr*.6,0,lx+pr*.6,0);lg.addColorStop(0,"rgba(255,255,255,0)");lg.addColorStop(.5,"rgba(255,255,255,.55)");lg.addColorStop(1,"rgba(255,255,255,0)");x.save();x.beginPath();x.arc(cx,py,pr,0,6.283);x.clip();x.fillStyle=lg;x.fillRect(lx-pr*.6,py-pr,pr*1.2,pr*2);x.restore()}
+   if(t>2.0)o.classList.add("t")}
+  if(!done)requestAnimationFrame(f)}
+ requestAnimationFrame(f)})();
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
