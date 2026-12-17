@@ -4112,6 +4112,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
+  ["ears","Poslouchej","AI si poslechne hudbu nebo zvuk mikrofonem a řekne, co slyší","#f43f5e","#f59e0b",'<path d="M6 15a6 6 0 1 1 12 0c0 3-3 3-3 6"/><path d="M9 15a3 3 0 1 1 6 0"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
@@ -4120,7 +4121,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -4601,6 +4602,22 @@ function openFileMap(){const {sh}=sheet(`<h3 class="rl-h">Mapa souborů</h3><p c
   L.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{FMAP.del(b.dataset.h);draw()})};draw();
  sh.querySelector("#fmC").onclick=()=>{if(confirm("Smazat celou mapu souborů?")){FMAP.clear();draw()}}}
 window.openFileMap=openFileMap;
+
+/* ===== Uši: AI si poslechne hudbu nebo zvuk z mikrofonu (12 s) ===== */
+async function openEars(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast("Tohle zařízení neumí nahrávat zvuk.");
+ const {sh,close}=sheet(`<h3 class="rl-h">Poslouchej</h3><p class="rl-p">Pusť hudbu nebo zvuk blízko mikrofonu. AdrrexAI ho 12 sekund poslouchá a pak řekne, co slyší: žánr, nástroje, tempo a náladu. Nahrávka se nikam neukládá, jen se pošle AI.</p><div class="av-box" id="eaS">Klepni na Začít poslouchat.</div><div class="ex-list"><button class="ex-row" id="eaGo"><span><b>Začít poslouchat</b><small>12 sekund</small></span></button></div>`);
+ const S=sh.querySelector("#eaS"),B=sh.querySelector("#eaGo");let busyE=0;
+ B.onclick=async()=>{if(busyE)return;busyE=1;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{busyE=0;S.textContent="Mikrofon není povolený. Povol ho v nastavení a zkus to znovu.";return}
+  const mt=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||"";const rec=new MediaRecorder(st,mt?{mimeType:mt}:{});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const t0=Date.now();const tk=setInterval(()=>S.textContent="Poslouchám… "+Math.max(0,12-Math.floor((Date.now()-t0)/1000))+" s",250);
+  rec.onstop=async()=>{clearInterval(tk);st.getTracks().forEach(t=>t.stop());const blob=new Blob(ch,{type:(rec.mimeType||"audio/webm").split(";")[0]});
+   if(blob.size<2000){busyE=0;S.textContent="Nic jsem neslyšel. Zkus to hlasitěji.";return}
+   const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
+   const mime=blob.type==="audio/mp4"?"audio/mp4":blob.type==="audio/ogg"?"audio/ogg":"audio/webm";
+   close();setTab("chat");
+   ask("Poslechni si tuhle nahrávku z mikrofonu. Řekni, co slyšíš: je to hudba, řeč, nebo zvuk? U hudby odhadni žánr, nástroje, tempo (BPM), tóninu a náladu. Když poznáš konkrétní písničku, řekni to jen pokud si jsi opravdu jistý, jinak řekni, že ji nepoznáváš. Nic si nevymýšlej.",{att:[{name:"nahravka."+(mime.split("/")[1]),size:blob.size,mime,data}]});busyE=0};
+  rec.start(500);setTimeout(()=>rec.state!=="inactive"&&rec.stop(),12000)}}
+window.openEars=openEars;
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
