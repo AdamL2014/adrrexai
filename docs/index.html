@@ -1650,6 +1650,17 @@ html.light #agPanel{background:rgba(248,248,250,.95);color:#111}html.light .agch
 @keyframes anOrb{0%,100%{transform:translate(-26px,0) scale(.7);opacity:.5}50%{transform:translate(26px,-14px) scale(1.3);opacity:1}}
 .av-box{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--bg2,rgba(127,127,127,.12));font-size:14px}.av-box.ok{border-left:4px solid #10b981}.av-box.warn{border-left:4px solid #f59e0b}.av-box.bad{border-left:4px solid #ef4444}
 .av-card{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--bg2,rgba(127,127,127,.1));border-left:4px solid #f59e0b;font-size:14px}.av-card.safe{border-color:#10b981}.av-card.danger{border-color:#ef4444;color:var(--text,#e8e8ea)}.av-card.danger .av-top b{color:#ef4444}.av-card.danger .av-top small{color:inherit}.av-top{display:flex;align-items:center;gap:8px}.av-top small{opacity:.6;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}.av-dot{width:10px;height:10px;border-radius:50%;background:#f59e0b}.safe .av-dot{background:#10b981}.danger .av-dot{background:#ef4444}.av-l{font-weight:600;margin-top:8px}.av-card ul{margin:4px 0 0 18px;padding:0}.av-adv{font-weight:500}.av-card details{margin-top:6px;opacity:.75}
+/* Video studio v designu aplikace: hvězdné pozadí aplikace, stejné panely, duhový jen nadpis */
+body.vc-open #app,body.vc-open #vsx{visibility:hidden}
+#vcx{background:transparent!important}
+#vcx .vc-h b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+#vcx .vc-b,#vcx .vc-seg{background:var(--card-2,rgba(255,255,255,.08));backdrop-filter:blur(14px)}
+#vcx .vc-ex button{background:var(--card-2,rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+#vcx .vc-box{background:var(--card-2,rgba(30,32,38,.8));border-radius:28px;backdrop-filter:blur(16px)}
+#vcx .vc-send{background:var(--accent,#3b82f6);color:#fff}
+.vc-w h2{background:linear-gradient(90deg,#ff5e5e,#ffb84d,#ffe94d,#5eff8a,#4dd2ff,#7a6bff,#d36bff,#ff5e5e)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:vcRain 6s linear infinite}
+@keyframes vcRain{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.vc-w h2{animation:none}}
 </style>
 </head>
 <body>
@@ -4409,7 +4420,7 @@ async function make3D(C,S){const T=await import("https://cdn.jsdelivr.net/npm/th
 const VS_MOVE=["Přiblížení","Oddálení","Průlet doleva","Průlet doprava","Nahoru","Kroužení"],VS_FX=["Bez efektu","Sníh","Jiskry","Déšť","Hvězdy"];
 function vsParse(t){t=t.toLowerCase();const o={};if(/sněží|sníh|zim/.test(t))o.fx=1;else if(/jisk|oheň|ohn/.test(t))o.fx=2;else if(/déšť|prš/.test(t))o.fx=3;else if(/vesm|noc|hvězd/.test(t))o.fx=4;
  if(/oddál/.test(t))o.move=1;else if(/průlet|letí|let /.test(t))o.move=3;else if(/krouž|kolem/.test(t))o.move=5;else if(/nahoru|vzhůru/.test(t))o.move=4;return o}
-function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();const O={mode,ratio:"w",len:8,move:0,fx:0};const live=new Set();
+function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();document.body.classList.add("vc-open");const O={mode,ratio:"w",len:8,move:0,fx:0};const live=new Set();
  const o=document.createElement("div");o.id="vcx";o.innerHTML=`<header class="vc-h"><button class="vc-b" data-a="back" aria-label="Zpět"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Video studio</b><div class="vc-seg"><button data-m="v">Scéna</button><button data-m="3">3D</button></div></header>
  <main class="vc-l"></main>
  <footer class="vc-f"><div class="vc-box"><textarea rows="1" placeholder="Popiš video, které chceš vytvořit"></textarea>
@@ -4419,13 +4430,13 @@ function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();const 
  const L=o.querySelector(".vc-l"),ta=o.querySelector("textarea");
  const seg=()=>{o.querySelectorAll(".vc-seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===O.mode));o.querySelectorAll(".vc-sc").forEach(s=>s.hidden=O.mode==="3");ta.placeholder=O.mode==="3"?"Např. robot tancuje v zasněženém lese v noci":"Popiš video, které chceš vytvořit"};
  const welcome=()=>{L.innerHTML="";const w=document.createElement("div");w.className="vc-w";const ex=O.mode==="3"?["Robot tancuje v lese při západu slunce","Liška běží po poušti","Robot mává ve vesmíru","Liška chodí po zasněženém lese v noci"]:["Vesmírná loď letí kolem obří planety","Drak nad hradem v bouřce","Neonové město v dešti","Zasněžená chata v horách"];
-  w.innerHTML=`<h2>${O.mode==="3"?"Co má 3D postava dělat?":"Jaké video vytvoříme?"}</h2><p>${O.mode==="3"?"Stáhnu 3D model, postavím kolem něj svět a rozpohybuju ho.":"AI nakreslí scénu a já ji rozpohybuju kamerou a efekty."}</p><div class="vc-ex">${ex.map(e=>`<button>${e}</button>`).join("")}</div>`;
+  w.innerHTML=`<h2>${O.mode==="3"?"Co má 3D postava dělat?":"Co dnes natočíme?"}</h2><p>${O.mode==="3"?"Stáhnu 3D model, postavím kolem něj svět a rozpohybuju ho.":"AI nakreslí scénu a já ji rozpohybuju kamerou a efekty."}</p><div class="vc-ex">${ex.map(e=>`<button>${e}</button>`).join("")}</div>`;
   w.querySelectorAll(".vc-ex button").forEach(b=>b.onclick=()=>{ta.value=b.textContent;send()});L.append(w)};
  seg();welcome();
  o.querySelectorAll(".vc-seg button").forEach(b=>b.onclick=()=>{if(O.mode===b.dataset.m)return;O.mode=b.dataset.m;seg();if(L.querySelector(".vc-w"))welcome()});
  o.querySelectorAll(".vc-row select").forEach(s=>s.onchange=()=>O[s.dataset.k]=s.dataset.k==="ratio"?s.value:+s.value);
  ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
- const close=()=>{live.forEach(f=>f.stop=true);o.classList.remove("in");setTimeout(()=>o.remove(),250)};
+ const close=()=>{live.forEach(f=>f.stop=true);o.classList.remove("in");document.body.classList.remove("vc-open");setTimeout(()=>o.remove(),250)};
  o.querySelector('[data-a="back"]').onclick=()=>{close();setTimeout(openVideoStudio,200)};
  o.querySelector(".vc-send").onclick=send;
  const bubble=(cls,html)=>{L.querySelector(".vc-w")?.remove();const d=document.createElement("div");d.className="vc-m "+cls;d.innerHTML=html;L.append(d);L.scrollTop=L.scrollHeight;return d};
