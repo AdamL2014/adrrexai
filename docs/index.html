@@ -1801,7 +1801,7 @@ html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitl
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797617457";</script>
+<script>window.ADX_BUILD="1797617763";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2541,7 +2541,7 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
      <ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul>
      <button class="plbtn"${x.cur?" disabled":""} data-buy="${esc(x.name)}">${x.cur?"Tvůj tarif":"Koupit"}</button></div>`).join("")}</div>
-   <p class="tnote">🚧 Obchod s tarify zatím <b>není spuštěný</b>, chystáme ho. Ceny se ještě můžou změnit. Během bety máš Start zdarma a když dojdou kredity, můžeš psát dál.</p>
+   <p class="tnote">🚧 Obchod s tarify zatím <b>není spuštěný</b>, chystáme ho. Ceny se ještě můžou změnit. Během bety máš tarif Start a když dojdou kredity, můžeš psát dál.</p>
   </div>`;
   document.body.append(p);p.querySelector("[data-a=x]").onclick=()=>{p.classList.add("out");setTimeout(()=>p.remove(),320)}}
 window.openPlans=openPlans;
@@ -3646,7 +3646,7 @@ async function openClasses(){if(!user)return;const T=user.user_metadata?.role===
  <div class="cl-f"><input id="clCode" maxlength="8" placeholder="Kód třídy (např. K7Q2MX)" autocapitalize="characters"><button id="clJoin" class="btn btn-primary">Připojit</button></div>
  <div id="eduBox"></div><div class="err" id="clErr"></div>`);
  if(T||isAdm()){const E=isAdm()?{status:"approved"}:await myEdu();const bx=sh.querySelector("#eduBox");
-  if(E?.status==="approved")bx.innerHTML=`<div class="cl-f"><input id="clName" maxlength="60" placeholder="Název nové třídy (např. 7.B Matika)"><button id="clNew" class="btn btn-primary">Vytvořit</button></div>${E.school?`<p class="rl-p">🎓 EDU účet · ${esc2(E.school)} · ${E.plan==="paid"?"placený":"zdarma"} <a href="#" class="ed-chat">💬 napsat AdrrexStudiu</a></p>`:""}`;
+  if(E?.status==="approved")bx.innerHTML=`<div class="cl-f"><input id="clName" maxlength="60" placeholder="Název nové třídy (např. 7.B Matika)"><button id="clNew" class="btn btn-primary">Vytvořit</button></div>${E.school?`<p class="rl-p">🎓 EDU účet · ${esc2(E.school)} · ${E.plan==="paid"?"placený":"základní"} <a href="#" class="ed-chat">💬 napsat AdrrexStudiu</a></p>`:""}`;
   else if(E?.status==="pending")bx.innerHTML=`<div class="edu-st">⏳ Žádost o EDU účet pro <b>${esc2(E.school)}</b> čeká na schválení. <a href="#" class="ed-chat">💬 Chat</a></div>`;
   else bx.innerHTML=`<div class="edu-st">${E?.status==="rejected"?"❌ Poslední žádost byla zamítnuta. ":""}Pro vytváření tříd potřebuješ <b>EDU účet</b>.<button class="btn btn-primary" id="edReq">Požádat o EDU účet</button>${E?` <a href="#" class="ed-chat">💬 Chat</a>`:""}</div>`;
   bx.onclick=e=>{if(e.target.closest("#edReq")){close();eduForm()}else if(e.target.closest(".ed-chat")){e.preventDefault();eduChat(E.id,E.school)}}}
@@ -4292,7 +4292,7 @@ window.openMyPC=openMyPC;
 
 /* ===== AI Video: obrázek od AI (nebo vlastní fotka) rozpohybovaný kamerou a efekty, uloží se jako video ===== */
 function openVideoMaker(){let img=null,raf=0,rec=null;
- const {sh}=sheet(`<h3 class="rl-h">AI Video</h3><p class="rl-p">Napiš, co má být ve videu. AI nakreslí scénu a AdrrexAI ji rozpohybuje kamerou a efekty. Není to plně hrané video jako u placených AI, ale funguje zdarma.</p>
+ const {sh}=sheet(`<h3 class="rl-h">AI Video</h3><p class="rl-p">Napiš, co má být ve videu. AI nakreslí scénu a AdrrexAI ji rozpohybuje kamerou a efekty. Není to plně hrané video jako u velkých video AI.</p>
  <textarea id="vmP" class="vm-in" style="min-height:72px" rows="2" placeholder="Např. vesmírná loď letí kolem obří modré planety"></textarea>
  <div class="vm-r"><button class="pcs-back" id="vmUp">Nebo vlastní fotka</button><input type="file" id="vmF" accept="image/*" hidden></div>
  <div class="vm-l">Pohyb kamery</div><div class="pcl-g" id="vmM">${["Přiblížení","Oddálení","Průlet doleva","Průlet doprava","Nahoru","Kroužení"].map((t,i)=>`<button data-v="${i}" class="${i?"":"on"}">${t}</button>`).join("")}</div>
@@ -4410,7 +4410,7 @@ window.openAnim3D=openAnim3D;
 function openVideoStudio(){document.getElementById("vsx")?.remove();
  const o=document.createElement("div");o.id="vsx";o.innerHTML=`<canvas class="vs-bg"></canvas><div class="vs-bar t"></div><div class="vs-bar b"></div>
  <button class="vs-close" aria-label="Zavřít"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="vs-hero"><div class="vs-tag">ADRREXAI VIDEO</div><h1>Tvoje scéna.<br>Tvůj film.</h1><p>Napiš nápad a AdrrexAI z něj udělá video. Zdarma.</p><button class="vs-go">Začni tvořit</button></div>
+ <div class="vs-hero"><div class="vs-tag">ADRREXAI VIDEO</div><h1>Tvoje scéna.<br>Tvůj film.</h1><p>Napiš nápad a AdrrexAI z něj udělá video.</p><button class="vs-go">Začni tvořit</button></div>
  <div class="vs-pick" hidden><h2>Co chceš vytvořit?</h2>
   <button class="vs-card" data-m="v"><i style="background-image:url(https://adaml2014.github.io/adrrexai/vs/scene.jpg)"></i><span><b>Filmová scéna</b><small>AI nakreslí scénu a rozpohybuje ji kamerou a efekty</small></span></button>
   <button class="vs-card" data-m="3"><i style="background-image:url(https://adaml2014.github.io/adrrexai/vs/3d.jpg)"></i><span><b>3D animace</b><small>3D postava v živém světě se světlem a stíny</small></span></button></div>`;
@@ -4500,7 +4500,7 @@ function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();docume
   const C=document.createElement("canvas");C.className="vc-v"+(t?" tall":"");C.width=t?720:1280;C.height=t?1280:720;
   let draw,credit="",R3=null;
   try{if(cfg.mode==="3"){const S={char:"robot",act:"dance",world:"forest",time:"day",cam:"orbit"};const p=a3parse(text);for(const k in p)if(p[k])S[k]=p[k];R3=await make3D(C,S);draw=R3.frame;credit="3D model: "+R3.credit.replace(/^[^:]+: /,"")}
-   else{const en=await enPrompt(text);const u=await hordeImg("cinematic film still, "+en.slice(0,600)+", dramatic lighting, highly detailed, masterpiece",t?576:1024,t?1024:576,m=>stt.textContent="Kreslím přes kvalitní AI zdarma (2–6 min). "+m).catch(()=>polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent("cinematic film still, "+en.slice(0,500))+`?width=${t?1080:1920}&height=${t?1920:1080}&nologo=true&model=flux&safe=true&seed=1`));const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});draw=sceneDraw(C,img,cfg)}}
+   else{const en=await enPrompt(text);const u=await hordeImg("cinematic film still, "+en.slice(0,600)+", dramatic lighting, highly detailed, masterpiece",t?576:1024,t?1024:576,m=>stt.textContent="Kreslím přes kvalitní AI (2–6 min). "+m).catch(()=>polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent("cinematic film still, "+en.slice(0,500))+`?width=${t?1080:1920}&height=${t?1920:1080}&nologo=true&model=flux&safe=true&seed=1`));const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});draw=sceneDraw(C,img,cfg)}}
   catch(e){stt.textContent=cfg.mode==="3"?"3D model se nepodařilo stáhnout. Zkontroluj internet a zkus to znovu.":"AI je teď přetížená, zkus to za chvíli znovu.";a.querySelector(".vc-dots").remove();return}
   ab.innerHTML=`<p>${cfg.mode==="3"?"Tady je tvoje 3D animace.":"Tady je tvoje video."} Klepni na Uložit a stáhne se jako video.</p>`;ab.append(C);
   const bar=document.createElement("div");bar.className="vc-act";bar.innerHTML=`<button data-a="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Uložit video</button><button data-a="again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Znovu</button>${credit?`<small>${esc(credit)}</small>`:""}`;ab.append(bar);L.scrollTop=L.scrollHeight;
@@ -4561,10 +4561,10 @@ function charAnimWanted(t){t=String(t);return t.length<300&&/(ud[eě]lej|vytvo[�
 async function enPrompt(t){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Write one detailed English prompt for an AI image generator (max 70 words, output only the prompt, no quotes) for this scene: "+t.replace(/^(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)( mi)?( animaci| video)?/i,"").trim()+". Describe the main character precisely (correct species anatomy and colors), exactly what it does with which body parts, side view, simple clean background. Style: polished Pixar-like 3D render."),{signal:AbortSignal.timeout(20000)});const x=(await r.text()).trim();if(r.ok&&x&&x.length<900&&!/[<{]/.test(x))return x}catch{}return t}
 async function animChat(text){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}
  addMsg("user",text);const row=document.createElement("div");row.className="arow";row.innerHTML='<div class="av"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div>';
- const box=document.createElement("div");box.className="m assistant glass";box.innerHTML='<div class="md"><p class="an-st">Kreslím hezkou scénu přes kvalitní AI zdarma. Trvá to klidně 2–6 minut, ale vyplatí se to.</p><div class="an-load"><i></i><i></i><i></i><b>0 s</b></div></div>';row.append(box);$("#msgs").append(row);stick();
+ const box=document.createElement("div");box.className="m assistant glass";box.innerHTML='<div class="md"><p class="an-st">Kreslím hezkou scénu přes kvalitní AI. Trvá to klidně 2–6 minut, ale vyplatí se to.</p><div class="an-load"><i></i><i></i><i></i><b>0 s</b></div></div>';row.append(box);$("#msgs").append(row);stick();
  const st=box.querySelector(".an-st"),ld=box.querySelector(".an-load"),ts=performance.now(),tk=setInterval(()=>{if(!ld.isConnected)return clearInterval(tk);const s=Math.round((performance.now()-ts)/1000);ld.querySelector("b").textContent=s+" s"+(s>8?" · "+["Skicuju postavu","Přidávám barvy","Nastavuju světlo","Dolaďuju detaily"][Math.floor(s/8)%4]:"")},500);
  try{const en=await enPrompt(text);
-  let hs="";const u=await hordeImg(en.slice(0,600)+", full body visible, centered, isolated character on a plain flat light grey studio background, no ground, no scenery, no shadow, high detail, soft lighting, masterpiece",768,768,m=>{hs=m;st.textContent="Kreslím hezkou scénu přes kvalitní AI zdarma. Trvá to klidně 2–6 minut. "+m}).catch(()=>{st.textContent="Kvalitní AI je teď moc vytížená, kreslím rychlejší verzí…";return polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(en.slice(0,500)+", full body, isolated on plain flat light grey background")+"?width=1024&height=1024&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0))});
+  let hs="";const u=await hordeImg(en.slice(0,600)+", full body visible, centered, isolated character on a plain flat light grey studio background, no ground, no scenery, no shadow, high detail, soft lighting, masterpiece",768,768,m=>{hs=m;st.textContent="Kreslím hezkou scénu přes kvalitní AI. Trvá to klidně 2–6 minut. "+m}).catch(()=>{st.textContent="Kvalitní AI je teď moc vytížená, kreslím rychlejší verzí…";return polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(en.slice(0,500)+", full body, isolated on plain flat light grey background")+"?width=1024&height=1024&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0))});
   const spr=await keySprite(u);clearInterval(tk);ld.remove();
   const C=document.createElement("canvas");C.className="vc-v";C.width=1280;C.height=720;const draw=codeScene(C,spr,{text});
   st.textContent="Hotovo! Postavu nakreslila AI, svět, cestu, míčky a pohyb dělá kód.";box.querySelector(".md").append(C);
@@ -4659,7 +4659,7 @@ window.MQ=MQ;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b||b.disabled)return;e.preventDefault();
  const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="buy-spin"></span>Načítám obchod…';
  setTimeout(()=>{b.disabled=false;b.innerHTML=old;
-  const o=document.createElement("div");o.className="shop-err";o.innerHTML=`<div class="se-card" role="alertdialog" aria-labelledby="seT"><div class="se-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div><h3 id="seT">Obchod není dostupný</h3><p>Nákup tarifů zatím není spuštěný, takže se nic nezaplatilo. Používej zatím model Rychlý nebo Chytrý, jsou zdarma.</p><code>ERR_SHOP_UNAVAILABLE</code><button class="se-ok">Rozumím</button></div>`;
+  const o=document.createElement("div");o.className="shop-err";o.innerHTML=`<div class="se-card" role="alertdialog" aria-labelledby="seT"><div class="se-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div><h3 id="seT">Obchod není dostupný</h3><p>Nákup tarifů zatím není spuštěný, takže se nic nezaplatilo. Zatím používej model Rychlý nebo Chytrý.</p><code>ERR_SHOP_UNAVAILABLE</code><button class="se-ok">Rozumím</button></div>`;
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("in"));const x=()=>{o.classList.remove("in");setTimeout(()=>o.remove(),200)};o.querySelector(".se-ok").onclick=x;o.onclick=ev=>{if(ev.target===o)x()};o.querySelector(".se-ok").focus()},1300)},true);
 
 /* ===== Hodinky: zadání 6místného kódu z hodinek ===== */
