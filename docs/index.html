@@ -1882,6 +1882,10 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .sfx-wave{width:100%;height:48px;border-radius:10px;background:rgba(0,0,0,.18)}
 .sfx-btns{display:flex;gap:8px}.sfx-btns button{flex:1;min-height:40px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:rgba(255,255,255,.08);color:inherit}.sfx-btns .sfx-play{background:linear-gradient(135deg,#3e91ff,#8b5cf6);color:#fff}.sfx-btns button:disabled{opacity:.5}
 .sfx-notif{min-height:42px;border-radius:12px;border:1px solid rgba(127,184,255,.35);background:rgba(62,145,255,.12);color:inherit;font-weight:700;cursor:pointer}.sfx-notif:disabled{opacity:.5}
+.find-card{display:flex;gap:12px;align-items:center;margin:10px auto;max-width:760px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(62,145,255,.14),rgba(139,92,246,.1));border:1px solid rgba(127,184,255,.25)}
+.find-card .fc-i{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3e91ff,#8b5cf6);animation:fcRing 1s ease-in-out 3}
+@keyframes fcRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.find-card div{display:grid;gap:3px}.find-card small{opacity:.75;font-size:13px}.find-card.err{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap">
 </head>
@@ -1995,7 +1999,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797624162";</script>
+<script>window.ADX_BUILD="1797624546";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2435,6 +2439,7 @@ function endGame(manual){if(!GAME)return;const {box,S}=GAME;cancelAnimationFrame
   if(!manual&&S.t>60)toast(`Hotovo! Nasbíral jsi ${S.score} ⭐${nb?" · nový rekord!":""}`);box.classList.add("out");setTimeout(()=>box.remove(),300);GAME=null}
 async function ask(text,opt={}){
   if(!text||busy)return null;
+  if(!(opt.att||[]).length&&!window.Capacitor?.isNativePlatform?.()&&window.FIND_RE&&window.FIND_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.findChat(text);return null}
   if(!(opt.att||[]).length&&!opt.autofix&&charAnimWanted(text)){animChat(text);return null}
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
   if(!(opt.att||[]).length&&mode==="agent"&&PEP_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}pepikChat(text);return null}
@@ -2880,6 +2885,8 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Zvuky aplikace</span><button class="tgl${PREF.sound!==false?" on":""}" data-t="sound" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
      <div class="st-row"><span>${ico("bolt")}„Hej AdrrexAI“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
+     <div class="st-row"><span>${ico("bolt")}Najít telefon z počítače <small style="opacity:.6">(na PC napiš „prozvoň mi telefon“)</small></span><button class="tgl${PREF.find?" on":""}" id="findTgl" aria-label="Přepnout" onclick="toggleFind(this)"></button></div>
+     <div class="st-row"><span>${ico("bolt")}Vyzkoušet prozvonění</span><button class="btn ghost" type="button" onclick="window.Capacitor?.Plugins?.AdrrexDevice?.testRing()">Zazvonit</button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
      <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
@@ -4985,6 +4992,24 @@ window.sfxW=function(R){const box=document.createElement("div");box.className="s
 const SFX_RE=/(zvuk|sound|sfx|efekt|jingle|znělk|notifikac|notyfikac|vyzvánění|tón)/i;
 const SFX_GUIDE="ZVUKY: Kdyz uzivatel chce zvuk, zvukovy efekt, znelku nebo zvuk do intra, vytvor ho TY. Napis 1 vetu a pak blok kodu s jazykem adrrex-sfx obsahujici JSON recept: title (nazev), length (sekundy 1.5 az 12), hit (cas dopadu v s), chord (pole frekvenci v Hz, 3 az 7 tonu, napr. Fmaj9 = 87.31,130.81,220,329.63,392), wave (saw nebo soft), a hlasitosti vrstev 0 az 1: swell (obraceny nadech akordu), riser (stoupajici sum), glide (stoupajici ton), hit (uder), boom (hluboky dozvuk basu), pad (akord), bright (jas), reverb (dozvuk). Volitelne plucks = pole [cas po dopadu v s, frekvence] pro krystalove tony. Aplikace zvuk sama vyrobi, prehraje a da ke stazeni. Kdyz chce novy zvuk notifikace na mobilu, pridej do receptu notification: true a udelej ho kratky (length 1.5 az 2.5, hit 0.3). Aplikace ho ulozi jako mp3 do Interni pamet/Notifications a nastavi ho. Nikdy nerikej, ze zvuky vytvaret neumis. Prilis mnoho vrstev naraz zni prehlcene, radsi mene.";
 window.SFX_RE=SFX_RE;window.SFX_GUIDE=SFX_GUIDE;window.sfxRender=sfxRender;window.sfxWav=sfxWav;
+
+/* ===== Najít telefon: zapnutí v telefonu a „prozvoň mi telefon“ z PC ===== */
+async function toggleFind(b){const P=window.Capacitor?.Plugins?.AdrrexDevice;if(!P?.setFind)return toast("Funguje jen v aplikaci v telefonu");const on=!PREF.find;b.disabled=true;
+ try{if(on){const {data,error}=await sb.functions.invoke("findphone",{body:{action:"register",name:/samsung|sm-/i.test(navigator.userAgent)?"Samsung":"Telefon"}});if(error||!data?.device_id)throw new Error(data?.error||"server");
+   await P.setFind({on:true,device_id:data.device_id,secret:data.secret});PREF.find=data.device_id;toast("Najít telefon je zapnuté. Na PC napiš „prozvoň mi telefon“.")}
+  else{try{await sb.functions.invoke("findphone",{body:{action:"unregister",device_id:PREF.find}})}catch{}await P.setFind({on:false});PREF.find=false;toast("Najít telefon je vypnuté")}
+  savePrefs();b.classList.toggle("on",!!PREF.find)}catch(e){toast("Nepovedlo se: "+(e.message||e))}b.disabled=false}
+window.toggleFind=toggleFind;
+const FIND_RE=/(prozvo[nň]|zazvo[nň]|najdi|kde je|hledám|nemůžu najít)[^.?!]{0,25}(telefon|mobil)/i;
+async function findChat(text){const box=document.getElementById("msgs");const card=document.createElement("div");card.className="find-card";
+ card.innerHTML='<span class="fc-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/></svg></span><div><b>Prozváním telefon…</b><small></small></div>';
+ box?.append(card);card.scrollIntoView({behavior:"smooth",block:"end"});
+ try{const {data,error}=await sb.functions.invoke("findphone",{body:{action:"ring"}});let msg=data?.error;if(error){try{msg=(await error.context.json()).error}catch{}}
+  if(msg){card.querySelector("b").textContent="Telefon jsem neprozvonil";card.querySelector("small").textContent=msg;card.classList.add("err");return}
+  card.querySelector("b").textContent="Prozvonil jsem "+(data.phones>1?data.phones+" telefony":"telefon");
+  card.querySelector("small").textContent=data.online?"Telefon je online, do 15 s zazvoní a na displeji se ukáže AdrrexAI.":"Telefon teď není online. Zazvoní, jakmile se připojí k internetu (do 2 minut)."}
+ catch{card.querySelector("b").textContent="Nejde se připojit k internetu";card.classList.add("err")}}
+window.FIND_RE=FIND_RE;window.findChat=findChat;
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
