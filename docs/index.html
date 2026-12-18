@@ -1856,10 +1856,23 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 #tvIntro .tv-word .w2{display:inline-block;font-weight:700!important;margin-left:.03em;background-image:linear-gradient(90deg,#7fe9ff,#3e91ff,#8b5cf6,#ff7ab6,#7fe9ff)!important;background-size:300% 100%!important;background-position:0 0;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 12px rgba(120,140,255,.5));opacity:0;transform:translateY(35%) scale(.6);animation:tvAiIn .8s cubic-bezier(.22,1,.36,1) 2.55s forwards,tvAiFlow 2.4s linear 2.55s infinite!important}
 @keyframes tvAiIn{0%{opacity:0;transform:translateY(35%) scale(.6);filter:blur(6px) drop-shadow(0 0 0 rgba(120,140,255,0))}60%{filter:blur(0) drop-shadow(0 0 22px rgba(140,120,255,.9))}100%{opacity:1;transform:none;filter:drop-shadow(0 0 12px rgba(120,140,255,.5))}}
 @keyframes tvAiFlow{to{background-position:300% 0}}
+/* intro – poskakování, dokud se aplikace načítá */
+#tvIntro.idle .tv-mark{animation:tvHop 1.1s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 90%}
+@keyframes tvHop{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.08,.9)}40%{transform:translateY(-18%) scale(.96,1.05)}62%{transform:translateY(0) scale(1.06,.93)}76%{transform:translateY(0) scale(1,1)}}
+#tvIntro.idle .tv-word .w2{animation:tvAiHop 1.1s cubic-bezier(.45,0,.55,1) .18s infinite,tvAiFlow 2.4s linear infinite!important;opacity:1;transform:none}
+@keyframes tvAiHop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14%) rotate(-4deg)}62%{transform:translateY(0) rotate(0)}}
+#tvIntro.idle .tv-mark::after{content:"";position:absolute;left:20%;right:20%;bottom:-14%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,150,255,.45),transparent);animation:tvShadow 1.1s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes tvShadow{0%,100%,62%{transform:scaleX(1);opacity:1}40%{transform:scaleX(.6);opacity:.4}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap">
 </head>
 <body>
+<script>(function(){try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;window.__tvT0=Date.now();
+var o=document.createElement("div");o.id="tvIntro";o.setAttribute("aria-hidden","true");
+o.innerHTML='<div class="tv-row"><div class="tv-mark"><span class="d d1"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c9fff0"/><stop offset=".5" stop-color="#2fd3a5"/><stop offset="1" stop-color="#0b4a3a"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tqa)"/></svg></span><span class="d d2"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#dcebff"/><stop offset=".5" stop-color="#3e91ff"/><stop offset="1" stop-color="#0b1d5a"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tqb)"/></svg></span><span class="d d3"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#eadcff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2a0f5a"/></radialGradient></defs><circle cx="50" cy="50" r="24" fill="url(#tqc)"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#eadcff" stroke-width="5" transform="rotate(-18 50 52)" opacity=".9"/></svg></span><span class="d d4"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqd" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#f5b13d"/><stop offset="1" stop-color="#5a3407"/></radialGradient></defs><circle cx="50" cy="50" r="24" fill="url(#tqd)"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#fff1c9" stroke-width="5" transform="rotate(-18 50 52)" opacity=".9"/></svg></span><svg class="tv-logo" viewBox="0 0 100 100"><defs><radialGradient id="tvP" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#07123d"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tvP)"/></svg><svg class="tv-ring" viewBox="0 0 100 100"><path d="M10 64c11 9 52-1 82-28" pathLength="1"/></svg></div><div class="tv-word"><span class="w1">Adrrex</span><span class="w2">AI</span></div></div>';
+document.body.appendChild(o);setTimeout(function(){o.classList.add("idle")},3300)})();</script>
+
 <canvas id="space"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs>
  <radialGradient id="ps" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#e9fdff"/><stop offset=".18" stop-color="#8fe6ff"/><stop offset=".5" stop-color="#2f8cff"/><stop offset=".82" stop-color="#2236b8"/><stop offset="1" stop-color="#140f5c"/></radialGradient>
@@ -1961,7 +1974,7 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797621800";</script>
+<script>window.ADX_BUILD="1797622003";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -4804,18 +4817,11 @@ window.openPcAgent=openPcAgent;
 
 /* ===== Krátké intro při spuštění (~1,5 s, klepnutí = přeskočit) ===== */
 (function adrrexIntro(){
- try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const o=document.createElement("div");o.id="tvIntro";o.setAttribute("aria-hidden","true");
- o.innerHTML=`<div class="tv-row"><div class="tv-mark">${["fast","smart","pro","ultra"].map((m,k)=>`<span class="d d${k+1}">${window.__planet?__planet(m):""}</span>`).join("")}
-  <svg class="tv-logo" viewBox="0 0 100 100"><defs><radialGradient id="tvP" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#07123d"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tvP)"/></svg>
-  <svg class="tv-ring" viewBox="0 0 100 100"><path d="M10 64c11 9 52-1 82-28" pathLength="1"/></svg></div><div class="tv-word"><span class="w1">Adrrex</span><span class="w2">AI</span></div></div>`;
- document.body.appendChild(o);
- const t0=Date.now();let done=false;
+ const o=document.getElementById("tvIntro");if(!o)return;
+ const t0=window.__tvT0||Date.now();let done=false;
  const end=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>o.remove(),950)};o.onclick=end;
- // zmizí, až je aplikace načtená (nejdřív po 2,4 s, nejpozději po 5 s)
- const ready=()=>{const wait=Math.max(0,3800-(Date.now()-t0));setTimeout(end,wait)};
- if(document.readyState==="complete")ready();else addEventListener("load",ready,{once:true});setTimeout(end,6000)})();
+ const ready=()=>{const go=()=>setTimeout(end,Math.max(0,3900-(Date.now()-t0)));Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,800))]).then(()=>setTimeout(go,300))};
+ if(document.readyState==="complete")ready();else addEventListener("load",ready,{once:true});setTimeout(end,Math.max(1000,12000-(Date.now()-t0)))})();
 
 /* ===== Fronta zpráv: co napíšeš během odpovědi, odešle se samo postupně ===== */
 const MQ=[];
