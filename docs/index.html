@@ -1661,15 +1661,19 @@ body.vc-open #app,body.vc-open #vsx{visibility:hidden}
 .vc-w h2{background:linear-gradient(90deg,#ff5e5e,#ffb84d,#ffe94d,#5eff8a,#4dd2ff,#7a6bff,#d36bff,#ff5e5e)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:vcRain 6s linear infinite}
 @keyframes vcRain{to{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.vc-w h2{animation:none}}
-#aiIntro{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;cursor:pointer;transition:opacity .7s ease}
-#aiIntro.out{opacity:0;pointer-events:none}
-#aiIntro canvas{position:absolute;inset:0;width:100%;height:100%}
-#aiIntro .it{position:relative;text-align:center;color:#fff;font:800 clamp(44px,9vw,96px)/1 var(--font,system-ui);letter-spacing:.5em;opacity:0;transform:translateY(80px);transition:letter-spacing 1.6s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease;text-shadow:0 0 40px rgba(90,150,255,.55)}
-#aiIntro.t .it{opacity:1;letter-spacing:-.02em}
-#aiIntro .is{display:block;margin-top:18px;font:600 clamp(11px,1.6vw,14px)/1 var(--font,system-ui);letter-spacing:.42em;text-transform:uppercase;color:rgba(235,235,245,.6);opacity:0;transition:opacity 1s ease .5s}
-#aiIntro.t .is{opacity:1}
-#aiIntro .isk{position:absolute;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));font:600 12px var(--font,system-ui);color:rgba(255,255,255,.4);letter-spacing:.08em}
 .st-btn{border:0;border-radius:999px;padding:8px 16px;background:var(--glass-2,rgba(127,127,127,.18));color:inherit;font:600 14px var(--font,system-ui);cursor:pointer}.st-btn:hover{filter:brightness(1.15)}
+#aiIntro{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 90% at 50% 45%,#0b1430 0%,#04060d 60%,#000 100%);display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,22px);cursor:pointer;animation:aiOut .35s ease 1.25s forwards}
+#aiIntro svg{width:clamp(56px,9vw,84px);height:auto;opacity:0;transform:scale(.6) rotate(-25deg);filter:drop-shadow(0 0 22px rgba(80,140,255,.7));animation:aiLogo .7s cubic-bezier(.2,.9,.2,1.15) .05s forwards}
+#aiIntro b{position:relative;font:800 clamp(34px,6.5vw,64px)/1 var(--font,system-ui);letter-spacing:-.03em;color:#fff;opacity:0;transform:translateX(-14px);animation:aiTxt .55s cubic-bezier(.2,.8,.2,1) .3s forwards;background:linear-gradient(100deg,#fff 0%,#fff 40%,#9cc3ff 50%,#fff 60%,#fff 100%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#aiIntro b{animation:aiTxt .55s cubic-bezier(.2,.8,.2,1) .3s forwards,aiShine .7s ease .7s forwards}
+@keyframes aiLogo{to{opacity:1;transform:none}}@keyframes aiTxt{to{opacity:1;transform:none}}@keyframes aiShine{to{background-position:0 0}}@keyframes aiOut{to{opacity:0;visibility:hidden}}
+.mq-chip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 auto 6px;max-width:760px;font-size:12.5px;opacity:.9}.mq-chip>span{opacity:.7;margin-right:2px}.mq-chip i{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.22)}.mq-chip button{border:0;background:none;color:inherit;cursor:pointer;opacity:.6;padding:0 2px}
+.buy-spin{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bspin .7s linear infinite}@keyframes bspin{to{transform:rotate(1turn)}}
+.shop-err{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}.shop-err.in{opacity:1}
+.se-card{width:min(92vw,380px);text-align:center;padding:26px 22px 20px;border-radius:22px;background:var(--card,#15161c);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(10px) scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1)}.shop-err.in .se-card{transform:none}
+.se-ic{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:rgba(239,68,68,.14);color:#ef4444}.se-ic svg{width:28px;height:28px}
+.se-card h3{margin:0 0 8px;font-size:19px}.se-card p{margin:0 0 12px;opacity:.8;font-size:14.5px;line-height:1.5}.se-card code{display:inline-block;margin-bottom:16px;padding:4px 10px;border-radius:8px;background:rgba(127,127,127,.15);font-size:12px;opacity:.8}
+.se-ok{display:block;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--accent,#3b82f6);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2241,7 +2245,8 @@ async function ask(text,opt={}){
   }catch(err){t.remove();addMsg("assistant","⚠️ "+err.message)}
   clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;MASCOT?.(reply?"happy":"sad");SND(reply?"recv":"err");$("#sendBtn").disabled=false;return reply;
 }
-$("#composer").onsubmit=e=>{e.preventDefault();let text=input.value.trim();EGG(text);if((!text&&!ATT.length)||busy)return;
+$("#composer").onsubmit=e=>{e.preventDefault();let text=input.value.trim();EGG(text);if(!text&&!ATT.length)return;
+  if(busy){MQ.push({text:text||"Podívej se na přílohu.",att:ATT.splice(0)});drawTray();input.value="";input.style.height="auto";$("#composer").classList.remove("has");drawMQ();return}
   if(!text)text=ATT.some(a=>a.data)?"Podívej se na přílohu a řekni mi, co v ní je.":"Projdi tenhle soubor a shrň ho.";
   const att=ATT.splice(0);drawTray();input.value="";input.style.height="auto";$("#composer").classList.remove("has");ask(text,{att})};
 /* ---------- přílohy: tlačítko 📎, přetažení, vložení ze schránky ---------- */
@@ -2507,8 +2512,8 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
      ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
      <ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul>
-     <button class="plbtn" disabled>${x.cur?"Tvůj tarif":"Již brzy"}</button></div>`).join("")}</div>
-   <p class="tnote">🚧 Placené tarify zatím <b>nejdou koupit</b>, chystáme je. Ceny se ještě můžou změnit. Během bety máš Start zdarma a když dojdou kredity, můžeš psát dál.</p>
+     <button class="plbtn"${x.cur?" disabled":""} data-buy="${esc(x.name)}">${x.cur?"Tvůj tarif":"Koupit"}</button></div>`).join("")}</div>
+   <p class="tnote">🚧 Obchod s tarify zatím <b>není spuštěný</b>, chystáme ho. Ceny se ještě můžou změnit. Během bety máš Start zdarma a když dojdou kredity, můžeš psát dál.</p>
   </div>`;
   document.body.append(p);p.querySelector("[data-a=x]").onclick=()=>{p.classList.add("out");setTimeout(()=>p.remove(),320)}}
 window.openPlans=openPlans;
@@ -2648,7 +2653,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <button class="st-row link" data-a="voice"><span>${ico("mic")}Hlas a diktování <em>${esc(curVoice().name)}</em></span><i>›</i></button>
      <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Zvuky aplikace</span><button class="tgl${PREF.sound!==false?" on":""}" data-t="sound" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
-     <div class="st-row"><span>${ico("bolt")}„Hey Adrrex“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
+     <div class="st-row"><span>${ico("bolt")}„Hej AdrrexAI“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
      <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
@@ -3346,7 +3351,7 @@ function actionW(o){const P=planAction(o);if(!P)throw 0;const d=document.createE
 function nowPlaying(song,svc){$("#nowp")?.remove();const n=document.createElement("div");n.id="nowp";n.innerHTML=`<div class="eq"><i></i><i></i><i></i></div><span>${esc(song)} <small>· ${esc(svc)} přes Adrrex</small></span><button type="button" aria-label="Zavřít">×</button>`;
   n.querySelector("button").onclick=()=>{n.remove();beatOff()};document.body.append(n);beatOn();setTimeout(()=>n.remove(),10*60e3)}
 
-/* ===== Nativní asistent: úkoly, smajlík-snímek, Hey Adrrex, rytmus ===== */
+/* ===== Nativní asistent: úkoly, smajlík-snímek, Hej AdrrexAI, rytmus ===== */
 let TASKW=null,beatL=null;
 async function beatOn(){const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!NATIVE||!D)return;try{await D.startBeat()}catch{toast("Rytmus hudby: povol mikrofon a zkus znovu");return}
   beatL?.remove?.();beatL=await D.addListener("beat",e=>{if(e.unsupported){beatOff();toast("Tvůj telefon nedovolí číst rytmus hudby z jiných aplikací 😕");return}BEAT=BEAT*.55+(e.silent?0:e.v)*.45})}
@@ -3362,13 +3367,13 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
     if(r.ask){setTab("chat");setTimeout(()=>{input.value=r.ask;input.dispatchEvent(new Event("input"));$("#composer").requestSubmit()},350)}
     if(r.wake){setTab("chat");bixBar({}).finally(()=>{if(PREF.wake)D.startWake().catch(()=>{})})}};
   D.addListener("pending",pend);pend();
-  D.addListener("wakeState",e=>{if(e.error)toast("Hey Adrrex: "+e.error)});
-  if(PREF.wake)D.startWake().catch(()=>{});
+  D.addListener("wakeState",e=>{if(e.error)toast("Hej AdrrexAI: "+e.error)});
+  if(!PREF.wakeMig){PREF.wakeMig=1;if(PREF.wake){PREF.wake=false;try{D.stopWake()}catch{}}savePrefs()}if(PREF.wake)D.startWake().catch(()=>{});
   document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dev]");if(!b)return;
     if(b.dataset.dev==="assist"){toast("Vyber „Digitální asistent“ → AdrrexAI");D.openAssistantSettings()}
     if(b.dataset.dev==="a11y"){toast("Najdi „AdrrexAI asistent“ a zapni ho");D.openA11y()}
     if(b.dataset.dev==="wake"){PREF.wake=!PREF.wake;b.classList.toggle("on",PREF.wake);savePrefs();
-      try{PREF.wake?(await D.startWake(),toast("Řekni „Hey Adrrex“ 🎙️ (poprvé se stáhne hlasový model)")):await D.stopWake()}catch{PREF.wake=false;b.classList.remove("on");savePrefs();toast("Povol mikrofon a zkus znovu")}}},true)})();
+      try{PREF.wake?(await D.startWake(),toast("Řekni „Hej AdrrexAI“ 🎙️ (poprvé se stáhne hlasový model)")):await D.stopWake()}catch{PREF.wake=false;b.classList.remove("on");savePrefs();toast("Povol mikrofon a zkus znovu")}}},true)})();
 
 /* ===== Samooprava UI: zaseknuté překryvy, chyby, tlačítko Zpět ===== */
 (()=>{const heal=(why)=>{let fixed=0;
@@ -3434,7 +3439,7 @@ function SND(k){if(PREF.sound===false)return;try{AC=AC||new (window.AudioContext
     const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f;og.gain.setValueAtTime(0,t+dt);og.gain.linearRampToValueAtTime(vol*.35,t+dt+.006);og.gain.exponentialRampToValueAtTime(.0001,t+dt+dur);o.connect(og).connect(sndBus());o.start(t+dt);o.stop(t+dt+dur+.02)};
   ({send:()=>tick(880,.10,.12),recv:()=>{tick(660,.07,.25);tick(990,.05,.3,.06)},tap:()=>tick(1400,.035,.05),ok:()=>{tick(784,.06,.18);tick(1175,.05,.22,.05)},err:()=>{tick(330,.07,.2);tick(262,.06,.25,.08)},on:()=>{tick(523,.05,.2);tick(784,.05,.24,.06);tick(1046,.04,.3,.12)},off:()=>{tick(784,.05,.18);tick(523,.04,.22,.06)}}[k]||(()=>tick(1000,.04,.08)))()}catch{}}
 
-/* ===== Lišta asistenta (jako Bixby): Hey Adrrex / smajlík ===== */
+/* ===== Lišta asistenta (jako Bixby): Hej AdrrexAI / smajlík ===== */
 async function bixBar({ctx}={}){if($("#bix"))return;const B=document.createElement("div");B.id="bix";
   B.innerHTML=`<div class="bx-in"><div class="bx-top"><span class="bx-logo"></span><span class="bx-st">Poslouchám…</span><button class="bx-x" aria-label="Zavřít">✕</button></div><div class="bx-wave">${"<i></i>".repeat(18)}</div><div class="bx-q"></div><div class="bx-a"></div>${ctx?.app?`<div class="bx-ctx">👀 Vidím aplikaci <b>${esc(ctx.app)}</b></div>`:""}</div>`;
   document.body.append(B);requestAnimationFrame(()=>B.classList.add("on"));SND("ok");try{navigator.vibrate?.(20)}catch{}
@@ -4252,7 +4257,7 @@ function openLiveWp(){if(!window.adrrexDesktop?.pcLive)return OLD_DESK();let pic
  $("#lvGo").onclick=async e=>{const b=e.target;b.disabled=true;st.textContent="Nastavuju… (poprvé se instaluje Lively, může to trvat minutu)";try{st.textContent=(await window.adrrexDesktop.pcLive(video?{video}:{html:LIVE_T[pick][1]})).join(" · ")}catch(x){st.textContent=""+(x.message||x)}finally{b.disabled=false}};
  $("#lvOff").onclick=async()=>{st.textContent=(await window.adrrexDesktop.pcLive({off:true})).join(" ")}}
 function openMyPC(){const D=window.adrrexDesktop||{};
- const R=[["pc","Vzhled a lišta","Šablony, lišta jako macOS, Start, barvy, tapeta od AI",()=>openPcStyle()],["live","Živá tapeta","Video nebo animace jako tapeta",()=>openLiveWp()],["pcl","Zamykací obrazovka","Obrázek od AI při zamčení a přihlášení",()=>D.pcLock?openPcLock():OLD_DESK()],["ex","Průzkumník souborů","Tmavý vzhled, přípony, kompaktní zobrazení",()=>D.pcStyle?openExplorer():OLD_DESK()],["vol","Hlasitost a světýlka","Vlastní panel hlasitosti, vánoční světýlka",()=>D.volStyle?openPhStyle():OLD_DESK()],["av","Ochrana před viry","AI prozkoumá aplikaci a řekne, co dělá a jestli je bezpečná",()=>D.avInspect?openProtect():toast("Aktualizuj AdrrexAI pro PC na nejnovější verzi.")],["un","Odinstalovat AdrrexAI","Smaže aplikaci z tohoto PC",()=>D.uninstall?(confirm("Opravdu odinstalovat AdrrexAI z tohoto PC?")&&D.uninstall().then(ok=>ok||toast("Odinstaluj přes Nastavení Windows → Aplikace."))):toast("Odinstaluj přes Nastavení Windows → Aplikace → AdrrexAI.")]];
+ const R=[["pc","Vzhled a lišta","Šablony, lišta jako macOS, Start, barvy, tapeta od AI",()=>openPcStyle()],["live","Živá tapeta","Video nebo animace jako tapeta",()=>openLiveWp()],["pcl","Zamykací obrazovka","Obrázek od AI při zamčení a přihlášení",()=>D.pcLock?openPcLock():OLD_DESK()],["ex","Průzkumník souborů","Tmavý vzhled, přípony, kompaktní zobrazení",()=>D.pcStyle?openExplorer():OLD_DESK()],["vol","Hlasitost a světýlka","Vlastní panel hlasitosti, vánoční světýlka",()=>D.volStyle?openPhStyle():OLD_DESK()],["av","Ochrana před viry","AI prozkoumá aplikaci a řekne, co dělá a jestli je bezpečná",()=>D.avInspect?openProtect():toast("Aktualizuj AdrrexAI pro PC na nejnovější verzi.")],["un","Odinstalovat AdrrexAI","Smaže aplikaci z tohoto PC",()=>D.uninstall?(confirm("Opravdu odinstalovat AdrrexAI z tohoto PC? Nejdřív vrátím vzhled PC (dock, lišta), pak se aplikace zavře a smaže.")&&(toast("Vracím vzhled PC a odinstalovávám…"),D.uninstall({wipeData:confirm("Smazat i nastavení AdrrexAI v tomto PC? (Chaty zůstanou ve tvém účtu.)")}).then(ok=>ok||toast("Odinstaluj přes Nastavení Windows → Aplikace.")))):toast("Odinstaluj přes Nastavení Windows → Aplikace → AdrrexAI.")]];
  const {sh,close}=sheet(`<h3 class="rl-h">Úprava mého PC</h3><p class="rl-p">Všechno pro vzhled tvého počítače na jednom místě.</p><div class="ex-list">${R.map(r=>`<button class="ex-row" data-k="${r[0]}"><span><b>${r[1]}</b><small>${r[2]}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`).join("")}</div>`);
  sh.querySelectorAll(".ex-row").forEach(b=>b.onclick=()=>{const r=R.find(x=>x[0]===b.dataset.k);close?.();setTimeout(r[3],140)})}
 window.openMyPC=openMyPC;
@@ -4563,39 +4568,6 @@ function openProtect(){const D=window.adrrexDesktop;
   }catch(e){R.innerHTML=`<div class="av-box warn">Kontrola se nepovedla.</div>`}busy=0})}
 window.openProtect=openProtect;
 
-/* ===== Filmové intro při spuštění (jednou za spuštění, klik = přeskočit) ===== */
-(function adrrexIntro(){
- try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const o=document.createElement("div");o.id="aiIntro";o.innerHTML='<canvas></canvas><div class="it">AdrrexAI<span class="is">Powered by AdrrexAI · AdrrexStudio</span></div><div class="isk">Klepni pro přeskočení</div>';
- document.body.appendChild(o);const c=o.querySelector("canvas"),x=c.getContext("2d");let W,H,dpr;
- const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr};fit();addEventListener("resize",fit);
- const S=Array.from({length:420},()=>({a:Math.random()*6.283,d:Math.random()*.9+.02,v:Math.random()*.6+.4,h:Math.random()<.2?210:Math.random()<.5?260:0}));
- const t0=performance.now();let done=false;
- const end=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>{o.remove();removeEventListener("resize",fit)},750)};
- o.onclick=end;setTimeout(end,4600);
- const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
- function f(now){if(done&&!o.isConnected)return;const t=(now-t0)/1000,cx=W/2,cy=H/2,R=Math.hypot(W,H)/2;
-  x.fillStyle="rgba(0,0,0,"+(t<1.9?.28:.5)+")";x.fillRect(0,0,W,H);
-  // hyperprostor: hvězdy zrychlují k okrajům, pak se zastaví
-  const sp=t<1.6?.004+t*t*.012:Math.max(0,.04-(t-1.6)*.05);
-  for(const s of S){const d0=s.d;s.d+=sp*s.v*(.3+s.d);if(s.d>1.2)s.d=.02+Math.random()*.05;
-   const r0=d0*R,r1=s.d*R;x.strokeStyle=s.h?"hsla("+s.h+",90%,75%,"+Math.min(1,s.d*1.6)+")":"rgba(255,255,255,"+Math.min(1,s.d*1.6)+")";
-   x.lineWidth=(1+s.d*2.2)*dpr;x.beginPath();x.moveTo(cx+Math.cos(s.a)*r0,cy+Math.sin(s.a)*r0);x.lineTo(cx+Math.cos(s.a)*(r1+.6*dpr),cy+Math.sin(s.a)*(r1+.6*dpr));x.stroke()}
-  // záblesk
-  if(t>1.5&&t<2.3){const k=1-Math.abs(t-1.75)/.55;x.fillStyle="rgba(170,200,255,"+(Math.max(0,k)*.55)+")";x.fillRect(0,0,W,H)}
-  // planeta s prstencem (logo)
-  if(t>1.6){const p=ease((t-1.6)/1.1),pr=Math.min(W,H)*.11*p,py=cy-Math.min(W,H)*.2;
-   const g=x.createRadialGradient(cx,py,pr*.2,cx,py,pr*3.2);g.addColorStop(0,"rgba(80,140,255,.35)");g.addColorStop(1,"rgba(80,140,255,0)");x.fillStyle=g;x.beginPath();x.arc(cx,py,pr*3.2,0,6.283);x.fill();
-   const b=x.createRadialGradient(cx-pr*.35,py-pr*.4,pr*.1,cx,py,pr);b.addColorStop(0,"#bfe0ff");b.addColorStop(.45,"#3d7dff");b.addColorStop(1,"#0b1d5a");
-   x.save();x.translate(cx,py);x.rotate(-.35);x.strokeStyle="rgba(200,225,255,.9)";x.lineWidth=pr*.09;x.beginPath();x.ellipse(0,0,pr*1.75,pr*.42,0,Math.PI,6.283);x.stroke();x.restore();
-   x.fillStyle=b;x.beginPath();x.arc(cx,py,pr,0,6.283);x.fill();
-   x.save();x.translate(cx,py);x.rotate(-.35);x.strokeStyle="rgba(200,225,255,.95)";x.lineWidth=pr*.09;x.beginPath();x.ellipse(0,0,pr*1.75,pr*.42,0,0,Math.PI);x.stroke();x.restore();
-   // světelný přejezd
-   const sw=(t-2.2)*1.4;if(sw>0&&sw<1){const lx=cx-pr*2+sw*pr*4;const lg=x.createLinearGradient(lx-pr*.6,0,lx+pr*.6,0);lg.addColorStop(0,"rgba(255,255,255,0)");lg.addColorStop(.5,"rgba(255,255,255,.55)");lg.addColorStop(1,"rgba(255,255,255,0)");x.save();x.beginPath();x.arc(cx,py,pr,0,6.283);x.clip();x.fillStyle=lg;x.fillRect(lx-pr*.6,py-pr,pr*1.2,pr*2);x.restore()}
-   if(t>2.0)o.classList.add("t")}
-  if(!done)requestAnimationFrame(f)}
- requestAnimationFrame(f)})();
 
 /* ===== Mapa souborů: stejný soubor se nečte znovu, AI dostane jen jeho shrnutí ===== */
 const FMAP=(()=>{const K="adrrex_fmap";let M={};try{M=JSON.parse(localStorage.getItem(K)||"{}")}catch{}
@@ -4636,6 +4608,31 @@ function openPcAgent(){const D=window.adrrexDesktop;if(!D?.pcAgent)return toast(
   L.hidden=false;L.textContent="Spouštím…";const r=await D.pcAgent({url:SB_URL,anon:SB_KEY,token:session.access_token,goal});
   L.className="av-box "+(r.done?"ok":"warn");L.textContent=(r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":"")}}
 window.openPcAgent=openPcAgent;
+
+/* ===== Krátké intro při spuštění (~1,5 s, klepnutí = přeskočit) ===== */
+(function adrrexIntro(){
+ try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const o=document.createElement("div");o.id="aiIntro";o.setAttribute("aria-hidden","true");
+ o.innerHTML='<svg viewBox="0 0 100 100"><defs><radialGradient id="aiP" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#cfe6ff"/><stop offset=".45" stop-color="#3d7dff"/><stop offset="1" stop-color="#0b1d5a"/></radialGradient></defs><path d="M10 58c4 10 40 4 74-16" fill="none" stroke="#cfe0ff" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="50" cy="50" r="27" fill="url(#aiP)"/><path d="M14 66c10 8 46-2 76-26" fill="none" stroke="#e3eeff" stroke-width="5" stroke-linecap="round"/></svg><b>AdrrexAI</b>';
+ const end=()=>{o.remove()};o.onclick=end;o.addEventListener("animationend",e=>{if(e.animationName==="aiOut")end()});setTimeout(end,2200);
+ document.body.appendChild(o)})();
+
+/* ===== Fronta zpráv: co napíšeš během odpovědi, odešle se samo postupně ===== */
+const MQ=[];
+function drawMQ(){let q=document.getElementById("mqChip");if(!MQ.length){q?.remove();return}
+ if(!q){q=document.createElement("div");q.id="mqChip";q.className="mq-chip";document.getElementById("composer")?.before(q)}
+ q.innerHTML=`<span>Ve frontě: ${MQ.length} ${MQ.length===1?"zpráva":MQ.length<5?"zprávy":"zpráv"}</span>${MQ.map((m,i)=>`<i title="${esc(m.text)}">${esc(m.text.slice(0,28))}${m.text.length>28?"…":""}<button data-i="${i}" aria-label="Zrušit">✕</button></i>`).join("")}`;
+ q.querySelectorAll("button").forEach(b=>b.onclick=()=>{MQ.splice(+b.dataset.i,1);drawMQ()})}
+setInterval(()=>{if(!busy&&MQ.length){const m=MQ.shift();drawMQ();ask(m.text,{att:m.att})}},700);
+window.MQ=MQ;
+
+/* ===== Nákup tarifu: obchod zatím není spuštěný -> načítání a chybová obrazovka obchodu ===== */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b||b.disabled)return;e.preventDefault();
+ const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="buy-spin"></span>Načítám obchod…';
+ setTimeout(()=>{b.disabled=false;b.innerHTML=old;
+  const o=document.createElement("div");o.className="shop-err";o.innerHTML=`<div class="se-card" role="alertdialog" aria-labelledby="seT"><div class="se-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div><h3 id="seT">Obchod není dostupný</h3><p>Nákup tarifů zatím není spuštěný, takže se nic nezaplatilo. Používej zatím model Rychlý nebo Chytrý, jsou zdarma.</p><code>ERR_SHOP_UNAVAILABLE</code><button class="se-ok">Rozumím</button></div>`;
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("in"));const x=()=>{o.classList.remove("in");setTimeout(()=>o.remove(),200)};o.querySelector(".se-ok").onclick=x;o.onclick=ev=>{if(ev.target===o)x()};o.querySelector(".se-ok").focus()},1300)},true);
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
