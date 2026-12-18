@@ -1697,6 +1697,34 @@ html.sk-senior .btn-primary{background:#c96442!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){#auth .auth-card::before,#auth .atitle{animation:none}}
 html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitle{background:none;color:#1f1e1d!important}
 .sheet:has(.sh-h .btn-plain) > .shx,.sheet:has([data-d="x"],[data-b="x"]) > .shx{display:none!important}
+/* ===== Prémiové tarify ===== */
+.plgrid{gap:18px!important}
+.plan.pp{position:relative;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--c) 28%,transparent)!important;background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),#0d1118!important;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 50px -24px color-mix(in srgb,var(--c) 55%,transparent)!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;animation:ppIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes ppIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.plan.pp:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,transparent)!important;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 28px 70px -22px color-mix(in srgb,var(--c) 75%,transparent)!important}
+.plan.pp .pp-shine{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 48%,transparent 60%);background-size:250% 100%;animation:ppShine 6s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes ppShine{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+.plan.pp .plname{letter-spacing:.14em;font-size:12.5px;font-weight:800;color:var(--c)}
+.plan.pp .plprice b{font-size:clamp(30px,4vw,38px);letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--c) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.pp .plcr{background:color-mix(in srgb,var(--c) 14%,transparent)!important;color:var(--c)!important;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.plan.pp ul li::before{color:var(--c)!important}
+.plan.pp .plbtn:not([disabled]){background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#7c5cff))!important;color:#0a0d12!important;font-weight:800;border:0!important;box-shadow:0 10px 28px -10px var(--c);transition:transform .18s,box-shadow .18s,filter .18s}
+.plan.pp .plbtn:not([disabled]):hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 14px 34px -10px var(--c)}
+.plan.pp .plbtn:not([disabled]):active{transform:scale(.97)}
+.plan.pp.cur .plbtn{background:rgba(255,255,255,.05)!important;color:var(--c)!important;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)!important}
+.plan.pp.hot{border-color:transparent!important}
+.plan.pp.hot::after,.plan.pp-unl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--aang),var(--c),#7c5cff,#3e91ff,var(--c));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:aspin 4s linear infinite;pointer-events:none}
+.plan.pp-unl{--c:#f5c86a!important;background:radial-gradient(120% 90% at 100% 0%,rgba(245,200,106,.22),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(255,107,154,.14),transparent 60%),#0f0d0a!important;border-color:transparent!important}
+.plan.pp-unl::after{background:conic-gradient(from var(--aang),#f5c86a,#ff6b9a,#b86bff,#7fe9ff,#f5c86a)}
+.plan.pp-unl .plprice b{background:linear-gradient(100deg,#fff1c9,#f5c86a 40%,#ffb3c8 70%,#fff1c9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:atshine 5s linear infinite}
+.plan.pp-unl .plbtn:not([disabled]){background:linear-gradient(110deg,#f5c86a,#ff9fb8,#f5c86a)!important;background-size:200% 100%!important;animation:atshine 4s linear infinite}
+.pp-crown{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#f5c86a,#ff9fb8)!important;color:#2a1a05!important}
+@media (prefers-reduced-motion:reduce){.plan.pp,.plan.pp .pp-shine,.plan.pp::after,.plan.pp-unl .plprice b,.plan.pp-unl .plbtn{animation:none!important}}
+html.light .plan.pp,html.sk-senior .plan.pp{background:#fff!important}
+html.light .plan.pp .plprice b,html.sk-senior .plan.pp .plprice b{background:none;color:#1f1e1d}
+.plan.pp .plbadge{top:16px!important;right:16px!important;left:auto!important;transform:none!important;margin:0!important}
+.plan.pp-unl{grid-column:1/-1}
+@media (min-width:700px){.plan.pp-unl ul{columns:2;column-gap:24px}}
 </style>
 </head>
 <body>
@@ -1801,7 +1829,7 @@ html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitl
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797617953";</script>
+<script>window.ADX_BUILD="1797618085";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2538,8 +2566,8 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
   <div class="st-body">
    <div class="crhero"><div class="crring${c.unl?" unl":""}" style="--p:${c.unl?1:c.left/CR_DAY}"><div><b class="crnum">${c.left}</b><small>${c.unl?"neomezeně":"z "+CR_DAY}</small></div></div>
      <div class="crtx"><b>${c.unl?"Tvůrce AdrrexAI 👑":"Tvoje kredity dnes"}</b><small>Platíš jen za odvedenou práci, rozepsanou po částech (např. hra had 0,9 · ovládání 0,35 · kontrola 0,25). Rozpis uvidíš pod každou odpovědí.<br>Doplní se každý den o půlnoci ✨</small></div></div>
-   <div class="plgrid">${PLANS.map((x,i)=>`<div class="plan${x.hot?" hot glowcard":""}${x.cur?" cur":""}" style="--c:${x.col};--i:${i}">
-     ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}
+   <div class="plgrid">${PLANS.map((x,i)=>`<div class="plan pp pp-${x.id}${x.hot?" hot":""}${x.cur?" cur":""}" style="--c:${x.col};--i:${i}"><i class="pp-shine"></i>
+     ${x.hot?'<span class="plbadge">Nejoblíbenější</span>':""}${x.id==="unl"?'<span class="plbadge pp-crown"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>Maximum</span>':""}
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
      <ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul>
      <button class="plbtn"${x.cur?" disabled":""} data-buy="${esc(x.name)}">${x.cur?"Tvůj tarif":"Koupit"}</button></div>`).join("")}</div>
