@@ -1747,6 +1747,12 @@ html.premium nav.tabs button.on{color:#f5c86a!important}
 .pk-p{justify-self:start;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
 .pk-mini{color:#6be3a8;background:rgba(107,227,168,.12)}.pk-plus{color:#c99bff;background:rgba(184,107,255,.14)}.pk-pro{color:#ffb86b;background:rgba(255,184,107,.14)}.pk-unl{color:#2a1a05;background:linear-gradient(90deg,#f5c86a,#ff9fb8)}
 html.light .pp-perks h3,html.sk-senior .pp-perks h3{background:none;color:#1f1e1d}html.light .pk,html.sk-senior .pk{background:#fff;border-color:#e6e3d9}
+.gprem{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:8px 12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(245,200,106,.3);background:linear-gradient(120deg,rgba(245,200,106,.16),rgba(255,107,154,.10) 60%,rgba(124,92,255,.10));color:inherit;text-align:left;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.gprem::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);background-size:250% 100%;animation:ppShine 5s ease-in-out infinite;pointer-events:none}
+.gprem:hover{transform:translateY(-1px);border-color:rgba(245,200,106,.6)}.gprem:active{transform:scale(.98)}
+.gp-i{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#2a1a05;background:linear-gradient(135deg,#f5c86a,#ff9fb8);box-shadow:0 6px 18px -6px rgba(245,200,106,.8)}
+.gp-t{flex:1;min-width:0;display:grid;gap:1px}.gp-t b{font-size:14.5px;color:#f5c86a}.gp-t small{font-size:12px;opacity:.7}.gprem>i{font-style:normal;opacity:.6;font-size:20px}
+html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}html.light .gp-t b,html.sk-senior .gp-t b{color:#9a6a12}
 </style>
 </head>
 <body>
@@ -1851,7 +1857,7 @@ html.light .pp-perks h3,html.sk-senior .pp-perks h3{background:none;color:#1f1e1
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797618609";</script>
+<script>window.ADX_BUILD="1797618839";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2784,6 +2790,7 @@ async function openHistory(){
   d.innerHTML=`<div class="gbrand"><div class="gico"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><div><b>AdrrexAI</b><small>Tvoje konverzace</small></div></div><div class="gsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="Hledat v chatech" autocomplete="off"></div>
     <button class="gnew" data-a="new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Nový chat</button>
     <div class="glist" id="hl"><div class="gsk"></div><div class="gsk"></div><div class="gsk"></div></div>
+    ${(typeof UNL==="function"&&UNL())?`<button class="gprem on" onclick="openPlans()"><span class="gp-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span><span class="gp-t"><b>Premium aktivní</b><small>Neomezený tarif</small></span></button>`:`<button class="gprem" onclick="openPlans()"><span class="gp-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span><span class="gp-t"><b>Získej Premium</b><small>Aether, Zenith a zlatý vzhled</small></span><i>›</i></button>`}
     <div class="gfoot"><div class="gav">${uAva()?`<img src="${esc(uAva())}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:inherit;object-fit:cover">`:esc((uName()||"A")[0].toUpperCase())}</div><div class="gmail">${esc(uName())}</div><button class="gout gset" data-a="settings" aria-label="Nastavení"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="gout" data-a="out">Odhlásit</button></div>`;
   document.body.append(scrim,d);const close=()=>{d.classList.add("out");scrim.remove();setTimeout(()=>d.remove(),260)};scrim.onclick=close;
   const {data}=await sb.from("conversations").select("id,title,updated_at,pinned").order("updated_at",{ascending:false}).limit(200);let list=data||[];if(list.some(c=>/^enc1:/.test(c.title||""))){list.forEach(c=>{if(/^enc1:/.test(c.title||""))c.title="…"});sb.functions.invoke("history",{body:{action:"titles",items:list.map(c=>({id:c.id}))}}).then(({data:r})=>{if(r?.titles){list.forEach(c=>{if(r.titles[c.id]!=null)c.title=r.titles[c.id]});try{draw(d.querySelector("#hq").value)}catch{}}})}
