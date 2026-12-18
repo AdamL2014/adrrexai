@@ -1800,7 +1800,7 @@ html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitl
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797617110";</script>
+<script>window.ADX_BUILD="1797617264";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2056,7 +2056,7 @@ if(NATIVE){try{CAP.Plugins.App.addListener("appUrlOpen",async({url})=>{if(!url.s
   const {data,error}=await sbp.auth.exchangeCodeForSession(code);if(error||!data?.session){$("#authErr").textContent="Přihlášení se nepovedlo ("+(error?.message||"bez relace")+"). Klepni znovu na Discord a dokonči to ve stejném prohlížeči.";return}
   await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});(()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("adrrex-pkce")).forEach(k=>localStorage.removeItem(k))}catch{}})()})}catch{}}
 if(window.__toApp){document.addEventListener("DOMContentLoaded",()=>{document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#14315e,#05080c 70%);color:#fff;font-family:system-ui;text-align:center;padding:24px"><div style="max-width:340px"><div style="width:72px;height:72px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:#5865f2;box-shadow:0 0 40px #5865f2aa"><svg width=38 height=38 viewBox=&quot;0 0 24 24&quot; fill=none stroke=white stroke-width=3 stroke-linecap=round stroke-linejoin=round><path d=&quot;M5 12.5l4.5 4.5L19 7.5&quot;/></svg></div><h1 style="font-size:24px;margin:0 0 8px">Discord potvrzen</h1><p style="opacity:.75;margin:0 0 24px;line-height:1.5">Teď se vrať do aplikace, přihlášení se tam dokončí.</p><a href="'+window.__toApp+'" style="display:block;padding:16px;border-radius:16px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font-weight:700;font-size:17px;text-decoration:none">Otevřít AdrrexAI</a></div></div>'});location.href=window.__toApp}
-$("#discordBtn").onclick=async()=>{if(!HUMAN){$("#human")?.classList.add("shake");setTimeout(()=>$("#human")?.classList.remove("shake"),450);$("#authErr").textContent="Nejdřív klepni na „Nejsem robot“.";return}if(NATIVE){try{if(window.appPairLogin)return await window.appPairLogin()}catch(e){$("#authErr").textContent="Přihlášení se nepodařilo spustit: "+(e.message||e);return}try{const {data}=await sbp.auth.signInWithOAuth({provider:"discord",options:{redirectTo:PAGES,skipBrowserRedirect:true}});
+$("#discordBtn").onclick=async()=>{if(window.adrrexDesktop&&window.appPairLogin&&HUMAN){try{return await window.appPairLogin()}catch(e){$("#authErr").textContent="Přihlášení se nepodařilo spustit: "+(e.message||e);return}}if(!HUMAN){$("#human")?.classList.add("shake");setTimeout(()=>$("#human")?.classList.remove("shake"),450);$("#authErr").textContent="Nejdřív klepni na „Nejsem robot“.";return}if(window.adrrexDesktop&&window.appPairLogin){try{return await window.appPairLogin()}catch(e){$("#authErr").textContent="Přihlášení se nepodařilo spustit: "+(e.message||e);return}}if(NATIVE){try{if(window.appPairLogin)return await window.appPairLogin()}catch(e){$("#authErr").textContent="Přihlášení se nepodařilo spustit: "+(e.message||e);return}try{const {data}=await sbp.auth.signInWithOAuth({provider:"discord",options:{redirectTo:PAGES,skipBrowserRedirect:true}});
     let u=data.url;try{const r=await fetch(SB_URL+"/functions/v1/oauth-url",{method:"POST",headers:{"content-type":"application/json",apikey:SB_KEY},body:JSON.stringify({url:u})});const j=await r.json();if(j.url)u=j.url.replace("discord.com/api/oauth2/","discord.com/oauth2/")}catch{}
     await CAP.Plugins.AppLauncher.openUrl({url:u});return}catch(e){$("#authErr").textContent="Discord se nepodařilo otevřít."}return}
   const back=location.protocol.startsWith("http")&&!/localhost/.test(location.host)?location.origin+location.pathname:"https://adaml2014.github.io/adrrexai/";
@@ -4676,7 +4676,7 @@ window.openWatch=openWatch;
 /* ===== Přihlášení v aplikaci přes prohlížeč: prohlížeč se přihlásí, aplikace si přihlášení převezme kódem ===== */
 (()=>{const FN=SB_URL+"/functions/v1/watch",H={"content-type":"application/json",apikey:SB_KEY};
  const call=async b=>{const r=await fetch(FN,{method:"POST",headers:H,body:JSON.stringify(b)});return r.json()};
- const isNative=!!window.Capacitor?.isNativePlatform?.();
+ const isNative=!!window.Capacitor?.isNativePlatform?.()||!!window.adrrexDesktop;
  if(isNative){let timer=0;
   const poll=async()=>{let p;try{p=JSON.parse(localStorage.getItem("adx_pair")||"null")}catch{}if(!p)return;
    if(Date.now()>p.until){localStorage.removeItem("adx_pair");clearInterval(timer);return}
@@ -4689,9 +4689,9 @@ window.openWatch=openWatch;
   window.appPairLogin=async()=>{const r=await call({action:"start"});if(!r.code)throw new Error(r.error||"server neodpověděl");
    localStorage.setItem("adx_pair",JSON.stringify({code:r.code,secret:r.secret,until:Date.now()+9*60000}));
    const e=document.getElementById("authErr");if(e)e.textContent="Dokonči přihlášení v prohlížeči a pak se vrať sem.";
-   await CAP.Plugins.AppLauncher.openUrl({url:"https://adaml2014.github.io/adrrexai/?pair="+r.code});
+   const u="https://adaml2014.github.io/adrrexai/?pair="+r.code;if(window.Capacitor?.isNativePlatform?.())await CAP.Plugins.AppLauncher.openUrl({url:u});else window.open(u,"_blank");
    clearInterval(timer);timer=setInterval(poll,2500)};
-  try{CAP.Plugins.App.addListener("appStateChange",s=>{if(s.isActive)poll()});CAP.Plugins.App.addListener("appUrlOpen",()=>setTimeout(poll,300))}catch{}
+  window.addEventListener("focus",()=>poll());if(isNative)try{CAP.Plugins.App.addListener("appStateChange",s=>{if(s.isActive)poll()});CAP.Plugins.App.addListener("appUrlOpen",()=>setTimeout(poll,300))}catch{}
   if(localStorage.getItem("adx_pair")){timer=setInterval(poll,2500);poll()}
   return}
  // prohlížeč
@@ -4701,7 +4701,7 @@ window.openWatch=openWatch;
   o.innerHTML='<div style="max-width:340px"><div style="width:72px;height:72px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#8b5cf6);box-shadow:0 0 40px #6d5cf6aa"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 style="font-size:24px;margin:0 0 8px">Přihlášeno</h1><p style="opacity:.75;margin:0 0 24px;line-height:1.5">Vrať se do aplikace AdrrexAI, přihlásí se sama.</p><a id="adxOpen" href="adrrexai://auth?paired=1" style="display:block;padding:16px;border-radius:16px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font-weight:700;font-size:17px;text-decoration:none">Otevřít AdrrexAI</a></div>';
   document.body.appendChild(o);
   const and=/Android/i.test(navigator.userAgent),url=and?"intent://auth?paired=1#Intent;scheme=adrrexai;package=cz.adrrexstudio.adrrexai;S.browser_fallback_url="+encodeURIComponent("https://adaml2014.github.io/adrrexai/")+";end":"adrrexai://auth?paired=1";
-  o.querySelector("#adxOpen").href=url;setTimeout(()=>{location.href=url},500)};
+  o.querySelector("#adxOpen").href=url;if(and)setTimeout(()=>{location.href=url},500);else{o.querySelector("#adxOpen").textContent="Hotovo, tohle okno můžeš zavřít";o.querySelector("#adxOpen").removeAttribute("href")}};
  const claim=async(session)=>{let c;try{c=JSON.parse(localStorage.getItem("adx_pair_claim")||"null")}catch{}if(!c||!session)return;
   if(Date.now()>c.until){localStorage.removeItem("adx_pair_claim");return}localStorage.removeItem("adx_pair_claim");
   try{const r=await fetch(FN,{method:"POST",headers:{...H,authorization:"Bearer "+session.access_token},body:JSON.stringify({action:"claim",code:c.code})});const j=await r.json();
