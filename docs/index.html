@@ -1696,6 +1696,7 @@ html.sk-senior .btn-primary{background:#c96442!important;color:#fff!important}
 #auth .discord{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}#auth .discord:hover{transform:translateY(-2px);box-shadow:0 10px 30px #5865f266}#auth .discord:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#auth .auth-card::before,#auth .atitle{animation:none}}
 html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitle{background:none;color:#1f1e1d!important}
+.sheet:has(.sh-h .btn-plain) > .shx,.sheet:has([data-d="x"],[data-b="x"]) > .shx{display:none!important}
 </style>
 </head>
 <body>
@@ -1800,7 +1801,7 @@ html.sk-senior #auth .auth-card::before{display:none}html.sk-senior #auth .atitl
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797617264";</script>
+<script>window.ADX_BUILD="1797617457";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -1943,7 +1944,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast glass";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)}
 function closeAllGui(){document.querySelectorAll(".sheet,.scrim").forEach(e=>e.remove());document.querySelectorAll(".settings").forEach(e=>{const x=e.querySelector('[data-a="x"]');if(x)x.click();else e.remove()})}
-function sheet(html){closeAllGui();const scrim=document.createElement("div");scrim.className="scrim";const sh=document.createElement("div");sh.className="sheet glass";sh.innerHTML='<div class="grab"></div><button type="button" class="shx" aria-label="Zavřít">✕</button>'+html;document.body.append(scrim,sh);const close=()=>{if(!sh.isConnected)return;sh.classList.add("bye");scrim.classList.add("bye");document.removeEventListener("keydown",esc_);setTimeout(()=>{scrim.remove();sh.remove()},200)};const esc_=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc_);scrim.onclick=close;sh.querySelector(".shx").onclick=close;return{sh,close}}
+function sheet(html){closeAllGui();const scrim=document.createElement("div");scrim.className="scrim";const sh=document.createElement("div");sh.className="sheet glass";sh.innerHTML='<div class="grab"></div><button type="button" class="shx" aria-label="Zavřít">✕</button>'+html;{const own=[...sh.querySelectorAll("button:not(.shx)")].some(b=>/^\s*(Zavřít|Zrušit|Hotovo|✕|×)\s*$/.test(b.textContent)||/Zavřít/.test(b.getAttribute("aria-label")||""));if(own)sh.querySelector(".shx")?.remove()}document.body.append(scrim,sh);const close=()=>{if(!sh.isConnected)return;sh.classList.add("bye");scrim.classList.add("bye");document.removeEventListener("keydown",esc_);setTimeout(()=>{scrim.remove();sh.remove()},200)};const esc_=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc_);scrim.onclick=close;sh.querySelector(".shx").onclick=close;return{sh,close}}
 
 /* ---------- realistic space ---------- */
 const cv=$("#space"),cx=cv.getContext("2d");let BEAT=0,stars=[],nebulae=[],SP={...SPACE_DEFAULT},camRef={x:0,y:0,z:1},t0=performance.now();
