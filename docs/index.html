@@ -1881,6 +1881,7 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .sfx-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#3e91ff,#8b5cf6);color:#fff}
 .sfx-wave{width:100%;height:48px;border-radius:10px;background:rgba(0,0,0,.18)}
 .sfx-btns{display:flex;gap:8px}.sfx-btns button{flex:1;min-height:40px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:rgba(255,255,255,.08);color:inherit}.sfx-btns .sfx-play{background:linear-gradient(135deg,#3e91ff,#8b5cf6);color:#fff}.sfx-btns button:disabled{opacity:.5}
+.sfx-notif{min-height:42px;border-radius:12px;border:1px solid rgba(127,184,255,.35);background:rgba(62,145,255,.12);color:inherit;font-weight:700;cursor:pointer}.sfx-notif:disabled{opacity:.5}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap">
 </head>
@@ -1994,7 +1995,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797624004";</script>
+<script>window.ADX_BUILD="1797624162";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -4963,17 +4964,26 @@ function sfxWav(buf){const n=buf.length,ab=new ArrayBuffer(44+n*4),v=new DataVie
  w(0,"RIFF");v.setUint32(4,36+n*4,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*4,true);
  const L=buf.getChannelData(0),Rr=buf.getChannelData(1);for(let i=0;i<n;i++){v.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);v.setInt16(46+i*4,Math.max(-1,Math.min(1,Rr[i]))*32767,true)}
  return new Blob([ab],{type:"audio/wav"})}
+async function sfxMp3(buf){if(!window.lamejs)await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+ const enc=new lamejs.Mp3Encoder(2,buf.sampleRate,192),L=buf.getChannelData(0),R=buf.getChannelData(1),toI=a=>{const o=new Int16Array(a.length);for(let i=0;i<a.length;i++)o[i]=Math.max(-1,Math.min(1,a[i]))*32767;return o};
+ const l=toI(L),r=toI(R),parts=[];for(let i=0;i<l.length;i+=1152){const m=enc.encodeBuffer(l.subarray(i,i+1152),r.subarray(i,i+1152));if(m.length)parts.push(new Uint8Array(m))}const e=enc.flush();if(e.length)parts.push(new Uint8Array(e));return new Blob(parts,{type:"audio/mpeg"})}
+window.sfxMp3=sfxMp3;
+async function sfxSetNotif(buf,name,btn){const P=window.Capacitor?.Plugins?.AdrrexDevice;if(!P?.setNotificationSound){toast("Zvuk notifikace jde nastavit jen v aplikaci na Androidu");return}
+ btn.disabled=true;btn.textContent="Ukládám…";try{const mp3=await sfxMp3(buf);const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(mp3)});
+  const r=await P.setNotificationSound({name,data:b64,setDefault:true});
+  if(r.set)toast("Nastaveno jako zvuk notifikací ✅");else toast("Uloženo do "+r.path+". Povol „Změnit nastavení systému“ a klepni znovu.");btn.textContent=r.set?"Nastaveno":"Nastavit znovu"}
+ catch(e){toast("Nepovedlo se uložit zvuk: "+(e.message||e));btn.textContent="Nastavit jako notifikaci"}btn.disabled=false}
 window.sfxW=function(R){const box=document.createElement("div");box.className="sfx-card";const name=String(R.title||"Zvuk").slice(0,60);
- box.innerHTML=`<div class="sfx-top"><span class="sfx-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b></b><small>Vyrábím zvuk…</small></div><canvas class="sfx-wave"></canvas><div class="sfx-btns"><button class="sfx-play" disabled>Přehrát</button><button class="sfx-dl" disabled>Stáhnout .wav</button></div>`;
+ box.innerHTML=`<div class="sfx-top"><span class="sfx-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><b></b><small>Vyrábím zvuk…</small></div><canvas class="sfx-wave"></canvas><div class="sfx-btns"><button class="sfx-play" disabled>Přehrát</button><button class="sfx-dl" disabled>Stáhnout .wav</button></div>${window.Capacitor?.isNativePlatform?.()?'<button class="sfx-notif" disabled>Nastavit jako zvuk notifikace</button>':""}`;
  box.querySelector("b").textContent=name;
  sfxRender(R).then(buf=>{const blob=sfxWav(buf),url=URL.createObjectURL(blob);box.querySelector("small").textContent=(buf.length/buf.sampleRate).toFixed(1)+" s · stereo";
   const cv=box.querySelector("canvas"),W=cv.width=cv.offsetWidth*2||600,H=cv.height=96,x=cv.getContext("2d"),d=buf.getChannelData(0),st=d.length/W|0;x.fillStyle=getComputedStyle(box).getPropertyValue("--sfx")||"#7fb6ff";
   for(let i=0;i<W;i++){let m=0;for(let j=0;j<st;j++)m=Math.max(m,Math.abs(d[i*st+j]||0));const h=Math.max(2,m*H*.95);x.fillRect(i,(H-h)/2,1.4,h)}
   const au=new Audio(url),pb=box.querySelector(".sfx-play");pb.disabled=false;pb.onclick=()=>{if(au.paused){au.currentTime=0;au.play();pb.textContent="Zastavit"}else{au.pause();pb.textContent="Přehrát"}};au.onended=()=>pb.textContent="Přehrát";
-  const db=box.querySelector(".sfx-dl");db.disabled=false;db.onclick=()=>{const a=document.createElement("a");a.href=url;a.download=name.replace(/[^\w\- ěščřžýáíéúůťďňĚŠČŘŽÝÁÍÉÚŮŤĎŇ]/g,"").trim()+".wav";a.click()}})
+  const nb=box.querySelector(".sfx-notif");if(nb){nb.disabled=false;nb.onclick=()=>sfxSetNotif(buf,name,nb);if(R.notification)setTimeout(()=>nb.click(),300)}const db=box.querySelector(".sfx-dl");db.disabled=false;db.onclick=()=>{const a=document.createElement("a");a.href=url;a.download=name.replace(/[^\w\- ěščřžýáíéúůťďňĚŠČŘŽÝÁÍÉÚŮŤĎŇ]/g,"").trim()+".wav";a.click()}})
  .catch(()=>{box.querySelector("small").textContent="Zvuk se nepodařilo vyrobit."});return box};
-const SFX_RE=/(zvuk|zvuky|sound|sfx|efekt|jingle|znělk|intro zvuk|notifikac|vyzvánění|tón)/i;
-const SFX_GUIDE="ZVUKY: Kdyz uzivatel chce zvuk, zvukovy efekt, znelku nebo zvuk do intra, vytvor ho TY. Napis 1 vetu a pak blok kodu s jazykem adrrex-sfx obsahujici JSON recept: title (nazev), length (sekundy 1.5 az 12), hit (cas dopadu v s), chord (pole frekvenci v Hz, 3 az 7 tonu, napr. Fmaj9 = 87.31,130.81,220,329.63,392), wave (saw nebo soft), a hlasitosti vrstev 0 az 1: swell (obraceny nadech akordu), riser (stoupajici sum), glide (stoupajici ton), hit (uder), boom (hluboky dozvuk basu), pad (akord), bright (jas), reverb (dozvuk). Volitelne plucks = pole [cas po dopadu v s, frekvence] pro krystalove tony. Aplikace zvuk sama vyrobi, prehraje a da ke stazeni. Nikdy nerikej, ze zvuky vytvaret neumis. Prilis mnoho vrstev naraz zni prehlcene, radsi mene.";
+const SFX_RE=/(zvuk|sound|sfx|efekt|jingle|znělk|notifikac|notyfikac|vyzvánění|tón)/i;
+const SFX_GUIDE="ZVUKY: Kdyz uzivatel chce zvuk, zvukovy efekt, znelku nebo zvuk do intra, vytvor ho TY. Napis 1 vetu a pak blok kodu s jazykem adrrex-sfx obsahujici JSON recept: title (nazev), length (sekundy 1.5 az 12), hit (cas dopadu v s), chord (pole frekvenci v Hz, 3 az 7 tonu, napr. Fmaj9 = 87.31,130.81,220,329.63,392), wave (saw nebo soft), a hlasitosti vrstev 0 az 1: swell (obraceny nadech akordu), riser (stoupajici sum), glide (stoupajici ton), hit (uder), boom (hluboky dozvuk basu), pad (akord), bright (jas), reverb (dozvuk). Volitelne plucks = pole [cas po dopadu v s, frekvence] pro krystalove tony. Aplikace zvuk sama vyrobi, prehraje a da ke stazeni. Kdyz chce novy zvuk notifikace na mobilu, pridej do receptu notification: true a udelej ho kratky (length 1.5 az 2.5, hit 0.3). Aplikace ho ulozi jako mp3 do Interni pamet/Notifications a nastavi ho. Nikdy nerikej, ze zvuky vytvaret neumis. Prilis mnoho vrstev naraz zni prehlcene, radsi mene.";
 window.SFX_RE=SFX_RE;window.SFX_GUIDE=SFX_GUIDE;window.sfxRender=sfxRender;window.sfxWav=sfxWav;
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
