@@ -1725,6 +1725,18 @@ html.light .plan.pp .plprice b,html.sk-senior .plan.pp .plprice b{background:non
 .plan.pp .plbadge{top:16px!important;right:16px!important;left:auto!important;transform:none!important;margin:0!important}
 .plan.pp-unl{grid-column:1/-1}
 @media (min-width:700px){.plan.pp-unl ul{columns:2;column-gap:24px}}
+.mmenu .mgrp{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.55;padding:10px 12px 4px}
+.pp-essay{margin:26px 0 8px;padding:22px 22px 18px;border-radius:22px;background:radial-gradient(120% 90% at 0% 0%,rgba(245,200,106,.10),transparent 60%),rgba(255,255,255,.03);border:1px solid rgba(245,200,106,.18)}
+.pp-essay h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em;background:linear-gradient(90deg,#fff1c9,#f5c86a,#ffb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pp-essay p{margin:0 0 12px;line-height:1.65;font-size:15px;opacity:.88}.pp-essay b{color:#f5c86a}.pp-essay .pp-sign{opacity:.7;font-style:italic;margin:4px 0 0}
+html.light .pp-essay h3,html.sk-senior .pp-essay h3{background:none;color:#1f1e1d}html.light .pp-essay b,html.sk-senior .pp-essay b{color:#b07a17}
+/* prémiový vzhled (Neomezený) */
+.pm-badge{position:fixed;z-index:5;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#2a1a05;background:linear-gradient(110deg,#f5c86a,#ffd98f,#ff9fb8,#f5c86a);background-size:200% 100%;animation:atshine 4s linear infinite;box-shadow:0 4px 18px -4px rgba(245,200,106,.7)}
+html.premium #hTitle{color:#f5c86a!important;text-shadow:0 0 24px rgba(245,200,106,.45)}html.premium #hTitle *:not(.pm-badge):not(.pm-badge *){color:inherit!important;-webkit-text-fill-color:currentColor}
+html.premium #sendBtn:not(:disabled){background:linear-gradient(135deg,#f5c86a,#ff9fb8)!important;color:#2a1a05!important;box-shadow:0 8px 24px -8px rgba(245,200,106,.8)!important}
+html.premium .composer,html.premium #composer{box-shadow:0 0 0 1px rgba(245,200,106,.28),0 18px 50px -24px rgba(245,200,106,.5)!important}
+html.premium #modes button.on{background:linear-gradient(135deg,#f5c86a,#ff9fb8)!important;color:#2a1a05!important}
+html.premium nav.tabs button.on{color:#f5c86a!important}
 </style>
 </head>
 <body>
@@ -1829,7 +1841,7 @@ html.light .plan.pp .plprice b,html.sk-senior .plan.pp .plprice b{background:non
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797618085";</script>
+<script>window.ADX_BUILD="1797618427";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2283,7 +2295,7 @@ async function ask(text,opt={}){
   const fullText=text+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
   const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
   const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;
-  const TKW=MTIER()==="ultra"?["Ultra čte zadání","Hluboce přemýšlí","Zvažuje možnosti","Ověřuje fakta","Kontroluje odpověď","Ladí detaily"]:MTIER()==="pro"?["Čtu zadání","Přemýšlím do hloubky","Kontroluju odpověď"]:mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
+  const TKW=MTIER()==="ultra"?["Zenith čte zadání","Hluboce přemýšlí","Zvažuje možnosti","Ověřuje fakta","Kontroluje odpověď","Ladí detaily"]:MTIER()==="pro"?["Čtu zadání","Přemýšlím do hloubky","Kontroluju odpověď"]:mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
@@ -2571,6 +2583,13 @@ function openPlans(){const c=credits();const p=document.createElement("div");p.c
      <div class="plname">${x.name}</div><div class="plprice"><b>${x.price}</b><small>/ ${x.per}</small></div><div class="plcr">${ico("bolt")} ${x.cr}</div>
      <ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul>
      <button class="plbtn"${x.cur?" disabled":""} data-buy="${esc(x.name)}">${x.cur?"Tvůj tarif":"Koupit"}</button></div>`).join("")}</div>
+   <section class="pp-essay"><h3>Proč si pořídit Premium</h3>
+   <p>AdrrexAI zvládne hodně i v tarifu Start. Jenže čím víc s ní tvoříš, tím dřív narazíš na hranice. Denní kredity dojdou zrovna ve chvíli, kdy máš rozdělanou hru, a na těžký úkol se hodí model, který přemýšlí déle. Placené tarify jsou tu proto, aby tě AdrrexAI v práci nebrzdila.</p>
+   <p><b>Víc prostoru.</b> Mini a Plus ti dají několikanásobně víc kreditů každý den, takže můžeš psát, programovat a ladit bez počítání. Pro a Neomezený přidávají tisíce kreditů, nebo rovnou žádný limit.</p>
+   <p><b>Chytřejší modely.</b> Aether přemýšlí do hloubky a hodí se na delší kód, logiku a složitější projekty. Zenith je vlajková loď: víc přemýšlení, víc kontroly a odpovědi na ty nejtěžší úlohy.</p>
+   <p><b>Prémiová aplikace.</b> S tarifem Neomezený se celá AdrrexAI přepne do prémiového vzhledu se zlatými detaily a odznakem Premium. Dostaneš nové funkce jako první a podporu přímo od tvůrce.</p>
+   <p><b>Podpoříš vývoj.</b> AdrrexAI tvoří malé nezávislé studio AdrrexStudio. Každý tarif pomáhá platit servery a AI, aby aplikace mohla dál růst.</p>
+   <p class="pp-sign">Vyber si tarif, který sedí tvému tvoření. Změnit ho půjde kdykoliv.</p></section>
    <p class="tnote">🚧 Obchod s tarify zatím <b>není spuštěný</b>, chystáme ho. Ceny se ještě můžou změnit. Během bety máš tarif Start a když dojdou kredity, můžeš psát dál.</p>
   </div>`;
   document.body.append(p);p.querySelector("[data-a=x]").onclick=()=>{p.classList.add("out");setTimeout(()=>p.remove(),320)}}
@@ -2723,7 +2742,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("lock")}Soukromí</div>${window.Capacitor?.isNativePlatform?.()?`<div class="st-row"><span>${ico("lock")}Zámek otiskem prstu</span><button class="tgl${PREF.bio?" on":""}" data-t="bio" aria-label="Přepnout"></button></div>`:""}
      <button class="st-row link danger" data-a="clear"><span>${ico("box")}Smazat všechny chaty</span><i>›</i></button>
      <button class="st-row link danger" data-a="clearmem"><span>${ico("book")}Smazat Znalosti o mně</span><i>›</i></button></div>
-   <div class="st-sec" style="--i:3"><div class="st-h">${ico("book")}Informace · Chyby</div><div class="errl"><details><summary>Fonty · autoři</summary><p>Písmo „Kostičky“: Five Fonts at Freddy's – Andrew Tyler, licence CC BY-SA. Písmo „Minecraft“: Jacob Debono (free for commercial use). Ostatní: Google Fonts (OFL).</p></details><details><summary>ERR_NOT_FOUND · 404</summary><p>Stránka nebo odkaz neexistuje. Zkontroluj adresu.</p></details><details><summary>ERR_SHARE_ENDED · Sdílení</summary><p>Autor sdílení ukončil nebo vypršelo. Požádej o nový odkaz.</p></details><details><summary>ERR_QUOTA_EXCEEDED · Limit</summary><p>Došly ti dnešní zprávy nebo kredit. Obnoví se zítra, nebo přepni na model Rychlý.</p></details><details><summary>ERR_OFFLINE · Offline</summary><p>Nemáš internet. Zapni Wi-Fi nebo data.</p></details><details><summary>ERR_SERVER · 500</summary><p>Chyba na serveru AdrrexAI. Není to tvoje chyba, zkus to za chvíli.</p></details><details><summary>ERR_AUTH_EXPIRED · 401</summary><p>Přihlášení vypršelo. Přihlas se znovu, chaty zůstanou.</p></details><details><summary>ERR_AI_BUSY · 503</summary><p>Všechny AI modely jsou vytížené. Počkej pár sekund a zkus to znovu.</p></details><details><summary>ERR_FILE_TOO_BIG · 413</summary><p>Příloha je moc velká (max asi 15 MB).</p></details><details><summary>ERR_SHOP_UNAVAILABLE · Obchod</summary><p>Nákup vyšších tarifů zatím není spuštěný. Používej zatím model Rychlý nebo Chytrý.</p></details><details><summary>ERR_PERMISSION · Oprávnění</summary><p>Appka nemá povolení (mikrofon, kamera, přístupnost). Povol ho v nastavení telefonu.</p></details></div>
+   <div class="st-sec" style="--i:3"><div class="st-h">${ico("book")}Informace · Chyby</div><div class="errl"><details><summary>Fonty · autoři</summary><p>Písmo „Kostičky“: Five Fonts at Freddy's – Andrew Tyler, licence CC BY-SA. Písmo „Minecraft“: Jacob Debono (free for commercial use). Ostatní: Google Fonts (OFL).</p></details><details><summary>ERR_NOT_FOUND · 404</summary><p>Stránka nebo odkaz neexistuje. Zkontroluj adresu.</p></details><details><summary>ERR_SHARE_ENDED · Sdílení</summary><p>Autor sdílení ukončil nebo vypršelo. Požádej o nový odkaz.</p></details><details><summary>ERR_QUOTA_EXCEEDED · Limit</summary><p>Došly ti dnešní zprávy nebo kredit. Obnoví se zítra, nebo přepni na model Spark.</p></details><details><summary>ERR_OFFLINE · Offline</summary><p>Nemáš internet. Zapni Wi-Fi nebo data.</p></details><details><summary>ERR_SERVER · 500</summary><p>Chyba na serveru AdrrexAI. Není to tvoje chyba, zkus to za chvíli.</p></details><details><summary>ERR_AUTH_EXPIRED · 401</summary><p>Přihlášení vypršelo. Přihlas se znovu, chaty zůstanou.</p></details><details><summary>ERR_AI_BUSY · 503</summary><p>Všechny AI modely jsou vytížené. Počkej pár sekund a zkus to znovu.</p></details><details><summary>ERR_FILE_TOO_BIG · 413</summary><p>Příloha je moc velká (max asi 15 MB).</p></details><details><summary>ERR_SHOP_UNAVAILABLE · Obchod</summary><p>Nákup vyšších tarifů zatím není spuštěný. Používej zatím model Spark nebo Nova.</p></details><details><summary>ERR_PERMISSION · Oprávnění</summary><p>Appka nemá povolení (mikrofon, kamera, přístupnost). Povol ho v nastavení telefonu.</p></details></div>
      <button class="st-row link" data-a="perms"><span>${ico("lock")}Zrušit trvalá povolení aplikací (${Object.keys(PREF.allow||{}).length})</span><i>›</i></button></div>
    <div class="st-sec" style="--i:3"><div class="st-h">${ico("core")}Účet</div>
      <button class="st-row link" data-a="out"><span>${ico("rocket")}Odhlásit se</span><i>›</i></button></div>
@@ -3467,14 +3486,14 @@ const planet=window.__planet=(id)=>{const P=PL[id],R=P.r,rx=R+8.5,ry=rx*.27,u=id
         ${P.ring?ringPath(true):""}
         ${P.moon?`<g class="pmoon"><circle cx="${24+R+6}" cy="${24-R*.4}" r="${P.ring===2?2:1.6}" fill="#e2e8f0"/></g>`:""}
         ${P.ring===2?`<path class="pstar" d="M40 6l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#fff"/><circle class="pstar s2" cx="8" cy="12" r=".9" fill="#fef3c7"/>`:""}</svg>`};
-const MODELS=[{id:"fast",n:"Adrrex Rychlý",d:"Bleskové odpovědi na běžné věci",plan:"free",sp:5,iq:2,cr:"0,5×"},{id:"smart",n:"Adrrex Chytrý",d:"Vyvážený, výchozí",plan:"free",sp:4,iq:3,cr:"1×"},
-  {id:"pro",n:"Adrrex Pro",d:"Přemýšlí déle, lepší kód a logika",plan:"pro",sp:3,iq:4,cr:"1,5×"},{id:"ultra",n:"Adrrex Ultra",d:"Nejvíc přemýšlení na nejtěžší úlohy",plan:"ultra",sp:2,iq:5,cr:"2×"}];
+const MODELS=[{id:"fast",n:"Adrrex Spark",d:"Bleskové odpovědi na běžné věci",g:"Každodenní",plan:"free",sp:5,iq:2,cr:"0,5×"},{id:"smart",n:"Adrrex Nova",d:"Vyvážená, výchozí",g:"Každodenní",plan:"free",sp:4,iq:3,cr:"1×"},
+  {id:"pro",n:"Adrrex Aether",d:"Přemýšlí déle, lepší kód a logika",g:"Prémiové",plan:"pro",sp:3,iq:4,cr:"1,5×"},{id:"ultra",n:"Adrrex Zenith",d:"Nejvíc přemýšlení na nejtěžší úlohy",g:"Vlajková loď",plan:"ultra",sp:2,iq:5,cr:"2×"}];
 const canUse=m=>m.plan==="free"||(typeof UNL==="function"&&UNL());
 function MTIER(){const t=PREF.model||"smart",m=MODELS.find(x=>x.id===t),r=m&&canUse(m)?t:"smart";document.documentElement.classList.toggle("t-ultra",r==="ultra");return r}
 (()=>{const host=$("#hTitle");if(!host)return;const w=document.createElement("div");w.className="mpick";w.innerHTML='<button type="button" class="mbtn" aria-label="Model"></button>';host.after(w);const md0=$("#modes");if(md0){w.append(md0);w.classList.add("wm")}
   const b=w.querySelector(".mbtn"),lab=()=>{const m=MODELS.find(x=>x.id===MTIER());if(b.dataset.m===m.id)return;b.dataset.m=m.id;b.innerHTML=`<span class="mpl mini">${window.__planet?__planet(m.id):""}</span><span class="mlab">${esc(m.n.replace("Adrrex ",""))}</span><i>▾</i>`;b.title=m.n};lab();
   b.onclick=e=>{e.stopPropagation();const old=w.querySelector(".mmenu");if(old){old.remove();return}SND("tap");
-    const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map(m=>`<button type="button" data-id="${m.id}" class="mi mi-${m.id} ${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><span class="mpl">${planet(m.id)}</span><div class="mtx"><b>${m.n.replace("Adrrex ","")}</b><small>${m.d}</small></div><div class="mside">${canUse(m)?(MTIER()===m.id?'<i class="mck"></i>':`<em>${m.cr}</em>`):`<span class="tag">${m.plan==="pro"?"Pro":"Ultra"}</span>`}</div></button>`).join("");
+    const mm=document.createElement("div");mm.className="mmenu";mm.innerHTML=MODELS.map((m,k)=>`${k===0||MODELS[k-1].g!==m.g?`<div class="mgrp">${m.g}</div>`:""}<button type="button" data-id="${m.id}" class="mi mi-${m.id} ${MTIER()===m.id?"on":""}" ${canUse(m)?"":"disabled"}><span class="mpl">${planet(m.id)}</span><div class="mtx"><b>${m.n.replace("Adrrex ","")}</b><small>${m.d}</small></div><div class="mside">${canUse(m)?(MTIER()===m.id?'<i class="mck"></i>':`<em>${m.cr}</em>`):`<span class="tag">${m.plan==="pro"?"Pro":"Neomezený"}</span>`}</div></button>`).join("");
     mm.onclick=ev=>{const x=ev.target.closest("button[data-id]");if(!x||x.disabled)return;PREF.model=x.dataset.id;savePrefs();lab();mm.remove();SND("ok");toast("Model: "+MODELS.find(m=>m.id===PREF.model).n)};w.append(mm)};
   document.addEventListener("click",()=>w.querySelector(".mmenu")?.remove());setInterval(()=>{lab();const c=$("#chat");w.style.display=c&&getComputedStyle(c).display!=="none"&&!c.classList.contains("hidden")?"":"none"},800)})();
 /* ===== Zvuky: měkké, „skleněné“ tóny se zvukem prostoru (syntéza, žádné soubory) ===== */
@@ -4689,7 +4708,7 @@ window.MQ=MQ;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b||b.disabled)return;e.preventDefault();
  const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="buy-spin"></span>Načítám obchod…';
  setTimeout(()=>{b.disabled=false;b.innerHTML=old;
-  const o=document.createElement("div");o.className="shop-err";o.innerHTML=`<div class="se-card" role="alertdialog" aria-labelledby="seT"><div class="se-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div><h3 id="seT">Obchod není dostupný</h3><p>Nákup tarifů zatím není spuštěný, takže se nic nezaplatilo. Zatím používej model Rychlý nebo Chytrý.</p><code>ERR_SHOP_UNAVAILABLE</code><button class="se-ok">Rozumím</button></div>`;
+  const o=document.createElement("div");o.className="shop-err";o.innerHTML=`<div class="se-card" role="alertdialog" aria-labelledby="seT"><div class="se-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 11H5z"/><path d="M8 7a4 4 0 0 1 8 0"/><path d="M10 12l4 4M14 12l-4 4"/></svg></div><h3 id="seT">Obchod není dostupný</h3><p>Nákup tarifů zatím není spuštěný, takže se nic nezaplatilo. Zatím používej model Spark nebo Nova.</p><code>ERR_SHOP_UNAVAILABLE</code><button class="se-ok">Rozumím</button></div>`;
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("in"));const x=()=>{o.classList.remove("in");setTimeout(()=>o.remove(),200)};o.querySelector(".se-ok").onclick=x;o.onclick=ev=>{if(ev.target===o)x()};o.querySelector(".se-ok").focus()},1300)},true);
 
 /* ===== Hodinky: zadání 6místného kódu z hodinek ===== */
@@ -4741,6 +4760,12 @@ window.openWatch=openWatch;
   else if(localStorage.getItem("adx_pair_claim")&&q){try{sessionStorage.setItem("adx_weblogin","1")}catch{}sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:"https://adaml2014.github.io/adrrexai/"}})}});
  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session)setTimeout(()=>claim(session),200)});
 })();
+
+/* ===== Neomezený tarif = prémiová aplikace ===== */
+(()=>{const st=()=>{const on=typeof UNL==="function"&&UNL();document.documentElement.classList.toggle("premium",!!on);
+  const t=document.getElementById("hTitle");if(t&&on&&!document.getElementById("pmBadge")){const b=document.createElement("span");b.id="pmBadge";b.className="pm-badge";b.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>Premium';t.insertAdjacentElement("afterend",b)}
+  const pb=document.getElementById("pmBadge");if(pb&&t){const r=t.getBoundingClientRect();pb.style.left=(r.right+8)+"px";pb.style.top=(r.top+r.height/2-11)+"px";pb.style.display=r.width?"":"none"}
+  if(!on)document.getElementById("pmBadge")?.remove()};st();setInterval(st,1000)})();
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
