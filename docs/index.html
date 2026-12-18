@@ -1886,8 +1886,56 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .find-card .fc-i{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3e91ff,#8b5cf6);animation:fcRing 1s ease-in-out 3}
 @keyframes fcRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 .find-card div{display:grid;gap:3px}.find-card small{opacity:.75;font-size:13px}.find-card.err{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+/* ===== Video editor ===== */
+.ved{position:fixed;inset:0;z-index:2147482500;background:#07090f;color:#e9eef8;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto minmax(190px,38vh);font:14px Inter,system-ui}.ved-side{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.ved button{font:inherit;color:inherit;cursor:pointer}.ved-top{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid #161c28}
+.ved-x,.ved-undo{width:40px;height:40px;border-radius:12px;border:0;background:#141a26;display:grid;place-items:center}.ved-name{flex:1;min-width:0;background:transparent;border:0;color:inherit;font:700 16px Sora,system-ui;padding:6px}
+.ved-exp{display:flex;gap:6px;align-items:center;height:40px;padding:0 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff!important;font-weight:800}
+.ved-stage{display:grid;place-items:center;min-height:0;padding:10px;position:relative}.ved-cv{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px -20px #000;background:#000}
+.ved-rec{display:none;position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:800;animation:vedBlink 1s infinite}.ved.rec .ved-rec{display:block}.ved.rec .ved-tabs,.ved.rec .ved-panel{pointer-events:none;opacity:.4}@keyframes vedBlink{50%{opacity:.6}}
+.ved-ctrl{display:flex;gap:10px;align-items:center;justify-content:center;padding:6px}.ved-play{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000!important;display:grid;place-items:center}.ved-time{font:600 13px "JetBrains Mono",monospace;opacity:.8}.ved-ratio{background:#141a26;color:inherit;border:1px solid #232b3b;border-radius:10px;padding:6px}
+.ved-tl{position:relative;overflow-x:auto;padding:0 12px 8px;user-select:none;touch-action:pan-x}.ved-ruler{position:relative;height:18px}.ved-ruler i{position:absolute;font:500 10px Inter;font-style:normal;opacity:.45;transform:translateX(-2px)}
+.ved-track{position:relative;height:46px;margin-top:4px}.ved-ttrack{height:28px}
+.ved-item{position:absolute;top:0;bottom:0;border-radius:9px;padding:4px 8px;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;border:2px solid transparent;box-sizing:border-box;cursor:grab}
+.ved-item b{font-size:12px;overflow:hidden;text-overflow:ellipsis}.ved-item small{font-size:10px;opacity:.7}.ved-item.clip{background:linear-gradient(135deg,#2a4a86,#3b2e7a)}.ved-item.text{background:#7a3fd0;font-size:11px}.ved-item.sticker{background:#c27a10}.ved-item.on{border-color:#fff}
+.ved-tr{position:absolute;top:10px;transform:translateX(-50%);color:#ffd34d;font-size:14px;text-shadow:0 0 6px #000;pointer-events:none}
+.ved-head{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 8px #fff}.ved-head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:#fff}
+.ved-tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 10px;border-top:1px solid #161c28;scrollbar-width:none}.ved-tabs button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:6px 8px;border:0;border-radius:12px;background:transparent;opacity:.6;font-size:11px}.ved-tabs button.on{opacity:1;background:#141a26;color:#ffb648}
+.ved-panel{overflow-y:auto;padding:10px 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;align-content:start;background:#0b0e16}
+.ved-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ved-b{padding:8px 12px;border-radius:10px;border:1px solid #232b3b;background:#141a26}.ved-b.on{border-color:#ffb648;color:#ffb648}.ved-b.pri{background:linear-gradient(135deg,#f59e0b,#ef4444);border:0;color:#fff;font-weight:700}.ved-b.bad{color:#ff7b7b}
+.ved-rng{display:grid;gap:4px}.ved-rng span{display:flex;justify-content:space-between;font-size:12px;opacity:.8}.ved-rng em{font-style:normal;opacity:.7}.ved-rng input{width:100%;accent-color:#ffb648}
+.ved-in,.ved-ai textarea{width:100%;box-sizing:border-box;background:#141a26;border:1px solid #232b3b;border-radius:12px;color:inherit;padding:10px 12px;font:inherit}.ved-ai textarea{min-height:70px;resize:vertical}.ved-ai p{margin:0 0 8px;opacity:.75}
+.ved-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ved-chips button{padding:6px 10px;border-radius:999px;border:1px solid #2a3346;background:transparent;font-size:12px}
+.ved-go{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:0;background:linear-gradient(135deg,#8b5cf6,#3e91ff);font-weight:800;color:#fff!important}.ved-st{opacity:.8}
+.ved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.ved-pre{padding:8px;border-radius:12px;border:1px solid #232b3b;background:#141a26;display:grid;gap:6px;font-size:12px}.ved-pre i{height:40px;border-radius:8px;background:linear-gradient(135deg,#f6a35b,#3e91ff 55%,#2dd4bf)}.ved-pre.on{border-color:#ffb648}
+.ved-tg{display:flex;gap:8px;align-items:center}.ved-trow{display:flex;gap:8px;align-items:center}.ved-trow span{flex:1}.ved-trow select{background:#141a26;color:inherit;border:1px solid #232b3b;border-radius:10px;padding:6px}
+.ved-emo{display:flex;flex-wrap:wrap;gap:6px}.ved-emo button{min-width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid #232b3b;background:#141a26;font-size:20px}.ved-emo button[data-s],.ved-emo button[data-te=""]{font-size:12px}.ved-emo button.on{border-color:#ffb648}
+.ved-col{width:42px;height:36px;border:0;background:none;padding:0}.ved-hint{margin:0;opacity:.6;font-size:13px}.ved-thumb{width:100%;border-radius:10px;aspect-ratio:16/9;background:#000}
+@media (min-width:900px){.ved{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr) auto auto}.ved-top{grid-column:1/-1}.ved-stage,.ved-ctrl,.ved-tl{grid-column:1}.ved-side{grid-column:2;grid-row:2/5;border-left:1px solid #161c28}.ved-tabs{flex-wrap:wrap;border-top:0}}
+.ved-card{display:flex;gap:12px;align-items:center;margin:10px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.1));border:1px solid rgba(245,158,11,.3)}.ved-card>span{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.ved-card div{flex:1;display:grid;gap:2px}.ved-card small{opacity:.7}.ved-card button{padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:800;cursor:pointer}
+.vx{margin:10px 0;border-radius:18px;overflow:hidden;background:#0b0e16;border:1px solid rgba(245,158,11,.3)}.vx-head{display:flex;gap:10px;align-items:center;padding:12px 14px}.vx-head>span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.vx-head div{display:grid;gap:2px}.vx-head small{opacity:.7}
+.vx-stage{position:relative;background:#000;display:grid;place-items:center}.vx-stage canvas{width:100%;max-height:60vh;object-fit:contain;display:block;aspect-ratio:16/9}.vx-big{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}.vx.vx-on .vx-big{opacity:0;pointer-events:none}
+.vx-ctrl{display:flex;gap:10px;align-items:center;padding:8px 12px}.vx-play{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer}.vx-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);cursor:pointer;position:relative}.vx-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#f59e0b,#ef4444)}.vx-time{font:600 12px "JetBrains Mono",monospace;opacity:.75;color:#e9eef8}
+.vx-btns{display:flex;gap:8px;padding:0 12px 12px}.vx-btns button{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px;border-radius:12px;border:0;font-weight:700;cursor:pointer}.vx-dl{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.vx-ed{background:#141a26;color:#e9eef8}.vx.rec .vx-dl{opacity:.5;pointer-events:none}.vx.rec .vx-dl::after{content:" …"}
+.vx{display:block!important;width:100%;max-width:680px;height:auto!important;min-height:0!important;box-shadow:0 20px 50px -24px rgba(0,0,0,.7);color:#e9eef8}.vx>*{flex:none}.vx-ctrl{justify-content:flex-start!important;width:auto}.vx-bar{min-width:60px;flex:1 1 auto!important}.vx-btns button{font-size:14px}
+.vx-head b{font:700 15px Sora,system-ui}.vx-stage{aspect-ratio:16/9}.vx-stage canvas{width:100%;height:100%;aspect-ratio:auto}
+/* ===== Animace vypnutí ===== */
+#tvOut{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#05070d;animation:toIn .22s ease both}
+@keyframes toIn{from{opacity:0}to{opacity:1}}
+#tvOut .to-row{display:flex;align-items:center;gap:clamp(14px,2.6vw,24px);animation:toGap .45s cubic-bezier(.65,0,.35,1) .15s forwards}
+@keyframes toGap{to{gap:0}}
+#tvOut .to-mark{width:clamp(64px,11vmin,96px);aspect-ratio:1;animation:toShrink .5s cubic-bezier(.65,0,.35,1) .55s forwards}
+#tvOut .to-mark svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 22px rgba(70,140,255,.7))}
+#tvOut .to-ring{fill:none;stroke:#eaf3ff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:toRing .35s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes toRing{to{stroke-dashoffset:1}}
+#tvOut .to-word{font:600 clamp(34px,6.8vw,62px)/1 "Sora",system-ui;letter-spacing:-.04em;color:#f2f6ff;white-space:nowrap;overflow:hidden;max-width:6em;animation:toWord .45s cubic-bezier(.65,0,.35,1) .15s forwards}
+#tvOut .to-word .ai{background:linear-gradient(90deg,#7fe9ff,#3e91ff,#8b5cf6,#ff7ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes toWord{to{max-width:0;opacity:0;filter:blur(6px)}}
+@keyframes toShrink{60%{transform:scale(1.12);filter:brightness(1.6)}100%{transform:scale(0);opacity:0}}
+#tvOut .to-line{position:absolute;left:50%;top:50%;width:60vw;height:2px;margin:-1px 0 0 -30vw;background:linear-gradient(90deg,transparent,#bfe0ff,transparent);box-shadow:0 0 20px 4px rgba(90,150,255,.6);transform:scaleX(0);opacity:0;animation:toLine .4s ease .85s forwards}
+@keyframes toLine{0%{transform:scaleX(0);opacity:0}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
 </style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
 <body>
 <script>(function(){try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
@@ -1999,7 +2047,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797624546";</script>
+<script>window.ADX_BUILD="1797625672";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2145,13 +2193,13 @@ function closeAllGui(){document.querySelectorAll(".sheet,.scrim").forEach(e=>e.r
 function sheet(html){closeAllGui();const scrim=document.createElement("div");scrim.className="scrim";const sh=document.createElement("div");sh.className="sheet glass";sh.innerHTML='<div class="grab"></div><button type="button" class="shx" aria-label="Zavřít">✕</button>'+html;{const own=[...sh.querySelectorAll("button:not(.shx)")].some(b=>/^\s*(Zavřít|Zrušit|Hotovo|✕|×)\s*$/.test(b.textContent)||/Zavřít/.test(b.getAttribute("aria-label")||""));if(own)sh.querySelector(".shx")?.remove()}document.body.append(scrim,sh);const close=()=>{if(!sh.isConnected)return;sh.classList.add("bye");scrim.classList.add("bye");document.removeEventListener("keydown",esc_);setTimeout(()=>{scrim.remove();sh.remove()},200)};const esc_=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc_);scrim.onclick=close;sh.querySelector(".shx").onclick=close;return{sh,close}}
 
 /* ---------- realistic space ---------- */
-const cv=$("#space"),cx=cv.getContext("2d");let BEAT=0,stars=[],nebulae=[],SP={...SPACE_DEFAULT},camRef={x:0,y:0,z:1},t0=performance.now();
+const cv=$("#space"),cx=cv.getContext("2d");let BEAT=0,stars=[],nebulae=[],SP=(()=>{try{return{...SPACE_DEFAULT,...JSON.parse(localStorage.getItem("adrrex-space-global")||"{}")}}catch{return{...SPACE_DEFAULT}}})(),camRef={x:0,y:0,z:1},t0=performance.now();
 function buildSpace(){
   const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;
   const n=Math.round(W*H/9000*(SP.stars/60));
   stars=Array.from({length:n},()=>{const d=Math.random();return{x:Math.random()*W,y:Math.random()*H,r:(d<.94?Math.random()*.9+.3:Math.random()*1.6+1)*devicePixelRatio,d:.15+d*.85,
     tw:Math.random()*Math.PI*2,c:["#fff","#cfe0ff","#fff3d6","#ffd9c2","#d9e4ff"][Math.floor(Math.random()*5)]}});
-  const pal={nebula:["#5e2bff","#ff2d75","#2bd9ff"],galaxy:["#ff9f0a","#bf5af2","#5e8bff"],deep:["#0b4f63","#123a5c","#0a5c5c"],aurora:["#30d158","#64d2ff","#bf5af2"]}[SP.style]||[];
+  const pal={nebula:["#5e2bff","#ff2d75","#2bd9ff"],galaxy:["#ff9f0a","#bf5af2","#5e8bff"],deep:["#0b4f63","#123a5c","#0a5c5c"],aurora:["#30d158","#64d2ff","#bf5af2"],sunset:["#ff5e3a","#ff2d95","#ffb340"],ice:["#7fe9ff","#3e91ff","#e6f2ff"],cyber:["#00ffd5","#ff00e1","#7b2bff"],ember:["#ff3b1f","#ff8a00","#5a0a0a"]}[SP.style]||[];
   nebulae=SP.style==="clean"?[]:Array.from({length:5},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:(.35+Math.random()*.5)*Math.max(W,H),c:pal[i%pal.length],a:.05+Math.random()*.07}));
 }
 function drawSpace(now){
@@ -2360,7 +2408,7 @@ $("#msgs").addEventListener("click",async e=>{
     try{await navigator.clipboard.writeText(out);toast(sep===","?"CSV zkopírováno":"Tabulka zkopírována – vlož do Tabulek")}catch{toast("Kopírování není povoleno")}}
   if(b.dataset.act==="speak"){const m=b.closest(".m");if(speaking===m){stopSpeak();return}speakText(m.querySelector(".md").innerText,m,b)}
 });
-function enhance(el){el.querySelectorAll("pre code.language-adrrex-image").forEach(c=>{try{const o=JSON.parse(c.textContent),f=document.createElement("figure");f.className="aimg";const im=new Image();im.alt=String(o.alt||o.prompt||"Ilustrace").slice(0,120);im.loading="lazy";im.onload=()=>{f.classList.add("ok");if(!f.querySelector(".wmx"))f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');if(!f.nextElementSibling?.classList.contains("polcap"))f.insertAdjacentHTML("afterend",'<div class="polcap">Vygenerováno přes <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a></div>')};im.onerror=()=>{f.innerHTML='<figcaption>Obrázek se nepodařilo vytvořit</figcaption>';f.classList.add("ok")};polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(String(o.prompt||"").slice(0,400))+"?width=1920&height=1080&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0)).then(x=>im.src=x).catch(()=>im.onerror());f.append(im);f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');c.closest("pre").replaceWith(f)}catch{}});el.querySelectorAll("pre code.language-adrrex-ask").forEach(c=>{try{c.closest("pre").replaceWith(askCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-weather").forEach(c=>{try{c.closest("pre").replaceWith(weatherW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-sfx").forEach(c=>{try{c.closest("pre").replaceWith(window.sfxW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
+function enhance(el){el.querySelectorAll("pre code.language-adrrex-image").forEach(c=>{try{const o=JSON.parse(c.textContent),f=document.createElement("figure");f.className="aimg";const im=new Image();im.alt=String(o.alt||o.prompt||"Ilustrace").slice(0,120);im.loading="lazy";im.onload=()=>{f.classList.add("ok");if(!f.querySelector(".wmx"))f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');if(!f.nextElementSibling?.classList.contains("polcap"))f.insertAdjacentHTML("afterend",'<div class="polcap">Vygenerováno přes <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a></div>')};im.onerror=()=>{f.innerHTML='<figcaption>Obrázek se nepodařilo vytvořit</figcaption>';f.classList.add("ok")};polImg("https://image.pollinations.ai/prompt/"+encodeURIComponent(String(o.prompt||"").slice(0,400))+"?width=1920&height=1080&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0)).then(x=>im.src=x).catch(()=>im.onerror());f.append(im);f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');c.closest("pre").replaceWith(f)}catch{}});el.querySelectorAll("pre code.language-adrrex-ask").forEach(c=>{try{c.closest("pre").replaceWith(askCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-weather").forEach(c=>{try{c.closest("pre").replaceWith(weatherW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-edit").forEach(c=>{try{c.closest("pre").replaceWith(window.vedCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-sfx").forEach(c=>{try{c.closest("pre").replaceWith(window.sfxW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
   const rows=tb.rows.length-1,cols=tb.rows[0]?.cells.length||0;w.innerHTML=`<div class="tbar"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Tabulka · ${rows}×${cols}</span><button data-act="tcopy">Kopírovat</button><button data-act="tcsv">CSV</button></div><div class="tscroll"></div>`;
   tb.replaceWith(w);w.querySelector(".tscroll").append(tb)});
 el.querySelectorAll("pre code.language-adrrex-demo").forEach(c=>{try{const x=demoCard(JSON.parse(c.textContent).id);if(x)c.closest("pre").replaceWith(x)}catch{}});
@@ -2460,7 +2508,7 @@ async function ask(text,opt={}){
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|plak[áa]t|let[áa]k|pozv[áa]nk|diplom|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
   const runId=sendMode==="agent"?Math.random().toString(36).slice(2)+Date.now().toString(36):"";const liveStop=runId?agentLive(t,runId,String(text)):null;
-  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,instructions:(((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
+  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
@@ -2862,7 +2910,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
    <div class="st-sec" style="--i:0"><div class="st-h">${ico("core")}Pokyny pro AdrrexAI</div>
      <div class="st-row col"><span>Jak má AdrrexAI odpovídat <small style="opacity:.6">(platí ve všech chatech)</small></span><textarea id="instr" maxlength="1500" rows="6" placeholder="Např.\nVždy odpovídej česky.\nPoužívej emoji.\nVždy si věci ověř.\nPiš kód profesionálně.\nNikdy si nic nedomýšlej." style="width:100%;box-sizing:border-box;border-radius:14px;padding:10px 12px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;resize:vertical">${esc(PREF.instr||"")}</textarea><small style="opacity:.6"><span id="instrN">${(PREF.instr||"").length}</span>/1500 · ukládá se samo</small></div></div>
    <div class="st-sec" style="--i:0"><div class="st-h">${ico("core")}Paměť</div><div class="st-row"><span>Učit se o mně automaticky <small style="opacity:.6">(ukládá do Znalostí v Multiverse, jde smazat)</small></span><button class="tgl${PREF.learn!==false?" on":""}" data-t="learn" aria-label="Přepnout"></button></div><div class="st-row"><span>Soubory, které AdrrexAI už zná <small style="opacity:.6">(stejný soubor nečte znovu)</small></span><button type="button" class="st-btn" onclick="openFileMap()">Otevřít</button></div><div class="st-row"><span>Hodinky <small style="opacity:.6">(propojit kódem z hodinek)</small></span><button type="button" class="st-btn" onclick="openWatch()">Propojit</button></div></div>
-   <div class="st-sec" style="--i:0"><div class="st-h">${ico("gem")}Vzhled</div>
+   <div class="st-sec" style="--i:0"><div class="st-h">${ico("gem")}Vzhled</div>      <div class="st-row"><span>Vesmírné pozadí <small style="opacity:.6">(styl, hvězdy, barvy)</small></span><button type="button" class="st-btn" onclick="openSpaceSettings()">Upravit</button></div>
      <div class="st-row col"><span>Barva aplikace</span><div class="swatches">${ACC.map(c=>`<button class="sw${c===PREF.accent?" on":""}" style="--c:${c}" data-acc="${c}" aria-label="Barva"></button>`).join("")}</div></div>
      <div class="st-row col"><span>Styl aplikace</span><div class="skins">${SKINS.map(([k,n,pv])=>`<button type="button" data-skin="${k}" class="${(PREF.skin||"space")===k?"on":""}"><i style="--pv:${pv}"></i>${n}</button>`).join("")}</div></div>
      <div class="st-row col"><span>Písmo</span><div class="skins">${[["inter","Inter","Aa"],["grotesk","Grotesk","Aa"],["nunito","Nunito","Aa"],["lexend","Lexend","Aa"],["serif","Patkové","Aa"],["mono","Mono","Aa"],["poppins","Poppins","Aa"],["outfit","Outfit","Aa"],["quicksand","Quicksand","Aa"],["comfortaa","Comfortaa","Aa"],["baloo","Baloo","Aa"],["fredoka","Fredoka","Aa"],["merri","Merriweather","Aa"],["pixel","Pixel","Aa"],["minecraft","Minecraft","Aa"],["pixelcz","Kostičky","Aa"],["montserrat","Montserrat","Aa"],["rubik","Rubik","Aa"],["dosis","Dosis","Aa"],["luckiest","Luckiest","Aa"]].map(([k,n,a])=>`<button type="button" data-font="${k}" class="${(PREF.font||"inter")===k?"on":""}"><i style="--pv:transparent;display:grid;place-items:center;font:600 22px ${{inter:"Inter",grotesk:"'Space Grotesk'",nunito:"Nunito",lexend:"Lexend",serif:"Georgia",mono:"'JetBrains Mono'",poppins:"Poppins",outfit:"Outfit",quicksand:"Quicksand",comfortaa:"Comfortaa",baloo:"'Baloo 2'",fredoka:"Fredoka",merri:"Merriweather",pixel:"'Pixelify Sans'",minecraft:"'AdrxMinecraft','Pixelify Sans'",pixelcz:"'AdrxPixelCZ','Pixelify Sans'",montserrat:"'Montserrat','Pixelify Sans'",rubik:"'Rubik','Pixelify Sans'",dosis:"'Dosis','Pixelify Sans'",luckiest:"'Luckiest Guy','Pixelify Sans'"}[k]}">${a}</i>${n}</button>`).join("")}</div></div>
@@ -2982,7 +3030,7 @@ async function loadCanvas(){
   let {data:c}=await sb.from("canvases").select("*").order("created_at").limit(1).maybeSingle();
   if(!c)({data:c}=await sb.from("canvases").insert({user_id:user.id}).select().single());
   canvas=c;
-  try{SP={...SPACE_DEFAULT,...JSON.parse(localStorage.getItem("adrrex-space-"+c.id)||"{}")}}catch{SP={...SPACE_DEFAULT}}buildSpace();
+  try{SP={...SPACE_DEFAULT,...JSON.parse(localStorage.getItem("adrrex-space-global")||localStorage.getItem("adrrex-space-"+c.id)||"{}")}}catch{SP={...SPACE_DEFAULT}}buildSpace();
   const [{data:ns},{data:es}]=await Promise.all([sb.from("nodes").select("*").eq("canvas_id",c.id),sb.from("edges").select("*").eq("canvas_id",c.id)]);
   const [{data:kn},{data:sk}]=await Promise.all([sb.from("knowledge").select("id"),sb.from("skills").select("id")]);counts.knowledge=(kn||[]).length;counts.skills=(sk||[]).length;
   world.querySelectorAll(".node").forEach(n=>n.remove());nodes.clear();(ns||[]).forEach(mountNode);edges=es||[];
@@ -3146,17 +3194,18 @@ function openEdgeSheet(id){
 }
 function openSpaceSettings(){
   const {sh,close}=sheet(`<div class="sh-h"><h3>Vesmír</h3><button class="btn btn-plain" style="height:36px" data-a="x">Hotovo</button></div>
-    <div class="lbl">Styl</div><div class="seg" data-g="style">${[["nebula","Mlhovina"],["galaxy","Galaxie"],["aurora","Polární"],["deep","Hluboký"],["clean","Čistý"]].map(([k,l])=>`<button data-v="${k}" class="${SP.style===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="lbl">Styl</div><div class="seg" data-g="style">${[["nebula","Mlhovina"],["galaxy","Galaxie"],["aurora","Polární"],["deep","Hluboký"],["sunset","Západ"],["ice","Led"],["cyber","Kyber"],["ember","Žhavý"],["clean","Čistý"]].map(([k,l])=>`<button data-v="${k}" class="${SP.style===k?"on":""}">${l}</button>`).join("")}</div>
     <div class="lbl">Hvězdy</div><input type="range" min="10" max="150" step="5" value="${SP.stars}" data-f="stars">
     <div class="lbl">Barevnost mlhovin</div><input type="range" min="0" max="150" step="5" value="${SP.nebula}" data-f="nebula">
     <div class="group"><div class="row">Třpytivé hvězdy <div class="switch${SP.motion?" on":""}" data-a="motion"></div></div></div>`);
-  const persist=()=>{try{localStorage.setItem("adrrex-space-"+canvas.id,JSON.stringify(SP))}catch{}};
+  const persist=()=>{try{localStorage.setItem("adrrex-space-global",JSON.stringify(SP));if(typeof canvas!=="undefined"&&canvas?.id)localStorage.setItem("adrrex-space-"+canvas.id,JSON.stringify(SP))}catch{}};
   sh.addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;SP[f]=+e.target.value;if(f==="stars")buildSpace();persist()});
   sh.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-a]");if(!b)return;
     if(b.dataset.v){SP.style=b.dataset.v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));buildSpace()}
     if(b.dataset.a==="motion"){SP.motion=!SP.motion;b.classList.toggle("on")}
     if(b.dataset.a==="x")close();persist()});
 }
+window.openSpaceSettings=openSpaceSettings;
 function openCanvasSettings(){
   const {sh,close}=sheet(`<div class="sh-h"><h3>Multiverse</h3><button class="btn btn-plain" style="height:36px" data-a="x">Hotovo</button></div>
     <div class="lbl">Název vesmíru</div><input data-f="name" value="${esc(canvas.name||"Můj multiverse")}" maxlength="40">
@@ -3622,7 +3671,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
     const lv=document.querySelector(".live");if(lv){lv.querySelector('[data-a="end"]')?.click();return true}
     if(document.querySelector("nav.tabs .on")?.dataset.tab!=="chat"){setTab("chat");return true}return false};
   addEventListener("keydown",e=>{if(e.key==="Escape")back()});
-  try{const A=window.Capacitor?.Plugins?.App;if(window.Capacitor?.isNativePlatform?.()&&A)A.addListener("backButton",()=>{if(!back())A.minimizeApp?.()})}catch{}})();
+  try{const A=window.Capacitor?.Plugins?.App;if(window.Capacitor?.isNativePlatform?.()&&A)A.addListener("backButton",()=>{if(!back()){const ms=window.playOutro?window.playOutro():0;setTimeout(()=>{A.minimizeApp?.();setTimeout(()=>document.getElementById("tvOut")?.remove(),400)},ms)}})}catch{}})();
 
 /* ===== Výběr modelu podle tarifu + zvuky ===== */
 const PL={fast:{r:7.5,a:"#99f6e4",m:"#2dd4bf",b:"#0b4f4a",ring:0,moon:0},smart:{r:10,a:"#bfdbfe",m:"#3b82f6",b:"#0c1f5c",ring:0,moon:1},pro:{r:11.5,a:"#ddd6fe",m:"#8b5cf6",b:"#2e1065",ring:1,moon:0},ultra:{r:13,a:"#fef3c7",m:"#f59e0b",b:"#6b2a05",ring:2,moon:1}};
@@ -4359,7 +4408,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
   ["pcctl","Ovládej PC","AI sama kliká a píše na tvém PC, ty to jen sleduješ","#8b5cff","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 9l4 7-2.2-1.2L12 18z"/>'],
-  ["ears","Poslouchej","AI si poslechne hudbu nebo zvuk mikrofonem a řekne, co slyší","#f43f5e","#f59e0b",'<path d="M6 15a6 6 0 1 1 12 0c0 3-3 3-3 6"/><path d="M9 15a3 3 0 1 1 6 0"/>'],
+  ["ved","Video editor","AI ti upraví video, přidá titulky, přechody, hudbu i náhledovku","#f59e0b","#ef4444",'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/><path d="M6 9h5M6 13h3"/>'],   ["ears","Poslouchej","AI si poslechne hudbu nebo zvuk mikrofonem a řekne, co slyší","#f43f5e","#f59e0b",'<path d="M6 15a6 6 0 1 1 12 0c0 3-3 3-3 6"/><path d="M9 15a3 3 0 1 1 6 0"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
   ["agent","Agent Pepík","Najde, porovná a dá věci do košíku","#8b5cff","#d946ef",'<rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5"/><path d="M8.5 15q3.5 2.6 7 0"/>'],
@@ -4368,7 +4417,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="ved"?window.openVideoEditor():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 /* ===== Vlastní widgety (PC + Android) ===== */
@@ -5010,6 +5059,247 @@ async function findChat(text){const box=document.getElementById("msgs");const ca
   card.querySelector("small").textContent=data.online?"Telefon je online, do 15 s zazvoní a na displeji se ukáže AdrrexAI.":"Telefon teď není online. Zazvoní, jakmile se připojí k internetu (do 2 minut)."}
  catch{card.querySelector("b").textContent="Nejde se připojit k internetu";card.classList.add("err")}}
 window.FIND_RE=FIND_RE;window.findChat=findChat;
+
+/* ===== AdrrexAI Video editor: AI upraví video sama, člověk může všechno doladit ===== */
+(()=>{
+const FONTS={Sora:'"Sora",system-ui',Inter:'Inter,system-ui',Bebas:'"Bebas Neue",Impact,sans-serif',Serif:'"Playfair Display",Georgia,serif',Mono:'"JetBrains Mono",monospace'};
+const PRESETS={none:{n:"Bez filtru",f:""},cinematic:{n:"Filmový",f:"contrast(1.12) saturate(1.05)",tint:["rgba(0,120,140,.16)","rgba(255,140,60,.10)"]},
+ warm:{n:"Teplý",f:"saturate(1.12) sepia(.18)",tint:["rgba(255,150,60,.10)"]},cold:{n:"Studený",f:"saturate(.95) hue-rotate(-8deg)",tint:["rgba(60,140,255,.12)"]},
+ bw:{n:"Černobílý",f:"grayscale(1) contrast(1.2)"},vintage:{n:"Retro",f:"sepia(.45) contrast(.95) saturate(.85)",tint:["rgba(255,210,150,.08)"],grain:.06},
+ vivid:{n:"Živý",f:"saturate(1.45) contrast(1.08)"},noir:{n:"Noir",f:"grayscale(1) contrast(1.55) brightness(.9)",grain:.05},
+ dream:{n:"Snový",f:"saturate(1.15) brightness(1.06) contrast(.92)",tint:["rgba(200,140,255,.10)"],glow:1}};
+const TRANS={cut:"Střih",fade:"Do černé",flash:"Záblesk",zoom:"Zoom",whip:"Švih",glitch:"Glitch",blur:"Rozmazání"};
+const ANIMS={fade:"Prolnutí",pop:"Vyskočení",slide:"Zespodu",type:"Psací stroj",glow:"Záře",zoom:"Přiblížení"};
+const STY={title:"Nadpis",subtitle:"Titulky",neon:"Neon",film:"Filmový",lower:"Jmenovka"};
+const EMO=["🔥","😂","😍","🚀","⭐","💥","👀","🎉","💯","❤️","😎","🤯","👍","🎬","⚡","🌈"];
+const SHAPES={arrow:"Šipka",circle:"Kruh",star:"Hvězda",rect:"Rámeček",underline:"Podtržení"};
+const MUSIC={epic:{n:"Epická",r:{chord:[73.42,110,146.83,220,293.66],length:8,hit:.3,swell:.2,riser:0,glide:0,hit:.9,boom:.8,pad:.9,bright:.5,reverb:.55,plucks:[]}},
+ chill:{n:"Klidná",r:{chord:[130.81,196,246.94,329.63,392],length:8,hit:.2,swell:0,riser:0,glide:0,hit:0,boom:0,pad:.8,bright:.35,reverb:.6,wave:"soft",plucks:[[.4,659.25],[1.6,783.99],[2.8,587.33],[4,659.25]]}},
+ hype:{n:"Energická",r:{chord:[110,164.81,220,277.18,329.63],length:8,hit:.15,swell:0,riser:0,glide:0,hit:1,boom:.4,pad:.7,bright:.85,reverb:.3,plucks:[[0,880],[.5,880],[1,1108.7],[1.5,880],[2,1318.5],[2.5,1108.7],[3,880],[3.5,1318.5]]}},
+ sad:{n:"Smutná",r:{chord:[110,130.81,164.81,220,261.63],length:8,hit:.3,swell:0,riser:0,glide:0,hit:0,boom:.2,pad:.75,bright:.3,reverb:.65,wave:"soft",plucks:[[1,523.25],[2.5,493.88],[4,440]]}}};
+let S=null,ui=null;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=(t%60);return m+":"+(s<10?"0":"")+s.toFixed(1)};
+const dur=c=>(c.out-c.in)/c.speed;
+const total=()=>S.clips.reduce((a,c)=>a+dur(c),0);
+const startOf=i=>S.clips.slice(0,i).reduce((a,c)=>a+dur(c),0);
+function at(T){let t=0;for(let i=0;i<S.clips.length;i++){const d=dur(S.clips[i]);if(T<t+d||i===S.clips.length-1)return{i,lt:S.clips[i].in+(Math.min(T,t+d)-t)*S.clips[i].speed,t0:t,d};t+=d}return null}
+function newState(vids){return{name:"Můj film",ratio:"16:9",clips:[],texts:[],stickers:[],trans:{},filter:{preset:"none",bright:1,contrast:1,sat:1},letterbox:false,vignette:0,audio:{origVol:1,music:null,musicVol:.5},media:vids,undo:[]}}
+function snapshot(){S.undo.push(JSON.stringify({...S,media:undefined,undo:undefined}));if(S.undo.length>40)S.undo.shift()}
+function undo(){const u=S.undo.pop();if(!u)return toast("Není co vrátit");const o=JSON.parse(u);Object.assign(S,o,{media:S.media,undo:S.undo});drawAll()}
+
+// ---------- načtení videí ----------
+async function loadMedia(list){const out=[];for(const m of list){const v=document.createElement("video");v.src=m.url;v.preload="auto";v.playsInline=true;v.crossOrigin="anonymous";v.muted=false;
+ await new Promise(r=>{v.onloadedmetadata=r;v.onerror=r;setTimeout(r,8000)});out.push({url:m.url,name:m.name,el:v,dur:v.duration||5,w:v.videoWidth||1280,h:v.videoHeight||720})}return out}
+
+// ---------- AI plán -> stav ----------
+function applyPlan(P){if(!P||typeof P!=="object")return;snapshot();const M=S.media;
+ if(Array.isArray(P.clips)&&P.clips.length){S.clips=P.clips.map(c=>{const m=M[clamp(c.src|0,0,M.length-1)];const i=clamp(+c.in||0,0,m.dur-.1);return{id:uid(),src:M.indexOf(m),in:i,out:clamp(+c.out||m.dur,i+.1,m.dur),speed:clamp(+c.speed||1,.25,4),vol:clamp(c.vol??1,0,1)}})}
+ if(Array.isArray(P.texts))S.texts=P.texts.slice(0,40).map(t=>({id:uid(),text:String(t.text||"").slice(0,140),start:+t.start||0,end:+t.end||(+t.start||0)+3,x:clamp(t.x??.5,0,1),y:clamp(t.y??(t.style==="subtitle"?.86:.5),0,1),size:clamp(+t.size||(t.style==="subtitle"?.05:.09),.02,.25),color:t.color||"#ffffff",font:FONTS[t.font]?t.font:"Sora",style:STY[t.style]?t.style:"title",anim:ANIMS[t.anim]?t.anim:"fade"}));
+ if(Array.isArray(P.stickers))S.stickers=P.stickers.slice(0,30).map(k=>({id:uid(),kind:SHAPES[k.value]?"shape":"emoji",value:String(k.value||"⭐"),start:+k.start||0,end:+k.end||(+k.start||0)+2,x:clamp(k.x??.8,0,1),y:clamp(k.y??.2,0,1),scale:clamp(+k.scale||1,.2,4),rot:+k.rot||0,color:k.color||"#ffd34d"}));
+ if(P.transitions)S.trans={};(P.transitions||[]).forEach(t=>{if(TRANS[t.type])S.trans[t.after|0]={type:t.type,dur:clamp(+t.dur||.5,.1,1.5)}});
+ if(P.filter&&PRESETS[P.filter])S.filter.preset=P.filter;
+ if(P.letterbox!==undefined)S.letterbox=!!P.letterbox;if(P.vignette!==undefined)S.vignette=clamp(+P.vignette,0,1);
+ if(P.ratio&&/^(16:9|9:16|1:1|4:5|21:9)$/.test(P.ratio))S.ratio=P.ratio;
+ if(P.music&&MUSIC[P.music])setMusic(P.music);if(P.musicVol!==undefined)S.audio.musicVol=clamp(+P.musicVol,0,1);if(P.origVol!==undefined)S.audio.origVol=clamp(+P.origVol,0,1);
+ if(P.title)S.name=String(P.title).slice(0,60);drawAll()}
+
+// ---------- hudba ze zvukového enginu (smyčka) ----------
+let musicBuf=null;
+async function setMusic(k){S.audio.music=k;musicBuf=null;if(!k||!MUSIC[k]||!window.sfxRender){drawPanel();return}try{musicBuf=await window.sfxRender(MUSIC[k].r)}catch{}drawPanel()}
+
+// ---------- kreslení snímku ----------
+function outSize(){const [a,b]=S.ratio.split(":").map(Number);const W=a>=b?1280:Math.round(1280*a/b/ (a>=b?1:1));return a>=b?{W:1280,H:Math.round(1280*b/a)}:{W:Math.round(1280*a/b),H:1280}}
+function textAnim(t,x,T){const a=t.anim,dt=T-t.start,de=t.end-T,inn=clamp(dt/.45,0,1),out=clamp(de/.35,0,1),k=Math.min(inn,out),e=1-Math.pow(1-k,3);
+ const r={alpha:e,dx:0,dy:0,sc:1,chars:Infinity,blur:0};if(a==="pop"){r.sc=.6+.4*e+(inn<1?Math.sin(inn*Math.PI)*.12:0)}else if(a==="slide"){r.dy=(1-e)*.06}else if(a==="type"){r.alpha=out;r.chars=Math.floor(dt*18)}else if(a==="zoom"){r.sc=1.25-.25*e;r.blur=(1-e)*8}else if(a==="glow"){r.glow=1}return r}
+function drawFrame(ctx,W,H,T,live){ctx.save();ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ const p=at(T);if(p){const c=S.clips[p.i],m=S.media[c.src],v=m.el;
+  // přechody kolem střihu
+  let fx={black:0,white:0,zoom:1,dx:0,blur:0,glitch:0};
+  const before=S.trans[p.i-1],after=S.trans[p.i];const fromStart=T-p.t0,toEnd=p.t0+p.d-T;
+  const tr=(tt,x)=>{if(!tt||tt.type==="cut")return;const h=tt.dur/2,k=1-clamp(x/h,0,1);if(k<=0)return;
+   if(tt.type==="fade")fx.black=Math.max(fx.black,k);if(tt.type==="flash")fx.white=Math.max(fx.white,k*k);if(tt.type==="zoom")fx.zoom=1+k*.35;if(tt.type==="whip"){fx.dx=(x===toEnd?-1:1)*k*k*W*.35;fx.blur=k*14}if(tt.type==="glitch")fx.glitch=k;if(tt.type==="blur")fx.blur=k*18};
+  tr(before,fromStart);tr(after,toEnd);
+  const F=PRESETS[S.filter.preset]||PRESETS.none;
+  ctx.filter=`${F.f} brightness(${S.filter.bright}) contrast(${S.filter.contrast}) saturate(${S.filter.sat})${fx.blur?` blur(${fx.blur}px)`:""}`.trim()||"none";
+  const vw=m.w,vh=m.h,s=Math.max(W/vw,H/vh)*fx.zoom,dw=vw*s,dh=vh*s;
+  try{ctx.drawImage(v,(W-dw)/2+fx.dx,(H-dh)/2,dw,dh)}catch{}
+  ctx.filter="none";
+  if(fx.glitch){for(let k=0;k<6;k++){const y=Math.random()*H,h=H*(.02+Math.random()*.08),off=(Math.random()-.5)*W*.12*fx.glitch;try{ctx.drawImage(ctx.canvas,0,y,W,h,off,y,W,h)}catch{}}
+   ctx.globalCompositeOperation="screen";ctx.fillStyle=`rgba(255,0,80,${.18*fx.glitch})`;ctx.fillRect(4,0,W,H);ctx.fillStyle=`rgba(0,220,255,${.18*fx.glitch})`;ctx.fillRect(-4,0,W,H);ctx.globalCompositeOperation="source-over"}
+  (F.tint||[]).forEach((c,k)=>{ctx.globalCompositeOperation=k?"screen":"overlay";ctx.fillStyle=c;ctx.fillRect(0,0,W,H)});ctx.globalCompositeOperation="source-over";
+  if(F.glow){ctx.globalCompositeOperation="screen";ctx.globalAlpha=.18;ctx.filter="blur(14px)";try{ctx.drawImage(ctx.canvas,0,0)}catch{}ctx.filter="none";ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over"}
+  const vg=Math.max(S.vignette,S.filter.preset==="cinematic"?.35:0);if(vg){const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${vg})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  if(F.grain){const n=ctx.createImageData(128,128);for(let i=0;i<n.data.length;i+=4){const g=Math.random()*255;n.data[i]=n.data[i+1]=n.data[i+2]=g;n.data[i+3]=255*F.grain}const oc=drawFrame._g||(drawFrame._g=document.createElement("canvas"));oc.width=oc.height=128;oc.getContext("2d").putImageData(n,0,0);ctx.globalCompositeOperation="overlay";const pat=ctx.createPattern(oc,"repeat");ctx.fillStyle=pat;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="source-over"}
+  if(fx.black){ctx.fillStyle=`rgba(0,0,0,${fx.black})`;ctx.fillRect(0,0,W,H)}if(fx.white){ctx.fillStyle=`rgba(255,255,255,${fx.white})`;ctx.fillRect(0,0,W,H)}}
+ if(S.letterbox){const bh=Math.max(0,(H-W/2.39)/2);ctx.fillStyle="#000";ctx.fillRect(0,0,W,bh);ctx.fillRect(0,H-bh,W,bh)}
+ // nálepky
+ for(const k of S.stickers){if(T<k.start||T>k.end)continue;const e=clamp((T-k.start)/.3,0,1),o=clamp((k.end-T)/.25,0,1),sc=k.scale*(.5+.5*(1-Math.pow(1-e,3)))*(1+Math.sin(T*3)*.03);
+  ctx.save();ctx.globalAlpha=Math.min(e,o);ctx.translate(k.x*W,k.y*H);ctx.rotate(k.rot*Math.PI/180);ctx.scale(sc,sc);const R=Math.min(W,H)*.07;
+  if(k.kind==="emoji"){ctx.font=`${R*1.6}px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(k.value,0,0)}
+  else{ctx.strokeStyle=k.color;ctx.fillStyle=k.color;ctx.lineWidth=R*.16;ctx.lineCap=ctx.lineJoin="round";ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=10;ctx.beginPath();
+   if(k.value==="circle"){ctx.ellipse(0,0,R*1.3,R,0,0,7);ctx.stroke()}else if(k.value==="rect"){ctx.strokeRect(-R*1.6,-R,R*3.2,R*2)}else if(k.value==="underline"){ctx.moveTo(-R*1.8,0);ctx.quadraticCurveTo(0,R*.35,R*1.8,-R*.1);ctx.stroke()}
+   else if(k.value==="arrow"){ctx.moveTo(-R*1.5,R*.6);ctx.quadraticCurveTo(-R*.3,-R*.6,R*1.2,-R*.2);ctx.stroke();ctx.beginPath();ctx.moveTo(R*1.4,-R*.2);ctx.lineTo(R*.7,-R*.75);ctx.lineTo(R*.8,R*.25);ctx.closePath();ctx.fill()}
+   else{for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?R*.45:R;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill()}}ctx.restore()}
+ // texty
+ for(const t of S.texts){if(T<t.start||T>t.end||!t.text)continue;const A=textAnim(t,0,T),fs=t.size*H*A.sc;let s=t.text;if(A.chars!==Infinity)s=s.slice(0,A.chars);
+  ctx.save();ctx.globalAlpha=clamp(A.alpha,0,1);ctx.textAlign="center";ctx.textBaseline="middle";const X=t.x*W,Y=(t.y+A.dy)*H;
+  const wt=t.style==="film"?"300":t.style==="subtitle"?"600":"800";ctx.font=`${wt} ${fs}px ${FONTS[t.font]||FONTS.Sora}`;if(A.blur)ctx.filter=`blur(${A.blur}px)`;
+  if(t.style==="film"){ctx.letterSpacing=(fs*.35)+"px";s=s.toUpperCase()}
+  if(t.style==="subtitle"){const w=ctx.measureText(s).width;ctx.fillStyle="rgba(0,0,0,.55)";const pd=fs*.35;ctx.beginPath();ctx.roundRect(X-w/2-pd,Y-fs*.75,w+pd*2,fs*1.5,fs*.3);ctx.fill()}
+  if(t.style==="lower"){const w=ctx.measureText(s).width;ctx.textAlign="left";const x0=Math.min(X,W*.08);ctx.fillStyle=t.color;ctx.fillRect(x0,Y-fs*.7,fs*.18,fs*1.4);ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(x0+fs*.18,Y-fs*.7,w+fs*.8,fs*1.4);ctx.fillStyle="#fff";ctx.fillText(s,x0+fs*.55,Y);ctx.restore();continue}
+  if(t.style==="neon"||A.glow){ctx.shadowColor=t.color;ctx.shadowBlur=fs*.6;ctx.fillStyle="#fff";ctx.fillText(s,X,Y);ctx.shadowBlur=fs*.25}
+  else{ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=fs*.18;ctx.shadowOffsetY=fs*.04}
+  ctx.fillStyle=t.style==="neon"?"#fff":t.color;ctx.fillText(s,X,Y);ctx.restore()}
+ ctx.restore()}
+
+// ---------- přehrávání ----------
+let playing=false,T=0,raf=0,last=0,AC=null,nodes=new Map(),musicSrc=null,musicGain=null,origGain=null,dest=null;
+function audioInit(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();origGain=AC.createGain();musicGain=AC.createGain();origGain.connect(AC.destination);musicGain.connect(AC.destination);
+ S.media.forEach(m=>{try{const n=AC.createMediaElementSource(m.el);const g=AC.createGain();n.connect(g);g.connect(origGain);nodes.set(m.el,g)}catch{}})}
+function syncVideo(T,force){const p=at(T);S.media.forEach((m,k)=>{if(!p||S.clips[p.i].src!==k)m.el.pause()});if(!p)return;const c=S.clips[p.i],v=S.media[c.src].el;
+ const g=nodes.get(v);if(g)g.gain.value=c.vol;if(origGain)origGain.gain.value=S.audio.origVol;
+ v.playbackRate=c.speed;if(force||Math.abs(v.currentTime-p.lt)>.3)try{v.currentTime=p.lt}catch{}if(playing&&v.paused)v.play().catch(()=>{});if(!playing&&!v.paused)v.pause()}
+function startMusic(from){stopMusic();if(!musicBuf||!AC)return;musicSrc=AC.createBufferSource();musicSrc.buffer=musicBuf;musicSrc.loop=true;musicSrc.connect(musicGain);musicGain.gain.value=S.audio.musicVol;musicSrc.start(0,from%musicBuf.duration);if(dest)musicGain.connect(dest)}
+function stopMusic(){try{musicSrc?.stop()}catch{}musicSrc=null}
+function play(){if(!S.clips.length)return;audioInit();AC.resume();if(T>=total()-.05)T=0;playing=true;last=performance.now();syncVideo(T,true);startMusic(T);loop()}
+function pause(){playing=false;cancelAnimationFrame(raf);S.media.forEach(m=>m.el.pause());stopMusic();drawUI()}
+function seek(t){T=clamp(t,0,Math.max(0,total()-.01));syncVideo(T,true);if(playing)startMusic(T);render();drawUI()}
+function loop(){raf=requestAnimationFrame(loop);const now=performance.now();const p=at(T);
+ if(p){const v=S.media[S.clips[p.i].src].el;const vt=(v.currentTime-S.clips[p.i].in)/S.clips[p.i].speed+p.t0;T=v.paused?T+(now-last)/1000:vt;if(v.currentTime>=S.clips[p.i].out-.02){T=p.t0+p.d+.001}}
+ last=now;if(T>=total()){if(rec)return endRec();pause();T=total();}syncVideo(T);render();drawUI()}
+function render(){if(!ui)return;const {W,H}=outSize();const cv=ui.cv;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}drawFrame(cv.getContext("2d"),W,H,T,true)}
+
+// ---------- export ----------
+let rec=null,recChunks=[];
+async function exportVideo(){if(!S.clips.length)return;pause();audioInit();await AC.resume();
+ const mt=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt)return toast("Tenhle prohlížeč neumí ukládat video");
+ dest=AC.createMediaStreamDestination();origGain.connect(dest);musicGain.connect(dest);
+ const stream=new MediaStream([...ui.cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+ rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:8e6});recChunks=[];rec.ondataavailable=e=>e.data.size&&recChunks.push(e.data);
+ rec.onstop=()=>{const blob=new Blob(recChunks,{type:mt.split(";")[0]});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(S.name||"video").replace(/[\\/:*?"<>|]/g,"")+(mt.includes("mp4")?".mp4":".webm");a.click();ui.root.classList.remove("rec");toast("Video uloženo ✅");try{origGain.disconnect(dest);musicGain.disconnect(dest)}catch{}dest=null;rec=null};
+ ui.root.classList.add("rec");T=0;rec.start(250);play()}
+function endRec(){pause();if(rec&&rec.state!=="inactive")rec.stop()}
+window.vedExportForTest=()=>exportVideo();
+
+// ---------- UI ----------
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+const I=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+let tab="ai",sel=null;
+function open(vids,plan){if(ui)close();(async()=>{const media=await loadMedia(vids);S=newState(media);S.clips=media.map((m,k)=>({id:uid(),src:k,in:0,out:m.dur,speed:1,vol:1}));
+ const r=el(`<div class="ved"><div class="ved-top"><button class="ved-x" aria-label="Zavřít">${I('<path d="M18 6 6 18M6 6l12 12"/>')}</button><input class="ved-name" maxlength="60"><button class="ved-undo" title="Zpět">${I('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>')}</button><button class="ved-exp">${I('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}Uložit video</button></div>
+  <div class="ved-stage"><canvas class="ved-cv"></canvas><div class="ved-rec">● Ukládám video… nech okno otevřené</div></div>
+  <div class="ved-ctrl"><button class="ved-play">${I('<path d="M7 4v16l13-8z" fill="currentColor"/>')}</button><span class="ved-time">0:00.0 / 0:00.0</span><select class="ved-ratio">${["16:9","9:16","1:1","4:5","21:9"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+  <div class="ved-tl"><div class="ved-ruler"></div><div class="ved-track ved-vtrack"></div><div class="ved-track ved-ttrack"></div><div class="ved-head"></div></div>
+  <div class="ved-side"><div class="ved-tabs">${[["ai","AI",'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>'],["clip","Klip",'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>'],["text","Text",'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'],["fx","Efekty",'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>'],["tr","Přechody",'<path d="M4 4h7v16H4zM13 8h7v8h-7z"/>'],["music","Hudba",'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],["stk","Nálepky",'<path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z"/>'],["thumb","Náhledovka",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>']].map(([k,n,p])=>`<button data-tab="${k}">${I(p)}<span>${n}</span></button>`).join("")}</div>
+  <div class="ved-panel"></div></div></div>`);
+ document.body.append(r);ui={root:r,cv:r.querySelector(".ved-cv"),panel:r.querySelector(".ved-panel")};
+ r.querySelector(".ved-x").onclick=close;r.querySelector(".ved-undo").onclick=undo;r.querySelector(".ved-exp").onclick=exportVideo;
+ r.querySelector(".ved-play").onclick=()=>playing?pause():play();
+ const nm=r.querySelector(".ved-name");nm.value=S.name;nm.oninput=()=>S.name=nm.value;
+ const rs=r.querySelector(".ved-ratio");rs.onchange=()=>{snapshot();S.ratio=rs.value;render()};
+ r.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawPanel()});
+ const tl=r.querySelector(".ved-tl");const tseek=e=>{const R=tl.getBoundingClientRect();seek((e.clientX-R.left+tl.scrollLeft)/pxs())};
+ tl.addEventListener("pointerdown",e=>{if(e.target.closest(".ved-item"))return;tseek(e);const mv=ev=>tseek(ev),up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+ addEventListener("keydown",keys);
+ if(plan)applyPlan(plan);else drawAll();seek(0);setTimeout(render,400)})()}
+function keys(e){if(!ui||/input|textarea|select/i.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();playing?pause():play()}if(e.key==="s"&&sel?.type==="clip")split();if((e.key==="Delete"||e.key==="Backspace")&&sel)delSel();if(e.key==="z"&&(e.ctrlKey||e.metaKey))undo()}
+function close(){pause();if(ui?.mini){ui.root.classList.remove("vx-on");ui=null;return}try{AC?.close()}catch{}AC=null;nodes=new Map();removeEventListener("keydown",keys);ui?.root.remove();ui=null}
+const pxs=()=>{const tl=ui.root.querySelector(".ved-tl");if(!tl)return 1;return Math.max(40,(tl.clientWidth-24)/Math.max(1,total()))};
+function drawAll(){if(!ui)return;if(ui.mini){render();miniUI();return}setTimeout(drawUI,0);ui.root.querySelector(".ved-name").value=S.name;ui.root.querySelector(".ved-ratio").value=S.ratio;drawTL();drawPanel();render()}
+function drawTL(){if(ui.mini)return;const px=pxs(),vt=ui.root.querySelector(".ved-vtrack"),tt=ui.root.querySelector(".ved-ttrack"),ru=ui.root.querySelector(".ved-ruler");const tot=total();
+ ru.innerHTML="";for(let s=0;s<=tot;s+=tot>60?10:tot>20?5:1)ru.insertAdjacentHTML("beforeend",`<i style="left:${s*px}px">${fmt(s).replace(/\.0$/,"")}</i>`);
+ vt.innerHTML=S.clips.map((c,i)=>`<div class="ved-item clip${sel?.id===c.id?" on":""}" data-id="${c.id}" data-type="clip" style="left:${startOf(i)*px}px;width:${dur(c)*px}px"><b>${esc(S.media[c.src].name)}</b><small>${dur(c).toFixed(1)} s${c.speed!==1?" · "+c.speed+"×":""}</small></div>${S.trans[i]&&S.trans[i].type!=="cut"&&i<S.clips.length-1?`<span class="ved-tr" style="left:${(startOf(i)+dur(c))*px}px" title="${TRANS[S.trans[i].type]}">◆</span>`:""}`).join("");
+ tt.innerHTML=[...S.texts.map(t=>({...t,type:"text",lab:t.text})),...S.stickers.map(k=>({...k,type:"sticker",lab:k.kind==="emoji"?k.value:SHAPES[k.value]}))].map(o=>`<div class="ved-item ${o.type}${sel?.id===o.id?" on":""}" data-id="${o.id}" data-type="${o.type}" style="left:${o.start*px}px;width:${Math.max(18,(o.end-o.start)*px)}px"><b>${esc(o.lab||"")}</b></div>`).join("");
+ ui.root.querySelectorAll(".ved-item").forEach(d=>{d.onpointerdown=e=>{e.stopPropagation();sel={type:d.dataset.type,id:d.dataset.id};tab=sel.type==="clip"?"clip":sel.type==="text"?"text":"stk";drawTL();drawPanel();
+  if(sel.type!=="clip"){const o=(sel.type==="text"?S.texts:S.stickers).find(x=>x.id===sel.id),x0=e.clientX,s0=o.start,e0=o.end;let moved=false;const mv=ev=>{const dx=(ev.clientX-x0)/pxs();if(Math.abs(dx)>.05&&!moved){moved=true;snapshot()}const L=e0-s0;o.start=clamp(s0+dx,0,Math.max(0,total()-L));o.end=o.start+L;drawTL();render()},up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)}
+  else{const tl=ui.root.querySelector(".ved-tl"),R=tl.getBoundingClientRect();seek((e.clientX-R.left+tl.scrollLeft-12)/pxs())}}})}
+function drawUI(){if(!ui||ui.mini){if(ui?.mini)miniUI();return}ui.root.querySelector(".ved-time").textContent=fmt(T)+" / "+fmt(total());ui.root.querySelector(".ved-head").style.left=(T*pxs()+12)+"px";
+ ui.root.querySelector(".ved-play").innerHTML=playing?I('<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>'):I('<path d="M7 4v16l13-8z" fill="currentColor"/>')}
+const rng=(lab,key,obj,min,max,step,fmtv=v=>v)=>`<label class="ved-rng"><span>${lab}<em>${fmtv(obj[key])}</em></span><input type="range" min="${min}" max="${max}" step="${step}" value="${obj[key]}" data-k="${key}"></label>`;
+function bindRanges(obj,after){ui.panel.querySelectorAll("input[type=range][data-k]").forEach(r=>{r.onpointerdown=()=>snapshot();r.oninput=()=>{obj[r.dataset.k]=+r.value;r.previousElementSibling.querySelector("em").textContent=r.value;after&&after();render()}})}
+function split(){const p=at(T);if(!p)return;const c=S.clips[p.i];if(p.lt-c.in<.15||c.out-p.lt<.15)return toast("Tady rozdělit nejde");snapshot();const n={...c,id:uid(),in:p.lt};c.out=p.lt;S.clips.splice(p.i+1,0,n);drawTL();drawPanel();toast("Klip rozdělen")}
+function delSel(){if(!sel)return;snapshot();if(sel.type==="clip"){if(S.clips.length<2)return toast("Poslední klip smazat nejde");S.clips=S.clips.filter(c=>c.id!==sel.id)}else if(sel.type==="text")S.texts=S.texts.filter(t=>t.id!==sel.id);else S.stickers=S.stickers.filter(t=>t.id!==sel.id);sel=null;seek(Math.min(T,total()-.01));drawTL();drawPanel()}
+function drawPanel(){if(!ui||ui.mini)return;ui.root.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));const P=ui.panel;
+ if(tab==="ai"){P.innerHTML=`<div class="ved-ai"><p>Napiš, co mám s videem udělat. Můžeš pak cokoliv upravit sám.</p><textarea placeholder="Např. udělej z toho epický trailer s titulky, filmovým filtrem a hudbou"></textarea><div class="ved-chips">${["Epický trailer","Vlog s titulky","Rychlý TikTok 9:16","Filmový styl","Zpomalené momenty"].map(x=>`<button>${x}</button>`).join("")}</div><button class="ved-go">${I('<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>')}Upravit pomocí AI</button><small class="ved-st"></small></div>`;
+  const ta=P.querySelector("textarea");P.querySelectorAll(".ved-chips button").forEach(b=>b.onclick=()=>{ta.value=b.textContent});P.querySelector(".ved-go").onclick=()=>aiEdit(ta.value,P.querySelector(".ved-st"))}
+ else if(tab==="clip"){const c=S.clips.find(x=>x.id===sel?.id)||S.clips[at(T)?.i||0];if(!c){P.innerHTML="";return}sel={type:"clip",id:c.id};const m=S.media[c.src];
+  P.innerHTML=`<div class="ved-row"><button class="ved-b" data-a="split">Rozdělit v místě přehrávání</button><button class="ved-b" data-a="dup">Zdvojit</button><button class="ved-b" data-a="left">← Posunout</button><button class="ved-b" data-a="right">Posunout →</button><button class="ved-b bad" data-a="del">Smazat</button></div>${rng("Začátek (s)","in",c,0,(m.dur-.1).toFixed(1),.1)}${rng("Konec (s)","out",c,.1,m.dur.toFixed(1),.1)}${rng("Rychlost","speed",c,.25,4,.05,v=>v+"×")}${rng("Hlasitost klipu","vol",c,0,1,.05)}`;
+  bindRanges(c,()=>{if(c.out<=c.in+.1)c.out=c.in+.1;drawTL()});P.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const i=S.clips.indexOf(c);if(b.dataset.a==="split")split();if(b.dataset.a==="del")delSel();if(b.dataset.a==="dup"){snapshot();S.clips.splice(i+1,0,{...c,id:uid()})}if(b.dataset.a==="left"&&i>0){snapshot();[S.clips[i-1],S.clips[i]]=[S.clips[i],S.clips[i-1]]}if(b.dataset.a==="right"&&i<S.clips.length-1){snapshot();[S.clips[i+1],S.clips[i]]=[S.clips[i],S.clips[i+1]]}drawTL();drawPanel();render()})}
+ else if(tab==="text"){const t=S.texts.find(x=>x.id===sel?.id);
+  P.innerHTML=`<div class="ved-row"><button class="ved-b pri" data-a="add">+ Přidat text</button><button class="ved-b" data-a="sub">+ Titulek</button><button class="ved-b" data-a="lower">+ Jmenovka</button>${t?'<button class="ved-b bad" data-a="del">Smazat text</button>':""}</div>`+(t?`<input class="ved-in" value="${esc(t.text)}" maxlength="140"><div class="ved-row">${Object.entries(STY).map(([k,n])=>`<button class="ved-b${t.style===k?" on":""}" data-st="${k}">${n}</button>`).join("")}</div><div class="ved-row">${Object.entries(ANIMS).map(([k,n])=>`<button class="ved-b${t.anim===k?" on":""}" data-an="${k}">${n}</button>`).join("")}</div><div class="ved-row">${Object.keys(FONTS).map(k=>`<button class="ved-b${t.font===k?" on":""}" data-fn="${k}" style="font-family:${FONTS[k]}">${k}</button>`).join("")}<input type="color" value="${t.color}" class="ved-col"></div>${rng("Velikost","size",t,.02,.25,.005)}${rng("Vodorovně","x",t,0,1,.01)}${rng("Svisle","y",t,0,1,.01)}${rng("Od (s)","start",t,0,total().toFixed(1),.1)}${rng("Do (s)","end",t,.1,total().toFixed(1),.1)}`:`<p class="ved-hint">Vyber text na časové ose, nebo přidej nový.</p>`);
+  P.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(b.dataset.a==="del")return delSel();snapshot();const st=b.dataset.a==="sub"?"subtitle":b.dataset.a==="lower"?"lower":"title";const n={id:uid(),text:st==="subtitle"?"Titulek":st==="lower"?"Jméno Příjmení":"Nadpis",start:T,end:Math.min(total(),T+3),x:st==="lower"?.08:.5,y:st==="subtitle"?.86:st==="lower"?.8:.5,size:st==="title"?.09:.05,color:st==="lower"?"#3e91ff":"#ffffff",font:"Sora",style:st,anim:st==="subtitle"?"fade":"pop"};S.texts.push(n);sel={type:"text",id:n.id};drawTL();drawPanel();render()});
+  if(t){const inp=P.querySelector(".ved-in");inp.onfocus=()=>snapshot();inp.oninput=()=>{t.text=inp.value;drawTL();render()};P.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{snapshot();t.style=b.dataset.st;drawPanel();render()});P.querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>{snapshot();t.anim=b.dataset.an;drawPanel();seek(t.start)});P.querySelectorAll("[data-fn]").forEach(b=>b.onclick=()=>{snapshot();t.font=b.dataset.fn;drawPanel();render()});const col=P.querySelector(".ved-col");col.oninput=()=>{t.color=col.value;render()};bindRanges(t,()=>{if(t.end<=t.start)t.end=t.start+.2;drawTL()})}}
+ else if(tab==="fx"){const f=S.filter;P.innerHTML=`<div class="ved-grid">${Object.entries(PRESETS).map(([k,v])=>`<button class="ved-pre${f.preset===k?" on":""}" data-p="${k}"><i style="filter:${v.f||"none"}"></i>${v.n}</button>`).join("")}</div>${rng("Jas","bright",f,.5,1.5,.01)}${rng("Kontrast","contrast",f,.5,1.8,.01)}${rng("Sytost","sat",f,0,2,.01)}${rng("Vinětace","vignette",S,0,1,.01)}<label class="ved-tg"><input type="checkbox" ${S.letterbox?"checked":""}> Filmové černé pruhy (2,39:1)</label>`;
+  P.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{snapshot();f.preset=b.dataset.p;drawPanel();render()});P.querySelectorAll("input[type=range]").forEach(r=>{const o=r.dataset.k==="vignette"?S:f;r.onpointerdown=()=>snapshot();r.oninput=()=>{o[r.dataset.k]=+r.value;r.previousElementSibling.querySelector("em").textContent=r.value;render()}});P.querySelector(".ved-tg input").onchange=e=>{snapshot();S.letterbox=e.target.checked;render()}}
+ else if(tab==="tr"){P.innerHTML=S.clips.length<2?`<p class="ved-hint">Přechody jsou mezi klipy. Rozděl video (karta Klip) nebo přidej další video.</p>`:S.clips.slice(0,-1).map((c,i)=>`<div class="ved-trow"><span>Střih ${i+1}</span><select data-i="${i}">${Object.entries(TRANS).map(([k,n])=>`<option value="${k}" ${(S.trans[i]?.type||"cut")===k?"selected":""}>${n}</option>`).join("")}</select><button class="ved-b" data-go="${i}">Ukázat</button></div>`).join("")+`<button class="ved-b" data-all>Stejný přechod všude</button>`;
+  P.querySelectorAll("select[data-i]").forEach(s=>s.onchange=()=>{snapshot();S.trans[s.dataset.i]={type:s.value,dur:.6};drawTL();seek(startOf(+s.dataset.i+1)-.5);play()});P.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{seek(startOf(+b.dataset.go+1)-.8);play()});const all=P.querySelector("[data-all]");if(all)all.onclick=()=>{const v=P.querySelector("select").value;snapshot();S.clips.forEach((c,i)=>S.trans[i]={type:v,dur:.6});drawPanel();drawTL()}}
+ else if(tab==="music"){P.innerHTML=`<div class="ved-grid">${[["","Bez hudby"],...Object.entries(MUSIC).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="ved-pre${(S.audio.music||"")===k?" on":""}" data-m="${k}">${n}</button>`).join("")}</div><p class="ved-hint">Hudbu vyrábí zvukový engine AdrrexAI, takže ji smíš použít kdekoliv.</p>${rng("Hlasitost hudby","musicVol",S.audio,0,1,.05)}${rng("Hlasitost videa","origVol",S.audio,0,1,.05)}`;
+  P.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{snapshot();b.textContent="Vyrábím…";await setMusic(b.dataset.m||null);if(playing)startMusic(T)});bindRanges(S.audio,()=>{if(musicGain)musicGain.gain.value=S.audio.musicVol;if(origGain)origGain.gain.value=S.audio.origVol})}
+ else if(tab==="thumb"){thumbPanel(P)}
+ else if(tab==="stk"){const k=S.stickers.find(x=>x.id===sel?.id);P.innerHTML=`<div class="ved-emo">${EMO.map(e=>`<button data-e="${e}">${e}</button>`).join("")}${Object.entries(SHAPES).map(([s,n])=>`<button data-s="${s}" title="${n}">${n}</button>`).join("")}</div>`+(k?`<div class="ved-row"><button class="ved-b bad" data-del>Smazat nálepku</button>${k.kind==="shape"?`<input type="color" value="${k.color}" class="ved-col">`:""}</div>${rng("Velikost","scale",k,.2,4,.05)}${rng("Otočení","rot",k,-180,180,1)}${rng("Vodorovně","x",k,0,1,.01)}${rng("Svisle","y",k,0,1,.01)}`:"");
+  P.querySelectorAll("[data-e],[data-s]").forEach(b=>b.onclick=()=>{snapshot();const n={id:uid(),kind:b.dataset.e?"emoji":"shape",value:b.dataset.e||b.dataset.s,start:T,end:Math.min(total(),T+2.5),x:.75,y:.25,scale:1,rot:0,color:"#ffd34d"};S.stickers.push(n);sel={type:"sticker",id:n.id};drawTL();drawPanel();render()});
+  if(k){P.querySelector("[data-del]").onclick=delSel;const c=P.querySelector(".ved-col");if(c)c.oninput=()=>{k.color=c.value;render()};bindRanges(k)}}}
+
+// ---------- Náhledovka (thumbnail 1280×720) ----------
+const TH={text:"NEUVĚŘITELNÉ!",sub:"",color:"#ffd34d",style:"yt",emoji:"😱",arrow:true,zoom:1.15,bright:1.15,side:"right"};
+function drawThumb(cv){const W=1280,H=720;cv.width=W;cv.height=H;const x=cv.getContext("2d");const old={...S.filter},oldR=S.ratio,ot=S.texts,os=S.stickers,lb=S.letterbox;
+ S.texts=[];S.stickers=[];S.letterbox=false;S.ratio="16:9";S.filter={...S.filter,sat:S.filter.sat*1.25,contrast:S.filter.contrast*1.1,bright:S.filter.bright*TH.bright};
+ x.save();const z=TH.zoom;x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2,-H/2);drawFrame(x,W,H,T,false);x.restore();S.filter=old;S.ratio=oldR;S.texts=ot;S.stickers=os;S.letterbox=lb;
+ const right=TH.side==="right",tx=right?W*.06:W*.94;
+ const g=x.createLinearGradient(right?0:W,0,right?W*.65:W*.35,0);g.addColorStop(0,"rgba(0,0,0,.65)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const words=TH.text.toUpperCase().split(" ").filter(Boolean);let fs=190,lines=[];
+ for(;fs>=60;fs-=6){x.font=`900 ${fs}px ${FONTS.Bebas}`;lines=[];let cur="";for(const w of words){const t=cur?cur+" "+w:w;if(x.measureText(t).width>W*.56&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);if(lines.length<=3&&lines.every(l=>x.measureText(l).width<=W*.6)&&lines.length*fs*.95<H*.62)break}
+ x.font=`900 ${fs}px ${FONTS.Bebas}`;x.textAlign=right?"left":"right";x.textBaseline="top";x.lineJoin="round";
+ lines.slice(0,4).forEach((l,i)=>{const y=H*.12+i*fs*.95;x.lineWidth=fs*.16;x.strokeStyle="#000";x.strokeText(l,tx,y);x.fillStyle=i===lines.length-1&&TH.style==="yt"?TH.color:"#fff";if(TH.style==="neon"){x.shadowColor=TH.color;x.shadowBlur=40;x.fillStyle="#fff"}x.fillText(l,tx,y);x.shadowBlur=0});
+ if(TH.sub){x.font=`800 48px ${FONTS.Sora}`;const w=x.measureText(TH.sub).width,y=H*.12+Math.min(4,lines.length)*fs*.95+20,bx=right?tx:tx-w-36;x.fillStyle=TH.color;x.beginPath();x.roundRect(bx,y,w+36,70,14);x.fill();x.fillStyle="#111";x.textAlign="left";x.fillText(TH.sub,bx+18,y+12)}
+ if(TH.emoji){x.font=`210px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"`;x.textAlign="center";x.textBaseline="middle";x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=30;x.fillText(TH.emoji,right?W*.82:W*.18,H*.7);x.shadowBlur=0}
+ if(TH.arrow){x.save();x.translate(right?W*.62:W*.38,H*.55);x.scale(right?1:-1,1);x.strokeStyle="#ff2a2a";x.fillStyle="#ff2a2a";x.lineWidth=26;x.lineCap="round";x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=16;x.beginPath();x.moveTo(-90,-80);x.quadraticCurveTo(10,-90,70,20);x.stroke();x.beginPath();x.moveTo(110,60);x.lineTo(20,40);x.lineTo(95,-25);x.closePath();x.fill();x.restore()}
+ x.strokeStyle="rgba(255,255,255,.0)";}
+function thumbPanel(P){P.innerHTML=`<canvas class="ved-thumb"></canvas><p class="ved-hint">Posuň přehrávání na snímek, který chceš v náhledovce, a klepni na Obnovit.</p><input class="ved-in" data-th="text" value="${esc(TH.text)}" maxlength="40" placeholder="Velký nápis"><input class="ved-in" data-th="sub" value="${esc(TH.sub)}" maxlength="30" placeholder="Malý štítek (nepovinné)">
+ <div class="ved-row"><button class="ved-b${TH.style==="yt"?" on":""}" data-ts="yt">YouTube</button><button class="ved-b${TH.style==="neon"?" on":""}" data-ts="neon">Neon</button><button class="ved-b" data-side>Text ${TH.side==="right"?"vlevo":"vpravo"}</button><button class="ved-b${TH.arrow?" on":""}" data-arrow>Šipka</button><input type="color" value="${TH.color}" class="ved-col"></div>
+ <div class="ved-emo">${["","😱","🤯","😂","🔥","💀","😍","🚀","💰","👀","❗","❓"].map(e=>`<button data-te="${e}" class="${TH.emoji===e?"on":""}">${e||"Bez"}</button>`).join("")}</div>${rng("Přiblížení","zoom",TH,1,1.8,.01)}${rng("Jas","bright",TH,.8,1.6,.01)}
+ <div class="ved-row"><button class="ved-b" data-re>Obnovit ze snímku</button><button class="ved-b" data-ai>Navrhnout AI</button><button class="ved-b pri" data-dl>Stáhnout náhledovku (PNG)</button></div>`;
+ const cv=P.querySelector("canvas"),re=()=>drawThumb(cv);re();
+ P.querySelectorAll("[data-th]").forEach(i=>i.oninput=()=>{TH[i.dataset.th]=i.value;re()});P.querySelectorAll("[data-ts]").forEach(b=>b.onclick=()=>{TH.style=b.dataset.ts;thumbPanel(P)});
+ P.querySelector("[data-side]").onclick=()=>{TH.side=TH.side==="right"?"left":"right";thumbPanel(P)};P.querySelector("[data-arrow]").onclick=()=>{TH.arrow=!TH.arrow;thumbPanel(P)};
+ P.querySelector(".ved-col").oninput=e=>{TH.color=e.target.value;re()};P.querySelectorAll("[data-te]").forEach(b=>b.onclick=()=>{TH.emoji=b.dataset.te;thumbPanel(P)});
+ P.querySelectorAll("input[type=range]").forEach(r=>r.oninput=()=>{TH[r.dataset.k]=+r.value;r.previousElementSibling.querySelector("em").textContent=r.value;re()});
+ P.querySelector("[data-re]").onclick=re;P.querySelector("[data-dl]").onclick=()=>{re();cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(S.name||"nahledovka")+" - náhledovka.png";a.click()},"image/png")};
+ P.querySelector("[data-ai]").onclick=async e=>{const b=e.currentTarget;b.textContent="Přemýšlím…";try{const {data}=await sb.functions.invoke("chat",{body:{message:`Navrhni text na YouTube nahledovku pro video "${S.name}"${S.texts.length?" s texty: "+S.texts.map(t=>t.text).join(", "):""}. Odpovez POUZE JSON {"text":"max 4 slova velkymi pismeny","sub":"max 3 slova nebo prazdne","emoji":"jedno emoji"}`,mode:"chat",learn:false,tier:"fast"}});const j=JSON.parse(String(data.reply).match(/\{[\s\S]*\}/)[0]);Object.assign(TH,{text:String(j.text||TH.text).slice(0,40),sub:String(j.sub||"").slice(0,30),emoji:String(j.emoji||TH.emoji).slice(0,4)});thumbPanel(P)}catch{b.textContent="Navrhnout AI";toast("AI teď neodpověděla")}}}
+
+// ---------- AI úpravy ----------
+const EDIT_GUIDE="VIDEO EDITOR: Uzivatel upravuje video v editoru AdrrexAI. Odpovez jednou vetou a pak blokem kodu s jazykem adrrex-edit, ktery obsahuje JSON plan: title, ratio (16:9, 9:16, 1:1, 4:5 nebo 21:9), clips (pole: src = index videa od 0, in a out v sekundach v puvodnim videu, speed 0.25 az 4, vol 0 az 1), transitions (pole: after = index klipu, type = cut, fade, flash, zoom, whip, glitch nebo blur, dur v s), texts (pole: text, start, end v sekundach vysledneho videa, style = title, subtitle, neon, film nebo lower, anim = fade, pop, slide, type, glow nebo zoom, x a y 0 az 1, size 0.02 az 0.25, color, font = Sora, Inter, Bebas, Serif nebo Mono), stickers (pole: value = emoji nebo arrow, circle, star, rect, underline, start, end, x, y, scale, rot), filter (none, cinematic, warm, cold, bw, vintage, vivid, noir, dream), letterbox true/false, vignette 0 az 1, music (epic, chill, hype, sad nebo null), musicVol, origVol. Vyber nejlepsi momenty, at to vypada profesionalne jako od strihace. Nepouzivej vic nez je potreba.";
+window.VED_GUIDE=EDIT_GUIDE;
+async function aiEdit(q,st){if(!q.trim())return toast("Napiš, co mám udělat");st.textContent="AI upravuje video…";
+ const info=S.media.map((m,i)=>`video ${i}: ${m.name}, ${m.dur.toFixed(1)} s, ${m.w}x${m.h}`).join("; ");
+ const cur=JSON.stringify({ratio:S.ratio,clips:S.clips.map(c=>({src:c.src,in:+c.in.toFixed(2),out:+c.out.toFixed(2),speed:c.speed})),texts:S.texts.map(t=>({text:t.text,start:+t.start.toFixed(1),end:+t.end.toFixed(1),style:t.style})),filter:S.filter.preset,music:S.audio.music});
+ try{const {data,error}=await sb.functions.invoke("chat",{body:{message:`Videa: ${info}. Aktualni stav editoru: ${cur}. Pozadavek: ${q}`,mode:"chat",instructions:EDIT_GUIDE,learn:false,tier:"smart"}});
+  if(error)throw error;const m=String(data?.reply||"").match(/```adrrex-edit\s*([\s\S]*?)```/);if(!m)throw new Error("AI neposlala plán");applyPlan(JSON.parse(m[1]));seek(0);st.textContent="Hotovo ✅ Můžeš cokoliv upravit sám.";play()}
+ catch(e){st.textContent="Nepovedlo se: "+(e.message||e)}}
+
+
+// ---------- přehrávač přímo v chatu (bez speciálního režimu) ----------
+function miniUI(){if(!ui?.mini)return;const r=ui.root,tt=total();r.querySelector(".vx-time").textContent=fmt(T)+" / "+fmt(tt);r.querySelector(".vx-bar i").style.width=(tt?T/tt*100:0)+"%";
+ r.querySelector(".vx-play").innerHTML=playing?I('<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>'):I('<path d="M7 4v16l13-8z" fill="currentColor"/>')}
+async function mountMini(card,vids,plan){if(ui)close();const media=await loadMedia(vids);S=newState(media);S.clips=media.map((m,k)=>({id:uid(),src:k,in:0,out:m.dur,speed:1,vol:1}));
+ ui={root:card,cv:card.querySelector("canvas"),panel:null,mini:true};card.classList.add("vx-on");applyPlan(plan);seek(0);render();miniUI()}
+// ---------- vstupy ----------
+window.openVideoEditor=(vids,plan)=>{if(vids&&vids.length)return open(vids,plan);const inp=document.createElement("input");inp.type="file";inp.accept="video/*";inp.multiple=true;inp.onchange=()=>{const f=[...inp.files].slice(0,8);if(f.length)open(f.map(x=>({url:URL.createObjectURL(x),name:x.name})),plan)};inp.click()};
+window.vedCard=P=>{const vids=window.__lastVideos||[];const b=el(`<div class="vx"><div class="vx-head"><span>${I('<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/>')}</span><div><b>${esc(P.title||"Upravené video")}</b><small>${(P.clips||[]).length} klipů · ${(P.texts||[]).length} textů${P.music?" · hudba":""}${P.filter&&P.filter!=="none"?" · "+(PRESETS[P.filter]?.n||""):""}</small></div></div><div class="vx-stage"><canvas></canvas><button class="vx-big">${I('<path d="M7 4v16l13-8z" fill="currentColor"/>')}</button></div><div class="vx-ctrl"><button class="vx-play"></button><div class="vx-bar"><i></i></div><span class="vx-time"></span></div><div class="vx-btns"><button class="vx-dl">${I('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}Stáhnout video</button><button class="vx-ed">Upravit v editoru</button></div></div>`);
+ if(!vids.length){b.querySelector(".vx-stage").innerHTML='<p class="ved-hint" style="padding:20px">Video k úpravě se nenašlo. Pošli ho znovu.</p>';return b}
+ const go=async()=>{if(!ui||ui.root!==b)await mountMini(b,vids,P);playing?pause():play()};b.querySelector(".vx-big").onclick=go;b.querySelector(".vx-stage canvas").onclick=go;b.querySelector(".vx-play").onclick=go;
+ b.querySelector(".vx-bar").onclick=async e=>{if(!ui||ui.root!==b)await mountMini(b,vids,P);const R=e.currentTarget.getBoundingClientRect();seek((e.clientX-R.left)/R.width*total())};
+ b.querySelector(".vx-dl").onclick=async()=>{if(!ui||ui.root!==b)await mountMini(b,vids,P);exportVideo()};
+ b.querySelector(".vx-ed").onclick=()=>{const plan=S&&ui?.root===b?JSON.parse(JSON.stringify({...P})):P;close();window.openVideoEditor(vids,plan)};
+ setTimeout(()=>mountMini(b,vids,P).catch(()=>{}),200);return b};
+})();
+
+/* ===== Animace vypnutí: nápis se vrátí do planety, planeta zhasne ===== */
+window.playOutro=function(){if(document.getElementById("tvOut"))return 0;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return 0;
+ const o=document.createElement("div");o.id="tvOut";o.innerHTML='<div class="to-row"><div class="to-mark"><svg viewBox="0 0 100 100"><defs><radialGradient id="toP" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#07123d"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#toP)"/><path class="to-ring" d="M10 64c11 9 52-1 82-28" pathLength="1"/></svg></div><div class="to-word"><span>Adrrex</span><span class="ai">AI</span></div></div><div class="to-line"></div>';
+ document.body.appendChild(o);return 1150};
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
