@@ -1731,7 +1731,7 @@ html.light .plan.pp .plprice b,html.sk-senior .plan.pp .plprice b{background:non
 .pp-essay p{margin:0 0 12px;line-height:1.65;font-size:15px;opacity:.88}.pp-essay b{color:#f5c86a}.pp-essay .pp-sign{opacity:.7;font-style:italic;margin:4px 0 0}
 html.light .pp-essay h3,html.sk-senior .pp-essay h3{background:none;color:#1f1e1d}html.light .pp-essay b,html.sk-senior .pp-essay b{color:#b07a17}
 /* prémiový vzhled (Neomezený) */
-.pm-badge{position:fixed;z-index:5;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#2a1a05;background:linear-gradient(110deg,#f5c86a,#ffd98f,#ff9fb8,#f5c86a);background-size:200% 100%;animation:atshine 4s linear infinite;box-shadow:0 4px 18px -4px rgba(245,200,106,.7)}
+.pm-badge{position:fixed;z-index:5;pointer-events:none;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#2a1a05;background:linear-gradient(110deg,#f5c86a,#ffd98f,#ff9fb8,#f5c86a);background-size:200% 100%;animation:atshine 4s linear infinite;box-shadow:0 4px 18px -4px rgba(245,200,106,.7)}
 html.premium #hTitle{color:#f5c86a!important;text-shadow:0 0 24px rgba(245,200,106,.45)}html.premium #hTitle *:not(.pm-badge):not(.pm-badge *){color:inherit!important;-webkit-text-fill-color:currentColor}
 html.premium #sendBtn:not(:disabled){background:linear-gradient(135deg,#f5c86a,#ff9fb8)!important;color:#2a1a05!important;box-shadow:0 8px 24px -8px rgba(245,200,106,.8)!important}
 html.premium .composer,html.premium #composer{box-shadow:0 0 0 1px rgba(245,200,106,.28),0 18px 50px -24px rgba(245,200,106,.5)!important}
@@ -1857,7 +1857,7 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797618998";</script>
+<script>window.ADX_BUILD="1797619045";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -4776,7 +4776,7 @@ window.openWatch=openWatch;
 /* ===== Neomezený tarif = prémiová aplikace ===== */
 (()=>{const st=()=>{const on=typeof UNL==="function"&&UNL();document.documentElement.classList.toggle("premium",!!on);
   const t=document.getElementById("hTitle");if(t&&on&&!document.getElementById("pmBadge")){const b=document.createElement("span");b.id="pmBadge";b.className="pm-badge";b.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>Premium';t.insertAdjacentElement("afterend",b)}
-  const pb=document.getElementById("pmBadge");if(pb&&t){const r=t.getBoundingClientRect();pb.style.left=(r.right+8)+"px";pb.style.top=(r.top+r.height/2-11)+"px";pb.style.display=r.width?"":"none"}
+  const pb=document.getElementById("pmBadge");if(pb&&t){const rg=document.createRange();rg.selectNodeContents(t);const r=rg.getBoundingClientRect();pb.style.left=(r.right+10)+"px";pb.style.top=(r.top+r.height/2-11)+"px";pb.style.display=r.width?"":"none"}
   if(!on)document.getElementById("pmBadge")?.remove()};st();setInterval(st,1000)})();
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
