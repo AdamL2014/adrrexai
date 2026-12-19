@@ -2113,7 +2113,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797670642";</script>
+<script>window.ADX_BUILD="1797670694";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2623,6 +2623,7 @@ const VLANG=()=>String((VSET.dict&&VSET.dict!=="auto"?VSET.dict:(PREF.lang||navi
 const blobB64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.onerror=j;f.readAsDataURL(b)});
 async function transcribe(blob){const {data,error}=await sb.functions.invoke("stt",{body:{audio:await blobB64(blob),mime:blob.type,lang:VLANG()}});
   if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw new Error(m)}return (data?.text||"").trim()}
+window.recorder=(...a)=>recorder(...a);window.transcribeAudio=b=>transcribe(b);
 function recorder({auto=false,maxMs=60000,silenceMs=1300,waitMs=9000}={}){let stream,ctx,an,mr,chunks=[],raf,spoke=false,quietSince=0,t0=Date.now(),stopped=false,cancelled=false;
   const done=new Promise(async res=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch{toast("Mikrofon není povolený");return res(null)}
     ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);const buf=new Uint8Array(an.fftSize);
@@ -4303,11 +4304,18 @@ function openAgent(n){const desk=!!window.adrrexDesktop?.agentRun;
  const {sh,close}=sheet(`<div class="agx"><div class="agx-hero"><div class="agx-face"><svg viewBox="0 0 64 64"><rect x="6" y="9" width="52" height="46" rx="16" fill="#141b2d" stroke="rgba(139,92,255,.8)" stroke-width="2"/><ellipse class="agx-e" cx="24" cy="30" rx="4.5" ry="6" fill="#9fd8ff"/><ellipse class="agx-e" cx="40" cy="30" rx="4.5" ry="6" fill="#9fd8ff"/><path d="M23 43q9 6 18 0" stroke="#9fd8ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
  <div><h3>Agent Pepík</h3><p>Otevře si prohlížeč, najde, porovná ceny a dá věci do košíku. <b>Zaplatíš jen ty.</b></p></div></div>
  <div class="agx-ex">${EX.map(e=>`<button type="button" data-t="${esc(e[1])}">${e[0]}</button>`).join("")}</div>
- <textarea id="agT" rows="3" placeholder="Co mám udělat? Např. dej do košíku na Rohlíku…"></textarea>
+ <div style="position:relative"><textarea id="agT" rows="3" placeholder="Co mám udělat? Napiš nebo řekni hlasem…" style="padding-right:52px"></textarea><button type="button" id="agMic" aria-label="Říct hlasem" style="position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(139,92,255,.5);background:rgba(139,92,255,.15);color:#fff;display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
  <button class="agx-go" id="agGo">${desk?"Pustit Pepíka":"Zatím jen v aplikaci na PC"}</button>
  <div class="agx-safe"><span>Nikdy nezadá heslo ani kartu</span><span>U platby se zastaví</span><span>Vidíš každý krok</span></div>
  ${desk?"":`<p class="agx-note">Na mobilu a webu Pepík nakupovat zatím neumí – stáhni si AdrrexAI pro Windows nebo Linux a pusť ho tam.</p>`}</div>`);
  sh.querySelectorAll(".agx-ex button").forEach(b=>b.onclick=()=>{const t=sh.querySelector("#agT");t.value=b.dataset.t;t.focus()});
+ {const mic=sh.querySelector("#agMic"),ta=sh.querySelector("#agT");let rc=null;mic.onclick=async()=>{if(rc){rc.stop?.();return}
+   if(!window.recorder||!window.transcribeAudio)return toast("Hlas tady zatím nejde");
+   mic.style.background="rgba(239,68,68,.55)";ta.placeholder="Poslouchám… řekni, co mám udělat";
+   try{rc=window.recorder({auto:true,waitMs:9000,silenceMs:1300,maxMs:30000});const blob=await rc.done;rc=null;mic.style.background="rgba(139,92,255,.15)";
+     if(!blob){ta.placeholder="Nic jsem neslyšel, zkus to znovu";return}ta.placeholder="Rozumím…";const q=await window.transcribeAudio(blob);
+     if(q){ta.value=(ta.value?ta.value+" ":"")+q;ta.focus()}ta.placeholder="Co mám udělat? Napiš nebo řekni hlasem…"}
+   catch(e){rc=null;mic.style.background="rgba(139,92,255,.15)";toast(e.message||"Hlas se nepovedl")}}}
  sh.querySelector("#agGo").onclick=()=>{const t=sh.querySelector("#agT").value.trim();if(!desk)return toast("Agent Pepík zatím běží jen v aplikaci na PC");if(t.length<4)return toast("Napiš, co mám udělat");window.adrrexDesktop.agentRun(t);close();toast("Pepík vyráží ")}}
 
 /* ===== Agent Pepík v chatu (jako agent u GPT): režim Agent + úkol typu nákup/letenky Pepík pracuje v prohlížeči a kroky píše sem ===== */
