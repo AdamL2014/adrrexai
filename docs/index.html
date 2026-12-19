@@ -2117,7 +2117,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797714116";</script>
+<script>window.ADX_BUILD="1797714828";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5490,15 +5490,30 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
   const draw=()=>{const L=list(),n=slots(),A=PREF.agentActive||"";let h=`<div class="ag-row"><span class="ag-dot" style="background:#8b5cff"></span><div class="ag-i"><b>Agent Pepík</b><small>Základní agent, nakupuje a hledá</small></div><button data-a="sel" data-id="" class="${A?"":"on"}">${A?"Vybrat":"Aktivní"}</button></div>`;
    for(const a of L)h+=`<div class="ag-row"><span class="ag-dot" style="background:${esc(a.color)}"></span><div class="ag-i"><b>${esc(a.name)}</b><small>${esc(a.role||"bez popisu")}</small></div><button data-a="sel" data-id="${esc(a.id)}" class="${A===a.id?"on":""}">${A===a.id?"Aktivní":"Vybrat"}</button><button data-a="del" data-id="${esc(a.id)}" aria-label="Smazat">✕</button></div>`;
    for(let i=L.length;i<3;i++){const need=NEED[i+1];h+=i<n?"":`<div class="ag-row ag-lock"><span class="ag-dot" style="background:#888"></span><div class="ag-i"><b>Zamčený agent</b><small>Odemkne se v tarifu ${need}</small></div></div>`}
-   if(L.length<n)h+=`<h4 style="margin:14px 0 4px">Nový agent (${L.length}/${n})</h4><input class="ag-in" id="agN" maxlength="20" placeholder="Jméno, např. Kuba"><div class="ag-sw">${COL.map(c=>`<button data-a="col" data-c="${c}" class="${c===pick?"on":""}" style="background:${c}" aria-label="Barva"></button>`).join("")}</div><textarea class="ag-in" id="agR" rows="2" maxlength="200" placeholder="Co dělá? Např. programuje hry a staví servery"></textarea><button class="ag-in" data-a="add" style="background:#8b5cff;color:#fff;border:0;font-weight:700">Přidat agenta</button>`;
-   else if(n===0)h+=`<p class="rl-p">Vlastní agenty odemkneš v tarifu Plus (1), Pro (2) a Neomezený (3).</p>`;
+   if(L.length<n)h+=`<h4 style="margin:14px 0 4px">Nový agent (${L.length}/${n})</h4><input class="ag-in" id="agN" maxlength="20" placeholder="Jméno, např. Kuba"><div class="ag-sw">${COL.map(c=>`<button data-a="col" data-c="${c}" class="${c===pick?"on":""}" style="background:${c}" aria-label="Barva"></button>`).join("")}</div><textarea class="ag-in" id="agR" rows="2" maxlength="200" placeholder="Osobnost a práce, např. veselý stavitel, který miluje kopání"></textarea><button class="ag-in" data-a="add" style="background:#8b5cff;color:#fff;border:0;font-weight:700">Přidat agenta</button>`;
+   if(L.length&&window.adrrexDesktop?.mcStart)h+=`<button class="ag-in" data-a="mc" style="margin-top:12px;background:#2f9e44;color:#fff;border:0;font-weight:700">Hrát Minecraft</button>`;
+   if(L.length>=n&&n===0)h+=`<p class="rl-p">Vlastní agenty odemkneš v tarifu Plus (1), Pro (2) a Neomezený (3).</p>`;
    sh.querySelector("#agBody").innerHTML=h};
   sh.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const k=b.dataset.a;
    if(k==="sel"){PREF.agentActive=b.dataset.id;savePrefs()}
    else if(k==="del"){PREF.agents=list().filter(a=>a.id!==b.dataset.id);if(PREF.agentActive===b.dataset.id)PREF.agentActive="";savePrefs()}
    else if(k==="col"){pick=b.dataset.c;sh.querySelectorAll('[data-a="col"]').forEach(x=>x.classList.toggle("on",x===b));return}
+   else if(k==="mc"){openMc();return}
    else if(k==="add"){const name=sh.querySelector("#agN").value.trim();if(name.length<2)return toast("Napiš jméno agenta.");if(list().length>=slots())return toast("Víc agentů tvůj tarif nemá.");PREF.agents=[...list(),{id:"a"+Date.now().toString(36),name,color:pick,role:sh.querySelector("#agR").value.trim()}];savePrefs()}
    draw();sync()});draw()}
+ function openMc(){const D=window.adrrexDesktop;if(!D?.mcStart)return toast("Tohle jde jen v aplikaci pro Windows.");
+  const {sh,close}=sheet(`<h3 class="rl-h">Hrát Minecraft</h3><p class="rl-p">Tví agenti se připojí na server jako normální hráči, každý se svou osobností. Nepoužívají tvůj účet ani heslo, takže to jde jen na server s vypnutým <b>online-mode</b> (offline / vlastní nebo kamarádův server).</p><input class="ag-in" id="mcH" placeholder="Adresa serveru, např. mujserver.cz:25565" value="${esc(PREF.mcHost||"")}"><input class="ag-in" id="mcV" placeholder="Verze (nepovinné), např. 1.21.1" value="${esc(PREF.mcVer||"")}"><button class="ag-in" id="mcGo" style="background:#2f9e44;color:#fff;border:0;font-weight:700">Připojit agenty</button><button class="ag-in" id="mcNo" style="margin-top:6px">Odpojit</button><div id="mcSt" class="rl-p" style="margin-top:10px;white-space:pre-line"></div>`);
+  const st=sh.querySelector("#mcSt"),show=a=>{st.textContent=(a||[]).map(x=>`${x.name}: ${x.state}${x.say?` — „${x.say}“`:""}`).join("\n")};
+  D.onMc?.(show);
+  sh.querySelector("#mcGo").onclick=async()=>{const raw=sh.querySelector("#mcH").value.trim().replace(/^[a-z]+:\/\//i,""),ver=sh.querySelector("#mcV").value.trim();if(!raw)return toast("Napiš adresu serveru.");
+   const m=raw.match(/^([^:\s]+)(?::(\d{1,5}))?$/);if(!m)return toast("Adresa má tvar server.cz nebo server.cz:25565.");
+   let ses;try{ses=(await sb.auth.getSession()).data.session}catch{}if(!ses)return toast("Nejdřív se přihlas.");
+   PREF.mcHost=raw;PREF.mcVer=ver;savePrefs();
+   const rk=({mini:1,plus:2,pro:3,unl:4,unlimited:4})[ses.user?.app_metadata?.plan]||0,L=list().slice(0,SLOTS[rk]||0).map(a=>({id:a.id,name:a.name,role:a.role}));
+   st.textContent="Připojuji…";const r=await D.mcStart({url:SB_URL,anon:SB_KEY,token:ses.access_token,host:m[1],port:+m[2]||25565,version:ver,agents:L});
+   if(r?.error){st.textContent=r.error;return}
+   clearInterval(window.__mcTk);window.__mcTk=setInterval(async()=>{try{const s2=(await sb.auth.getSession()).data.session;if(s2)D.mcToken(s2.access_token)}catch{}},300000)};
+  sh.querySelector("#mcNo").onclick=async()=>{clearInterval(window.__mcTk);await D.mcStop();st.textContent="Odpojeno."}}
  if(ag)ag.onclick=open;window.openAgents=open;
 })();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
