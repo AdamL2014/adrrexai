@@ -1967,6 +1967,14 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .srcf a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(127,160,255,.1);border:1px solid rgba(127,160,255,.2);color:inherit;text-decoration:none;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srcf a img{width:14px;height:14px;border-radius:3px}
 .srcf i{font-style:normal;opacity:.6}
+.find-card .fc-x{flex-basis:100%;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.find-card{flex-wrap:wrap}
+.fc-loc,.fc-cam{display:flex;flex-direction:column;gap:6px}.fc-loc small,.fc-cam small{opacity:.65;font-size:12.5px}
+.fc-loc iframe{width:100%;height:220px;border:0;border-radius:14px;background:#111}
+.fc-loc a{font-size:13px;color:#7fb8ff;text-decoration:none;font-weight:600}
+.fc-cam img{width:100%;border-radius:14px;display:block}
+.fc-btn{align-self:flex-start;height:40px;padding:0 18px;border-radius:20px;border:1px solid rgba(127,160,255,.35);background:rgba(127,160,255,.12);color:inherit;font:600 14px inherit;cursor:pointer}
+.fc-btn.on{background:rgba(255,59,48,.18);border-color:rgba(255,59,48,.55)}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
@@ -1991,6 +1999,16 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
  document.head.appendChild(st);
  const ui=document.createElement("div");ui.id="ringUI";ui.innerHTML='<div><b>Tady jsem!</b><small>Tvůj telefon zvoní přes AdrrexAI</small></div><button type="button">Našel jsem ho</button>';
  ui.querySelector("button").onclick=()=>{try{window.AdrrexRing&&AdrrexRing.close()}catch(e){}};
+ (function rep(){var c={};try{c=JSON.parse((window.AdrrexRing&&AdrrexRing.creds&&AdrrexRing.creds())||"{}")}catch(e){}if(!c.id||!c.secret)return;
+  var post=function(o){o.device_id=c.id;o.secret=c.secret;return fetch(c.url+"/functions/v1/findphone",{method:"POST",headers:{"Content-Type":"application/json",apikey:c.key},body:JSON.stringify(o)}).then(function(r){return r.json()}).catch(function(){return{}})};
+  var loc=function(){try{navigator.geolocation.getCurrentPosition(function(p){post({action:"report",lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)})},function(){},{enableHighAccuracy:true,timeout:20000,maximumAge:30000})}catch(e){}};
+  loc();setInterval(loc,30000);
+  var st=null,vid=null,cv=document.createElement("canvas"),tm=null,badge=document.createElement("div");badge.id="ringCam";badge.textContent="● Kamera je zapnutá – vidí ji majitel na počítači";
+  var bs=document.createElement("style");bs.textContent='#ringCam{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483200;padding:8px 14px;border-radius:999px;background:rgba(255,59,48,.18);border:1px solid rgba(255,59,48,.55);color:#ffd7d4;font:600 13px Sora,system-ui;white-space:nowrap;animation:rgP 1.6s ease-in-out infinite}';document.head.appendChild(bs);
+  var on=function(){if(st)return;navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:640}},audio:false}).then(function(s){st=s;vid=document.createElement("video");vid.muted=true;vid.playsInline=true;vid.srcObject=s;vid.play();document.body.appendChild(badge);
+    tm=setInterval(function(){if(!vid.videoWidth)return;var w=480,h=Math.round(w*vid.videoHeight/vid.videoWidth);cv.width=w;cv.height=h;cv.getContext("2d").drawImage(vid,0,0,w,h);post({action:"report",photo:cv.toDataURL("image/jpeg",.6)})},2000)}).catch(function(){})};
+  var off=function(){if(!st)return;clearInterval(tm);st.getTracks().forEach(function(t){t.stop()});st=null;badge.remove()};
+  setInterval(function(){post({action:"cmd"}).then(function(r){r&&r.camera?on():off()})},3000)})();
  const put=()=>{if(document.body){document.body.appendChild(ui)}else setTimeout(put,30)};put();
  })();</script>
 
@@ -2095,7 +2113,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797664605";</script>
+<script>window.ADX_BUILD="1797665099";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2982,6 +3000,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <div class="st-row"><span>${ico("bolt")}Zvuky aplikace</span><button class="tgl${PREF.sound!==false?" on":""}" data-t="sound" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
      <div class="st-row"><span>${ico("bolt")}„Hej AdrrexAI“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Najít telefon z počítače <small style="opacity:.6">(na PC napiš „prozvoň mi telefon“)</small></span><button class="tgl${PREF.find?" on":""}" id="findTgl" aria-label="Přepnout" onclick="toggleFind(this)"></button></div>
+     <div class="st-row"><span>${ico("lock")}Kamera a poloha při prozvonění<small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Když telefon prozvoníš z PC, uvidíš, kde je, a můžeš zapnout zadní kameru. Na telefonu je to vždy vidět.</small></span><button class="tgl${PREF.findCam?" on":""}" aria-label="Přepnout" onclick="toggleFindCam(this)"></button></div>
      <div class="st-row"><span>${ico("bolt")}Vyzkoušet prozvonění</span><button class="btn ghost" type="button" onclick="window.Capacitor?.Plugins?.AdrrexDevice?.testRing()">Zazvonit</button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
      <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
@@ -5106,8 +5125,22 @@ async function findChat(text){const box=document.getElementById("msgs");const ca
  try{const {data,error}=await sb.functions.invoke("findphone",{body:{action:"ring"}});let msg=data?.error;if(error){try{msg=(await error.context.json()).error}catch{}}
   if(msg){card.querySelector("b").textContent="Telefon jsem neprozvonil";card.querySelector("small").textContent=msg;card.classList.add("err");return}
   card.querySelector("b").textContent="Prozvonil jsem "+(data.phones>1?data.phones+" telefony":"telefon");
-  card.querySelector("small").textContent=data.online?"Telefon je online, do 15 s zazvoní a na displeji se ukáže AdrrexAI.":"Telefon teď není online. Zazvoní, jakmile se připojí k internetu (do 2 minut)."}
+  card.querySelector("small").textContent=data.online?"Telefon je online, do 15 s zazvoní a na displeji se ukáže AdrrexAI.":"Telefon teď není online. Zazvoní, jakmile se připojí k internetu (do 2 minut).";findWatch(card)}
  catch{card.querySelector("b").textContent="Nejde se připojit k internetu";card.classList.add("err")}}
+async function toggleFindCam(b){const P=window.Capacitor?.Plugins?.AdrrexDevice;if(!P?.findCam)return toast("Funguje jen v aplikaci v telefonu (verze 5.3 a novější)");
+ try{const r=await P.findCam({on:!PREF.findCam});PREF.findCam=!!r.on;savePrefs();b.classList.toggle("on",PREF.findCam);
+  if(PREF.findCam)setTimeout(async()=>{const q=await P.findCamState();toast(q.camera&&q.location?"Zapnuto: kamera i poloha":!q.camera&&!q.location?"Zapnuto – ještě povol kameru a polohu":q.camera?"Zapnuto – ještě povol polohu":"Zapnuto – ještě povol kameru")},2500);else toast("Kamera a poloha při prozvonění vypnuté")}catch(e){toast("Nepovedlo se: "+(e.message||e))}}
+window.toggleFindCam=toggleFindCam;
+function findWatch(card){const ex=document.createElement("div");ex.className="fc-x";ex.innerHTML='<div class="fc-loc"><small>Čekám na polohu telefonu…</small></div><div class="fc-cam"></div><button type="button" class="fc-btn">Zapnout kameru</button>';card.append(ex);
+ const btn=ex.querySelector(".fc-btn"),L=ex.querySelector(".fc-loc"),C=ex.querySelector(".fc-cam");let cam=false,t0=Date.now(),lastLoc="",lastPh="";
+ btn.onclick=async()=>{btn.disabled=true;cam=!cam;try{await sb.functions.invoke("findphone",{body:{action:"camera",on:cam}})}catch{}btn.textContent=cam?"Vypnout kameru":"Zapnout kameru";btn.classList.toggle("on",cam);if(cam&&!lastPh)C.innerHTML='<small>Zapínám kameru v telefonu… (do pár sekund)</small>';if(!cam)C.innerHTML="";btn.disabled=false};
+ const tick=async()=>{if(!card.isConnected||Date.now()-t0>600000){if(cam)sb.functions.invoke("findphone",{body:{action:"camera",on:false}}).catch(()=>{});return}
+  try{const {data}=await sb.functions.invoke("findphone",{body:{action:"status"}});const d=(data?.devices||[]).find(x=>x.loc||x.photo)||(data?.devices||[])[0];
+   if(d?.loc){const k=d.loc.created_at;if(k!==lastLoc){lastLoc=k;const {lat,lon,acc}=d.loc,dl=.004+Math.min(.05,(acc||50)/111000*2);
+     L.innerHTML=`<b>📍 Telefon je tady</b><small>Přesnost asi ±${Math.round(acc||0)} m · ${new Date(k).toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}</small><iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-dl},${lat-dl},${lon+dl},${lat+dl}&layer=mapnik&marker=${lat},${lon}"></iframe><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener">Otevřít v Mapách Google</a>`}}
+   else if(Date.now()-t0>45000&&!lastLoc)L.innerHTML='<small>Poloha nepřišla. V telefonu zapni Nastavení → Kamera a poloha při prozvonění a povol polohu.</small>';
+   if(cam&&d?.photo&&d.photo.created_at!==lastPh){lastPh=d.photo.created_at;C.innerHTML=`<img alt="Pohled z kamery telefonu" src="${d.photo.photo}"><small>Kamera telefonu · ${new Date(lastPh).toLocaleTimeString("cs-CZ")}</small>`}}catch{}
+  setTimeout(tick,cam?2000:4000)};tick()}
 window.FIND_RE=FIND_RE;window.findChat=findChat;
 
 /* ===== AdrrexAI Video editor: AI upraví video sama, člověk může všechno doladit ===== */
