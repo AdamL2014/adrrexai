@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src https://bhctohcxewromvhvbyyt.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Povolit přístup – AdrrexAI</title>
+<link rel="icon" href="../../icon-192.png">
+<link rel="stylesheet" href="consent.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="consent.js" defer></script>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite">
+  <img class="logo" src="../../icon-192.png" alt="AdrrexAI" width="56" height="56">
+  <div id="view-load"><p class="mu">Načítám…</p></div>
+  <div id="view-ask" hidden>
+    <h1><span id="app-name">Aplikace</span> chce použít tvůj účet AdrrexAI</h1>
+    <p class="mu">Přihlášen jako <b id="who"></b></p>
+    <ul class="scopes" id="scopes"></ul>
+    <p class="note">Aplikace neuvidí tvoje heslo ani tvoje chaty. Přístup můžeš kdykoli zrušit.</p>
+    <div class="row"><button class="btn" id="deny" type="button">Zamítnout</button><button class="btn pri" id="allow" type="button">Povolit</button></div>
+  </div>
+  <div id="view-login" hidden>
+    <h1>Nejdřív se přihlas do AdrrexAI</h1>
+    <p class="mu">Po přihlášení se sem automaticky vrátíš.</p>
+    <div class="row"><a class="btn pri" id="go-login" href="../../">Přihlásit se</a></div>
+  </div>
+  <div id="view-err" hidden>
+    <h1>Něco se pokazilo</h1>
+    <p class="mu" id="err-text"></p>
+  </div>
+</main>
+</body>
+</html>
