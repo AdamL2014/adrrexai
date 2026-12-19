@@ -1976,7 +1976,7 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .fc-btn{align-self:flex-start;height:40px;padding:0 18px;border-radius:20px;border:1px solid rgba(127,160,255,.35);background:rgba(127,160,255,.12);color:inherit;font:600 14px inherit;cursor:pointer}
 .fc-btn.on{background:rgba(255,59,48,.18);border-color:rgba(255,59,48,.55)}
 #resBtn.on{background:rgba(110,170,255,.22);color:#9cc7ff;box-shadow:0 0 0 1.5px rgba(110,170,255,.55) inset}
-</style>
+#pcBtn.on{background:rgba(139,92,255,.24);color:#c4b0ff;box-shadow:0 0 0 1.5px rgba(139,92,255,.6) inset}#agBtn.on{color:var(--ag,#8b5cff)}.ag-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.12);margin:6px 0}.ag-dot{width:14px;height:14px;border-radius:50%;flex:none}.ag-row b{display:block}.ag-row small{opacity:.7;display:block}.ag-row .ag-i{flex:1;min-width:0}.ag-row button{border:0;border-radius:10px;padding:7px 10px;background:rgba(127,127,127,.2);color:inherit;font:inherit;font-size:13px}.ag-row button.on{background:#8b5cff;color:#fff}.ag-lock{opacity:.55}.ag-sw{display:flex;gap:8px;margin:8px 0}.ag-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:0}.ag-sw button.on{border-color:#fff}.ag-in{width:100%;box-sizing:border-box;border-radius:12px;padding:9px 11px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;margin:4px 0}</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
 <body>
@@ -2084,6 +2084,8 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
         <div class="modes" id="modes"><button type="button" data-m="chat" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button><button type="button" data-m="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span>Code</span></button><button type="button" data-m="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="6"/><path d="M9 10v1.5M15 10v1.5" stroke-width="2.6"/><path d="M8.5 15q3.5 2.6 7 0"/></svg><span>Agent</span></button><button type="button" data-m="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Work</span></button></div>
         <button class="mic" type="button" id="attachBtn" aria-label="Přidat soubor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
         <button class="mic" type="button" id="trBtn" aria-label="Živý překlad" title="Živý překlad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.2-3 6-6.5 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></button>
+        <button class="mic" type="button" id="agBtn" aria-label="Moji agenti" title="Moji agenti" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="5"/><path d="M9 11v1.5M15 11v1.5M9 16c2 1.2 4 1.2 6 0"/></svg></button>
+        <button class="mic" type="button" id="pcBtn" aria-label="Ovládat PC" title="Ovládat PC" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 9l4 7-2.2-1.2L12 18z"/></svg></button>
         <button class="mic" type="button" id="resBtn" aria-label="Hluboký výzkum" title="Hluboký výzkum"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg></button>
         <button class="mic" type="button" id="liveBtn" aria-label="Live"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></button>
         <button class="mic" type="button" id="mic" aria-label="Diktovat (podrž pro hlasovou zprávu)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -2115,7 +2117,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797703599";</script>
+<script>window.ADX_BUILD="1797712932";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2558,6 +2560,7 @@ async function ask(text,opt={}){
   if(!(opt.att||[]).length&&!window.Capacitor?.isNativePlatform?.()&&window.FIND_RE&&window.FIND_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.findChat(text);return null}
   if(!(opt.att||[]).length&&!opt.autofix&&charAnimWanted(text)){animChat(text);return null}
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
+  if(!(opt.att||[]).length&&mode==="agent"&&window.__pcCtl&&window.__pcChat){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.__pcChat(text);return null}
   if(!(opt.att||[]).length&&mode==="agent"&&PEP_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}pepikChat(text);return null}
   if(!(opt.att||[]).length&&presEditWanted(text)){try{$('#composer textarea,#composer input')&&($('#composer textarea,#composer input').value='')}catch{}presEdit(text);return null}
   if(window.GAME_PEND&&/^Moje odpovědi:/.test(text)){text=window.GAME_PEND+"\n\nUpřesnění od uživatele:\n"+text.replace(/^Moje odpovědi:\n?/,"");window.GAME_PEND=null;opt.hideUser=opt.hideUser}
@@ -2576,7 +2579,7 @@ async function ask(text,opt={}){
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|plak[áa]t|let[áa]k|pozv[áa]nk|diplom|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
   const runId=Math.random().toString(36).slice(2)+Date.now().toString(36);const liveStop=sendMode==="agent"?agentLive(t,runId,String(text)):chatLive(t,runId,()=>clearInterval(tkT));
-  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,research:(window.__research&&sendMode!=="agent"&&(setTimeout(()=>{window.__research=false;document.getElementById("resBtn")?.classList.remove("on")},0),true))||undefined,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
+  try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,research:(window.__research&&sendMode!=="agent"&&(setTimeout(()=>{window.__research=false;document.getElementById("resBtn")?.classList.remove("on")},0),true))||undefined,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(window.__agentPersona?.(sendMode)||"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
@@ -4496,7 +4499,6 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
  const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
-  ["pcctl","Ovládej PC","AI sama kliká a píše na tvém PC, ty to jen sleduješ","#8b5cff","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 9l4 7-2.2-1.2L12 18z"/>'],
   ["ved","Video editor","AI ti upraví video, přidá titulky, přechody, hudbu i náhledovku","#f59e0b","#ef4444",'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/><path d="M6 9h5M6 13h3"/>'],   ["ears","Poslouchej","AI si poslechne hudbu nebo zvuk mikrofonem a řekne, co slyší","#f43f5e","#f59e0b",'<path d="M6 15a6 6 0 1 1 12 0c0 3-3 3-3 6"/><path d="M9 15a3 3 0 1 1 6 0"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
   ["tr","Živý překlad","Cizí řeč do sluchátek v češtině","#3e91ff","#5ee6ff",'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/>'],
@@ -5460,6 +5462,43 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
 })();
 /* ===== Hluboký výzkum: přepínač (platí pro jednu další zprávu) ===== */
 (function(){const b=document.getElementById("resBtn");if(!b)return;window.__research=false;b.onclick=()=>{window.__research=!window.__research;b.classList.toggle("on",window.__research);toast(window.__research?"Hluboký výzkum zapnutý: další zpráva se prohledá z více zdrojů":"Hluboký výzkum vypnutý")}})();
+
+/* ===== Režim Agent: přepínač Ovládat PC + vlastní agenti podle tarifu ===== */
+(function(){
+ const SLOTS=[0,0,1,2,3],NEED=["","Plus","Pro","Neomezený"],COL=["#8b5cff","#3e91ff","#22c55e","#f59e0b","#ef4444","#ec4899","#22d3ee"];
+ const slots=()=>SLOTS[Math.min(4,planRank())]||0;
+ const list=()=>(Array.isArray(PREF.agents)?PREF.agents:[]).slice(0,slots());
+ const act=()=>list().find(a=>a.id===PREF.agentActive)||null;
+ window.__agentPersona=m=>{if(m!=="agent")return"";const a=act();return a?`Jsi agent „${a.name}“. ${a.role||""} Představuj se tímto jménem a drž tuto roli.\n`:""};
+ const pc=document.getElementById("pcBtn"),ag=document.getElementById("agBtn"),rb=document.getElementById("resBtn");
+ const sync=()=>{const on=document.querySelector("#modes button.on")?.dataset.m==="agent";if(ag){ag.hidden=!on;const a=act();ag.classList.toggle("on",!!a);ag.style.setProperty("--ag",a?.color||"")}
+  if(pc){pc.hidden=!(on&&window.adrrexDesktop);if(!on&&window.__pcCtl){window.__pcCtl=false;pc.classList.remove("on")}}
+  if(rb)rb.style.display=on?"none":""};
+ setInterval(sync,500);sync();
+ if(pc)pc.onclick=()=>{if(!window.adrrexDesktop?.pcAgent)return toast("Pro ovládání PC aktualizuj AdrrexAI pro Windows na verzi 2.2.0.");window.__pcCtl=!window.__pcCtl;pc.classList.toggle("on",window.__pcCtl);toast(window.__pcCtl?"Ovládat PC je zapnuté. Další zpráva v režimu Agent ho spustí, Esc ho zastaví.":"Ovládat PC je vypnuté.")};
+ let PCH=null;
+ window.__pcChat=async text=>{const D=window.adrrexDesktop;const a=act();addMsg("user",text);const w=addMsg("assistant","",a?.name||"Agent Pepík",false);const host=(w.m||w).querySelector(".md")||w.m||w;
+  const show=t=>{host.textContent=t;try{stick()}catch{}};show("Spouštím ovládání PC…");
+  window.__pcCtl=false;pc?.classList.remove("on");
+  const {data:{session}}=await sb.auth.getSession();if(!session)return show("Nejdřív se přihlas.");
+  if(!window.__pcHook){window.__pcHook=1;D.onPcAgent?.(p=>PCH?.(p))}PCH=p=>show(p.text);
+  try{const r=await D.pcAgent({url:SB_URL,anon:SB_KEY,token:session.access_token,goal:text});show((r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":""))}catch(e){show("⚠️ "+(e.message||"Ovládání PC selhalo"))}finally{PCH=null}};
+ const rank=()=>planRank();
+ function open(){const {sh,close}=sheet(`<h3 class="rl-h">Moji agenti</h3><div id="agBody"></div>`);let pick=COL[0];
+  const draw=()=>{const L=list(),n=slots(),A=PREF.agentActive||"";let h=`<div class="ag-row"><span class="ag-dot" style="background:#8b5cff"></span><div class="ag-i"><b>Agent Pepík</b><small>Základní agent, nakupuje a hledá</small></div><button data-a="sel" data-id="" class="${A?"":"on"}">${A?"Vybrat":"Aktivní"}</button></div>`;
+   for(const a of L)h+=`<div class="ag-row"><span class="ag-dot" style="background:${esc(a.color)}"></span><div class="ag-i"><b>${esc(a.name)}</b><small>${esc(a.role||"bez popisu")}</small></div><button data-a="sel" data-id="${esc(a.id)}" class="${A===a.id?"on":""}">${A===a.id?"Aktivní":"Vybrat"}</button><button data-a="del" data-id="${esc(a.id)}" aria-label="Smazat">✕</button></div>`;
+   for(let i=L.length;i<3;i++){const need=NEED[i+1];h+=i<n?"":`<div class="ag-row ag-lock"><span class="ag-dot" style="background:#888"></span><div class="ag-i"><b>Zamčený agent</b><small>Odemkne se v tarifu ${need}</small></div></div>`}
+   if(L.length<n)h+=`<h4 style="margin:14px 0 4px">Nový agent (${L.length}/${n})</h4><input class="ag-in" id="agN" maxlength="20" placeholder="Jméno, např. Kuba"><div class="ag-sw">${COL.map(c=>`<button data-a="col" data-c="${c}" class="${c===pick?"on":""}" style="background:${c}" aria-label="Barva"></button>`).join("")}</div><textarea class="ag-in" id="agR" rows="2" maxlength="200" placeholder="Co dělá? Např. programuje hry a staví servery"></textarea><button class="ag-in" data-a="add" style="background:#8b5cff;color:#fff;border:0;font-weight:700">Přidat agenta</button>`;
+   else if(n===0)h+=`<p class="rl-p">Vlastní agenty odemkneš v tarifu Plus (1), Pro (2) a Neomezený (3).</p>`;
+   sh.querySelector("#agBody").innerHTML=h};
+  sh.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const k=b.dataset.a;
+   if(k==="sel"){PREF.agentActive=b.dataset.id;savePrefs()}
+   else if(k==="del"){PREF.agents=list().filter(a=>a.id!==b.dataset.id);if(PREF.agentActive===b.dataset.id)PREF.agentActive="";savePrefs()}
+   else if(k==="col"){pick=b.dataset.c;sh.querySelectorAll('[data-a="col"]').forEach(x=>x.classList.toggle("on",x===b));return}
+   else if(k==="add"){const name=sh.querySelector("#agN").value.trim();if(name.length<2)return toast("Napiš jméno agenta.");if(list().length>=slots())return toast("Víc agentů tvůj tarif nemá.");PREF.agents=[...list(),{id:"a"+Date.now().toString(36),name,color:pick,role:sh.querySelector("#agR").value.trim()}];savePrefs()}
+   draw();sync()});draw()}
+ if(ag)ag.onclick=open;window.openAgents=open;
+})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
