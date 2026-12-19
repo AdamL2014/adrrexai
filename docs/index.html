@@ -2047,7 +2047,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797625892";</script>
+<script>window.ADX_BUILD="1797660729";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5299,7 +5299,13 @@ window.vedCard=P=>{const vids=window.__lastVideos||[];const b=el(`<div class="vx
 /* ===== Animace vypnutí: nápis se vrátí do planety, planeta zhasne ===== */
 window.playOutro=function(){if(document.getElementById("tvOut"))return 0;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return 0;
  const o=document.createElement("div");o.id="tvOut";o.innerHTML='<div class="to-row"><div class="to-mark"><svg viewBox="0 0 100 100"><defs><radialGradient id="toP" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#07123d"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#toP)"/><path class="to-ring" d="M10 64c11 9 52-1 82-28" pathLength="1"/></svg></div><div class="to-word"><span>Adrrex</span><span class="ai">AI</span></div></div><div class="to-line"></div>';
- document.body.appendChild(o);return 1150};
+ document.body.appendChild(o);try{outroSfx()}catch{}return 1150};
+/* zvuk vypnutí: měkký sestupný tón, zhasnutí a tiché dozvučení */
+function outroSfx(){const A=window.__outAC||(window.__outAC=new (window.AudioContext||window.webkitAudioContext)());A.resume?.();const t=A.currentTime+.02,M=A.createGain();M.gain.value=.55;
+ const lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(5200,t);lp.frequency.exponentialRampToValueAtTime(380,t+1.1);lp.connect(M);
+ const dl=A.createDelay();dl.delayTime.value=.17;const fb=A.createGain();fb.gain.value=.32;dl.connect(fb);fb.connect(dl);const wet=A.createGain();wet.gain.value=.35;lp.connect(dl);dl.connect(wet);wet.connect(A.destination);M.connect(A.destination);
+ [[523.25,0],[392,.04],[261.63,.08]].forEach(([f,d],i)=>{const o=A.createOscillator(),g=A.createGain();o.type=i?"sine":"triangle";o.frequency.setValueAtTime(f*2,t+d);o.frequency.exponentialRampToValueAtTime(f*.5,t+1.05);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.22,t+d+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.15);o.connect(g);g.connect(lp);o.start(t+d);o.stop(t+1.3)});
+ const k=A.createOscillator(),kg=A.createGain();k.frequency.setValueAtTime(120,t+.85);k.frequency.exponentialRampToValueAtTime(38,t+1.2);kg.gain.setValueAtTime(0,t+.85);kg.gain.linearRampToValueAtTime(.5,t+.87);kg.gain.exponentialRampToValueAtTime(.001,t+1.35);k.connect(kg);kg.connect(M);k.start(t+.85);k.stop(t+1.4)}
 
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
