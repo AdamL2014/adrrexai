@@ -2113,7 +2113,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797665099";</script>
+<script>window.ADX_BUILD="1797670244";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2599,6 +2599,12 @@ $("#atray").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const
 async function addFiles(list){for(const f of [...list]){if(ATT.length>=4){toast("Max 4 přílohy najednou");break}
   const mime=f.type==="audio/x-wav"?"audio/wav":f.type;
   if(TXT.test(f.name)||/^text\//.test(f.type)){if(f.size>400000){toast(f.name+": textový soubor je moc velký (max 400 kB)");continue}{const tx=await f.text();ATT.push({name:f.name,size:f.size,text:tx,hash:await FMAP.hash(tx)})}}
+  else if(BIN.test(mime)&&/^video\//.test(mime)&&f.size>10e6&&f.size<=400e6&&window.adrVideoDigest){
+    if(ATT.length>3){toast("Na velké video potřebuju 2 místa v přílohách");break}
+    toast("🎬 Velké video: beru snímky v čase a zvuk…");
+    try{const d=await window.adrVideoDigest(f,t=>{});ATT.push({name:d.sheet.name,size:f.size,mime:"image/jpeg",data:d.sheet.data,hash:await FMAP.hash(d.sheet.data),prev:d.sheet.prev});
+      if(d.wav)ATT.push({name:d.wav.name,size:d.wav.size,mime:d.wav.mime,data:d.wav.data,hash:await FMAP.hash(d.wav.data)});else toast("Video nemá čitelný zvuk – uvidím jen obraz")}
+    catch(e){toast(f.name+": "+(e.message||"video se nepovedlo zpracovat"))}}
   else if(BIN.test(mime)){if(f.size>14e6){toast(f.name+": max 14 MB");continue}
     const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
     ATT.push({name:f.name,size:f.size,mime,data,hash:await FMAP.hash(data),prev:/^image\//.test(mime)?URL.createObjectURL(f):null,vprev:/^video\//.test(mime)?URL.createObjectURL(f):null})}
@@ -2787,32 +2793,33 @@ $("#liveBtn").onclick=()=>{
     <button class="lb end" data-a="end" aria-label="Ukončit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
   document.body.append(L);
   const vid=L.querySelector(".lcam");let vstream=null,vfacing="environment";
-  const stopV=()=>{vstream?.getTracks().forEach(t=>t.stop());vstream=null;vid.srcObject=null;L.classList.remove("seeing");L.querySelectorAll('[data-a="cam"],[data-a="screen"]').forEach(b=>b.classList.remove("on"))};
+  const stopV=()=>{vstream?.getTracks().forEach(t=>t.stop());vstream=null;try{ring.length=0}catch{};vid.srcObject=null;L.classList.remove("seeing");L.querySelectorAll('[data-a="cam"],[data-a="screen"]').forEach(b=>b.classList.remove("on"))};
   const startV=async kind=>{const was=L.querySelector(`[data-a="${kind}"]`).classList.contains("on");stopV();if(was)return;
     try{vstream=kind==="cam"?await navigator.mediaDevices.getUserMedia({video:{facingMode:vfacing,width:{ideal:1280}}}):await navigator.mediaDevices.getDisplayMedia({video:true});
       vid.srcObject=vstream;L.classList.add("seeing");L.querySelector(`[data-a="${kind}"]`).classList.add("on");vstream.getVideoTracks()[0].onended=stopV;
       say("sys",kind==="cam"?"📷 Vidím přes kameru – ptej se, co vidím":"🖥️ Vidím tvoji obrazovku – ptej se")}
     catch(e){toast(kind==="screen"?"Sdílení obrazovky tady nejde (na mobilu použij smajlíka nad aplikací)":"Kameru se nepodařilo zapnout – povol ji")}};
-  const frame=()=>{if(!vstream||!vid.videoWidth)return null;const c=document.createElement("canvas"),k=Math.min(1,960/Math.max(vid.videoWidth,vid.videoHeight));c.width=vid.videoWidth*k|0;c.height=vid.videoHeight*k|0;c.getContext("2d").drawImage(vid,0,0,c.width,c.height);
-    const d=c.toDataURL("image/jpeg",.78);return{name:"zivy-obraz.jpg",mime:"image/jpeg",data:d.split(",")[1],prev:d}};
+  const ring=[];let ringT=setInterval(()=>{if(!vstream||!vid.videoWidth)return;const c=document.createElement("canvas"),k=Math.min(1,480/Math.max(vid.videoWidth,vid.videoHeight));c.width=vid.videoWidth*k|0;c.height=vid.videoHeight*k|0;c.getContext("2d").drawImage(vid,0,0,c.width,c.height);ring.push({c,t:Date.now()});while(ring.length>6)ring.shift()},1000);
+  const frame=()=>{if(!vstream||!vid.videoWidth||!ring.length)return null;const now=Date.now(),fr=ring.slice();
+    return window.adrSheet(fr.map(x=>x.c),{cols:3,label:i=>i===fr.length-1?"teď":"před "+Math.max(1,Math.round((now-fr[i].t)/1000))+" s",name:"zivy-obraz.jpg"})};
   L.addEventListener("click",e=>{const b=e.target.closest('[data-a="cam"],[data-a="screen"]');if(b){e.stopPropagation();startV(b.dataset.a)}},true);
   L.querySelector('[data-a="end"]').addEventListener("click",stopV);
   const orb=L.querySelector(".lorb");siriOrb(orb.querySelector("canvas"),()=>orb.dataset.s);const st=L.querySelector(".lstate"),tx=L.querySelector("#ltx");
   const say=(who,text,words)=>{tx.querySelector(".lhint")?.remove();const b=document.createElement("div");b.className="lb2 "+who;
     if(words){const w=text.split(/(\s+)/);b.innerHTML=w.map(x=>/\s/.test(x)?x:`<span class="lw">${esc(x)}</span>`).join("")}else b.textContent=text;
     tx.append(b);while(tx.children.length>6)tx.firstChild.remove();tx.scrollTop=tx.scrollHeight;return b};
-  const line={set textContent(v){say("sys",v)}};let alive=true,muted=false,rec=null;
+  const line={set textContent(v){say("sys",v)}};let alive=true,muted=false,rec=null,lastBlob=null;
   const set=(s,t)=>{orb.dataset.s=s;st.textContent=t};
   const loop=async()=>{while(alive){if(muted){await new Promise(r=>setTimeout(r,300));continue}
-      set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000});const blob=await rec.done;rec=null;if(!alive)break;if(!blob)continue;
+      set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000});const blob=await rec.done;rec=null;lastBlob=blob;if(!alive)break;if(!blob)continue;
       set("think","Rozumím…");let q="";try{q=await transcribe(blob)}catch(e){line.textContent=e.message;await new Promise(r=>setTimeout(r,1500));continue}
-      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const fr=frame();const r=await ask(fr?q+"\n\n(Právě vidíš živý obraz z "+(L.querySelector('[data-a="screen"]').classList.contains("on")?"obrazovky":"kamery")+" – odpověz podle toho, co je na něm.)":q,{voice:true,live:true,att:fr?[fr]:[]});if(!alive)break;
+      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const fr=frame();const au=fr?await window.adrBlobAtt(lastBlob,"zvuk-z-okoli.webm"):null;const r=await ask(fr?q+"\n\n(Právě vidíš živý obraz z "+(L.querySelector('[data-a="screen"]').classList.contains("on")?"obrazovky":"kamery")+": kontaktní arch posledních několika sekund, snímky po řadě"+(au?" a nahrávku zvuku, který jsi právě slyšel. Vnímej pohyb i zvuk (řeč, hudba, zvuky okolí)":"")+" – odpověz podle toho, co se děje.)":q,{voice:true,live:true,att:fr?[fr,...(au?[au]:[])]:[]});if(!alive)break;
       if(r){set("speak","Mluvím… (ťukni na kouli = stop)");const shown=r.replace(/```[\s\S]*?```/g,"(kód je v chatu)").replace(/[*#_`>|]/g,"").trim();const bb=say("ai",shown.slice(0,600)+(shown.length>600?"…":""),true);
         const ws=[...bb.querySelectorAll(".lw")];let wi=0;let ticked=0;window.__ttsTick=()=>{ticked++;if(ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}};
         const fb=setInterval(()=>{if(!ticked&&ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}},380);
         await speakText(r);clearInterval(fb);window.__ttsTick=null;ws.forEach(x=>x.classList.add("on"))}}};
   L.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.a==="end"){alive=false;rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
+    if(b.dataset.a==="end"){alive=false;clearInterval(ringT);rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
     if(b.dataset.a==="voice"){openVoices();return}
     if(b.dataset.a==="mute"){muted=!muted;b.classList.toggle("off",muted);if(muted){rec?.cancel();set("idle","Ztlumeno")}}};
   orb.onclick=()=>{if(orb.dataset.s==="speak")stopSpeak()};
@@ -5403,6 +5410,39 @@ function srcFooter(m,data){const md=m.querySelector(".md");if(!md||m.querySelect
  else f.innerHTML='<span class="srcl">Zdroj</span><i>Vlastní znalosti AdrrexAI – tentokrát bez hledání na webu, u aktuálních věcí si to raději ověř.</i>';
  md.after(f)}
 
+/* ===== Video + zvuk (Astra): kontaktní arch snímků + zvuková stopa ===== */
+(()=>{
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.onerror=j;f.readAsDataURL(b)});
+const mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+window.adrSheet=(frames,{cols=3,cw=480,label=()=>"",name="snimky.jpg"}={})=>{
+  const n=frames.length,rows=Math.ceil(n/cols),h=Math.round(cw*.5625),c=document.createElement("canvas");c.width=cols*cw;c.height=rows*h;
+  const g=c.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);
+  frames.forEach((f,i)=>{const x=(i%cols)*cw,y=Math.floor(i/cols)*h,sw=f.width||f.videoWidth,sh=f.height||f.videoHeight;if(!sw||!sh)return;
+    const k=Math.min(cw/sw,h/sh),w=sw*k,hh=sh*k;g.drawImage(f,x+(cw-w)/2,y+(h-hh)/2,w,hh);
+    const t=label(i);if(t){g.font="bold 20px sans-serif";const tw=g.measureText(t).width+14;g.fillStyle="rgba(0,0,0,.65)";g.fillRect(x+6,y+6,tw,28);g.fillStyle="#fff";g.fillText(t,x+13,y+27)}});
+  const d=c.toDataURL("image/jpeg",.72);return{name,mime:"image/jpeg",data:d.split(",")[1],prev:d}};
+const wavOf=(x,sr)=>{const n=x.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=Math.max(-1,Math.min(1,x[i]));v.setInt16(44+i*2,t<0?t*32768:t*32767,true)}return new Blob([b],{type:"audio/wav"})};
+window.adrAudioWav=async(file,maxSec=360,sr=11025)=>{
+  if(file.size>400e6)return null;const AC=window.AudioContext||window.webkitAudioContext,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OAC)return null;
+  const buf=await file.arrayBuffer(),tmp=new AC();let ab;try{ab=await tmp.decodeAudioData(buf)}finally{try{tmp.close()}catch{}}
+  const len=Math.min(ab.duration,maxSec),oc=new OAC(1,Math.max(1,Math.ceil(len*sr)),sr),src=oc.createBufferSource();src.buffer=ab;src.connect(oc.destination);src.start();
+  const r=await oc.startRendering();return wavOf(r.getChannelData(0),sr)};
+window.adrVideoDigest=async(file,onSt)=>{
+  const url=URL.createObjectURL(file),v=document.createElement("video");v.muted=true;v.preload="auto";v.playsInline=true;v.src=url;
+  try{await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error("Video nejde přečíst"));setTimeout(()=>no(new Error("Video se nenačetlo")),15000)});
+    const dur=v.duration;if(!isFinite(dur)||dur<=0)throw new Error("Video nemá délku");
+    const N=Math.min(12,Math.max(4,Math.round(dur/5))),fr=[],ts=[];
+    for(let i=0;i<N;i++){const t=Math.min(Math.max(0,dur-.05),(i+.5)*dur/N);onSt?.("Snímek "+(i+1)+" z "+N);
+      await new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};v.onseeked=f;setTimeout(f,5000);v.currentTime=t});
+      const c=document.createElement("canvas"),k=Math.min(1,480/Math.max(v.videoWidth||1,v.videoHeight||1));c.width=(v.videoWidth*k)|0||2;c.height=(v.videoHeight*k)|0||2;c.getContext("2d").drawImage(v,0,0,c.width,c.height);fr.push(c);ts.push(t)}
+    const base=file.name.replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"_").slice(0,40)||"video";
+    const sheet=window.adrSheet(fr,{cols:4,label:i=>mm(ts[i]),name:base+"-snimky.jpg"});
+    let wav=null;onSt?.("Zvuková stopa");try{const b=await window.adrAudioWav(file);if(b&&b.size>2000)wav={name:base+"-zvuk.wav",mime:"audio/wav",data:await b64(b),size:b.size}}catch{}
+    return{sheet,wav,dur}}finally{URL.revokeObjectURL(url)}};
+window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max)return null;const mime=(blob.type||"audio/webm").split(";")[0];if(!/^audio\/(mpeg|wav|ogg|webm|mp4|aac|flac)$/.test(mime))return null;return{name,mime,data:await b64(blob),size:blob.size}};
+})();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
