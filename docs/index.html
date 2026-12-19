@@ -1934,13 +1934,22 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 @keyframes toShrink{60%{transform:scale(1.12);filter:brightness(1.6)}100%{transform:scale(0);opacity:0}}
 #tvOut .to-line{position:absolute;left:50%;top:50%;width:60vw;height:2px;margin:-1px 0 0 -30vw;background:linear-gradient(90deg,transparent,#bfe0ff,transparent);box-shadow:0 0 20px 4px rgba(90,150,255,.6);transform:scaleX(0);opacity:0;animation:toLine .4s ease .85s forwards}
 @keyframes toLine{0%{transform:scaleX(0);opacity:0}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
+#tvIntro.tv-err>*:not(.tv-err-box){opacity:0!important;transition:opacity .4s}
+#tvIntro .tv-err-box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:#eaf1ff;font:500 15px/1.45 Sora,system-ui;animation:toIn .4s ease both;pointer-events:auto}
+#tvIntro .tv-err-box svg{color:#ff6b6b;margin-bottom:6px}
+#tvIntro .tv-err-box b{font-size:20px;font-weight:700}
+#tvIntro .tv-err-box span{opacity:.7;max-width:300px}
+#tvIntro .tv-err-box button{margin-top:12px;height:44px;padding:0 22px;border-radius:22px;border:0;background:#3e91ff;color:#fff;font:600 15px Sora,system-ui}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
 <body>
 <script>(function(){try{if(sessionStorage.getItem("aiIntro"))return;sessionStorage.setItem("aiIntro","1")}catch(e){}
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;window.__tvT0=Date.now();
-var o=document.createElement("div");o.id="tvIntro";o.setAttribute("aria-hidden","true");
+var o=document.createElement("div");o.id="tvIntro";o.setAttribute("aria-hidden","true");(function(){const off=()=>{if(window.__tvOk||!document.getElementById("tvIntro")||o.querySelector(".tv-err-box"))return;o.classList.add("tv-err");
+o.insertAdjacentHTML("beforeend",'<div class="tv-err-box"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 9.6-2.4M8.5 16.4a5 5 0 0 1 4.6-1.2"/><circle cx="12" cy="20" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg><b>Nejsi připojený k internetu</b><span>AdrrexAI se nemůže načíst. Zkontroluj Wi-Fi nebo mobilní data.</span><button type="button">Zkusit znovu</button></div>');
+o.querySelector(".tv-err-box button").onclick=()=>location.reload()};
+addEventListener("offline",off);setTimeout(off,navigator.onLine===false?2500:20000);addEventListener("online",()=>{if(o.classList.contains("tv-err"))location.reload()})})();
 o.innerHTML='<div class="tv-row"><div class="tv-mark"><span class="d d1"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c9fff0"/><stop offset=".5" stop-color="#2fd3a5"/><stop offset="1" stop-color="#0b4a3a"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tqa)"/></svg></span><span class="d d2"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#dcebff"/><stop offset=".5" stop-color="#3e91ff"/><stop offset="1" stop-color="#0b1d5a"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tqb)"/></svg></span><span class="d d3"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#eadcff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2a0f5a"/></radialGradient></defs><circle cx="50" cy="50" r="24" fill="url(#tqc)"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#eadcff" stroke-width="5" transform="rotate(-18 50 52)" opacity=".9"/></svg></span><span class="d d4"><svg viewBox="0 0 100 100"><defs><radialGradient id="tqd" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#f5b13d"/><stop offset="1" stop-color="#5a3407"/></radialGradient></defs><circle cx="50" cy="50" r="24" fill="url(#tqd)"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#fff1c9" stroke-width="5" transform="rotate(-18 50 52)" opacity=".9"/></svg></span><svg class="tv-logo" viewBox="0 0 100 100"><defs><radialGradient id="tvP" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#e6f2ff"/><stop offset=".42" stop-color="#3d7dff"/><stop offset="1" stop-color="#07123d"/></radialGradient></defs><circle cx="50" cy="50" r="26" fill="url(#tvP)"/></svg><svg class="tv-ring" viewBox="0 0 100 100"><path d="M10 64c11 9 52-1 82-28" pathLength="1"/></svg><svg class="tv-orbit" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="44" ry="13" transform="rotate(-25 50 52)" pathLength="100"/></svg></div><div class="tv-word"><span class="w1">Adrrex</span><span class="w2">AI</span></div></div><div class="tv-load"><i></i></div>';
 document.body.appendChild(o);setTimeout(function(){o.classList.add("idle")},3300);
 try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==false){var au=new Audio("https://adaml2014.github.io/adrrexai/intro.mp3");au.volume=.8;au.onerror=function(){};var pl=au.play();if(pl&&pl.catch)pl.catch(function(){o.addEventListener("pointerdown",function(){au.play().catch(function(){})},{once:true})})}}catch(e){}
@@ -2047,7 +2056,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797660852";</script>
+<script>window.ADX_BUILD="1797661442";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2235,7 +2244,7 @@ addEventListener("resize",()=>{buildSpace();drawEdges()});buildSpace();requestAn
 /* ---------- auth ---------- */
 let user=null,convId=null,busy=false;
 async function boot(){const {data:{session}}=await sb.auth.getSession();setUser(session?.user??null);sb.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null))}
-function setUser(u){if(u&&u.id===user?.id)return;user=u;if(u&&typeof PREF!=="undefined"&&PREF.mode){mode=PREF.mode;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode))}$("#auth").classList.toggle("hidden",!!u);$("#app").classList.toggle("hidden",!u);if(u){renderEmpty();setTab("chat");loadCanvas();loadTopic();setTimeout(startTour,900)}}
+function setUser(u){if(u&&u.id===user?.id)return;user=u;if(u&&typeof PREF!=="undefined"&&PREF.mode){mode=PREF.mode;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode))}$("#auth").classList.toggle("hidden",!!u);$("#app").classList.toggle("hidden",!u);try{window.__appReady&&window.__appReady()}catch{}if(u){renderEmpty();setTab("chat");loadCanvas();loadTopic();setTimeout(startTour,900)}}
 const TERMS_VER="2026-11-29";
 const DOCS={terms:{t:"Obchodní podmínky",b:`<p><b>Platné od 29. 11. 2026 · AdrrexAI od AdrrexStudio</b></p>
 <h4>1. Co je AdrrexAI</h4><p>AdrrexAI je AI asistent. Odpovědi vytváří umělá inteligence a <b>mohou obsahovat chyby</b>. Důležité věci (zdraví, peníze, právo) si vždy ověř u odborníka.</p>
@@ -4892,13 +4901,15 @@ function openPcAgent(){const D=window.adrrexDesktop;if(!D?.pcAgent)return toast(
   L.className="av-box "+(r.done?"ok":"warn");L.textContent=(r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":"")}}
 window.openPcAgent=openPcAgent;
 
-/* ===== Krátké intro při spuštění (~1,5 s, klepnutí = přeskočit) ===== */
+/* ===== Intro při spuštění: hraje, dokud se aplikace opravdu nenačte (pak jen čára dole). Bez internetu -> chybová obrazovka ===== */
 (function adrrexIntro(){
  const o=document.getElementById("tvIntro");if(!o)return;
- const t0=window.__tvT0||Date.now();let done=false;
- const end=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>o.remove(),950)};o.onclick=end;
- const ready=()=>{const go=()=>setTimeout(end,Math.max(0,3900-(Date.now()-t0)));Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,800))]).then(()=>setTimeout(go,300))};
- if(document.readyState==="complete")ready();else addEventListener("load",ready,{once:true});setTimeout(end,Math.max(1000,12000-(Date.now()-t0)))})();
+ const t0=window.__tvT0||Date.now();let done=false,ok=false,fonts=false;
+ const end=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>o.remove(),950)};
+ const tryEnd=()=>{if(ok&&fonts)setTimeout(end,Math.max(0,3900-(Date.now()-t0)))};
+ window.__appReady=()=>{if(ok)return;ok=true;window.__tvOk=true;tryEnd()};
+ Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>{fonts=true;tryEnd()});
+ window.__appReadyFlag=()=>ok;})();
 
 /* ===== Fronta zpráv: co napíšeš během odpovědi, odešle se samo postupně ===== */
 const MQ=[];
