@@ -2117,7 +2117,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797712932";</script>
+<script>window.ADX_BUILD="1797714116";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5482,8 +5482,10 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
   window.__pcCtl=false;pc?.classList.remove("on");
   const {data:{session}}=await sb.auth.getSession();if(!session)return show("Nejdřív se přihlas.");
   if(!window.__pcHook){window.__pcHook=1;D.onPcAgent?.(p=>PCH?.(p))}PCH=p=>show(p.text);
-  try{const r=await D.pcAgent({url:SB_URL,anon:SB_KEY,token:session.access_token,goal:text});show((r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":""))}catch(e){show("⚠️ "+(e.message||"Ovládání PC selhalo"))}finally{PCH=null}};
- const rank=()=>planRank();
+  const aid=a?.id;if(aid)D.agentWork?.(aid,true);try{const r=await D.pcAgent({url:SB_URL,anon:SB_KEY,token:session.access_token,goal:text});show((r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":""))}catch(e){show("⚠️ "+(e.message||"Ovládání PC selhalo"))}finally{PCH=null;if(aid)D.agentWork?.(aid,false)}};
+ let lastB="";const pushB=async()=>{const D=window.adrrexDesktop;if(!D?.agentBuddies)return;let ses;try{ses=(await sb.auth.getSession()).data.session}catch{return}if(!ses)return;
+  const rk=({mini:1,plus:2,pro:3,unl:4,unlimited:4})[ses.user?.app_metadata?.plan]||0,L=(Array.isArray(PREF.agents)?PREF.agents:[]).slice(0,SLOTS[rk]||0).map(a=>({id:a.id,name:a.name,color:a.color})),k=JSON.stringify(L);if(k===lastB)return;lastB=k;D.agentBuddies(L)};
+ setInterval(pushB,2500);setTimeout(pushB,1500);
  function open(){const {sh,close}=sheet(`<h3 class="rl-h">Moji agenti</h3><div id="agBody"></div>`);let pick=COL[0];
   const draw=()=>{const L=list(),n=slots(),A=PREF.agentActive||"";let h=`<div class="ag-row"><span class="ag-dot" style="background:#8b5cff"></span><div class="ag-i"><b>Agent Pepík</b><small>Základní agent, nakupuje a hledá</small></div><button data-a="sel" data-id="" class="${A?"":"on"}">${A?"Vybrat":"Aktivní"}</button></div>`;
    for(const a of L)h+=`<div class="ag-row"><span class="ag-dot" style="background:${esc(a.color)}"></span><div class="ag-i"><b>${esc(a.name)}</b><small>${esc(a.role||"bez popisu")}</small></div><button data-a="sel" data-id="${esc(a.id)}" class="${A===a.id?"on":""}">${A===a.id?"Aktivní":"Vybrat"}</button><button data-a="del" data-id="${esc(a.id)}" aria-label="Smazat">✕</button></div>`;
