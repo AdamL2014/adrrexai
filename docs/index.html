@@ -1944,6 +1944,22 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 #tvIntro .tv-err-box p{margin:0;color:#9aa7c7;max-width:320px;padding:0 20px;line-height:1.5}
 #tvIntro .tvd{display:flex;gap:6px;align-items:center;color:#7f8fb8;font-size:13px}#tvIntro .tvd i{width:7px;height:7px;border-radius:50%;background:#7c5cff;animation:tvpu 1.2s infinite}#tvIntro .tvd i:nth-child(2){animation-delay:.2s}#tvIntro .tvd i:nth-child(3){animation-delay:.4s}@keyframes tvpu{50%{opacity:.2;transform:scale(.6)}}
 #tvIntro .tv-err-box button{border:0;border-radius:12px;padding:11px 18px;font:600 14px "Segoe UI",system-ui;color:#fff;cursor:pointer;background:linear-gradient(135deg,#3e91ff,#8b5cff);box-shadow:0 6px 24px rgba(124,92,255,.35)}
+/* ===== Přihlášení: kompaktní na telefonu, vejde se na jednu obrazovku ===== */
+.aterms:not(.show),.astr:not(.show){display:none!important}
+#tsbox:empty,#authErr:empty{display:none}
+@media (max-width:600px),(max-height:820px){
+ #auth{padding:18px 16px;gap:0;justify-content:center}
+ .aorb{zoom:.68;margin-bottom:-40px}
+ .auth-card{padding:40px 18px 18px!important;gap:10px;border-radius:28px}
+ #tsbox:empty{display:none}
+ #authErr:empty{display:none}
+ .atitle{font-size:30px!important;margin:0!important}
+ .asub{margin:-4px 0 4px!important}
+ .afield input,.afield{height:50px!important;min-height:50px}
+ .human{height:54px}
+ .abtn{height:54px;margin-top:2px}
+ .discord{height:50px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
@@ -2062,7 +2078,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");if(pf.sound!==
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797661497";</script>
+<script>window.ADX_BUILD="1797661867";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
