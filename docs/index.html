@@ -1976,7 +1976,16 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 .fc-btn{align-self:flex-start;height:40px;padding:0 18px;border-radius:20px;border:1px solid rgba(127,160,255,.35);background:rgba(127,160,255,.12);color:inherit;font:600 14px inherit;cursor:pointer}
 .fc-btn.on{background:rgba(255,59,48,.18);border-color:rgba(255,59,48,.55)}
 #resBtn.on{background:rgba(110,170,255,.22);color:#9cc7ff;box-shadow:0 0 0 1.5px rgba(110,170,255,.55) inset}
-#pcBtn.on{background:rgba(139,92,255,.24);color:#c4b0ff;box-shadow:0 0 0 1.5px rgba(139,92,255,.6) inset}#agBtn.on{color:var(--ag,#8b5cff)}.ag-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.12);margin:6px 0}.ag-dot{width:14px;height:14px;border-radius:50%;flex:none}.ag-row b{display:block}.ag-row small{opacity:.7;display:block}.ag-row .ag-i{flex:1;min-width:0}.ag-row button{border:0;border-radius:10px;padding:7px 10px;background:rgba(127,127,127,.2);color:inherit;font:inherit;font-size:13px}.ag-row button.on{background:#8b5cff;color:#fff}.ag-lock{opacity:.55}.ag-sw{display:flex;gap:8px;margin:8px 0}.ag-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:0}.ag-sw button.on{border-color:#fff}.ag-in{width:100%;box-sizing:border-box;border-radius:12px;padding:9px 11px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;margin:4px 0}</style>
+#pcBtn.on{background:rgba(139,92,255,.24);color:#c4b0ff;box-shadow:0 0 0 1.5px rgba(139,92,255,.6) inset}#agBtn.on{color:var(--ag,#8b5cff)}.ag-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.12);margin:6px 0}.ag-dot{width:14px;height:14px;border-radius:50%;flex:none}.ag-row b{display:block}.ag-row small{opacity:.7;display:block}.ag-row .ag-i{flex:1;min-width:0}.ag-row button{border:0;border-radius:10px;padding:7px 10px;background:rgba(127,127,127,.2);color:inherit;font:inherit;font-size:13px}.ag-row button.on{background:#8b5cff;color:#fff}.ag-lock{opacity:.55}.ag-sw{display:flex;gap:8px;margin:8px 0}.ag-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:0}.ag-sw button.on{border-color:#fff}.ag-in{width:100%;box-sizing:border-box;border-radius:12px;padding:9px 11px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;margin:4px 0}#agSideTab{position:fixed;right:0;top:44%;z-index:60;border:0;border-radius:12px 0 0 12px;padding:14px 7px;background:#8b5cff;color:#fff;font-weight:700;writing-mode:vertical-rl;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#agSide{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:120;background:var(--card,#14161d);color:var(--text,#eee);border-left:1px solid rgba(127,127,127,.25);transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.35)}
+#agSide.open{transform:none}#agSide header{display:flex;align-items:center;justify-content:space-between;padding:46px 16px 12px;font-weight:700}
+#agSide header button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}#agSide .pb{overflow:auto;padding:0 12px 14px;flex:1}
+.ap-chat{height:130px;overflow:auto;border-radius:12px;background:rgba(127,127,127,.12);padding:8px 10px;font-size:13px;line-height:1.45}
+.ap-c{border-radius:14px;background:rgba(127,127,127,.1);padding:10px 12px;margin-top:10px}.ap-c h5{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:14px}
+.ap-t{font-size:12.5px;opacity:.8;margin:2px 0 6px}.ap-sw{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:6px 0}
+.ap-lg{max-height:110px;overflow:auto;font-size:12.5px;line-height:1.4;border-radius:10px;background:rgba(127,127,127,.12);padding:6px 8px;margin:6px 0}
+.ap-in{display:flex;gap:6px;margin-top:6px}.ap-in input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font-size:13px}.ap-in button{border:0;border-radius:10px;padding:8px 12px;background:#8b5cff;color:#fff;font-weight:700;cursor:pointer}
+</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap">
 </head>
 <body>
@@ -2117,7 +2126,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797757964";</script>
+<script>window.ADX_BUILD="1797759233";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5472,15 +5481,14 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
  window.__agentPersona=m=>{if(m!=="agent")return"";const a=act();return a?`Jsi agent „${a.name}“. ${a.role||""} Představuj se tímto jménem a drž tuto roli.\n`:""};
  const pc=document.getElementById("pcBtn"),ag=document.getElementById("agBtn"),rb=document.getElementById("resBtn");
  const sync=()=>{const on=document.querySelector("#modes button.on")?.dataset.m==="agent";if(ag){ag.hidden=!on;const a=act();ag.classList.toggle("on",!!a);ag.style.setProperty("--ag",a?.color||"")}
-  if(pc){pc.hidden=!(on&&window.adrrexDesktop);if(!on&&window.__pcCtl){window.__pcCtl=false;pc.classList.remove("on")}}
+  if(pc){pc.hidden=!(on&&window.adrrexDesktop);const f=on&&!!(PREF.pcOn||{})[PREF.agentActive||""];window.__pcCtl=f;pc.classList.toggle("on",f)}
   if(rb)rb.style.display=on?"none":""};
  setInterval(sync,500);sync();
- if(pc)pc.onclick=()=>{if(!window.adrrexDesktop?.pcAgent)return toast("Pro ovládání PC aktualizuj AdrrexAI pro Windows na verzi 2.2.0.");window.__pcCtl=!window.__pcCtl;pc.classList.toggle("on",window.__pcCtl);toast(window.__pcCtl?"Ovládat PC je zapnuté. Další zpráva v režimu Agent ho spustí, Esc ho zastaví.":"Ovládat PC je vypnuté.")};
+ if(pc)pc.onclick=()=>{if(!window.adrrexDesktop?.pcAgent)return toast("Pro ovládání PC aktualizuj AdrrexAI pro Windows na verzi 2.2.0.");const k=PREF.agentActive||"";PREF.pcOn={...(PREF.pcOn||{}),[k]:!(PREF.pcOn||{})[k]};savePrefs();sync();toast(PREF.pcOn[k]?"Ovládat PC je zapnuté pro tohoto agenta. Zprávy v režimu Agent teď ovládají počítač, Esc to zastaví.":"Ovládat PC je vypnuté.")};
  let PCH=null;
  window.__pcChat=async text=>{const D=window.adrrexDesktop;const a=act();addMsg("user",text);const w=addMsg("assistant","",a?.name||"Agent Pepík",false);const host=(w.m||w).querySelector(".md")||w.m||w;
   const show=t=>{host.textContent=t;try{stick()}catch{}};show("Spouštím ovládání PC…");
-  window.__pcCtl=false;pc?.classList.remove("on");
-  const {data:{session}}=await sb.auth.getSession();if(!session)return show("Nejdřív se přihlas.");
+    const {data:{session}}=await sb.auth.getSession();if(!session)return show("Nejdřív se přihlas.");
   if(!window.__pcHook){window.__pcHook=1;D.onPcAgent?.(p=>PCH?.(p))}PCH=p=>show(p.text);
   const aid=a?.id;if(aid)D.agentWork?.(aid,true);try{const r=await D.pcAgent({url:SB_URL,anon:SB_KEY,token:session.access_token,goal:text});show((r.ask?"❓ ":r.done?"✅ ":"⚠️ ")+(r.error||r.text||"Hotovo")+(r.steps?.length?" ("+r.steps.length+" kroků)":""))}catch(e){show("⚠️ "+(e.message||"Ovládání PC selhalo"))}finally{PCH=null;if(aid)D.agentWork?.(aid,false)}};
  let lastB="";const pushB=async()=>{const D=window.adrrexDesktop;if(!D?.agentBuddies)return;let ses;try{ses=(await sb.auth.getSession()).data.session}catch{return}if(!ses)return;
@@ -5503,8 +5511,8 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
    draw();sync()});draw()}
  function openMc(){const D=window.adrrexDesktop;if(!PREF.mcCode||!/^AdrrexAI-[A-Z0-9]{6}$/.test(PREF.mcCode)){PREF.mcCode="AdrrexAI-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");savePrefs()}const CODE=PREF.mcCode;if(!D?.mcStart)return toast("Tohle jde jen v aplikaci pro Windows.");
   const {sh,close}=sheet(`<h3 class="rl-h">Hrát Minecraft</h3><p class="rl-p">Tví agenti se připojí na server jako normální hráči, každý se svou osobností. Nepoužívají tvůj účet ani heslo, takže to jde jen na <b>Java</b> server s vypnutým <b>online-mode</b> (Bedrock nejde). Aby se agenti nepřipojili na cizí server, musíš dokázat, že je tvůj: dej do jeho <code>server.properties</code> řádek <code>motd=${CODE}</code> a restartuj ho.</p><input class="ag-in" id="mcH" placeholder="Adresa serveru, např. mujserver.cz:25565" value="${esc(PREF.mcHost||"")}"><input class="ag-in" id="mcV" placeholder="Verze (nepovinné), např. 1.21.1" value="${esc(PREF.mcVer||"")}"><button class="ag-in" id="mcGo" style="background:#2f9e44;color:#fff;border:0;font-weight:700">Připojit agenty</button><button class="ag-in" id="mcNo" style="margin-top:6px">Odpojit</button><div id="mcSt" class="rl-p" style="margin-top:10px;white-space:pre-line"></div>`);
-  const st=sh.querySelector("#mcSt"),show=a=>{st.textContent=(a||[]).map(x=>`${x.name}: ${x.state}${x.say?` — „${x.say}“`:""}`).join("\n")};
-  D.onMc?.(show);
+  const st=sh.querySelector("#mcSt"),show=q=>{if(!q)return;st.textContent=(q.msg?q.msg+"\n":"")+(q.agents||[]).map(x=>`${x.name}: ${x.state}${x.say?` — „${x.say}“`:""}`).join("\n")};
+  window.__mcCb=show;show(window.__mcSt);
   sh.querySelector("#mcGo").onclick=async()=>{const raw=sh.querySelector("#mcH").value.trim().replace(/^[a-z]+:\/\//i,""),ver=sh.querySelector("#mcV").value.trim();if(!raw)return toast("Napiš adresu serveru.");
    const m=raw.match(/^([^:\s]+)(?::(\d{1,5}))?$/);if(!m)return toast("Adresa má tvar server.cz nebo server.cz:25565.");
    let ses;try{ses=(await sb.auth.getSession()).data.session}catch{}if(!ses)return toast("Nejdřív se přihlas.");
@@ -5515,6 +5523,25 @@ window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max
    clearInterval(window.__mcTk);window.__mcTk=setInterval(async()=>{try{const s2=(await sb.auth.getSession()).data.session;if(s2)D.mcToken(s2.access_token)}catch{}},300000)};
   sh.querySelector("#mcNo").onclick=async()=>{clearInterval(window.__mcTk);await D.mcStop();st.textContent="Odpojeno."}}
  if(ag)ag.onclick=open;window.openAgents=open;window.openMc=openMc;window.__hasAgents=()=>list().length>0;
+
+ // Panel agentů zprava: společný chat, úkoly, vlastní chaty, přepínač Ovládat PC u každého agenta
+ (function(){const D=window.adrrexDesktop;let pn=null,tab=null,open=false,lastKey="";
+  const mk=()=>{if(pn)return;pn=document.createElement("aside");pn.id="agSide";pn.innerHTML=`<header><span>Agenti</span><button aria-label="Zavřít">✕</button></header><div class="pb"></div>`;document.body.appendChild(pn);pn.querySelector("header button").onclick=()=>tg(false);
+   pn.addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(b){const k=b.dataset.pc;PREF.pcOn={...(PREF.pcOn||{}),[k]:!(PREF.pcOn||{})[k]};savePrefs();rd(true)}
+    const sd=e.target.closest("[data-send]");if(sd){const i=sd.parentElement.querySelector("input"),t=i.value.trim();if(!t)return;if(!window.__mcSt?.agents?.length)return toast("Agenti zatím nehrají. Spusť je přes „Hrát Minecraft“.");D?.mcTell?.(sd.dataset.send,t);i.value=""}});
+   pn.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ap-in input"))e.target.parentElement.querySelector("button").click()})};
+  const lines=a=>a.map(l=>`<div><b>${esc(l.who)}:</b> ${esc(l.text)}</div>`).join("")||`<div style="opacity:.6">zatím nic</div>`;
+  const rd=force=>{if(!open||!pn)return;const q=window.__mcSt||{},ags=q.agents||[],L=(Array.isArray(PREF.agents)?PREF.agents:[]).slice(0,SLOTS_N()),pcOn=PREF.pcOn||{};
+   const key=JSON.stringify([q,pcOn,PREF.agentActive,L.length]);if(!force&&key===lastKey)return;lastKey=key;const body=pn.querySelector(".pb");
+   const keep={};body.querySelectorAll(".ap-in input").forEach(i=>keep[i.dataset.k]=i.value);const foc=document.activeElement?.dataset?.k;
+   const card=(id,name,color,sub)=>{const m=ags.find(x=>x.id===id);return `<div class="ap-c"><h5><span class="ag-dot" style="background:${esc(color)}"></span>${esc(name)}</h5><div class="ap-t">${m?`Úkol: ${esc(m.state)}${m.thought?` — ${esc(m.thought)}`:""}`:esc(sub)}</div>${window.adrrexDesktop?.pcAgent?`<div class="ap-sw"><span>Ovládat PC</span><button class="ag-in" style="width:auto;margin:0;padding:4px 12px;${pcOn[id]?"background:#8b5cff;color:#fff":""}" data-pc="${esc(id)}">${pcOn[id]?"Zapnuto":"Vypnuto"}</button></div>`:""}${m?`<div class="ap-lg">${lines(m.log||[])}</div><div class="ap-in"><input data-k="${esc(id)}" maxlength="200" placeholder="Napiš ${esc(name)}"><button data-send="${esc(id)}">Poslat</button></div>`:""}</div>`};
+   body.innerHTML=`<div class="ap-t">${q.msg?esc(q.msg):ags.length?`Zbývá dnes hrát: ${q.left!=null?Math.max(0,Math.round(q.left/60))+" min":"…"}`:"Minecraft: agenti nehrají."}</div><h5 style="margin:6px 0">Společný chat</h5><div class="ap-chat">${(q.chat||[]).map(c=>`<div>${esc(c)}</div>`).join("")||`<span style="opacity:.6">zatím nic</span>`}</div><div class="ap-in"><input data-k="" maxlength="200" placeholder="Napiš všem agentům"><button data-send="">Všem</button></div>`+card("","Agent Pepík","#8b5cff","Základní agent")+L.map(a=>card(a.id,a.name,a.color,a.role||"Agent")).join("");
+   body.querySelectorAll(".ap-in input").forEach(i=>{if(keep[i.dataset.k]!=null)i.value=keep[i.dataset.k];if(foc!=null&&i.dataset.k===foc)i.focus()});body.querySelectorAll(".ap-chat,.ap-lg").forEach(x=>x.scrollTop=x.scrollHeight)};
+  const tg=v=>{mk();open=v??!open;pn.classList.toggle("open",open);lastKey="";rd(true)};
+  const SLOTS_N=()=>SLOTS[Math.min(4,planRank())]||0;
+  D?.onMc?.(q=>{window.__mcSt=q;window.__mcCb?.(q);rd()});
+  setInterval(()=>{const on=document.querySelector("#modes button.on")?.dataset.m==="agent";if(!tab){tab=document.createElement("button");tab.id="agSideTab";tab.textContent="Agenti";tab.onclick=()=>tg();document.body.appendChild(tab)}tab.style.display=on?"":"none";if(!on&&open)tg(false)},600);
+ })();
 })();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
