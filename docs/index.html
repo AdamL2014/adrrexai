@@ -2161,7 +2161,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797942723";</script>
+<script>window.ADX_BUILD="1797944182";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3786,7 +3786,9 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
     if(r.shot){ATT.push({name:"obrazovka.jpg",size:r.shot.length*.75,mime:"image/jpeg",data:r.shot,prev:"data:image/jpeg;base64,"+r.shot});drawTray();setTab("chat");if(!input.value)input.value="Podívej se na mou obrazovku: ";input.focus();toast("📸 Snímek obrazovky přidán")}
     if(r.screen){let o={};try{o=JSON.parse(r.screen)}catch{}setTab("chat");bixBar({ctx:o})}
     if(r.ask){setTab("chat");setTimeout(()=>{input.value=r.ask;input.dispatchEvent(new Event("input"));$("#composer").requestSubmit()},350)}
+    if(r.type){setTab("chat");setTimeout(()=>{try{input.focus()}catch{}},450)}
     if(r.wake){setTab("chat");bixBar({}).finally(()=>{if(PREF.wake)D.startWake().catch(()=>{})})}};
+  try{D.setLang({lang:PREF.lang||"cs"})}catch{}
   D.addListener("pending",pend);pend();
   D.addListener("wakeState",e=>{if(e.error)toast("Hej AdrrexAI: "+e.error)});
   if(!PREF.wakeMig){PREF.wakeMig=1;if(PREF.wake){PREF.wake=false;try{D.stopWake()}catch{}}savePrefs()}if(PREF.wake)D.startWake().catch(()=>{});
