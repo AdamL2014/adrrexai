@@ -2161,7 +2161,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797944182";</script>
+<script>window.ADX_BUILD="1797945844";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -4686,7 +4686,7 @@ function openLiveWp(){if(!window.adrrexDesktop?.pcLive)return OLD_DESK();let pic
  $("#lvGo").onclick=async e=>{const b=e.target;b.disabled=true;st.textContent="Nastavuju… (poprvé se instaluje Lively, může to trvat minutu)";try{st.textContent=(await window.adrrexDesktop.pcLive(video?{video}:{html:LIVE_T[pick][1]})).join(" · ")}catch(x){st.textContent=""+(x.message||x)}finally{b.disabled=false}};
  $("#lvOff").onclick=async()=>{st.textContent=(await window.adrrexDesktop.pcLive({off:true})).join(" ")}}
 function openMyPC(){const D=window.adrrexDesktop||{};
- const R=[["pc","Vzhled a lišta","Šablony, lišta jako macOS, Start, barvy, tapeta od AI",()=>openPcStyle()],["live","Živá tapeta","Video nebo animace jako tapeta",()=>openLiveWp()],["pcl","Zamykací obrazovka","Obrázek od AI při zamčení a přihlášení",()=>D.pcLock?openPcLock():OLD_DESK()],["ex","Průzkumník souborů","Tmavý vzhled, přípony, kompaktní zobrazení",()=>D.pcStyle?openExplorer():OLD_DESK()],["vol","Hlasitost a světýlka","Vlastní panel hlasitosti, vánoční světýlka",()=>D.volStyle?openPhStyle():OLD_DESK()],["av","Ochrana před viry","AI prozkoumá aplikaci a řekne, co dělá a jestli je bezpečná",()=>D.avInspect?openProtect():toast("Aktualizuj AdrrexAI pro PC na nejnovější verzi.")],["un","Odinstalovat AdrrexAI","Smaže aplikaci z tohoto PC",()=>D.uninstall?(confirm("Opravdu odinstalovat AdrrexAI z tohoto PC? Nejdřív vrátím vzhled PC (dock, lišta), pak se aplikace zavře a smaže.")&&(toast("Vracím vzhled PC a odinstalovávám…"),D.uninstall({wipeData:confirm("Smazat i nastavení AdrrexAI v tomto PC? (Chaty zůstanou ve tvém účtu.)")}).then(ok=>ok||toast("Odinstaluj přes Nastavení Windows → Aplikace.")))):toast("Odinstaluj přes Nastavení Windows → Aplikace → AdrrexAI.")]];
+ const R=[["pc","Vzhled a lišta","Šablony, lišta jako macOS, Start, barvy, tapeta od AI",()=>openPcStyle()],["idle","Úsporný režim","Hodiny a počasí po nečinnosti, klepnutí zamkne Windows",()=>openIdle()],["snd","Zvuk při startu Windows","Vlastní zvuk (.wav) po přihlášení, Windows 10 i 11",()=>openStartSound()],["live","Živá tapeta","Video nebo animace jako tapeta",()=>openLiveWp()],["pcl","Zamykací obrazovka","Obrázek od AI při zamčení a přihlášení",()=>D.pcLock?openPcLock():OLD_DESK()],["ex","Průzkumník souborů","Tmavý vzhled, přípony, kompaktní zobrazení",()=>D.pcStyle?openExplorer():OLD_DESK()],["vol","Hlasitost a světýlka","Vlastní panel hlasitosti, vánoční světýlka",()=>D.volStyle?openPhStyle():OLD_DESK()],["av","Ochrana před viry","AI prozkoumá aplikaci a řekne, co dělá a jestli je bezpečná",()=>D.avInspect?openProtect():toast("Aktualizuj AdrrexAI pro PC na nejnovější verzi.")],["un","Odinstalovat AdrrexAI","Smaže aplikaci z tohoto PC",()=>D.uninstall?(confirm("Opravdu odinstalovat AdrrexAI z tohoto PC? Nejdřív vrátím vzhled PC (dock, lišta), pak se aplikace zavře a smaže.")&&(toast("Vracím vzhled PC a odinstalovávám…"),D.uninstall({wipeData:confirm("Smazat i nastavení AdrrexAI v tomto PC? (Chaty zůstanou ve tvém účtu.)")}).then(ok=>ok||toast("Odinstaluj přes Nastavení Windows → Aplikace.")))):toast("Odinstaluj přes Nastavení Windows → Aplikace → AdrrexAI.")]];
  const {sh,close}=sheet(`<h3 class="rl-h">Úprava mého PC</h3><p class="rl-p">Všechno pro vzhled tvého počítače na jednom místě.</p><div class="ex-list">${R.map(r=>`<button class="ex-row" data-k="${r[0]}"><span><b>${r[1]}</b><small>${r[2]}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`).join("")}</div>`);
  sh.querySelectorAll(".ex-row").forEach(b=>b.onclick=()=>{const r=R.find(x=>x[0]===b.dataset.k);close?.();setTimeout(r[3],140)})}
 window.openMyPC=openMyPC;
@@ -5726,6 +5726,50 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
       const {data}=await sbc().from("user_sync").select("user_id").maybeSingle();if(!data&&snap()!==JSON.stringify(KEYS.map(()=>null))){await push()}}
     else if(snap()!==last){await push()}else await pull()}catch{}busy=false}
   setInterval(()=>{if(document.visibilityState==="visible")tick()},8000);setTimeout(tick,3000);
+})();
+
+/* ===== Úsporný režim PC, zvuk při startu, ovladač ===== */
+function openIdle(){const D=window.adrrexDesktop;if(!D?.idleGet)return toast("Tohle funguje jen v aplikaci AdrrexAI pro Windows (aktualizuj ji)");
+ D.idleGet().then(c=>{const ST=[["a","Moderní","hodiny uprostřed"],["b","Klasik","hodiny vlevo dole"],["c","Retro","jednoduchá obloha"]];
+  const {sh,close}=sheet(`<h3 class="rl-h">Úsporný režim</h3><p class="rl-p">Když nehýbeš myší ani nepíšeš, obrazovka ztmavne a ukáže hodiny a počasí. Klepnutí zamkne celé Windows, Esc jen zavře.</p>
+  <label class="ex-row" style="gap:10px"><span><b>Zapnout</b></span><input type="checkbox" id="idOn" ${c.on?"checked":""}></label>
+  <label class="ex-row" style="gap:10px"><span><b>Po kolika minutách</b></span><select id="idMin">${[1,3,5,10,15,30].map(m=>`<option ${m===c.min?"selected":""}>${m}</option>`).join("")}</select></label>
+  <label class="ex-row" style="gap:10px"><span><b>Klepnutí zamkne Windows</b></span><input type="checkbox" id="idLk" ${c.lock?"checked":""}></label>
+  <div class="wg-tpl" id="idSt">${ST.map(x=>`<button data-s="${x[0]}" style="${x[0]===c.style?"outline:2px solid #8b5cff":""}">${x[1]}<br><small>${x[2]}</small></button>`).join("")}</div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="idTest" style="flex:1">Vyzkoušet</button><button class="btn" id="idOk" style="flex:1">Uložit</button></div>`);
+  let style=c.style;sh.querySelectorAll("#idSt button").forEach(b=>b.onclick=()=>{style=b.dataset.s;sh.querySelectorAll("#idSt button").forEach(x=>x.style.outline=x===b?"2px solid #8b5cff":"")});
+  const save=()=>D.idleSet({on:sh.querySelector("#idOn").checked,min:+sh.querySelector("#idMin").value,style,lock:sh.querySelector("#idLk").checked});
+  sh.querySelector("#idTest").onclick=async()=>{await save();D.idleTest()};
+  sh.querySelector("#idOk").onclick=async()=>{await save();toast("Uloženo");close?.()}})}
+function openStartSound(){const D=window.adrrexDesktop;if(!D?.sndSet)return toast("Tohle funguje jen v aplikaci AdrrexAI pro Windows (aktualizuj ji)");
+ D.sndState().then(st=>{const {sh,close}=sheet(`<h3 class="rl-h">Zvuk při startu Windows</h3><p class="rl-p">Vyber zvuk ve formátu .wav (do 3 MB). Zahraje se po přihlášení do Windows 10 i 11. Zvuk si vybereš sám, žádný cizí ti nedávám. Jde kdykoliv vypnout.</p>
+  <p id="sdSt" class="wg-sub">${st.on?"Teď je zapnutý vlastní zvuk.":"Teď není nastavený žádný zvuk."}</p>
+  <input type="file" id="sdF" accept=".wav,audio/wav" style="margin:8px 0">
+  <div style="display:flex;gap:8px"><button class="btn" id="sdOk" style="flex:1">Nastavit</button><button class="btn" id="sdOff" style="flex:1">Vypnout</button></div>`);
+  const msg=t=>sh.querySelector("#sdSt").textContent=t;
+  sh.querySelector("#sdOk").onclick=async()=>{const f=sh.querySelector("#sdF").files[0];if(!f)return msg("Nejdřív vyber soubor .wav");if(f.size>3e6)return msg("Soubor je moc velký (max 3 MB)");
+   const b=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]||"");fr.readAsDataURL(f)});const r=await D.sndSet(b);msg(r.ok?"Hotovo, zahraje se při dalším přihlášení.":(r.error||"Nepovedlo se"))};
+  sh.querySelector("#sdOff").onclick=async()=>{await D.sndOff();msg("Vypnuto.")}})}
+/* Ovladač (PlayStation, Xbox a další) přes Gamepad API: páčka/křížek = pohyb, ✕ = vybrat, ◯ = zpět */
+(()=>{let last=0,raf=0,on=false,prev={};const dz=.5,cool={};
+ const foc=()=>[...document.querySelectorAll("button,a[href],input,select,textarea,[role=button],[tabindex]:not([tabindex='-1'])")].filter(e=>{const r=e.getBoundingClientRect();return r.width>8&&r.height>8&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden"&&!e.disabled});
+ function move(dx,dy){const l=foc(),c=document.activeElement&&l.includes(document.activeElement)?document.activeElement:null;if(!c){l[0]?.focus();return}
+  const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;let best=null,bs=1e9;
+  for(const e of l){if(e===c)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;const along=dx?x*dx:y*dy,side=dx?Math.abs(y):Math.abs(x);if(along<=4)continue;const sc=along+side*2;if(sc<bs){bs=sc;best=e}}
+  if(best){best.focus();best.scrollIntoView({block:"nearest",inline:"nearest"})}}
+ function loop(){const gp=[...(navigator.getGamepads?.()||[])].find(g=>g&&g.connected);if(!gp){raf=requestAnimationFrame(loop);return}
+  const now=performance.now(),b=i=>gp.buttons[i]?.pressed,pr=(k,v)=>{const was=prev[k];prev[k]=v;return v&&!was};
+  const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
+  const L=pr("l",b(14)||ax<-dz),R=pr("r",b(15)||ax>dz),U=pr("u",b(12)||ay<-dz),Dn=pr("d",b(13)||ay>dz);
+  if(L)move(-1,0);if(R)move(1,0);if(U)move(0,-1);if(Dn)move(0,1);
+  if(pr("a",b(0))){const e=document.activeElement;if(e&&e!==document.body)e.click()}
+  if(pr("b",b(1))){const x=document.querySelector(".shx,.sheet .close,[data-close]");if(x)x.click();else history.length>1&&0}
+  if(pr("y",b(3))){try{document.querySelector("#composer textarea,#composer input,#msg")?.focus()}catch{}}
+  if(pr("sc",b(9))){try{setTab("chat")}catch{}}
+  const sy=gp.axes[3]||0;if(Math.abs(sy)>.4){const m=document.querySelector(".sheet")||document.querySelector("#msgs");m&&m.scrollBy(0,sy*18)}
+  raf=requestAnimationFrame(loop)}
+ addEventListener("gamepadconnected",e=>{if(on)return;on=true;try{toast("🎮 Ovladač připojen: "+String(e.gamepad.id).slice(0,30))}catch{}raf=requestAnimationFrame(loop)});
+ addEventListener("gamepaddisconnected",()=>{const any=[...(navigator.getGamepads?.()||[])].some(g=>g&&g.connected);if(!any){on=false;cancelAnimationFrame(raf)}});
 })();
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
