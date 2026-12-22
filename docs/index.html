@@ -730,6 +730,24 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 .vdots{display:flex;justify-content:center;gap:8px;margin:8px 0 18px}
 .vdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}
 .vdots i.on{background:#fff;width:20px;border-radius:4px}
+.vpage.v3{background:#030409!important;color:#fff!important;overflow-x:hidden}
+.v3 .v3bg{position:sticky;top:0;height:0;z-index:0;pointer-events:none}.v3 .v3bg canvas{position:absolute;left:0;top:0;width:100%;height:100vh;opacity:0}
+.v3 .st-top{background:transparent!important;z-index:3}.v3 .st-top h2{color:#fff!important}
+.v3 .st-body{position:relative;z-index:1}
+.v3stage{position:relative;height:clamp(330px,46vh,460px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;touch-action:pan-y;user-select:none}
+.v3labs{position:relative;width:100%;height:62px;text-align:center}
+.v3lab{position:absolute;left:0;right:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.v3lab b{display:block;font-size:26px;font-weight:600}.v3lab small{display:block;margin-top:6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.6}
+.v3 .vdots{margin:12px 0 14px}.v3 .vdots i{cursor:pointer;background:rgba(255,255,255,.3)}.v3 .vdots i.on{background:#fff}
+.v3say{padding:9px 20px;border-radius:24px;font-size:15px;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 14px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);margin-bottom:22px}
+.v3 .st-sec{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06))!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 18px 40px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-radius:28px!important;color:#fff!important}
+.v3 .st-row,.v3 .st-row span{color:#fff!important}.v3 .vh{color:#9aa4b2}
+.v3orbs{position:absolute;left:0;right:0;top:0;height:60%;display:none;align-items:center;justify-content:center}
+.v3.nogl .v3orbs{display:flex}.v3o{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dff4ff,#3e91ff 55%,#0a1a44);box-shadow:0 0 60px rgba(62,145,255,.5);transition:background .6s}
+.v3.nogl.fb2 .v3o{background:radial-gradient(circle at 35% 30%,#f1e6ff,#8a4dff 55%,#1d0a44);box-shadow:0 0 60px rgba(138,77,255,.5)}
+.v3.nogl.talk .v3o{animation:v3p .5s ease-in-out infinite alternate}@keyframes v3p{to{transform:scale(1.18)}}
+html.light .vpage.v3,html.sk-senior .vpage.v3{background:#030409!important;color:#fff!important;border:0!important}
+
 .st-row .val{font-style:normal;color:#9aa4b2;font-size:14.5px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .beta{font-style:normal;font-size:11px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.1);margin-left:6px}
 .tgl{width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.14);position:relative;flex-shrink:0;transition:background .25s}
@@ -2161,7 +2179,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797945844";</script>
+<script>window.ADX_BUILD="1797952263";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2773,12 +2791,15 @@ const SPEEDS=[[.8,"Pomalu"],[1,"Normálně"],[1.25,"Rychle"],[1.5,"Turbo"]];
 function openVoices(){
   const save=()=>{try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}};
   const nm=(arr,v)=>(arr.find(x=>String(x[0])===String(v))||arr[0])[1];
-  const p=document.createElement("div");p.className="settings vpage";
-  p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Hlas a diktování</h2></div>
-  <div class="st-body">
-   <div class="st-h vh">Hlas AI</div>
-   <div class="vcar" id="vcar">${VOICES.map(v=>`<button class="vbig" data-v="${v.id}" style="--a:${VCOL[v.id][0]};--b:${VCOL[v.id][1]}"><span class="vblob"></span><span class="vbars">${"<i></i>".repeat(5)}</span><b>${v.name}</b><small>${v.desc}</small></button>`).join("")}</div>
-   <div class="vdots">${VOICES.map(v=>`<i data-d="${v.id}"></i>`).join("")}</div>
+  const PICK=[{id:"device",name:"Hlas zařízení",desc:"Výchozí hlas telefonu",say:"Ahoj, já jsem hlas zařízení."},{id:"adrrex",name:"Adrrex",desc:"Hlas AdrrexAI",say:"Ahoj, já jsem hlas AdrrexAI."}];
+  const p=document.createElement("div");p.className="settings vpage v3";
+  p.innerHTML=`<div class="v3bg"><canvas id="v3c"></canvas></div>
+  <div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Hlas a diktování</h2></div>
+  <div class="st-body v3body">
+   <div class="v3stage" id="v3st"><div class="v3orbs"><i class="v3o"></i></div>
+    <div class="v3labs">${PICK.map((v,i)=>`<div class="v3lab" data-l="${i}"><b>${v.name}</b><small>${v.desc}</small></div>`).join("")}</div>
+    <div class="vdots">${PICK.map((v,i)=>`<i data-d="${i}"></i>`).join("")}</div>
+    <button class="v3say" data-a="say" id="v3say"></button></div>
    <div class="st-sec"><button class="st-row link" data-a="lang"><span>Jazyk hlasu <em class="beta">Beta</em></span><i class="val">${nm(LANGS,VSET.lang)} ⇅</i></button></div>
    <div class="st-sec"><button class="st-row link" data-a="speed"><span>Rychlost</span><i class="val">${nm(SPEEDS,VSET.speed)} ⇅</i></button></div>
    <div class="st-h vh">Diktování</div>
@@ -2787,22 +2808,66 @@ function openVoices(){
    <div class="st-sec"><div class="st-row col"><span>${ico("lock")} Soukromí</span><small class="tnote" style="margin:0">Hlas se převádí na text přímo v prohlížeči. Nahrávky neukládáme, do chatu jde jen text.</small></div></div>
   </div>`;
   document.body.append(p);
-  const car=p.querySelector("#vcar"),cards=[...car.children],dots=[...p.querySelectorAll(".vdots i")];
-  let cur=VSET.voice,tm=null;
-  const mark=id=>{cards.forEach(c=>c.classList.toggle("on",c.dataset.v===id));dots.forEach(d=>d.classList.toggle("on",d.dataset.d===id))};
-  const centerOf=()=>{const m=car.scrollLeft+car.clientWidth/2;let best=cards[0],bd=1e9;cards.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;best=c}});return best};
-  const pick=(c,say)=>{if(c.dataset.v===cur&&!say)return;cur=c.dataset.v;VSET.voice=cur;save();mark(cur);try{navigator.vibrate?.(8)}catch{}
-    speakText(VSAY[cur]||"Ahoj, jsem AdrrexAI. Rád tě slyším.").then(()=>c.classList.remove("talk"));cards.forEach(x=>x.classList.toggle("talk",x===c))};
-  requestAnimationFrame(()=>{const c=cards.find(x=>x.dataset.v===cur)||cards[0];car.scrollLeft=c.offsetLeft-(car.clientWidth-c.offsetWidth)/2;mark(cur)});
-  car.addEventListener("scroll",()=>{mark(centerOf().dataset.v);clearTimeout(tm);tm=setTimeout(()=>pick(centerOf()),260)},{passive:true});
-  const close=()=>{stopSpeak?.();p.classList.add("out");setTimeout(()=>p.remove(),320)};
-  const cycle=(arr,k,el)=>{const i=arr.findIndex(x=>String(x[0])===String(VSET[k]));VSET[k]=arr[(i+1)%arr.length][0];save();el.querySelector(".val").textContent=nm(arr,VSET[k])+" ⇅";speakText("Takhle zním.")};
-  p.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
-    if(b.dataset.v){b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});pick(b,true);return}
-    if(a==="x")close();if(a==="lang")cycle(LANGS,"lang",b);if(a==="speed")cycle(SPEEDS,"speed",b);
+  const cv=p.querySelector("#v3c"),stage=p.querySelector("#v3st"),labs=[...p.querySelectorAll(".v3lab")],dots=[...p.querySelectorAll(".vdots i")],sayB=p.querySelector("#v3say");
+  let tgt=VSET.voice==="device"?0:1,sw=tgt,spk=0,spkOn=false,tok=0,tt=0,alive=true,raf=0,gl=null;
+  const ui=()=>{sayB.textContent="▶ „"+PICK[tgt].say.replace("Ahoj, ","Ahoj, ")+"“";p.classList.toggle("fb2",tgt===1);
+    dots.forEach((d,i)=>{d.classList.toggle("on",i===tgt)});labs.forEach((l,i)=>{const o=i===tgt?1:0;l.style.opacity=o;l.style.transform=`translateX(${i===tgt?0:(i<tgt?-50:50)}px)`})};
+  ui();
+  const say=()=>{const my=++tok;spkOn=true;p.classList.add("talk");speakText(PICK[tgt].say).then(()=>{if(my===tok){spkOn=false;p.classList.remove("talk")}})};
+  const pick=i=>{if(i===tgt)return say();tgt=i;VSET.voice=PICK[i].id;save();ui();try{navigator.vibrate?.(8)}catch{}say()};
+  let sx=null;stage.addEventListener("pointerdown",e=>{sx=e.clientX});
+  const endSw=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)pick(dx<0?Math.min(1,tgt+1):Math.max(0,tgt-1))};
+  stage.addEventListener("pointerup",endSw);stage.addEventListener("pointercancel",()=>{sx=null});
+  const close=()=>{alive=false;cancelAnimationFrame(raf);tok++;stopSpeak?.();try{gl?.dispose()}catch{}p.classList.add("out");setTimeout(()=>p.remove(),320)};
+  const cycle=(arr,k,el)=>{const i=arr.findIndex(x=>String(x[0])===String(VSET[k]));VSET[k]=arr[(i+1)%arr.length][0];save();el.querySelector(".val").textContent=nm(arr,VSET[k])+" ⇅";say()};
+  p.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){pick(+d.dataset.d);return}const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+    if(a==="x")close();if(a==="say")say();if(a==="lang")cycle(LANGS,"lang",b);if(a==="speed")cycle(SPEEDS,"speed",b);
     if(a==="dict"){const o=[["auto","Automaticky"],...LANGS];const i=o.findIndex(x=>x[0]===VSET.dict);VSET.dict=o[(i+1)%o.length][0];save();b.querySelector(".val").textContent=o.find(x=>x[0]===VSET.dict)[1]+" ›"}
     if(a==="sys"){const vs=speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2)===VSET.lang.slice(0,2));const names=["",...vs.map(v=>v.name)];
-      if(names.length<2)return toast("Telefon nemá další hlasy pro tento jazyk");const i=names.indexOf(VSET.sys);VSET.sys=names[(i+1)%names.length];save();b.querySelector(".val").textContent=(VSET.sys||"Automaticky")+" ›";speakText("Ahoj, takhle zním já.")}});
+      if(names.length<2)return toast("Telefon nemá další hlasy pro tento jazyk");const i=names.indexOf(VSET.sys);VSET.sys=names[(i+1)%names.length];save();b.querySelector(".val").textContent=(VSET.sys||"Automaticky")+" ›";say()}});
+  /* 3D sklo (three.js se načte až tady; bez WebGL zůstane jednoduchá záloha) */
+  const sy=x=>.5+.5*Math.sin(x*7.3)*Math.sin(x*2.1+1);
+  import("./three.module.min.js").then(THREE=>{
+    if(!alive)return;const low=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=2;
+    const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});const pr=low?1.25:Math.min(devicePixelRatio||1,2);
+    r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.25;gl=r;
+    const sc=new THREE.Scene();sc.background=new THREE.Color(0x030409);
+    const pm=new THREE.PMREMGenerator(r);{const c=document.createElement("canvas");c.width=1024;c.height=512;const g=c.getContext("2d");const bg=g.createLinearGradient(0,0,0,512);bg.addColorStop(0,"#1a2038");bg.addColorStop(.5,"#0a0d18");bg.addColorStop(1,"#05060c");g.fillStyle=bg;g.fillRect(0,0,1024,512);
+      for(const [x,y,rr,col] of [[120,80,130,"255,255,255"],[560,45,160,"159,216,255"],[760,200,100,"255,255,255"],[300,260,100,"196,168,255"],[900,90,85,"255,217,176"]]){const rg=g.createRadialGradient(x,y,0,x,y,rr);rg.addColorStop(0,"rgba("+col+",.9)");rg.addColorStop(.4,"rgba("+col+",.35)");rg.addColorStop(1,"rgba("+col+",0)");g.fillStyle=rg;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+      const tx=new THREE.CanvasTexture(c);tx.mapping=THREE.EquirectangularReflectionMapping;tx.colorSpace=THREE.SRGBColorSpace;tx.minFilter=THREE.LinearFilter;tx.generateMipmaps=false;sc.environment=pm.fromEquirectangular(tx).texture}
+    const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+    const weld=g=>{const a=g.attributes.position.array,m=new Map(),ix=[],ps=[];for(let i=0;i<a.length;i+=3){const k=Math.round(a[i]*2e3)+"_"+Math.round(a[i+1]*2e3)+"_"+Math.round(a[i+2]*2e3);let j=m.get(k);if(j===undefined){j=ps.length/3;m.set(k,j);ps.push(a[i],a[i+1],a[i+2])}ix.push(j)}
+      const n=new THREE.BufferGeometry();n.setAttribute("position",new THREE.Float32BufferAttribute(ps,3));n.setIndex(ix);n.userData.base=Float32Array.from(ps);return n};
+    const mk=(col,att)=>new THREE.Mesh(weld(new THREE.IcosahedronGeometry(1,low?16:24)),new THREE.MeshPhysicalMaterial({color:col,metalness:0,roughness:0,transmission:1,thickness:1,ior:1.45,attenuationColor:att,attenuationDistance:12,clearcoat:1,clearcoatRoughness:.03,iridescence:.55,iridescenceIOR:1.35,envMapIntensity:2.2}));
+    const A=mk(0xdfeaff,0x6fb6ff),B=mk(0xf0e4ff,0xb58cff);A.position.set(-3,0,0);B.position.set(3,0,0);sc.add(A,B);
+    A.material.emissive.setHex(0x1f7fff);B.material.emissive.setHex(0x8a4dff);
+    const rods=[];for(const [px,c] of [[-3,0x55ccff],[3,0xb08cff]])for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.03,16,.03),new THREE.MeshBasicMaterial({color:i%2?0xdfe8ff:c,transparent:true,opacity:.55}));m.userData={px,i};rods.push(m);sc.add(m)}
+    const ring=[];for(const [px,c] of [[-3,0x55ccff],[3,0xb08cff]]){const m=new THREE.Mesh(new THREE.TorusGeometry(1.25,.02,12,160),new THREE.MeshBasicMaterial({color:c}));m.position.set(px,0,-1.2);ring.push(m);sc.add(m)}
+    const l1=new THREE.PointLight(0x7fd0ff,60,20);l1.position.set(-4,3,4);const l2=new THREE.PointLight(0xc59bff,60,20);l2.position.set(4,-2,4);const l3=new THREE.DirectionalLight(0xffffff,1.6);l3.position.set(2,4,5);sc.add(l1,l2,l3);
+    const N=140,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=(Math.random()-.5)*12;pp[i*3+2]=-4-Math.random()*6}pg.setAttribute("position",new THREE.BufferAttribute(pp,3));
+    const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.04,color:0x9fb8ff,transparent:true,opacity:.5}));sc.add(pts);
+    const noise=(x,y,z)=>Math.sin(x*1.7+y*1.3)*Math.cos(y*1.9-z*1.1)+Math.sin(z*2.1+x*.9)*.6;
+    const deform=(m,t,amp,seed)=>{const g=m.geometry,b=g.userData.base,a=g.attributes.position.array;
+      for(let i=0;i<a.length;i+=3){const x=b[i],y=b[i+1],z=b[i+2],k=1+noise(x*.9+t*.4+seed,y*.9+t*.3,z*.9-t*.25)*amp;a[i]=x*k;a[i+1]=y*k;a[i+2]=z*k}
+      g.attributes.position.needsUpdate=true;g.computeVertexNormals()};
+    let W=0,H=0;const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;r.setPixelRatio(pr);r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+    const body=p;let last=performance.now(),env=0,lvl=0;p.classList.add("gl");
+    const loop=now=>{if(!alive)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+      if(document.hidden||p.scrollTop>520)return;fit();if(!W)return;tt+=dt;env=Math.min(1,env+dt/1.2);
+      sw+=(tgt-sw)*(1-Math.exp(-dt*4.5));spk+=((spkOn?1:0)-spk)*(1-Math.exp(-dt*9));
+      const e=env*env*(3-2*env),want=spkOn?Math.min(1,.15+.85*sy(tt)+.35*vLevel):0;lvl+=(want-lvl)*(1-Math.exp(-dt*14));
+      const v1=(1-sw)*lvl*spk,v2=sw*lvl*spk,t=tt;
+      deform(A,t,.03+.34*v1,0);deform(B,t,.03+.34*v2,5);
+      A.material.emissiveIntensity=.04+.9*v1;B.material.emissiveIntensity=.04+.9*v2;
+      A.rotation.set(t*.12+.5*v1*Math.sin(t*3),t*.18+.6*v1,0);B.rotation.set(-t*.1+.5*v2*Math.sin(t*3),t*.15+1+.6*v2,0);
+      A.scale.setScalar(.8-.24*sw+.16*v1);B.scale.setScalar(.56+.24*sw+.16*v2);
+      const cx=-3+sw*6;cam.position.set(cx+Math.sin(t*.25)*.4,-.9+Math.cos(t*.2)*.2,12-.8*(1-e));cam.lookAt(cx,-1.8,0);
+      for(const m of rods){const a=t*.22+m.userData.i*1.57;m.position.set(m.userData.px+Math.cos(a)*1.3,Math.sin(a*.7)*.4,-1.5-m.userData.i*.25);m.rotation.z=a*.6+m.userData.i}
+      ring.forEach((m,k)=>{const v=k?v2:v1;m.rotation.x=1.1+Math.sin(t*.4+k);m.rotation.y=t*.3;m.scale.setScalar(1+.35*v*Math.sin(t*5)+.2*v)});
+      pts.rotation.y=t*.02;l1.intensity=40+160*v1;l2.intensity=40+160*v2;
+      cv.style.opacity=Math.max(0,Math.min(1,e*(1-p.scrollTop/420)));r.render(sc,cam)};
+    raf=requestAnimationFrame(loop);
+  }).catch(()=>{p.classList.add("nogl")});
 }
 /* listening glow */
 let waveT=null;const MIC_SVG=document.getElementById("mic").innerHTML,STOP_SVG='<svg width="16" height="16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg>';
@@ -2820,7 +2885,8 @@ const VOICES=[
   {id:"vypravec",name:"Vypravěč",desc:"Pomalý, filmový",emoji:"🎬",pitch:.75,rate:.82},
   {id:"turbo",name:"Turbo",desc:"Rychlý a nabuzený",emoji:"⚡",pitch:1.25,rate:1.45},
   {id:"veverka",name:"Veverka",desc:"Vysoký a vtipný",emoji:"🐿️",pitch:1.9,rate:1.3},
-  {id:"sepot",name:"Šepot",desc:"Tichý a tajemný",emoji:"🌙",pitch:.9,rate:.85,volume:.45}];
+  {id:"sepot",name:"Šepot",desc:"Tichý a tajemný",emoji:"🌙",pitch:.9,rate:.85,volume:.45},
+  {id:"device",name:"Hlas zařízení",desc:"Výchozí hlas telefonu",emoji:"📱",pitch:1,rate:1,device:true}];
 let VSET={voice:"adrrex",sys:"",lang:"cs-CZ",speed:1,dict:"auto"};try{VSET={...VSET,...JSON.parse(localStorage.getItem("adrrex-voice")||"{}")}}catch{}
 const curVoice=()=>VOICES.find(v=>v.id===VSET.voice)||VOICES[0];
 function pickVoice(){const vs=speechSynthesis.getVoices(),L=VSET.lang.slice(0,2);return vs.find(v=>v.name===VSET.sys)||vs.find(v=>v.lang.startsWith(L)&&/google/i.test(v.name))||vs.find(v=>v.lang.startsWith(L))||null}
@@ -2834,7 +2900,7 @@ function speakText(text,m,btn){return new Promise(res=>{const D=window.Capacitor
   if(!document.querySelector(".live")&&!document.querySelector(".spill")){const p=document.createElement("button");p.className="spill";p.innerHTML="<i></i><i></i><i></i> Předčítám · ⏹ Zastavit";p.onclick=stopSpeak;document.body.append(p)}
   const parts=(curVoice().robot?clean.replace(/([,.!?])/g,"$1 … "):clean).match(/[^.!?\n]+[.!?\n]*/g)||[clean];let i=0;speaking=m||"live";if(btn)btn.textContent="⏹ Zastavit";
   const next=()=>{if(speaking!==(m||"live")||i>=parts.length){TALK.off();if(btn)btn.textContent="🔊 Přečíst";if(speaking===(m||"live"))speaking=null;document.querySelector(".spill")?.remove();return res()}
-    const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VSET.lang;const v=pickVoice();if(v)u.voice=v;const V=curVoice();u.rate=V.rate*(+VSET.speed||1);u.pitch=V.pitch;u.volume=V.volume??1;u.onboundary=e=>{bumpLevel(.55+Math.random()*.4);if(!e.name||e.name==="word")window.__ttsTick?.()};u.onstart=()=>bumpLevel(.6);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()})}
+    const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VSET.lang;const V=curVoice();const v=(V.device&&!VSET.sys)?null:pickVoice();if(v)u.voice=v;u.rate=V.rate*(+VSET.speed||1);u.pitch=V.pitch;u.volume=V.volume??1;u.onboundary=e=>{bumpLevel(.55+Math.random()*.4);if(!e.name||e.name==="word")window.__ttsTick?.()};u.onstart=()=>bumpLevel(.6);u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()})}
 try{speechSynthesis.onvoiceschanged=()=>{}}catch{}
 
 /* Live mode */
