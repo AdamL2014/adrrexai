@@ -1008,6 +1008,8 @@ html.light .human,html.light .afield input{background:#fff!important;color:#0f16
 .acard.vid{background:#000;aspect-ratio:16/10;min-width:230px}.acard.vid video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}.acard.vid .acp{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.acard.vid.on .acp{opacity:0}.acard.vid.on:hover .acp{opacity:1}
 .acard .acd{position:absolute;right:8px;top:8px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.55);font-size:11.5px;font-weight:600}.acard .acv{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .acard .acl{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:#f59e0b}
+.vgc{margin-top:10px;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);cursor:pointer}.vgc b{display:block;font-size:14.5px}.vgc small{font-size:12.5px;opacity:.75}
+.vgc.vgon{border-color:rgba(139,123,255,.55);background:linear-gradient(135deg,rgba(139,123,255,.22),rgba(56,189,248,.1))}.vgc.vgl{opacity:.5;cursor:not-allowed}.vgt{float:right;font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.14)}.vgn{font-size:12px;opacity:.6;margin:12px 2px 0}
 .matt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.matt img{max-width:180px;max-height:180px;border-radius:14px;object-fit:cover}.matt span{font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.15)}
 .dropzone{position:fixed;inset:0;z-index:250;display:grid;place-items:center;background:rgba(5,10,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .dropzone.on{opacity:1}
@@ -2190,7 +2192,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797973247";</script>
+<script>window.ADX_BUILD="1797974239";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2638,6 +2640,7 @@ async function ask(text,opt={}){
   if(!text||busy)return null;const __cv=convId;
   if(mode==="agent"&&!opt.agentTurn&&!opt.autofix&&!(opt.att||[]).length&&window.__groupAgents&&!(window.__pcCtl&&window.__pcChat)&&!PEP_RE.test(text)&&!/^Moje odpovědi:/.test(text)&&!isImgAsk(text)&&!charAnimWanted(text)&&!(window.FIND_RE&&window.FIND_RE.test(text))&&!presEditWanted(text)){const G=window.__groupAgents();if(G.length>1)return groupAsk(text,opt,G)}
   if(!(opt.att||[]).length&&!window.Capacitor?.isNativePlatform?.()&&window.FIND_RE&&window.FIND_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.findChat(text);return null}
+  if(!opt.vg&&!opt.autofix&&!opt.agentTurn&&!(opt.att||[]).length&&vgWanted(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}openVideoGen(text);return null}
   if(!(opt.att||[]).length&&!opt.autofix&&charAnimWanted(text)){animChat(text);return null}
   if(!(opt.att||[]).length&&isImgAsk(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}imgChat(text);return null}
   if(!(opt.att||[]).length&&mode==="agent"&&window.__pcCtl&&window.__pcChat){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.__pcChat(text);return null}
@@ -2650,14 +2653,14 @@ async function ask(text,opt={}){
   if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;$("#sendBtn").disabled=true;follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=opt.agentTurn&&opt.agentTurn.i>0?{m:document.createElement("div")}:addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:/audio\//.test(a.mime||"")||(a.vprev&&/video\//.test(a.mime||""))?attCard(a):`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const known=att.filter(a=>FMAP.get(a.hash)),fresh=att.filter(a=>!FMAP.get(a.hash));
-  const AT=opt.agentTurn;if(AT)window.__agentCur=AT;const fullText=(AT&&AT.i>0?`<agent-ctx>Pokračuje společný chat. Teď odpovídáš ty, ${AT.a.name}. Ostatní agenti už odpověděli:\n${AT.others.map(o=>"- "+o.name+": "+o.reply).join("\n")}\nOdpověz na poslední zprávu uživatele po svém a stručně. Můžeš reagovat na ostatní, ale neopakuj je.</agent-ctx>`:text)+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
+  const AT=opt.agentTurn;if(AT)window.__agentCur=AT;const fullText=(opt.vg?VG_GUIDE(opt.vg)+"\n\nZadání uživatele: ":"")+(AT&&AT.i>0?`<agent-ctx>Pokračuje společný chat. Teď odpovídáš ty, ${AT.a.name}. Ostatní agenti už odpověděli:\n${AT.others.map(o=>"- "+o.name+": "+o.reply).join("\n")}\nOdpověz na poslední zprávu uživatele po svém a stručně. Můžeš reagovat na ostatní, ale neopakuj je.</agent-ctx>`:text)+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
   const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
   const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;
   const TKW=MTIER()==="ultra"?["Zenith čte zadání","Hluboce přemýšlí","Zvažuje možnosti","Ověřuje fakta","Kontroluje odpověď","Ladí detaily"]:MTIER()==="pro"?["Čtu zadání","Přemýšlím do hloubky","Kontroluju odpověď"]:mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
   const thT=setInterval(()=>{const el=t.m.querySelector(".think2 small");if(el)el.textContent=((Date.now()-th0)/1000).toFixed(1).replace(".",",")+" s"},100);
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
-  const sendMode=(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|plak[áa]t|let[áa]k|pozv[áa]nk|diplom|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
+  const sendMode=opt.vg?"code":(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|plak[áa]t|let[áa]k|pozv[áa]nk|diplom|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
   const runId=Math.random().toString(36).slice(2)+Date.now().toString(36);const liveStop=sendMode==="agent"?agentLive(t,runId,String(text)):chatLive(t,runId,()=>clearInterval(tkT));
   try{const {data,error}=await sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,research:(window.__research&&sendMode!=="agent"&&(setTimeout(()=>{window.__research=false;document.getElementById("resBtn")?.classList.remove("on")},0),true))||undefined,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(window.__agentPersona?.(sendMode)||"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}});
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
@@ -5863,6 +5866,61 @@ document.addEventListener("loadedmetadata",e=>{const m=e.target,c=m.closest&&m.c
 document.addEventListener("timeupdate",e=>{const m=e.target,c=m.closest&&m.closest(".acard");if(!c||!m.duration)return;const f=m.currentTime/m.duration;c.style.setProperty("--p",f);const t=c.querySelector(".act");if(t)t.textContent=acT(m.currentTime)+" / "+acT(m.duration)},true);
 document.addEventListener("ended",e=>{const c=e.target.closest&&e.target.closest(".acard");if(c){c.classList.remove("on");c.querySelector(".acp").innerHTML=AC_PLAY}},true);
 document.addEventListener("click",e=>{const b=e.target.closest(".acard .acp, .acard.vid video");if(!b)return;const c=b.closest(".acard"),m=c.querySelector("audio,video");if(m.paused){document.querySelectorAll(".acard.on").forEach(o=>{if(o!==c){o.querySelector("audio,video").pause();o.classList.remove("on");o.querySelector(".acp").innerHTML=AC_PLAY}});m.play().catch(()=>{});c.classList.add("on");c.querySelector(".acp").innerHTML=AC_PAUSE}else{m.pause();c.classList.remove("on");c.querySelector(".acp").innerHTML=AC_PLAY}});
+
+/* ===== Adrrex Video Generate: animace z kódu ===== */
+const VG_REF=`<!DOCTYPE html><html><body style="margin:0;background:#0b1320"><canvas id="c" width="1280" height="720" style="width:100%"></canvas><script>
+const c=document.getElementById("c"),x=c.getContext("2d"),W=1280,H=720;
+const P={x:640,y:70,w:240,h:380};            /* sáček: střed x, horní y, šířka, výška */
+function bag(p){x.beginPath();x.moveTo(P.x,P.y);x.bezierCurveTo(P.x+P.w*.62,P.y+30,P.x+P.w*.6,P.y+P.h*.9,P.x,P.y+P.h);x.bezierCurveTo(P.x-P.w*.6,P.y+P.h*.9,P.x-P.w*.62,P.y+30,P.x,P.y)}
+function fish(t){            /* ryba se kreslí hlavou DOPRAVA (+x); směr řeší jen scale(dir,1) */
+ const w=Math.sin(t*6);x.fillStyle="#d9922b";
+ x.beginPath();x.moveTo(-34,0);x.quadraticCurveTo(-48,-14+w*6,-58,-16+w*10);x.lineTo(-58,16+w*10);x.quadraticCurveTo(-48,14+w*6,-34,0);x.fill();   /* ocas vzadu */
+ x.beginPath();x.ellipse(0,0,38,17,0,0,7);x.fill();                                                                                              /* tělo */
+ x.fillStyle="#b87420";x.beginPath();x.moveTo(-8,-15);x.quadraticCurveTo(2,-30,16,-14);x.fill();                                                 /* hřbetní ploutev */
+ x.fillStyle="#fff";x.beginPath();x.arc(24,-4,4.2,0,7);x.fill();x.fillStyle="#111";x.beginPath();x.arc(25,-4,2,0,7);x.fill()                       /* oko vpředu */
+}
+function draw(t){
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2a4156");g.addColorStop(1,"#0b1320");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(P.x,P.y+P.h+40,P.w*.55,12,0,0,7);x.fill();
+ x.strokeStyle="#cfd8e3";x.lineWidth=3;x.beginPath();x.moveTo(P.x,0);x.lineTo(P.x,P.y);x.stroke();
+ x.save();bag();x.clip();
+ const wg=x.createLinearGradient(0,P.y,0,P.y+P.h);wg.addColorStop(0,"#7fc1de");wg.addColorStop(1,"#2e7fae");x.fillStyle=wg;x.fillRect(P.x-P.w,P.y,P.w*2,P.h);
+ x.fillStyle="#d8c28a";x.fillRect(P.x-P.w,P.y+P.h-34,P.w*2,40);
+ for(let i=0;i<5;i++){x.strokeStyle="#2f9a55";x.lineWidth=4;x.beginPath();const bx=P.x-70+i*35;x.moveTo(bx,P.y+P.h-30);x.quadraticCurveTo(bx+Math.sin(t*2+i)*8,P.y+P.h-60,bx+Math.sin(t*2+i)*12,P.y+P.h-90);x.stroke()}
+ for(let i=0;i<9;i++){const u=(t*.18+i/9)%1;x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1.5;x.beginPath();x.arc(P.x-50+((i*37)%100)+Math.sin(t*3+i)*5,P.y+P.h-40-u*(P.h-60),3+i%3,0,7);x.stroke()}
+ /* pohyb: poloha z času, směr z DERIVACE polohy (rychlost), ne z odhadu */
+ const f=x=>P.x+Math.sin(x*.7)*60, X=f(t), vx=Math.cos(t*.7)*60*.7, Y=P.y+P.h*.45+Math.sin(t*1.3)*30;
+ x.translate(X,Y);x.scale(vx>=0?1:-1,1);x.rotate(.05*Math.sin(t*1.3));fish(t);
+ x.restore();
+ x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=3;bag();x.stroke();
+ x.fillStyle="rgba(255,255,255,.18)";x.fillRect(P.x-P.w*.4,P.y+60,8,P.h*.6)
+}
+const t0=performance.now();(function L(){draw((performance.now()-t0)/1000);requestAnimationFrame(L)})();
+<\/script></body></html>
+`;
+const VG_GUIDE=(style)=>`[POKYN PRO ANIMACI Z KÓDU, uživatel ho nevidí]
+Uživatel chce krátkou animaci (video) vytvořenou kódem. Styl: ${style==="3d"?"3D v Three.js, stylizovaný/kreslený, ne fotorealistický":"plochá 2D stylizovaná animace na jednom <canvas>"}.
+POSTUP, drž ho přesně:
+1) Napiš krátký PLÁN: očíslovaný seznam částí scény (např. 1 sáček, 2 voda a písek, 3 rostliny, 4 bublinky, 5 postava, 6 kamera a světlo) a u každé jednou větou, jak ji nakreslíš. U postav urči, KTERÝM SMĚREM se dívají a kam se pohybují.
+2) Pak jeden úplný soubor HTML v jednom bloku kódu. Každá část je samostatná funkce (bag(), fish(), bubbles()...), ať jdou testovat zvlášť.
+3) Pravidla: jediný <canvas> 1280x720, žádné obrázky ani knihovny ${style==="3d"?"kromě Three.js z https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js (importmap) a renderer.domElement musí být jediný canvas":"(čistě canvas 2D)"}; plynulá smyčka přes requestAnimationFrame, minimálně 6 s bez trhnutí a bez konce; animace závisí na čase t, ne na počtu snímků.
+4) SMĚR POSTAV (nejčastější chyba): postavu kresli vždy otočenou doprava (hlava a oči na +x, ocas vzadu) a směr řeš jen scale(směr,1), kde směr = znaménko RYCHLOSTI (derivace polohy podle času). Nikdy nehádej směr zvlášť od pohybu. Ryba nikdy neplave ocasem napřed, auto couvá jen když to zadání říká.
+5) Před odesláním si v duchu zkontroluj: hlava ve směru pohybu, nic nevylézá ze sáčku/okna, žádná chyba v konzoli, voda a bublinky se hýbou, nic není mimo plátno.
+6) Pod kódem napiš jednou větou, co uživatel uvidí.
+VZOROVÁ ANIMACE (sáček s kaprem, směr je v ní správně; styl a stavbu použij, obsah změň podle zadání):
+\`\`\`html
+${VG_REF}
+\`\`\``;
+function vgWanted(t){t=String(t);return t.length<500&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|vyrob|chci|dokážeš|dokaz)/i.test(t)&&/(video|animac|animovan)/i.test(t)&&!/(sestříh|stříh|titulk|trailer|přidej do videa)/i.test(t)}
+function openVideoGen(text){const {sh,close}=sheet(`<h3 class="rl-h">Adrrex Video Generate</h3>
+<div class="vgc vgl"><span class="vgt">Momentálně nedostupné</span><b>Filmové video (AI)</b><small>Zamčeno, zatím nefunguje</small></div>
+<div class="vgc vgon" data-s="2d"><span class="vgt">Dostupné</span><b>Lehká animace z kódu, 2D</b><small>Stylizovaná kreslená scéna. AI si rozvrhne plán a postaví ji po částech.</small></div>
+<div class="vgc vgon" data-s="3d"><span class="vgt">Dostupné</span><b>Lehká animace z kódu, 3D</b><small>Stylizovaná 3D scéna. Pomalejší a těžší na telefonu.</small></div>
+<div class="vgc vgon" data-s="img"><span class="vgt">Dostupné</span><b>Postava z AI obrázku</b><small>AI nakreslí postavu, svět a pohyb dělá kód.</small></div>
+<p class="vgn">Hotovou animaci uložíš jako video tlačítkem v náhledu.</p>`);
+ sh.querySelectorAll(".vgon").forEach(b=>b.onclick=()=>{const k=b.dataset.s;close();if(k==="img")return animChat(text);ask(text,{vg:k})});
+ sh.querySelector(".vgl").onclick=()=>toast("Filmové video je momentálně nedostupné")}
+window.openVideoGen=openVideoGen;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
