@@ -2179,7 +2179,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797953837";</script>
+<script>window.ADX_BUILD="1797955994";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5838,7 +5838,7 @@ function openStartSound(){const D=window.adrrexDesktop;if(!D?.sndSet)return toas
  addEventListener("gamepaddisconnected",()=>{const any=[...(navigator.getGamepads?.()||[])].some(g=>g&&g.connected);if(!any){on=false;cancelAnimationFrame(raf)}});
 })();
 /* dvojklik na planetku v úvodu chatu = servis (oprava, aktualizace, odinstalace) v aplikaci pro Windows */
-document.addEventListener("dblclick",e=>{if(!e.target.closest(".hlogo"))return;const A=window.adrrexDesktop;if(A&&A.openService)A.openService();else toast("Servis je jen v aplikaci pro Windows")});
+document.addEventListener("dblclick",e=>{if(!e.target.closest(".hlogo"))return;const A=window.adrrexDesktop;if(A&&A.openService)A.openService();else if(A)toast("Tahle verze aplikace servis ještě nemá. Nainstaluj verzi 2.5.2 nebo novější a aplikaci úplně zavři a znovu otevři.");else toast("Servis je jen v aplikaci pro počítač (Windows, Linux).")});
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
