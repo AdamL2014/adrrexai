@@ -2181,7 +2181,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1797956581";</script>
+<script>window.ADX_BUILD="1797970680";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3133,12 +3133,11 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <button class="st-row link" data-a="voice"><span>${ico("mic")}Hlas a diktování <em>${esc(curVoice().name)}</em></span><i>›</i></button>
      <div class="st-row"><span>${ico("bolt")}Předčítat odpovědi automaticky</span><button class="tgl${PREF.autoread?" on":""}" data-t="autoread" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Zvuky aplikace</span><button class="tgl${PREF.sound!==false?" on":""}" data-t="sound" aria-label="Přepnout"></button></div></div>${NATIVE?`<div class="st-sec"><div class="st-h">${ico("bolt")}Asistent v telefonu</div>
-     <div class="st-row"><span>${ico("bolt")}„Hej AdrrexAI“ (poslouchá i na pozadí)</span><button class="tgl${PREF.wake?" on":""}" data-dev="wake" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("bolt")}Najít telefon z počítače <small style="opacity:.6">(na PC napiš „prozvoň mi telefon“)</small></span><button class="tgl${PREF.find?" on":""}" id="findTgl" aria-label="Přepnout" onclick="toggleFind(this)"></button></div>
      <div class="st-row"><span>${ico("lock")}Kamera a poloha při prozvonění<small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Když telefon prozvoníš z PC, uvidíš, kde je, a můžeš zapnout zadní kameru. Na telefonu je to vždy vidět.</small></span><button class="tgl${PREF.findCam?" on":""}" aria-label="Přepnout" onclick="toggleFindCam(this)"></button></div>
      <div class="st-row"><span>${ico("bolt")}Vyzkoušet prozvonění</span><button class="btn ghost" type="button" onclick="window.Capacitor?.Plugins?.AdrrexDevice?.testRing()">Zazvonit</button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
-     <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu</span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
+     <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Spustíš ho tlačítkem nebo gestem asistenta jako Bixby. Mikrofon se zapne jen když mluvíš, na pozadí neposlouchá.</small></span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
      <div class="st-row"><span>${ico("bolt")}Vibrace</span><button class="tgl${PREF.haptic!==false?" on":""}" data-t="haptic" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("book")}Prezentace k vysvětlení</span><button class="tgl${PREF.pres!==false?" on":""}" data-t="pres" aria-label="Přepnout"></button></div>
@@ -3859,7 +3858,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   try{D.setLang({lang:PREF.lang||"cs"})}catch{}
   D.addListener("pending",pend);pend();
   D.addListener("wakeState",e=>{if(e.error)toast("Hej AdrrexAI: "+e.error)});
-  if(!PREF.wakeMig){PREF.wakeMig=1;if(PREF.wake){PREF.wake=false;try{D.stopWake()}catch{}}savePrefs()}if(PREF.wake)D.startWake().catch(()=>{});
+  if(!PREF.wakeMig2){PREF.wakeMig2=1;PREF.wake=false;savePrefs()}D.status().then(st=>{if(st&&st.wake)D.stopWake()}).catch(()=>{});
   document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dev]");if(!b)return;
     if(b.dataset.dev==="assist"){toast("Vyber „Digitální asistent“ → AdrrexAI");D.openAssistantSettings()}
     if(b.dataset.dev==="a11y"){toast("Najdi „AdrrexAI asistent“ a zapni ho");D.openA11y()}
