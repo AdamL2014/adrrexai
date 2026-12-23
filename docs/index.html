@@ -2311,7 +2311,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798044281";</script>
+<script>window.ADX_BUILD="1798045464";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -6106,7 +6106,7 @@ async function openPerms(){
  sh.querySelector("#pmMeme").onclick=()=>{D.testMeme().catch(()=>{});toast("Smajlík musí být zapnutý (Usnadnění)")}}
 window.openPerms=openPerms;
 /* ===== Zimní sníh: málo vloček + zasněžený chat (vypnutelné v Nastavení → Vzhled) ===== */
-(()=>{const st=document.createElement("style");st.textContent='html.snowy .msg.user .bubble,html.snowy .composer{position:relative;overflow:visible}html.snowy .msg.user .bubble::before,html.snowy .composer::before{content:"";position:absolute;left:-3px;right:-3px;top:-6px;height:10px;background:#fff;border-radius:10px 10px 6px 6px;box-shadow:0 2px 4px #0003;pointer-events:none;z-index:2}#snowC{position:fixed;inset:0;pointer-events:none;z-index:9990}';document.head.appendChild(st);
+(()=>{const st=document.createElement("style");st.textContent='html.snowy .msg.user .bubble{position:relative;overflow:visible}html.snowy .composer{overflow:visible}html.snowy .msg.user .bubble::before,html.snowy .composer::before{content:"";position:absolute;left:-3px;right:-3px;top:-6px;height:10px;background:#fff;border-radius:10px 10px 6px 6px;box-shadow:0 2px 4px #0003;pointer-events:none;z-index:2}#snowC{position:fixed;inset:0;pointer-events:none;z-index:9990}';document.head.appendChild(st);
  let c,raf,F=[];const on=()=>PREF.snow!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
  function size(){const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;c.getContext("2d").setTransform(d,0,0,d,0,0)}
  function tick(){const x=c.getContext("2d");x.clearRect(0,0,innerWidth,innerHeight);x.fillStyle="#fff";for(const f of F){f.y+=f.v;f.x+=Math.sin(f.y/40+f.p)*.3;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}raf=requestAnimationFrame(tick)}
