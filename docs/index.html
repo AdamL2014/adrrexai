@@ -2128,6 +2128,13 @@ html.light .gprem,html.sk-senior .gprem{background:#fff6e3;border-color:#ecd7a6}
 html.light #agSide{background:linear-gradient(180deg,#fbfbff,#eef0f8);color:#161a28}
 #agSide header{padding:46px 18px 8px;font-size:19px;letter-spacing:.2px}#agSide header small{display:block;font-size:12px;font-weight:500;opacity:.6;margin-top:2px}
 #agSide header button{width:34px;height:34px;border-radius:50%;background:rgba(127,127,127,.18);font-size:15px}
+.mcd{position:fixed;right:0;top:0;bottom:0;width:min(360px,92vw);z-index:60;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}.mcd.open{transform:none}.mcd>*{pointer-events:auto}
+.mcd-tab{position:absolute;left:-34px;top:42%;width:34px;height:96px;border:0;border-radius:14px 0 0 14px;background:#2a3550;color:#eaf0ff;font:700 12px/1 inherit;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer;box-shadow:-3px 0 14px rgba(0,0,0,.25)}
+.mcd-p{height:100%;box-sizing:border-box;background:#18223a;color:#eaf0ff;border-left:1px solid #2c3a5c;padding:48px 16px 90px;overflow:auto}.mcd-h{font-weight:800;font-size:18px;margin-bottom:12px}
+.mcd-r{display:flex;gap:8px;margin-bottom:10px}.mcd-r input{flex:1;min-width:0;background:#0f1626;border:1px solid #33456f;border-radius:10px;padding:10px;color:inherit;font:inherit;font-size:14px}.mcd-r button{background:#2a3550;border:0;border-radius:10px;padding:0 12px;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.mcd-s{font-size:12px;opacity:.65;margin:6px 0 12px;white-space:pre-line}.mcd-a{display:flex;gap:12px;align-items:center;background:#1f2b48;border-radius:14px;padding:10px;margin-bottom:10px}.mcd-a img{width:56px;height:56px;image-rendering:pixelated;flex:none}.mcd-a small{display:block;font-size:12px;opacity:.65;margin:2px 0 6px}
+.mcd-bl{display:flex;gap:2px}.mcd-bl i{width:14px;height:14px;box-sizing:border-box;background:#2a3550;border:2px solid #33456f}.mcd-bl i.on{background:#6b4a2b;border-color:#8d6a44}
+.mcd-b{position:absolute;left:0;right:0;bottom:0;height:74px;background:#101a2e;border-top:1px solid #2c3a5c;display:flex;align-items:center;justify-content:center;gap:10px}.mcd-go{background:#2f9e44;color:#fff;font:800 16px inherit;border:0;border-radius:12px;padding:14px 34px;box-shadow:0 4px 0 #1f6e2f;cursor:pointer}.mcd-go:disabled{opacity:.6}.mcd-no{background:#3a2b34;color:#fff;border:0;border-radius:12px;padding:14px 16px;font-size:14px;cursor:pointer}
 .ap-bar{height:7px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden;margin:6px 0 4px}.ap-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cff,#3e91ff);transition:width .6s}
 .ap-t{font-size:12.5px}.ap-h{margin:14px 2px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .ap-chat{height:150px;background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.15)}.ap-chat div{padding:3px 0}.ap-chat b{color:#b6a0ff}
@@ -2304,7 +2311,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798013655";</script>
+<script>window.ADX_BUILD="1798014752";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5766,19 +5773,37 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
    else if(k==="mc"){openMc();return}
    else if(k==="add"){const name=sh.querySelector("#agN").value.trim();if(name.length<2)return toast("Napiš jméno agenta.");if(list().length>=slots())return toast("Víc agentů tvůj tarif nemá.");PREF.agents=[...list(),{id:"a"+Date.now().toString(36),name,color:pick,hat:"none",size:1,p:Math.floor(Math.random()*6),role:""}];savePrefs()}
    draw();sync()});draw()}
- function openMc(){const D=window.adrrexDesktop;if(!PREF.mcCode||!/^AdrrexAI-[A-Z0-9]{6}$/.test(PREF.mcCode)){PREF.mcCode="AdrrexAI-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");savePrefs()}const CODE=PREF.mcCode;if(!D?.mcStart)return toast("Tohle jde jen v aplikaci pro Windows.");
+ const mcCode=()=>{if(!PREF.mcCode||!/^AdrrexAI-[A-Z0-9]{6}$/.test(PREF.mcCode)){PREF.mcCode="AdrrexAI-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");savePrefs()}return PREF.mcCode};
+ async function mcConnect(raw0,ver,st){const D=window.adrrexDesktop;const raw=String(raw0||"").trim().replace(/^[a-z]+:\/\//i,"");if(!raw){toast("Napiš adresu serveru.");return false}
+   const m=raw.match(/^([^:\s]+)(?::(\d{1,5}))?$/);if(!m){toast("Adresa má tvar server.cz nebo server.cz:25565.");return false}
+   let ses;try{ses=(await sb.auth.getSession()).data.session}catch{}if(!ses){toast("Nejdřív se přihlas.");return false}
+   PREF.mcHost=raw;PREF.mcVer=ver||"";savePrefs();
+   const rk=({mini:1,plus:2,pro:3,unl:4,unlimited:4})[ses.user?.app_metadata?.plan]||0,L=list().slice(0,SLOTS[rk]||0).filter(a=>permOf(a.id).mc!==false).map(a=>({id:a.id,name:a.name,role:persOf(a)[1]+(a.role&&a.role!==persOf(a)[1]?" "+a.role:"")}));
+   st.textContent="Připojuji…";const r=await D.mcStart({url:SB_URL,anon:SB_KEY,token:ses.access_token,host:m[1],port:+m[2]||25565,version:ver,code:mcCode(),agents:L});
+   if(r?.error){st.textContent=r.error;return false}
+   clearInterval(window.__mcTk);window.__mcTk=setInterval(async()=>{try{const s2=(await sb.auth.getSession()).data.session;if(s2)D.mcToken(s2.access_token)}catch{}},300000);return true}
+ function openMc(){const D=window.adrrexDesktop;const CODE=mcCode();if(!D?.mcStart)return toast("Tohle jde jen v aplikaci pro Windows.");
   const {sh,close}=sheet(`<h3 class="rl-h">Hrát Minecraft</h3><p class="rl-p">Tví agenti se připojí na server jako normální hráči, každý se svou osobností. Nepoužívají tvůj účet ani heslo, takže to jde jen na <b>Java</b> server s vypnutým <b>online-mode</b> (Bedrock nejde). Aby se agenti nepřipojili na cizí server, musíš dokázat, že je tvůj: dej do jeho <code>server.properties</code> řádek <code>motd=${CODE}</code> a restartuj ho.</p><input class="ag-in" id="mcH" placeholder="Adresa serveru, např. mujserver.cz:25565" value="${esc(PREF.mcHost||"")}"><input class="ag-in" id="mcV" placeholder="Verze (nepovinné), např. 1.21.1" value="${esc(PREF.mcVer||"")}"><button class="ag-in" id="mcGo" style="background:#2f9e44;color:#fff;border:0;font-weight:700">Připojit agenty</button><button class="ag-in" id="mcNo" style="margin-top:6px">Odpojit</button><div id="mcSt" class="rl-p" style="margin-top:10px;white-space:pre-line"></div>`);
   const st=sh.querySelector("#mcSt"),show=q=>{if(!q)return;st.textContent=(q.msg?q.msg+"\n":"")+(q.agents||[]).map(x=>`${x.name}: ${x.state}${x.say?` — „${x.say}“`:""}`).join("\n")};
   window.__mcCb=show;show(window.__mcSt);
-  sh.querySelector("#mcGo").onclick=async()=>{const raw=sh.querySelector("#mcH").value.trim().replace(/^[a-z]+:\/\//i,""),ver=sh.querySelector("#mcV").value.trim();if(!raw)return toast("Napiš adresu serveru.");
-   const m=raw.match(/^([^:\s]+)(?::(\d{1,5}))?$/);if(!m)return toast("Adresa má tvar server.cz nebo server.cz:25565.");
-   let ses;try{ses=(await sb.auth.getSession()).data.session}catch{}if(!ses)return toast("Nejdřív se přihlas.");
-   PREF.mcHost=raw;PREF.mcVer=ver;savePrefs();
-   const rk=({mini:1,plus:2,pro:3,unl:4,unlimited:4})[ses.user?.app_metadata?.plan]||0,L=list().slice(0,SLOTS[rk]||0).filter(a=>permOf(a.id).mc!==false).map(a=>({id:a.id,name:a.name,role:persOf(a)[1]+(a.role&&a.role!==persOf(a)[1]?" "+a.role:"")}));
-   st.textContent="Připojuji…";const r=await D.mcStart({url:SB_URL,anon:SB_KEY,token:ses.access_token,host:m[1],port:+m[2]||25565,version:ver,code:CODE,agents:L});
-   if(r?.error){st.textContent=r.error;return}
-   clearInterval(window.__mcTk);window.__mcTk=setInterval(async()=>{try{const s2=(await sb.auth.getSession()).data.session;if(s2)D.mcToken(s2.access_token)}catch{}},300000)};
+  sh.querySelector("#mcGo").onclick=()=>mcConnect(sh.querySelector("#mcH").value,sh.querySelector("#mcV").value.trim(),st);
   sh.querySelector("#mcNo").onclick=async()=>{clearInterval(window.__mcTk);await D.mcStop();st.textContent="Odpojeno."}}
+ 
+ function mcDock(){const D=window.adrrexDesktop;if(!D?.mcStart||document.getElementById("mcDock"))return;
+  const pix=(c,hat,w)=>{const cv=document.createElement("canvas");cv.width=cv.height=10;const x=cv.getContext("2d");x.fillStyle=c;x.fillRect(1,1,8,8);x.fillStyle="rgba(0,0,0,.28)";x.fillRect(1,8,8,1);x.fillStyle="#0b1020";x.fillRect(3,3,1,2);x.fillRect(6,3,1,2);if(w){x.fillRect(3,7,4,1);x.fillRect(2,6,1,1);x.fillRect(7,6,1,1)}else{x.fillRect(3,6,4,1)}
+   if(hat&&hat!=="none"){x.fillStyle="#ffffffd0";x.fillRect(2,0,6,1)}return cv.toDataURL()};
+  const d=document.createElement("div");d.id="mcDock";d.className="mcd";
+  d.innerHTML=`<button class="mcd-tab" aria-label="Minecraft agenti">AGENTI</button><div class="mcd-p"><div class="mcd-h">Minecraft agenti</div><div class="mcd-r"><input id="mcdH" placeholder="IP serveru, např. localhost:25565" autocomplete="off"><button id="mcdC" title="Zkopírovat kód">Kód</button></div><div class="mcd-s">Server musí mít v <code>motd=</code> kód <b id="mcdK"></b>. Agenti se přihlásí bez účtu (offline), jen na Java server, který ověříš kódem.</div><div id="mcdL" class="mcd-l"></div><div id="mcdSt" class="mcd-s"></div><div class="mcd-b"><button id="mcdGo" class="mcd-go">▶ Začít hrát</button><button id="mcdNo" class="mcd-no" aria-label="Zastavit">■</button></div></div>`;
+  document.body.appendChild(d);const $=q=>d.querySelector(q),st=$("#mcdSt");$("#mcdK").textContent=mcCode();$("#mcdH").value=PREF.mcHost||"";
+  $(".mcd-tab").onclick=()=>d.classList.toggle("open");
+  $("#mcdC").onclick=()=>{try{navigator.clipboard.writeText(mcCode());toast("Kód zkopírován.")}catch{toast(mcCode())}};
+  $("#mcdGo").onclick=async()=>{const b=$("#mcdGo");b.disabled=true;try{await mcConnect($("#mcdH").value,PREF.mcVer||"",st)}finally{b.disabled=false}};
+  $("#mcdNo").onclick=async()=>{clearInterval(window.__mcTk);try{await D.mcStop()}catch{}st.textContent="Odpojeno.";window.__mcSt=null;render()};
+  const render=()=>{const q=window.__mcSt||{},ags=q.agents||[],L=list();if(q.msg&&!/^Připojuji/.test(st.textContent))st.textContent=q.msg;
+   $("#mcdL").innerHTML=(L.length?L:[]).map(a=>{const m=ags.find(x=>x.id===a.id),lk=lookOf(a.id),w=m&&!/^(idle|připojuji)/.test(m.state||""),n=m?.mined||0,k=Math.min(10,Math.ceil(n/5));
+    return `<div class="mcd-a"><img src="${pix(lk.color,lk.hat,w)}" alt=""><div><b>${esc(a.name)}</b><small>${esc(m?(m.thought||m.state||""):"nehraje")}</small><div class="mcd-bl" title="natěženo ${n}">${Array.from({length:10},(_,i)=>`<i class="${i<k?"on":""}"></i>`).join("")}</div></div></div>`}).join("")||`<div class="mcd-s">Zatím nemáš žádného agenta. Vytvoř ho v Agentech.</div>`};
+  window.__mcDock=render;render();setInterval(()=>{const f=document.querySelector("#authForm");d.style.display=f&&f.offsetParent?"none":""},800)}
+ setTimeout(()=>{try{mcDock()}catch(e){console.warn(e)}},1500);
  if(ag)ag.onclick=open;window.openAgents=open;window.openMc=openMc;window.__hasAgents=()=>list().length>0;
 
  // Panel agentů zprava: společný chat, úkoly, vlastní chaty, přepínač Ovládat PC u každého agenta
@@ -5824,7 +5849,7 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
   window.__agRd=()=>rd();
   const tg=v=>{mk();open=v??!open;if(!open){cur=null;pn.querySelector("#agCh")?.classList.remove("on")}pn.classList.toggle("open",open);lastKey="";rd(true)};
   const SLOTS_N=()=>SLOTS[Math.min(4,planRank())]||0;
-  D?.onMc?.(q=>{window.__mcSt=q;window.__mcCb?.(q);rd();rc()});
+  D?.onMc?.(q=>{window.__mcSt=q;window.__mcCb?.(q);window.__mcDock?.();rd();rc()});
   setInterval(()=>{const on=document.querySelector("#modes button.on")?.dataset.m==="agent";if(!tab){tab=document.createElement("button");tab.id="agSideTab";tab.innerHTML=FACE("#8b5cff",0,26);tab.setAttribute("aria-label","Agenti");tab.onclick=()=>tg();document.body.appendChild(tab)}tab.style.display=on?"":"none";if(!on&&open)tg(false)},600);
  })();
 })();
