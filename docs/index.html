@@ -2311,7 +2311,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798045612";</script>
+<script>window.ADX_BUILD="1798059738";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5099,7 +5099,7 @@ function openVideoChat(mode="v"){document.getElementById("vcx")?.remove();docume
  o.querySelectorAll(".vc-row select").forEach(s=>s.onchange=()=>O[s.dataset.k]=s.dataset.k==="ratio"?s.value:+s.value);
  ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
  const close=()=>{live.forEach(f=>f.stop=true);o.classList.remove("in");document.body.classList.remove("vc-open");setTimeout(()=>o.remove(),250)};
- o.querySelector('[data-a="back"]').onclick=()=>{close();setTimeout(openVideoStudio,200)};
+ o.querySelector('[data-a="back"]').onclick=close;
  o.querySelector(".vc-send").onclick=send;
  const bubble=(cls,html)=>{L.querySelector(".vc-w")?.remove();const d=document.createElement("div");d.className="vc-m "+cls;d.innerHTML=html;L.append(d);L.scrollTop=L.scrollHeight;return d};
  async function send(){const text=ta.value.trim();if(!text)return;ta.value="";ta.oninput();const cfg={...O,...(O.mode==="v"?vsParse(text):{})};
