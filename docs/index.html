@@ -2304,7 +2304,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798011102";</script>
+<script>window.ADX_BUILD="1798011901";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3269,7 +3269,8 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <div class="st-row"><span>${ico("lock")}Kamera a poloha při prozvonění<small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Když telefon prozvoníš z PC, uvidíš, kde je, a můžeš zapnout zadní kameru. Na telefonu je to vždy vidět.</small></span><button class="tgl${PREF.findCam?" on":""}" aria-label="Přepnout" onclick="toggleFindCam(this)"></button></div>
      <div class="st-row"><span>${ico("bolt")}Vyzkoušet prozvonění</span><button class="btn ghost" type="button" onclick="window.Capacitor?.Plugins?.AdrrexDevice?.testRing()">Zazvonit</button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
-     <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Spustíš ho tlačítkem nebo gestem asistenta jako Bixby. Mikrofon se zapne jen když mluvíš, na pozadí neposlouchá.</small></span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
+     <div class="st-row"><span>${ico("lock")}Povolení pro AdrrexAI <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Všechna povolení na jednom místě. Smajlík s řevem potřebuje přístup k oznámením.</small></span><button class="btn ghost" data-dev="perms" type="button">Otevřít</button></div>
+    <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Spustíš ho tlačítkem nebo gestem asistenta jako Bixby. Mikrofon se zapne jen když mluvíš, na pozadí neposlouchá.</small></span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Ovládání</div>
      <div class="st-row"><span>${ico("bolt")}Vibrace</span><button class="tgl${PREF.haptic!==false?" on":""}" data-t="haptic" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("book")}Prezentace k vysvětlení</span><button class="tgl${PREF.pres!==false?" on":""}" data-t="pres" aria-label="Přepnout"></button></div>
@@ -3992,6 +3993,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)beatOff();e
   D.addListener("wakeState",e=>{if(e.error)toast("Hej AdrrexAI: "+e.error)});
   if(!PREF.wakeMig2){PREF.wakeMig2=1;PREF.wake=false;savePrefs()}D.status().then(st=>{if(st&&st.wake&&!PREF.wake)D.stopWake()}).catch(()=>{});if(PREF.wake)D.startWake().catch(()=>{});
   document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dev]");if(!b)return;
+    if(b.dataset.dev==="perms"){openPerms();return}
     if(b.dataset.dev==="assist"){toast("Vyber „Digitální asistent“ → AdrrexAI");D.openAssistantSettings()}
     if(b.dataset.dev==="a11y"){toast("Najdi „AdrrexAI asistent“ a zapni ho");D.openA11y()}
     if(b.dataset.dev==="wake"){PREF.wake=!PREF.wake;b.classList.toggle("on",PREF.wake);savePrefs();
@@ -6059,6 +6061,21 @@ function openReport(){const ok=!!DSA_CONTACT;const {sh,close}=sheet(`<h3 class="
   const body=`Nahlášení nezákonného obsahu (DSA čl. 16)\n\nOdkaz / umístění: ${g("#rpUrl")}\nOdůvodnění: ${g("#rpWhy")}\nJméno: ${g("#rpName")}\nE-mail: ${g("#rpMail")}\nProhlášení o pravdivosti: ano`;
   location.href=`mailto:${DSA_CONTACT}?subject=${encodeURIComponent("Nahlášení nezákonného obsahu")}&body=${encodeURIComponent(body)}`;toast("Otevírám e-mail")}}
 window.openReport=openReport;document.addEventListener("click",e=>{const a=e.target.closest("[data-report]");if(a){e.preventDefault();openReport()}});
+
+/* ===== Povolení pro AdrrexAI (Android) ===== */
+async function openPerms(){
+ const D=window.Capacitor?.Plugins?.AdrrexDevice;if(!D?.permStatus)return toast("Tohle funguje v Android aplikaci (verze 6.6 a novější)");
+ const {sh,close}=sheet('<h3 class="rl-h">Povolení pro AdrrexAI</h3><div id="pmL"></div><p class="rl-p" style="margin-top:12px">Android nedovolí povolit speciální oprávnění všechna najednou. U těch, která se nedají zapnout tlačítkem, tě aplikace otevře v nastavení systému.</p><button class="btn ghost" id="pmMeme" style="width:100%;margin-top:10px">Vyzkoušet řev smajlíka</button>');
+ const rows=[["mic","Mikrofon","hlas a „Hej AdrrexAI“","basic"],["notif","Oznámení","upozornění a připomínky","basic"],["loc","Poloha","počasí a hledání telefonu","basic"],["cam","Kamera","focení a skenování","basic"],["notifAccess","Přístup k oznámením","pozná jen název a interpreta hrající písničky (pro řev smajlíka)","na"],["a11y","Usnadnění","smajlík nad aplikacemi a ovládání telefonu","a11y"]];
+ const draw=async()=>{let st={};try{st=await D.permStatus()}catch{}
+  sh.querySelector("#pmL").innerHTML=rows.map(([k,t,d,act])=>`<div class="vgc" style="cursor:default;display:flex;align-items:center;gap:12px"><span style="flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:${st[k]?"#22c55e":"rgba(255,255,255,.14)"}">${st[k]?"✓":""}</span><span style="flex:1"><b>${t}</b><small>${d}</small></span>${st[k]?"":`<button class="btn ghost" data-pm="${act}" type="button">Povolit</button>`}</div>`).join("")};
+ await draw();
+ sh.addEventListener("click",async e=>{const b=e.target.closest("[data-pm]");if(!b)return;const k=b.dataset.pm;
+  if(k==="basic")await D.requestBasic();else if(k==="na"){toast("Najdi „AdrrexAI (název písničky)“ a zapni ho");await D.openNotifAccess()}else{toast("Najdi „AdrrexAI asistent“ a zapni ho");await D.openA11y()}
+  setTimeout(draw,1500)});
+ document.addEventListener("visibilitychange",function f(){if(document.visibilityState==="visible"){if(!document.body.contains(sh))return document.removeEventListener("visibilitychange",f);draw()}});
+ sh.querySelector("#pmMeme").onclick=()=>{D.testMeme().catch(()=>{});toast("Smajlík musí být zapnutý (Usnadnění)")}}
+window.openPerms=openPerms;
 /* ===== Zdroje, Code efekty, maskot, easter eggy ===== */
 function renderSources(m,steps){const urls=[];for(const st of steps){const t=(st.action==="fetch"?st.input+" ":"")+(st.result||"");for(const u of t.match(/https?:\/\/[^\s)"'<>]+/g)||[]){try{const h=new URL(u).hostname.replace(/^www\./,"");if(!urls.some(x=>x.h===h))urls.push({u,h})}catch{}}}
   if(!urls.length)return;const d=document.createElement("div");d.className="srcs";d.innerHTML=urls.slice(0,8).map((x,i)=>`<a class="src" style="--i:${i}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(x.h)}&sz=32" alt="" loading="lazy"><span>${esc(x.h)}</span></a>`).join("");m.prepend(d)}
