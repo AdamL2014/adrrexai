@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48"><defs>
+        <radialGradient id="b-fast231v" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#99f6e4"/><stop offset=".45" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0b4f4a"/></radialGradient>
+        <radialGradient id="at-fast231v" r="50%"><stop offset=".62" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sh-fast231v" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="rg-fast231v" x1="0" x2="1"><stop offset="0" stop-color="#99f6e4" stop-opacity=".2"/><stop offset=".5" stop-color="#99f6e4"/><stop offset="1" stop-color="#99f6e4" stop-opacity=".2"/></linearGradient>
+        <clipPath id="c-fast231v"><circle cx="24" cy="24" r="7.5"/></clipPath></defs>
+        <circle cx="24" cy="24" r="11.625" fill="url(#at-fast231v)" />
+        
+        <circle cx="24" cy="24" r="7.5" fill="url(#b-fast231v)"/>
+        <g clip-path="url(#c-fast231v)" opacity=".35"><g ><rect x="-40" y="20.625" width="120" height="1.2" fill="#99f6e4" rx="1"/><rect x="-40" y="24.75" width="120" height="1.7999999999999998" fill="#0b4f4a"/><rect x="-40" y="27.75" width="120" height="0.75" fill="#99f6e4" opacity=".6"/></g></g>
+        <circle cx="24" cy="24" r="7.5" fill="url(#sh-fast231v)"/>
+        <path d="M19.35 21.6 A 6 6 0 0 1 23.25 18.6" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        
+        
+        </svg>
