@@ -2311,7 +2311,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798101218";</script>
+<script>window.ADX_BUILD="1798101272";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5169,7 +5169,7 @@ function codeScene(C,spr,o){const x=C.getContext("2d"),W=C.width,H=C.height,R=(a
   if(snow){x.fillStyle="#fff";for(let k=0;k<90;k++){const sx=(k*137+t*30)%W,sy=(k*89+t*80)%H;x.fillRect(sx,sy,3,3)}}
   x.font="600 15px system-ui,sans-serif";x.textAlign="right";x.fillStyle="rgba(0,0,0,.45)";x.fillText("Vytvořeno s AdrrexAI",W-14,H-12)}}
 /* ===== Animace postav v chatu: AI nakreslí hezkou scénu a AdrrexAI ji rozpohybuje (místo kreslení kódem) ===== */
-function charAnimWanted(t){t=String(t);return t.length<300&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)/i.test(t)&&/(anima|video|jede |jedou |b[ěe][žh][íi]|let[íi] |tan[čc]|[žz]ongl|sk[áa][čc]|pluje|plave|chod[íi]|hraje si)/i.test(t)&&!/(hr[uy]\b|hra\b|web|str[áa]nk|aplikac|k[óo]d|html|program|snake|had[a]?\b|graf|simulac)/i.test(t)}
+function charAnimWanted(t){t=String(t);if(/\b3d\b|realisti|three|unreal/i.test(t))return false;return t.length<300&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)/i.test(t)&&/(anima|video|jede |jedou |b[ěe][žh][íi]|let[íi] |tan[čc]|[žz]ongl|sk[áa][čc]|pluje|plave|chod[íi]|hraje si)/i.test(t)&&!/(hr[uy]\b|hra\b|web|str[áa]nk|aplikac|k[óo]d|html|program|snake|had[a]?\b|graf|simulac)/i.test(t)}
 async function enPrompt(t){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Write one detailed English prompt for an AI image generator (max 70 words, output only the prompt, no quotes) for this scene: "+t.replace(/^(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|chci)( mi)?( animaci| video)?/i,"").trim()+". Describe the main character precisely (correct species anatomy and colors), exactly what it does with which body parts, side view, simple clean background. Style: polished Pixar-like 3D render."),{signal:AbortSignal.timeout(20000)});const x=(await r.text()).trim();if(r.ok&&x&&x.length<900&&!/[<{]/.test(x))return x}catch{}return t}
 async function animChat(text){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}
  addMsg("user",text);const row=document.createElement("div");row.className="arow";row.innerHTML='<div class="av"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div>';
@@ -6160,7 +6160,8 @@ VZOROVÁ ANIMACE (sáček s kaprem, směr je v ní správně; styl a stavbu pou�
 \`\`\`html
 ${VG_REF}
 \`\`\``;
-function vgWanted(t){t=String(t);return t.length<500&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|vyrob|chci|dokážeš|dokaz)/i.test(t)&&/(video|animac|animovan)/i.test(t)&&!/(sestříh|stříh|titulk|trailer|přidej do videa)/i.test(t)}
+function vgWanted(t){t=String(t);if(/\b3d\b|realisti|three|unreal/i.test(t))return false;   // 3D a realistické scény dělá AI rovnou kódem (šablona THREEDCTX)
+ return t.length<500&&/(ud[eě]lej|vytvo[řr]|nakresli|vygeneruj|vyrob|chci|dokážeš|dokaz)/i.test(t)&&/(video|animac|animovan)/i.test(t)&&!/(sestříh|stříh|titulk|trailer|přidej do videa)/i.test(t)}
 function openVideoGen(text){const {sh,close}=sheet(`<h3 class="rl-h">Adrrex Video Generate</h3>
 <div class="vgc vgl"><span class="vgt">Momentálně nedostupné</span><b>Filmové video (AI)</b><small>Zamčeno, zatím nefunguje</small></div>
 <div class="vgc vgon" data-s="2d"><span class="vgt">Dostupné</span><b>Lehká animace z kódu, 2D</b><small>Stylizovaná kreslená scéna. AI si rozvrhne plán a postaví ji po částech.</small></div>
