@@ -2311,7 +2311,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798061928";</script>
+<script>window.ADX_BUILD="1798098532";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5755,12 +5755,12 @@ window.adrVideoDigest=async(file,onSt)=>{
   const url=URL.createObjectURL(file),v=document.createElement("video");v.muted=true;v.preload="auto";v.playsInline=true;v.src=url;
   try{await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error("Video nejde přečíst"));setTimeout(()=>no(new Error("Video se nenačetlo")),15000)});
     const dur=v.duration;if(!isFinite(dur)||dur<=0)throw new Error("Video nemá délku");
-    const N=Math.min(12,Math.max(4,Math.round(dur/5))),fr=[],ts=[];
+    const N=Math.min(24,Math.max(8,Math.round(dur*1.5))),fr=[],ts=[];   // víc snímků = plynulejší pohyb
     for(let i=0;i<N;i++){const t=Math.min(Math.max(0,dur-.05),(i+.5)*dur/N);onSt?.("Snímek "+(i+1)+" z "+N);
       await new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};v.onseeked=f;setTimeout(f,5000);v.currentTime=t});
       const c=document.createElement("canvas"),k=Math.min(1,480/Math.max(v.videoWidth||1,v.videoHeight||1));c.width=(v.videoWidth*k)|0||2;c.height=(v.videoHeight*k)|0||2;c.getContext("2d").drawImage(v,0,0,c.width,c.height);fr.push(c);ts.push(t)}
     const base=file.name.replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"_").slice(0,40)||"video";
-    const sheet=window.adrSheet(fr,{cols:4,label:i=>mm(ts[i]),name:base+"-snimky.jpg"});
+    const sheet=window.adrSheet(fr,{cols:N>12?6:4,cw:N>12?360:480,label:i=>mm(ts[i])+(dur<60?"."+Math.floor((ts[i]%1)*10):""),name:base+"-snimky.jpg"});
     let wav=null;onSt?.("Zvuková stopa");try{const b=await window.adrAudioWav(file);if(b&&b.size>2000)wav={name:base+"-zvuk.wav",mime:"audio/wav",data:await b64(b),size:b.size}}catch{}
     return{sheet,wav,dur}}finally{URL.revokeObjectURL(url)}};
 window.adrBlobAtt=async(blob,name,max=3e6)=>{if(!blob||!blob.size||blob.size>max)return null;const mime=(blob.type||"audio/webm").split(";")[0];if(!/^audio\/(mpeg|wav|ogg|webm|mp4|aac|flac)$/.test(mime))return null;return{name,mime,data:await b64(blob),size:blob.size}};
