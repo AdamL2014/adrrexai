@@ -2346,7 +2346,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798112199";</script>
+<script>window.ADX_BUILD="1798114722";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2534,7 +2534,7 @@ addEventListener("resize",()=>{buildSpace();drawEdges()});buildSpace();requestAn
 /* ---------- auth ---------- */
 let user=null,convId=null,busy=false;
 async function boot(){const {data:{session}}=await sb.auth.getSession();setUser(session?.user??null);sb.auth.onAuthStateChange((_e,s)=>{setUser(s?.user??null);try{const p=localStorage.getItem("adrrex_agepend");if(s?.user&&p){localStorage.removeItem("adrrex_agepend");setTimeout(()=>sb.auth.updateUser({data:{age:JSON.parse(p)}}).catch(()=>{}),0)}}catch{}})}
-function setUser(u){if(u&&u.id===user?.id)return;user=u;if(u&&typeof PREF!=="undefined"&&PREF.mode){mode=PREF.mode;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode))}$("#auth").classList.toggle("hidden",!!u);$("#app").classList.toggle("hidden",!u);try{window.__appReady&&window.__appReady()}catch{}if(u){renderEmpty();setTab("chat");loadCanvas();loadTopic();setTimeout(startTour,900)}}
+function setUser(u){if(u&&u.id===user?.id)return;user=u;if(u&&typeof PREF!=="undefined"&&PREF.mode){mode=PREF.mode;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode))}$("#auth").classList.toggle("hidden",!!u);$("#app").classList.toggle("hidden",!u);try{window.__appReady&&window.__appReady()}catch{}if(u){renderEmpty();setTab("chat");setTimeout(()=>{try{window.trAll&&window.trAll()}catch{}},600);loadCanvas();loadTopic();setTimeout(startTour,900)}}
 const TERMS_VER="2026-11-29";
 const DOCS={terms:{t:"Obchodní podmínky",b:`<p><b>Platné od 29. 11. 2026 · AdrrexAI od AdrrexStudio</b></p>
 <h4>1. Co je AdrrexAI</h4><p>AdrrexAI je AI asistent. Odpovědi vytváří umělá inteligence a <b>mohou obsahovat chyby</b>. Důležité věci (zdraví, peníze, právo) si vždy ověř u odborníka.</p>
@@ -4141,8 +4141,9 @@ window.bixBar=bixBar;
   const save=()=>{try{localStorage.setItem("adrrex-tr-"+CL,JSON.stringify(C))}catch{}};
   const want=(t,set)=>{const k=t.trim();if(!k||k.length>300||!CZ.test(k))return;const c=cache();if(c[k]){set(c[k]);return}if(!Q.has(k))Q.set(k,[]);Q.get(k).push(set);clearTimeout(tm);tm=setTimeout(flush,250)};
   async function flush(){if(busy||!Q.size||!lang())return;busy=true;const keys=[...Q.keys()].slice(0,50),sets=keys.map(k=>Q.get(k));keys.forEach(k=>Q.delete(k));
-    try{const {data}=await sb.functions.invoke("translate",{body:{lang:lang(),texts:keys}});if(data?.t){const c=cache();keys.forEach((k,i)=>{c[k]=data.t[i];sets[i].forEach(f=>f(data.t[i]))});save()}}catch{}
-    busy=false;if(Q.size)setTimeout(flush,400)}
+    let ok=false;try{const {data}=await sb.functions.invoke("translate",{body:{lang:lang(),texts:keys}});if(Array.isArray(data?.t)){ok=true;const c=cache();keys.forEach((k,i)=>{if(data.t[i]){c[k]=data.t[i];sets[i].forEach(f=>f(data.t[i]))}});save()}}catch{}
+    if(!ok)keys.forEach((k,i)=>{if(!Q.has(k))Q.set(k,[]);Q.get(k).push(...sets[i])});   // nepovedlo se (třeba ještě nejsi přihlášený): zkusí to znovu
+    busy=false;if(Q.size)setTimeout(flush,ok?400:6000)}
   function node(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(SKIP))return;const o=n.__o??n.nodeValue;if(n.__o===undefined)n.__o=o;const lead=o.match(/^\s*/)[0],tail=o.match(/\s*$/)[0];want(o,v=>{const nv=lead+v+tail;n.__t=nv;if(n.nodeValue!==nv)n.nodeValue=nv});return}
     if(n.nodeType!==1||n.closest?.(SKIP))return;
     for(const a of["placeholder","title","aria-label"]){const v=n.getAttribute?.(a);if(v){const key="__o_"+a;if(n[key]===undefined)n[key]=v;want(n[key],t=>{mute=true;n.setAttribute(a,t);mute=false})}}
