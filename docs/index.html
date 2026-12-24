@@ -624,7 +624,7 @@ body.listening #listenOrb{opacity:1;transform:translateX(-50%) scale(1)}
 .chip:active{border-color:rgba(127,233,255,.4)!important;background:rgba(62,145,255,.15)!important}
 .cic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;font-size:14px;color:#9cf0ff;background:rgba(62,145,255,.18);border:1px solid rgba(127,233,255,.2)}
 .av{width:32px;height:32px;margin-top:2px;border-radius:10px;background:radial-gradient(circle at 40% 30%,#3ea8ff,#1336b8 80%);display:grid;place-items:center;box-shadow:0 4px 14px rgba(30,90,255,.4)}
-.av svg{width:28px;height:28px}#tmPage{position:fixed;inset:0;z-index:9990;background:var(--bg,#0b0f1c);color:var(--text,#e8ecf5);display:flex;flex-direction:column}
+.av svg{width:28px;height:28px}#tmPage{position:fixed;inset:0;z-index:9990;background:radial-gradient(1100px 560px at 75% -8%,rgba(62,145,255,.22),transparent 70%),radial-gradient(900px 520px at -5% 105%,rgba(139,92,255,.2),transparent 70%),linear-gradient(180deg,#0e1730,#070b17);color:var(--text,#e8ecf5);display:flex;flex-direction:column}
 #tmPage header{display:flex;align-items:baseline;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}#tmPage header b{font-size:20px}#tmPage header small{color:var(--muted);flex:1}
 .tm-x,.tm-side{height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);color:inherit;font-weight:600}
 .tm-b{flex:1;display:grid;grid-template-columns:minmax(220px,300px) 1fr;min-height:0}
@@ -641,7 +641,7 @@ body.listening #listenOrb{opacity:1;transform:translateX(-50%) scale(1)}
 .tm-bb{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;min-width:0}.tm-bb small{color:var(--muted)}.tm-av{flex:none;padding-top:4px}
 .tm-prop{margin-top:8px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--blue,#3e91ff);color:#fff;font-weight:600}.tm-prop:disabled{opacity:.6}
 .tm-f{display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(255,255,255,.08)}.tm-f textarea{flex:1;resize:none;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:11px 12px;font:inherit}
-.tm-go{width:100%;margin:4px 0 10px}.tm-home{margin:18px auto 0;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-radius:16px;border:1px solid rgba(139,92,255,.5);background:rgba(139,92,255,.14);color:inherit;text-align:left}.tm-home small{display:block;color:var(--muted);font-size:12px}.tm-inside{margin:4px 14px 10px;width:calc(100% - 28px)}.tm-home i{margin-left:auto;font-style:normal;font-size:20px;color:var(--muted)}.tm-home:hover{background:rgba(139,92,255,.24)}.tm-f .btn{flex:none;padding:0 18px;min-height:44px;border-radius:12px}
+.tm-go{width:100%;margin:4px 0 10px}#tmPage header{background:rgba(255,255,255,.03);backdrop-filter:blur(14px)}.tm-tree{background:rgba(255,255,255,.035);backdrop-filter:blur(14px)}.tm-ttl{background:rgba(255,255,255,.02)}.tm-name,.tm-lead{background:rgba(255,255,255,.06)!important}.tm-lead option{background:#121a30}.tm-f{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.35)}.tm-home{margin:18px auto 0;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-radius:16px;border:1px solid rgba(139,92,255,.5);background:rgba(139,92,255,.14);color:inherit;text-align:left}.tm-home small{display:block;color:var(--muted);font-size:12px}.tm-home.tm-inside{margin:4px 12px 6px;width:calc(100% - 24px);border-radius:16px;background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.2);min-height:52px;padding:8px 12px}.tm-home.tm-inside:hover{background:rgba(127,127,127,.16)}.tm-home.tm-inside svg{width:34px;height:34px;padding:7px;border-radius:10px;background:rgba(127,127,127,.18);flex:none}.tm-home i{margin-left:auto;font-style:normal;font-size:20px;color:var(--muted)}.tm-home:hover{background:rgba(139,92,255,.24)}.tm-f .btn{flex:none;padding:0 18px;min-height:44px;border-radius:999px}.tm-hint{color:var(--muted);text-align:center;margin-top:8px}.tm-prop{display:block;margin-top:10px;min-height:40px;padding:0 14px;border-radius:10px;background:var(--blue,#3e91ff);color:#fff;font-weight:600}.tm-who{font-weight:700;font-size:13px;margin-bottom:4px}.tm-who small{font-weight:500;color:var(--muted)}.tm-msgs{max-width:820px;width:100%;margin:0 auto}.tm-f{max-width:820px;width:calc(100% - 28px);margin:0 auto 14px;border:1px solid rgba(255,255,255,.14)!important;border-radius:28px;background:rgba(255,255,255,.05);padding:6px 6px 6px 16px!important}.tm-f textarea{border:0!important;background:none!important;padding:11px 0!important}
 @media(max-width:700px){.tm-b{grid-template-columns:1fr;grid-template-rows:auto 1fr}.tm-tree{max-height:34vh;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}}
 .av.agf{background:none;box-shadow:none;border-radius:0;overflow:visible}.av.agf::before,.av.agf::after{display:none}.av.agf svg{width:30px;height:36px}
 .av::after{inset:-4px;border-radius:13px;border:1.5px solid rgba(127,233,255,.6);border-right-color:transparent;border-bottom-color:transparent}
@@ -2330,7 +2330,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798106239";</script>
+<script>window.ADX_BUILD="1798106646";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2678,7 +2678,7 @@ function renderSteps(m,steps){renderSources(m,steps);const IC={search:"🔎",fet
     steps.map((s,i)=>`<div class="st" style="--i:${i}"><span class="si">${IC[s.action]||"⚙️"}</span><div><b>${LB[s.action]||esc(s.action)}</b><div class="sin">${esc(s.input)}</div>${s.action==="robot"?'<div class="pwr mini">⚡ Powered by AdrrexAI</div>':""}</div></div>`).join("");
   m.prepend(d)}
 let convKind=null;const kindOf=m=>m==="agent"?"agent":"chat";
-function newChat(){convId=null;convKind=null;renderEmpty()}
+function newChat(){convId=null;convKind=null;window.__team=null;renderEmpty()}
 let LAST_TOPIC="";
 function pickHello(M){const h=new Date().getHours(),day=h<10?"Dobré ráno! ":h>=18?"Dobrý večer! ":"";
   const T0=L(),day0=h<10?T0.morning+" ":h>=18?T0.evening+" ":"";const o=[M.hello,day0+T0.help,day0+M.hello];if(PREF.lang&&PREF.lang!=="cs"){return o[Math.floor(Math.random()*o.length)]}if(LAST_TOPIC&&mode==="chat")o.push(`Pokračujeme v „${LAST_TOPIC}“?`,`Ještě něco k „${LAST_TOPIC}“?`);
@@ -2788,7 +2788,7 @@ async function groupAsk(text,opt,G){
     if(first==null)first=r;if(r)done.push({name:a.name,reply:String(r).replace(/\s+/g," ").slice(0,600)})}
   return first}
 async function ask(text,opt={}){
-  if(!text||busy)return null;const __cv=convId;
+  if(!text||busy)return null;if(window.__team&&!opt.agentTurn&&window.__teamAsk)return window.__teamAsk(text);const __cv=convId;
   if(mode==="agent"&&!opt.agentTurn&&!opt.autofix&&!(opt.att||[]).length&&window.__groupAgents&&!(window.__pcCtl&&window.__pcChat)&&!PEP_RE.test(text)&&!/^Moje odpovědi:/.test(text)&&!isImgAsk(text)&&!charAnimWanted(text)&&!(window.FIND_RE&&window.FIND_RE.test(text))&&!presEditWanted(text)){const G=window.__groupAgents();if(G.length>1)return groupAsk(text,opt,G)}
   if(!(opt.att||[]).length&&!window.Capacitor?.isNativePlatform?.()&&window.FIND_RE&&window.FIND_RE.test(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}window.findChat(text);return null}
   if(!opt.vg&&!opt.autofix&&!opt.agentTurn&&!(opt.att||[]).length&&vgWanted(text)){try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}openVideoGen(text);return null}
@@ -3383,7 +3383,7 @@ async function openHistory(){
     if(b.dataset.a==="settings"){close();setTimeout(openSettings,200)}
     if(b.dataset.a==="devs"){close();setTimeout(()=>window.openMyDevices&&window.openMyDevices(),250)}
     if(b.dataset.more)menu(b.dataset.more,b);
-    if(b.dataset.id){close();convId=b.dataset.id;convKind=(list.find(x=>x.id===convId)||{}).kind||"chat";$("#msgs").innerHTML="";const {data:hr}=await sb.functions.invoke("history",{body:{action:"messages",conv:convId}});const ms=hr?.messages||[];
+    if(b.dataset.id){close();window.__team=null;convId=b.dataset.id;convKind=(list.find(x=>x.id===convId)||{}).kind||"chat";$("#msgs").innerHTML="";const {data:hr}=await sb.functions.invoke("history",{body:{action:"messages",conv:convId}});const ms=hr?.messages||[];
       (ms||[]).filter(m=>!(m.role==="user"&&/^<agent-ctx>/.test(String(m.content||"")))).forEach(m=>addMsg(m.role,m.role==="user"?String(m.content||"").replace(/<file-map>[\s\S]*?<\/file-map>\s*/g,""):m.content,m.role==="assistant"?"AdrrexAI":""));if(!(ms||[]).length)renderEmpty()}};
 }
 
@@ -5958,58 +5958,61 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
    body:JSON.stringify({model,messages:[{role:"system",content:sys},...msgs]})});
   if(!r.ok)throw new Error(r.status===429?"Dnešní limit modelu je vyčerpaný":"AI teď neodpovídá ("+r.status+")");
   const j=await r.json();return String(j?.choices?.[0]?.message?.content||"").trim()}
- function openTeams(){if(!user)return toast("Nejdřív se přihlas.");closeAllGui();
-  const o=document.createElement("div");o.id="tmPage";o.innerHTML=`<header><b>Týmy</b><small>Skupiny agentů a jejich podagenti</small><button class="tm-x" aria-label="Zavřít">Zavřít</button></header><div class="tm-b"><nav class="tm-tree"></nav><section class="tm-chat"><div class="tm-ttl"></div><div class="tm-msgs"></div><form class="tm-f"><textarea rows="1" maxlength="4000" placeholder="Napiš skupině…"></textarea><button class="btn btn-primary">Poslat</button></form></section></div>`;
-  document.body.append(o);let sel=teams()[0]?.id||null,busyT=false;
-  const tree=o.querySelector(".tm-tree"),box=o.querySelector(".tm-msgs"),ttl=o.querySelector(".tm-ttl"),ta=o.querySelector("textarea");
-  o.querySelector(".tm-x").onclick=()=>o.remove();
-  const kids=pid=>teams().filter(g=>g.parent===pid);
-  const opts=cur=>`<option value="">— bez vedoucího —</option><option value="pep"${cur==="pep"?" selected":""}>Pepík</option>`+list().map(a=>`<option value="${esc(a.id)}"${cur===a.id?" selected":""}>${esc(a.name)}</option>`).join("");
-  const node=g=>`<div class="tm-n${g.id===sel?" on":""}" data-g="${esc(g.id)}"><button class="tm-open" data-g="${esc(g.id)}">${g.lead?tmFace(g.lead,22):'<span class="tm-dot"></span>'}<span>${esc(g.name)}</span></button><button class="tm-add" data-add="${esc(g.id)}" title="Přidat podskupinu" aria-label="Přidat podskupinu">+</button></div>`+(kids(g.id).length?`<div class="tm-k">${kids(g.id).map(node).join("")}</div>`:"");
-  const drawTree=()=>{tree.innerHTML=`<button class="tm-new" data-add="">+ Nová skupina</button>`+kids(null).map(node).join("")+`<p class="tm-lim">Hlavní agenti: ${mains().length} z ${slots()} · podagenti bez limitu</p>`};
-  const bubble=m=>{const a=m.who==="me"?null:agById(m.who);return `<div class="tm-m ${m.who==="me"?"me":"ag"}">${a?`<div class="tm-av">${tmFace(a.id)}</div>`:""}<div class="tm-bb">${a?`<b>${esc(a.name)}</b>${m.to?` <small>→ ${esc(m.to)}</small>`:""}`:""}<div class="md">${md(m.t)}</div>${m.prop?`<button class="tm-prop" data-n="${esc(m.prop.name)}" data-r="${esc(m.prop.role||"")}" data-gg="${esc(m.gid||"")}">Vytvořit podagenta „${esc(m.prop.name)}“</button>`:""}</div></div>`};
-  const drawChat=()=>{const g=teams().find(x=>x.id===sel);if(!g){ttl.innerHTML="";box.innerHTML=`<div class="tm-empty">Vytvoř si první skupinu, třeba <b>Řízení firmy</b>.</div>`;return}
-   ttl.innerHTML=`<input class="tm-name" value="${esc(g.name)}" maxlength="40" aria-label="Název skupiny"><label>Vedoucí <select class="tm-lead">${opts(g.lead||"")}</select></label><label>Členové <span class="tm-mem">${list().filter(a=>a.id!==g.lead).map(a=>`<button class="tm-chip${(g.members||[]).includes(a.id)?" on":""}" data-mem="${esc(a.id)}">${esc(a.name)}</button>`).join("")||"<small>Žádní další agenti</small>"}</span></label><button class="tm-del">Smazat skupinu</button>`;
-   const L=tmLog(g.id);box.innerHTML=L.length?L.map(bubble).join(""):`<div class="tm-empty">Napiš skupině úkol. Uslyší ho <b>vedoucí</b> a rozdělí ho svým podagentům.</div>`;box.scrollTop=1e9};
-  const add=(gid,m)=>{const L=tmLog(gid);L.push(m);tmSave(gid,L);if(gid===sel){box.querySelector(".tm-empty")?.remove();box.insertAdjacentHTML("beforeend",bubble(m));box.scrollTop=1e9}};
-  /* vedoucí skupiny: odpoví a přes „@Jméno: úkol“ pošle úkoly členům a vedoucím podskupin (max 3 úrovně) */
-  async function lead(g,text,from,depth){const a=agById(g.lead);if(!a)return add(g.id,{who:"pep",t:"Skupina **"+g.name+"** nemá vedoucího. Vyber ho nahoře."});
-   const sub=[...(g.members||[]).map(agById).filter(Boolean).map(x=>({a:x,g:null})),...kids(g.id).filter(k=>agById(k.lead)).map(k=>({a:agById(k.lead),g:k}))];
-   const sys=`Jsi agent „${a.name}“, vedoucí skupiny „${g.name}“ v aplikaci AdrrexAI. ${a.pep?"Jsi Pepík, milý a hravý parťák.":"Osobnost: "+persOf(a)[1]+(a.role?" Role: "+a.role:"")}
+ /* Týmy v normálním chatu: menu skupin jako historie, zprávy v hlavním chatu */
+ let tmBusy=false;
+ const kids=pid=>teams().filter(g=>(g.parent||null)===pid);
+ const tmShow=(gid,m)=>{if(window.__team!==gid)return;if(m.who==="me"){addMsg("user",m.t);return}const a=agById(m.who);const t=addMsg("assistant",m.t||"…");
+  try{const av=t.querySelector(".av");av.innerHTML=tmFace(m.who,30);av.classList.add("agf");const d=t.querySelector(".m")||t.m||t;d.insertAdjacentHTML("afterbegin",`<div class="tm-who">${esc(a?.name||"Agent")}${m.to?` <small>→ ${esc(m.to)}</small>`:""}</div>`);
+   if(m.prop){const b=document.createElement("button");b.className="tm-prop";b.textContent=`Vytvořit podagenta „${m.prop.name}“`;b.onclick=()=>{const na={id:"a"+Date.now().toString(36),name:m.prop.name,color:COL[(list().length+1)%COL.length],hat:"none",size:1,p:Math.floor(Math.random()*6),role:m.prop.role||"",sub:true};PREF.agents=[...ALL(),na];const g=teams().find(x=>x.id===gid);if(g)g.members=[...(g.members||[]),na.id];savePrefs();b.disabled=true;b.textContent="Vytvořeno ✓";toast("Podagent "+na.name+" je ve skupině")};const ac=d.querySelector(".acts");ac?d.insertBefore(b,ac):d.append(b)}}catch{}};
+ const add=(gid,m)=>{const L=tmLog(gid);L.push(m);tmSave(gid,L);tmShow(gid,m)};
+ async function lead(g,text,from,depth){const a=agById(g.lead);if(!a)return add(g.id,{who:"pep",t:"Skupina **"+g.name+"** nemá vedoucího. Otevři Týmy, klikni na ⋮ u skupiny a vyber ho."});
+  const sub=[...(g.members||[]).map(agById).filter(Boolean).map(x=>({a:x,g:null})),...kids(g.id).filter(k=>agById(k.lead)).map(k=>({a:agById(k.lead),g:k}))];
+  const sys=`Jsi agent „${a.name}“, vedoucí skupiny „${g.name}“ v aplikaci AdrrexAI. ${a.pep?"Jsi Pepík, milý a hravý parťák.":"Osobnost: "+persOf(a)[1]+(a.role?" Role: "+a.role:"")}
 Píšeš česky, stručně, s 1–2 emoji. Nic nepředstírej: nic jsi nezveřejnil ani neodeslal, jen plánuješ a radíš.
 ${sub.length?`Pod tebou jsou: ${sub.map(s=>s.a.name+(s.g?" (vede skupinu "+s.g.name+")":"")).join(", ")}. Když je potřeba, rozděl úkol: každý na samostatný řádek ve tvaru „@Jméno: konkrétní úkol“.`:"Zatím pod sebou nemáš žádné podagenty."}
 Když by se hodil nový podagent, navrhni ho JEDNÍM blokem (uživatel ho musí potvrdit):
 \`\`\`adrrex-podagent
 {"name":"Krátké jméno","role":"co bude dělat"}
 \`\`\``;
-   const hist=tmLog(g.id).slice(-10).map(m=>({role:m.who==="me"?"user":"assistant",content:(m.who==="me"?"":(agById(m.who)?.name||"Agent")+": ")+m.t}));
-   let out;try{out=await tmCall(a,sys,[...hist.slice(0,-1),{role:"user",content:(from?`Úkol od ${from}: `:"")+text}],depth?"spark":"aether")}catch(e){return add(g.id,{who:g.lead,t:"Nepovedlo se: "+e.message})}
-   let prop=null;out=out.replace(/```adrrex-podagent\s*([\s\S]*?)```/,(_,j)=>{try{const p=JSON.parse(j);if(p&&typeof p.name==="string"&&p.name.trim())prop={name:p.name.trim().slice(0,24),role:String(p.role||"").slice(0,200)}}catch{}return""}).trim();
-   add(g.id,{who:g.lead,t:out||"…",prop,gid:g.id});
-   if(depth>=2)return;
-   for(const m of out.matchAll(/^\s*[-*]?\s*@([^:\n]{2,30}):\s*(.+)$/gm)){const s=sub.find(x=>x.a.name.toLowerCase()===m[1].trim().toLowerCase());if(!s)continue;
-    if(s.g){add(s.g.id,{who:"me",t:`(od ${a.name}) ${m[2]}`});await lead(s.g,m[2],a.name,depth+1);add(g.id,{who:s.a.id,t:"Předal jsem to skupině **"+s.g.name+"**.",to:a.name})}
-    else{let r;try{r=await tmCall(s.a,`Jsi agent „${s.a.name}“ ve skupině „${g.name}“. Osobnost: ${persOf(s.a)[1]}${s.a.role?" Role: "+s.a.role:""} Úkol ti dal vedoucí ${a.name}. Odpověz česky, stručně, s 1 emoji, co přesně uděláš nebo navrhuješ. Nic nepředstírej, nic jsi nezveřejnil.`,[{role:"user",content:m[2]}],"spark")}catch(e){r="Nepovedlo se: "+e.message}add(g.id,{who:s.a.id,t:r,to:a.name})}}}
-  tree.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-   if(b.dataset.add!=null){const name=(prompt("Název skupiny (např. Marketing):")||"").trim().slice(0,40);if(!name)return;const g={id:"g"+Date.now().toString(36),name,parent:b.dataset.add||null,lead:"",members:[]};PREF.teams=[...teams(),g];savePrefs();sel=g.id;drawTree();drawChat();return}
-   if(b.dataset.g){sel=b.dataset.g;drawTree();drawChat()}};
-  ttl.onchange=e=>{const g=teams().find(x=>x.id===sel);if(!g)return;if(e.target.matches(".tm-name")){g.name=e.target.value.trim().slice(0,40)||g.name}if(e.target.matches(".tm-lead")){g.lead=e.target.value;g.members=(g.members||[]).filter(x=>x!==g.lead)}savePrefs();drawTree();drawChat()};
-  ttl.onclick=e=>{const g=teams().find(x=>x.id===sel);if(!g)return;const c=e.target.closest(".tm-chip");if(c){const id=c.dataset.mem;g.members=(g.members||[]).includes(id)?g.members.filter(x=>x!==id):[...(g.members||[]),id];savePrefs();drawChat();return}
-   const d=e.target.closest(".tm-del");if(d){if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Opravdu smazat i podskupiny?";return}const gone=new Set([g.id]);let grew=true;while(grew){grew=false;teams().forEach(x=>{if(x.parent&&gone.has(x.parent)&&!gone.has(x.id)){gone.add(x.id);grew=true}})}
-    gone.forEach(id=>{try{localStorage.removeItem("adrrex-team-"+id)}catch{}});PREF.teams=teams().filter(x=>!gone.has(x.id));savePrefs();sel=teams()[0]?.id||null;drawTree();drawChat()}};
-  box.onclick=e=>{const b=e.target.closest(".tm-prop");if(!b)return;
-   const a={id:"a"+Date.now().toString(36),name:b.dataset.n,color:COL[(list().length+1)%COL.length],hat:"none",size:1,p:Math.floor(Math.random()*6),role:b.dataset.r,sub:true};
-   PREF.agents=[...list(),a];const g=teams().find(x=>x.id===b.dataset.gg);if(g)g.members=[...(g.members||[]),a.id];savePrefs();b.disabled=true;b.textContent="Vytvořeno ✓";drawTree();if(g&&g.id===sel)drawChat();toast("Podagent "+a.name+" je ve skupině")};
-  o.querySelector(".tm-f").onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();const g=teams().find(x=>x.id===sel);if(!t||!g||busyT)return;busyT=true;ta.value="";add(g.id,{who:"me",t});
-   const btn=o.querySelector(".tm-f button");btn.disabled=true;btn.textContent="Pracují…";try{await lead(g,t,"",0)}finally{busyT=false;btn.disabled=false;btn.textContent="Poslat"}};
-  ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();o.querySelector(".tm-f").requestSubmit()}};
-  drawTree();drawChat()}
+  const hist=tmLog(g.id).slice(-10).map(m=>({role:m.who==="me"?"user":"assistant",content:(m.who==="me"?"":(agById(m.who)?.name||"Agent")+": ")+m.t}));
+  let out;try{out=await tmCall(a,sys,[...hist.slice(0,-1),{role:"user",content:(from?`Úkol od ${from}: `:"")+text}],depth?"spark":"aether")}catch(e){return add(g.id,{who:g.lead,t:"Nepovedlo se: "+e.message})}
+  let prop=null;out=out.replace(/```adrrex-podagent\s*([\s\S]*?)```/,(_,j)=>{try{const p=JSON.parse(j);if(p&&typeof p.name==="string"&&p.name.trim())prop={name:p.name.trim().slice(0,24),role:String(p.role||"").slice(0,200)}}catch{}return""}).trim();
+  add(g.id,{who:g.lead,t:out||"…",prop});
+  if(depth>=2)return;
+  for(const m of out.matchAll(/^\s*[-*]?\s*@([^:\n]{2,30}):\s*(.+)$/gm)){const s=sub.find(x=>x.a.name.toLowerCase()===m[1].trim().toLowerCase());if(!s)continue;
+   if(s.g){const L=tmLog(s.g.id);L.push({who:"me",t:`(od ${a.name}) ${m[2]}`});tmSave(s.g.id,L);await lead(s.g,m[2],a.name,depth+1);add(g.id,{who:s.a.id,t:"Předal jsem to skupině **"+s.g.name+"**.",to:a.name})}
+   else{let r;try{r=await tmCall(s.a,`Jsi agent „${s.a.name}“ ve skupině „${g.name}“. Osobnost: ${persOf(s.a)[1]}${s.a.role?" Role: "+s.a.role:""} Úkol ti dal vedoucí ${a.name}. Odpověz česky, stručně, s 1 emoji, co přesně uděláš nebo navrhuješ. Nic nepředstírej, nic jsi nezveřejnil.`,[{role:"user",content:m[2]}],"spark")}catch(e){r="Nepovedlo se: "+e.message}add(g.id,{who:s.a.id,t:r,to:a.name})}}}
+ window.__teamAsk=async text=>{const g=teams().find(x=>x.id===window.__team);if(!g||tmBusy)return null;tmBusy=true;const sb2=$("#sendBtn");if(sb2)sb2.disabled=true;
+  try{const t=document.querySelector("#composer textarea");if(t){t.value="";t.dispatchEvent(new Event("input"))}}catch{}
+  add(g.id,{who:"me",t:text});try{await lead(g,text,"",0)}finally{tmBusy=false;if(sb2)sb2.disabled=false}return null};
+ function tmEnter(gid){const g=teams().find(x=>x.id===gid);if(!g)return;newChat();window.__team=gid;$("#msgs").innerHTML="";const L=tmLog(gid);
+  if(L.length)L.forEach(m=>tmShow(gid,m));else $("#msgs").innerHTML=`<div class="empty"><h2 class="hello">${esc(g.name)}</h2><p class="tm-hint">Napiš skupině úkol. Uslyší ho vedoucí a rozdělí ho podagentům.</p></div>`;
+  try{$("#hTitle").textContent=g.name}catch{}}
+ function tmEdit(gid,redraw){const g=teams().find(x=>x.id===gid);if(!g)return;
+  const {sh,close}=sheet(`<h3 class="rl-h">Skupina</h3><input class="tm-name" id="tmN" value="${esc(g.name)}" maxlength="40" aria-label="Název"><div class="st-h">Vedoucí</div><select class="tm-lead" id="tmL"><option value="">— bez vedoucího —</option><option value="pep"${g.lead==="pep"?" selected":""}>Pepík</option>${list().map(a=>`<option value="${esc(a.id)}"${g.lead===a.id?" selected":""}>${esc(a.name)}</option>`).join("")}</select><div class="st-h">Členové</div><div>${list().filter(a=>a.id!==g.lead).map(a=>`<button class="tm-chip${(g.members||[]).includes(a.id)?" on":""}" data-mem="${esc(a.id)}">${esc(a.name)}</button>`).join("")||"<small>Žádní další agenti</small>"}</div><button class="st-row" id="tmSub"><span>Přidat podskupinu</span></button><button class="st-row link danger" id="tmDel"><span>Smazat skupinu</span></button>`);
+  const save=()=>{g.name=sh.querySelector("#tmN").value.trim().slice(0,40)||g.name;g.lead=sh.querySelector("#tmL").value;g.members=(g.members||[]).filter(x=>x!==g.lead);savePrefs();redraw&&redraw();if(window.__team===g.id)try{$("#hTitle").textContent=g.name}catch{}};
+  sh.querySelector("#tmN").onchange=save;sh.querySelector("#tmL").onchange=save;
+  sh.onclick=e=>{const c=e.target.closest(".tm-chip");if(c){const id=c.dataset.mem;g.members=(g.members||[]).includes(id)?g.members.filter(x=>x!==id):[...(g.members||[]),id];c.classList.toggle("on");savePrefs();return}
+   if(e.target.closest("#tmSub")){const name=(prompt("Název podskupiny:")||"").trim().slice(0,40);if(!name)return;PREF.teams=[...teams(),{id:"g"+Date.now().toString(36),name,parent:g.id,lead:"",members:[]}];savePrefs();close();redraw&&redraw();return}
+   const d=e.target.closest("#tmDel");if(d){if(d.dataset.sure!=="1"){d.dataset.sure="1";d.querySelector("span").textContent="Opravdu smazat i podskupiny?";return}
+    const gone=new Set([g.id]);let grew=true;while(grew){grew=false;teams().forEach(x=>{if(x.parent&&gone.has(x.parent)&&!gone.has(x.id)){gone.add(x.id);grew=true}})}
+    gone.forEach(id=>{try{localStorage.removeItem("adrrex-team-"+id)}catch{}});PREF.teams=teams().filter(x=>!gone.has(x.id));savePrefs();if(gone.has(window.__team))newChat();close();redraw&&redraw()}}}
+ function openTeams(){if(!user)return toast("Nejdřív se přihlas.");closeAllGui();
+  const scrim=document.createElement("div");scrim.className="scrim";const d=document.createElement("div");d.className="gdrawer";
+  d.innerHTML=`<div class="gbrand"><div class="gico"><svg viewBox="0 0 200 200"><use href="#logo"/></svg></div><div><b>Týmy</b><small>Hlavní agenti: ${mains().length} z ${slots()} · podagenti bez limitu</small></div></div><button class="gnew" data-a="new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nová skupina</button><div class="glist" id="tml"></div>`;
+  document.body.append(scrim,d);const close=()=>{d.classList.add("out");scrim.remove();setTimeout(()=>d.remove(),260)};scrim.onclick=close;
+  const row=(g,lv)=>`<div class="grow${g.id===window.__team?" on":""}" style="padding-left:${lv*18}px"><button class="gopen" data-g="${esc(g.id)}"><span class="gic">${g.lead?tmFace(g.lead,18):'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>'}</span><span class="gt">${esc(g.name)}</span></button><button class="gmore" data-e="${esc(g.id)}" aria-label="Upravit skupinu">⋮</button></div>`+kids(g.id).map(k=>row(k,lv+1)).join("");
+  const draw=()=>{d.querySelector("#tml").innerHTML=kids(null).map(g=>row(g,0)).join("")||`<div class="gempty">Zatím tu nejsou žádné skupiny. Vytvoř třeba Řízení firmy.</div>`};draw();
+  d.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.dataset.a==="new"){const name=(prompt("Název skupiny (např. Řízení firmy):")||"").trim().slice(0,40);if(!name)return;const g={id:"g"+Date.now().toString(36),name,parent:null,lead:"pep",members:[]};PREF.teams=[...teams(),g];savePrefs();draw();return}
+   if(b.dataset.e)return tmEdit(b.dataset.e,draw);
+   if(b.dataset.g){close();tmEnter(b.dataset.g)}}}
  window.openTeams=openTeams;
  if(ag)ag.onclick=open;window.openAgents=open;window.openMc=openMc;window.__hasAgents=()=>list().length>0;
 
  // Panel agentů zprava: společný chat, úkoly, vlastní chaty, přepínač Ovládat PC u každého agenta
  (function(){const D=window.adrrexDesktop;let pn=null,tab=null,open=false,lastKey="";
-  const mk=()=>{if(pn)return;pn=document.createElement("aside");pn.id="agSide";pn.innerHTML=`<header><span>Agenti<small>Úkoly, chaty a ovládání</small></span><button aria-label="Zavřít">✕</button></header><button class="tm-home tm-inside" onclick="window.openTeams&&window.openTeams()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 15.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg><span><b>Týmy agentů</b><small>Skupiny, vedoucí a podagenti</small></span><i>›</i></button><div class="pb"></div>`;document.body.appendChild(pn);pn.querySelector("header button").onclick=()=>tg(false);
+  const mk=()=>{if(pn)return;pn=document.createElement("aside");pn.id="agSide";pn.innerHTML=`<header><span>Agenti<small>Úkoly, chaty a ovládání</small></span><button aria-label="Zavřít">✕</button></header><button class="tm-home tm-inside" onclick="window.openTeams&&window.openTeams()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 15.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg><span><b>Týmy</b><small>Skupiny a podagenti</small></span><i>›</i></button><div class="pb"></div>`;document.body.appendChild(pn);pn.querySelector("header button").onclick=()=>tg(false);
    pn.addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(b){const k=b.dataset.pc;PREF.pcOn={...(PREF.pcOn||{}),[k]:!(PREF.pcOn||{})[k]};savePrefs();rd(true)}
     const on=e.target.closest("[data-on]");if(on){const k=on.dataset.on;PREF.agentOn={...(PREF.agentOn||{}),[k]:!onOf(k)};savePrefs();rd(true);return}const lk=e.target.closest("[data-look]");if(lk)return look(lk.dataset.look);const pm=e.target.closest("[data-perm]");if(pm)return perms(pm.dataset.perm);const nw=e.target.closest("[data-new]");if(nw)return create();const cb=e.target.closest("[data-chat]");if(cb)return chat(cb.dataset.chat);
     const bk=e.target.closest("#agCh .ch-h button");if(bk){cur=null;pn.querySelector("#agCh").classList.remove("on");return}
