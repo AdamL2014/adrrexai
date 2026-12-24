@@ -2330,7 +2330,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798104875";</script>
+<script>window.ADX_BUILD="1798105740";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5875,7 +5875,8 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
  const onOf=id=>(PREF.agentOn||{})[id]!==false;
  const permOf=id=>({mc:true,web:true,...((PREF.perm||{})[id]||{})});
   const slots=()=>SLOTS[Math.min(4,planRank())]||0;
- const list=()=>(Array.isArray(PREF.agents)?PREF.agents:[]).slice(0,slots());
+ const ALL=()=>Array.isArray(PREF.agents)?PREF.agents:[],mains=()=>ALL().filter(a=>!a.sub).slice(0,slots());
+ const list=()=>[...mains(),...ALL().filter(a=>a.sub)];   // podagenti z Týmů jsou bez limitu
  const act=()=>list().find(a=>a.id===PREF.agentActive)||null;
  window.__groupAgents=()=>{const out=[];if(onOf("")){const pl=pepOf();out.push({id:"",name:"Pepík",color:pl.color,p:0,pep:true})}list().filter(a=>onOf(a.id)).forEach(a=>out.push(a));return out};
  window.__agentPersona=m=>{if(m!=="agent")return"";const T=window.__agentCur;if(T){const a=T.a;return `Jsi agent „${a.name}“ ve společném chatu s agenty: ${T.names.join(", ")}. ${a.pep?"Jsi Pepík, hlavní kamarád a parťák, milý a hravý.":"Osobnost: "+persOf(a)[1]} Mluv jen za sebe, stručně (1 až 3 věty), po svém. Ostatní odpovídají zvlášť.\n`}const a=act();return a?`Jsi agent „${a.name}“. Osobnost: ${persOf(a)[1]} ${a.role&&a.role!==persOf(a)[1]?a.role:""} Představuj se tímto jménem a drž tuto roli.${permOf(a.id).web===false?" Nehledej na webu.":""}\n`:""};
@@ -5907,7 +5908,7 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
    else if(k==="del"){PREF.agents=list().filter(a=>a.id!==b.dataset.id);if(PREF.agentActive===b.dataset.id)PREF.agentActive="";savePrefs()}
    else if(k==="col"){pick=b.dataset.c;sh.querySelectorAll('[data-a="col"]').forEach(x=>x.classList.toggle("on",x===b));return}
    else if(k==="mc"){openMc();return}
-   else if(k==="add"){const name=sh.querySelector("#agN").value.trim();if(name.length<2)return toast("Napiš jméno agenta.");if(list().length>=slots())return toast("Víc agentů tvůj tarif nemá.");PREF.agents=[...list(),{id:"a"+Date.now().toString(36),name,color:pick,hat:"none",size:1,p:Math.floor(Math.random()*6),role:""}];savePrefs()}
+   else if(k==="add"){const name=sh.querySelector("#agN").value.trim();if(name.length<2)return toast("Napiš jméno agenta.");if(mains().length>=slots())return toast("Víc hlavních agentů tvůj tarif nemá. Podagenti v Týmech jsou bez limitu.");PREF.agents=[...list(),{id:"a"+Date.now().toString(36),name,color:pick,hat:"none",size:1,p:Math.floor(Math.random()*6),role:""}];savePrefs()}
    draw();sync()});draw()}
  const mcCode=()=>{if(!PREF.mcCode||!/^AdrrexAI-[A-Z0-9]{6}$/.test(PREF.mcCode)){PREF.mcCode="AdrrexAI-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");savePrefs()}return PREF.mcCode};
  async function mcConnect(raw0,ver,st){const D=window.adrrexDesktop;const raw=String(raw0||"").trim().replace(/^[a-z]+:\/\//i,"");if(!raw){toast("Napiš adresu serveru.");return false}
@@ -5964,7 +5965,7 @@ const FACE=(c,w,z=34,hat)=>{const u="fc"+(++FID),c0=mixC(c,"#0b0f1c",.55),c1=mix
   const kids=pid=>teams().filter(g=>g.parent===pid);
   const opts=cur=>`<option value="">— bez vedoucího —</option><option value="pep"${cur==="pep"?" selected":""}>Pepík</option>`+list().map(a=>`<option value="${esc(a.id)}"${cur===a.id?" selected":""}>${esc(a.name)}</option>`).join("");
   const node=g=>`<div class="tm-n${g.id===sel?" on":""}" data-g="${esc(g.id)}"><button class="tm-open" data-g="${esc(g.id)}">${g.lead?tmFace(g.lead,22):'<span class="tm-dot"></span>'}<span>${esc(g.name)}</span></button><button class="tm-add" data-add="${esc(g.id)}" title="Přidat podskupinu" aria-label="Přidat podskupinu">+</button></div>`+(kids(g.id).length?`<div class="tm-k">${kids(g.id).map(node).join("")}</div>`:"");
-  const drawTree=()=>{tree.innerHTML=`<button class="tm-new" data-add="">+ Nová skupina</button>`+kids(null).map(node).join("")+`<p class="tm-lim">Agenti: ${list().length} z ${slots()} (podle tarifu)</p>`};
+  const drawTree=()=>{tree.innerHTML=`<button class="tm-new" data-add="">+ Nová skupina</button>`+kids(null).map(node).join("")+`<p class="tm-lim">Hlavní agenti: ${mains().length} z ${slots()} · podagenti bez limitu</p>`};
   const bubble=m=>{const a=m.who==="me"?null:agById(m.who);return `<div class="tm-m ${m.who==="me"?"me":"ag"}">${a?`<div class="tm-av">${tmFace(a.id)}</div>`:""}<div class="tm-bb">${a?`<b>${esc(a.name)}</b>${m.to?` <small>→ ${esc(m.to)}</small>`:""}`:""}<div class="md">${md(m.t)}</div>${m.prop?`<button class="tm-prop" data-n="${esc(m.prop.name)}" data-r="${esc(m.prop.role||"")}" data-gg="${esc(m.gid||"")}">Vytvořit podagenta „${esc(m.prop.name)}“</button>`:""}</div></div>`};
   const drawChat=()=>{const g=teams().find(x=>x.id===sel);if(!g){ttl.innerHTML="";box.innerHTML=`<div class="tm-empty">Vytvoř si první skupinu, třeba <b>Řízení firmy</b>.</div>`;return}
    ttl.innerHTML=`<input class="tm-name" value="${esc(g.name)}" maxlength="40" aria-label="Název skupiny"><label>Vedoucí <select class="tm-lead">${opts(g.lead||"")}</select></label><label>Členové <span class="tm-mem">${list().filter(a=>a.id!==g.lead).map(a=>`<button class="tm-chip${(g.members||[]).includes(a.id)?" on":""}" data-mem="${esc(a.id)}">${esc(a.name)}</button>`).join("")||"<small>Žádní další agenti</small>"}</span></label><button class="tm-del">Smazat skupinu</button>`;
@@ -5995,8 +5996,8 @@ Když by se hodil nový podagent, navrhni ho JEDNÍM blokem (uživatel ho musí 
   ttl.onclick=e=>{const g=teams().find(x=>x.id===sel);if(!g)return;const c=e.target.closest(".tm-chip");if(c){const id=c.dataset.mem;g.members=(g.members||[]).includes(id)?g.members.filter(x=>x!==id):[...(g.members||[]),id];savePrefs();drawChat();return}
    const d=e.target.closest(".tm-del");if(d){if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Opravdu smazat i podskupiny?";return}const gone=new Set([g.id]);let grew=true;while(grew){grew=false;teams().forEach(x=>{if(x.parent&&gone.has(x.parent)&&!gone.has(x.id)){gone.add(x.id);grew=true}})}
     gone.forEach(id=>{try{localStorage.removeItem("adrrex-team-"+id)}catch{}});PREF.teams=teams().filter(x=>!gone.has(x.id));savePrefs();sel=teams()[0]?.id||null;drawTree();drawChat()}};
-  box.onclick=e=>{const b=e.target.closest(".tm-prop");if(!b)return;if(list().length>=slots())return toast(`Víc agentů tvůj tarif nemá (${slots()}). Smaž nějakého nebo použij Pepíka.`);
-   const a={id:"a"+Date.now().toString(36),name:b.dataset.n,color:COL[(list().length+1)%COL.length],hat:"none",size:1,p:Math.floor(Math.random()*6),role:b.dataset.r};
+  box.onclick=e=>{const b=e.target.closest(".tm-prop");if(!b)return;
+   const a={id:"a"+Date.now().toString(36),name:b.dataset.n,color:COL[(list().length+1)%COL.length],hat:"none",size:1,p:Math.floor(Math.random()*6),role:b.dataset.r,sub:true};
    PREF.agents=[...list(),a];const g=teams().find(x=>x.id===b.dataset.gg);if(g)g.members=[...(g.members||[]),a.id];savePrefs();b.disabled=true;b.textContent="Vytvořeno ✓";drawTree();if(g&&g.id===sel)drawChat();toast("Podagent "+a.name+" je ve skupině")};
   o.querySelector(".tm-f").onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();const g=teams().find(x=>x.id===sel);if(!t||!g||busyT)return;busyT=true;ta.value="";add(g.id,{who:"me",t});
    const btn=o.querySelector(".tm-f button");btn.disabled=true;btn.textContent="Pracují…";try{await lead(g,t,"",0)}finally{busyT=false;btn.disabled=false;btn.textContent="Poslat"}};
