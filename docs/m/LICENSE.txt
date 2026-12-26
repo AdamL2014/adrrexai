@@ -1,1 +1,2 @@
 3D zvířata: "Ultimate Animated Animals" od Quaternius (quaternius.com), licence CC0 1.0 (volné dílo).
+Lidé, auta, doprava, ptáci a další zvířata (soubory .glb): Quaternius – Ultimate Animated Character Pack, Car Pack, Public Transport, Animals Pack, Animal Pack Vol.2, Farm Animals (opengameart.org/users/quaternius), licence CC0 1.0. Převedeno z FBX do glTF.
