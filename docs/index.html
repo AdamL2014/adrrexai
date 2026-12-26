@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798306734";</script>
+<script>window.ADX_BUILD="1798310317";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2732,7 +2732,7 @@ function renderSteps(m,steps){renderSources(m,steps);const IC={search:"🔎",fet
     steps.map((s,i)=>`<div class="st" style="--i:${i}"><span class="si">${IC[s.action]||"⚙️"}</span><div><b>${LB[s.action]||esc(s.action)}</b><div class="sin">${esc(s.input)}</div>${s.action==="robot"?'<div class="pwr mini">⚡ Powered by AdrrexAI</div>':""}</div></div>`).join("");
   m.prepend(d)}
 let convKind=null;const kindOf=m=>m==="agent"?"agent":"chat";
-function newChat(){convId=null;convKind=null;window.__team=null;renderEmpty()}
+function newChat(){convId=null;window.__lastImgs=null;convKind=null;window.__team=null;renderEmpty()}
 let LAST_TOPIC="";
 function pickHello(M){const h=new Date().getHours(),day=h<10?"Dobré ráno! ":h>=18?"Dobrý večer! ":"";
   const T0=L(),day0=h<10?T0.morning+" ":h>=18?T0.evening+" ":"";const o=[M.hello,day0+T0.help,day0+M.hello];if(PREF.lang&&PREF.lang!=="cs"){return o[Math.floor(Math.random()*o.length)]}if(LAST_TOPIC&&mode==="chat")o.push(`Pokračujeme v „${LAST_TOPIC}“?`,`Ještě něco k „${LAST_TOPIC}“?`);
@@ -2868,7 +2868,9 @@ async function ask(text,opt={}){
   const um=opt.agentTurn&&opt.agentTurn.i>0?{m:document.createElement("div")}:addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:/audio\//.test(a.mime||"")||(a.vprev&&/video\//.test(a.mime||""))?attCard(a):`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const known=att.filter(a=>FMAP.get(a.hash)),fresh=att.filter(a=>!FMAP.get(a.hash));
   const AT=opt.agentTurn;if(AT)window.__agentCur=AT;const fullText=await MUSICCTX()+WIDGETCTX(text)+OFFICECTX(text)+(await CONNCTX(text))+STRIHCTX(text)+SUPPORTCTX(text)+MOTIONCTX(text)+FMAPCTX(text)+POSTERCTX(text)+DESIGNCTX(text)+THREEDCTX(text)+(opt.vg?VG_GUIDE(opt.vg)+"\n\nZadání uživatele: ":"")+(AT&&AT.i>0?`<agent-ctx>Pokračuje společný chat. Teď odpovídáš ty, ${AT.a.name}. Ostatní agenti už odpověděli:\n${AT.others.map(o=>"- "+o.name+": "+o.reply).join("\n")}\nKdyž někdo z nich něco navrhl, nabídl nebo se zeptal, NEIGNORUJ to: oslov ho jménem a zareaguj (souhlas, nesouhlas nebo doplnění). Pak odpověz uživateli po svém a stručně, neopakuj ostatní.</agent-ctx>`:text)+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
-  const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
+  const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));/* Obrázek z předchozí zprávy: server si obrázky nepamatuje, tak ho při navazující otázce pošleme znovu (max 10 min, stejná konverzace) */
+  try{const L=window.__lastImgs;if(files.some(f=>/^image\//.test(f.mime)))window.__lastImgs={conv:convId,t:Date.now(),f:files.filter(f=>/^image\//.test(f.mime)).slice(0,2)};
+   else if(!files.length&&L&&(L.conv===convId||L.conv===null)&&Date.now()-L.t<6e5&&!opt.agentTurn&&!opt.autofix&&/obr[aá]z|fotk|fotc|sn[ií]mk|na tom|na n[ěe]m|tam vid|co (je|to) (to|tam)|pozn[aá]|jak[éy] (je )?plem|image|picture|photo/i.test(text))files.push(...L.f)}catch{}if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
   const t=addMsg("assistant","");t.querySelector(".av").classList.remove("idle");const __build=!opt.agentTurn&&/anim|video|film|mp4|cinemati|z[áa]b[ěe]r/i.test(text)&&!!THREEDCTX(text);if(opt.agentTurn&&window.__agentFace)try{const av=t.querySelector(".av");av.innerHTML=window.__agentFace(opt.agentTurn.a);av.classList.add("agf");av.title=opt.agentTurn.a.name}catch{}const th0=Date.now();t.m.querySelector(".md").innerHTML=`<span class="think2"><span class="tk-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tk-txt"><b class="tk-w">${mode==="agent"?"Agent pracuje":"Čtu tvoji zprávu"}</b><small>0,0 s</small></span></span>`;if(__build)LMUS.start();if(__build)t.m.querySelector(".md").insertAdjacentHTML("beforeend",`<div class="sc-build"><div class="g"></div><div class="sun"></div>${[8,20,33,47,61,74,86].map((x,i)=>`<div class="bl" style="left:${x}%;height:${18+((i*37)%30)}%;animation-delay:${i*.28}s"></div>`).join("")}<div class="lb">AdrrexAI staví scénu…</div></div>`);
   const TKW=MTIER()==="ultra"?["Zenith čte zadání","Hluboce přemýšlí","Zvažuje možnosti","Ověřuje fakta","Kontroluje odpověď","Ladí detaily"]:MTIER()==="pro"?["Čtu zadání","Přemýšlím do hloubky","Kontroluju odpověď"]:mode==="code"?["Čtu zadání","Navrhuju strukturu","Píšu kód","Kontroluju chyby"]:mode==="agent"?["Agent pracuje","Hledám na webu","Čtu zdroje","Skládám odpověď"]:["Čtu tvoji zprávu","Přemýšlím","Skládám odpověď"];let tkI=0;
   const tkT=setInterval(()=>{const w=t.m.querySelector(".tk-w");if(!w)return;tkI=Math.min(tkI+1,TKW.length-1);w.classList.remove("in");void w.offsetWidth;w.textContent=TKW[tkI];w.classList.add("in")},2600);
