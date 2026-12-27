@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798382157";</script>
+<script>window.ADX_BUILD="1798383418";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2517,9 +2517,14 @@ const SPACE_DEFAULT={style:"deep",stars:80,nebula:80,motion:true};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 window.__watchKey=async()=>{try{const {data:{session}}=await sb.auth.getSession();if(!session){toast("Nejdřív se přihlas");return}
- if(!confirm("Vytvořit nový klíč pro hodinky? Starý klíč přestane fungovat."))return;
+ 
  const r=await fetch("https://adrrex-api.adameklunak5.workers.dev/v1/keys/watch",{method:"POST",headers:{Authorization:"Bearer "+session.access_token}});const j=await r.json();if(!j.key)throw new Error(j.error?.message||"chyba");
- try{await navigator.clipboard.writeText(j.key)}catch{}prompt("Klíč je zkopírovaný. Vlož ho v aplikaci Zepp: hodinky → AdrrexAI → Nastavení. Nikomu ho neposílej.",j.key)}catch(x){toast("Klíč se nepovedl: "+x.message)}};
+ let cp=false;try{await navigator.clipboard.writeText(j.key);cp=true}catch{}
+ const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:20px";
+ d.innerHTML='<div style="background:#12151c;color:#eef3ff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;max-width:380px;width:100%"><b style="font-size:17px">Klíč pro hodinky</b><p style="opacity:.75;font-size:14px;margin:8px 0 12px">Zkopíruj ho a vlož v aplikaci Zepp: Bip Max → AdrrexAI → Nastavení. Nikomu ho neposílej.</p><input readonly style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0b0d12;color:#fff;font:14px monospace"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1" data-c>Kopírovat</button><button class="btn ghost" style="flex:1" data-x>Hotovo</button></div></div>';
+ const inp=d.querySelector("input");inp.value=j.key;document.body.append(d);
+ d.querySelector("[data-c]").onclick=async()=>{try{await navigator.clipboard.writeText(j.key);toast("Zkopírováno")}catch{inp.select();try{document.execCommand("copy");toast("Zkopírováno")}catch{toast("Podrž prst na klíči a zkopíruj ho")}}};
+ d.querySelector("[data-x]").onclick=()=>d.remove();if(cp)toast("Klíč je zkopírovaný")}catch(x){toast("Klíč se nepovedl: "+x.message)}};
 window.__band={
  D(){return window.Capacitor?.Plugins?.AdrrexDevice},
  async install(){const D=this.D();if(!D?.bandInstall){toast("Náramek jde jen v aplikaci pro Android");return}
