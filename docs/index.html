@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798371544";</script>
+<script>window.ADX_BUILD="1798382157";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2516,6 +2516,10 @@ const SPACE_DEFAULT={style:"deep",stars:80,nebula:80,motion:true};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.__watchKey=async()=>{try{const {data:{session}}=await sb.auth.getSession();if(!session){toast("Nejdřív se přihlas");return}
+ if(!confirm("Vytvořit nový klíč pro hodinky? Starý klíč přestane fungovat."))return;
+ const r=await fetch("https://adrrex-api.adameklunak5.workers.dev/v1/keys/watch",{method:"POST",headers:{Authorization:"Bearer "+session.access_token}});const j=await r.json();if(!j.key)throw new Error(j.error?.message||"chyba");
+ try{await navigator.clipboard.writeText(j.key)}catch{}prompt("Klíč je zkopírovaný. Vlož ho v aplikaci Zepp: hodinky → AdrrexAI → Nastavení. Nikomu ho neposílej.",j.key)}catch(x){toast("Klíč se nepovedl: "+x.message)}};
 window.__band={
  D(){return window.Capacitor?.Plugins?.AdrrexDevice},
  async install(){const D=this.D();if(!D?.bandInstall){toast("Náramek jde jen v aplikaci pro Android");return}
@@ -3378,6 +3382,7 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <div class="st-row"><span>${ico("bolt")}Vyzkoušet prozvonění</span><button class="btn ghost" type="button" onclick="window.Capacitor?.Plugins?.AdrrexDevice?.testRing()">Zazvonit</button></div>
      <div class="st-row"><span>${ico("bolt")}Náramek Xiaomi · nainstalovat AdrrexAI</span><button class="btn ghost" type="button" onclick="window.__band&&window.__band.install()">Nainstalovat</button></div>
      <div class="st-row"><span>${ico("bolt")}Adresa náramku (MAC z Gadgetbridge)</span><input class="inp" style="max-width:170px" placeholder="AA:BB:CC:DD:EE:FF" value="${(PREF.bandMac||"").replace(/[^0-9A-Fa-f:]/g,"")}" onchange="window.__band&&window.__band.mac(this.value)"></div>
+     <div class="st-row"><span>${ico("bolt")}Hodinky Amazfit · klíč pro AdrrexAI</span><button class="btn ghost" type="button" onclick="window.__watchKey&&window.__watchKey()">Vytvořit klíč</button></div>
      <div class="st-row"><span>${ico("bolt")}Ovládání telefonu a smajlík nad aplikacemi</span><button class="btn ghost" data-dev="a11y" type="button">Nastavit</button></div>
      <div class="st-row"><span>${ico("lock")}Povolení pro AdrrexAI <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Všechna povolení na jednom místě. Smajlík s řevem potřebuje přístup k oznámením.</small></span><button class="btn ghost" data-dev="perms" type="button">Otevřít</button></div>
     <div class="st-row"><span>${ico("bolt")}AdrrexAI jako výchozí asistent telefonu <small style="display:block;opacity:.6;font-size:12px;margin-top:2px">Spustíš ho tlačítkem nebo gestem asistenta jako Bixby. Mikrofon se zapne jen když mluvíš, na pozadí neposlouchá.</small></span><button class="btn ghost" data-dev="assist" type="button">Vybrat</button></div></div>`:""}
