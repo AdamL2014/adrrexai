@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798310317";</script>
+<script>window.ADX_BUILD="1798371544";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3031,6 +3031,7 @@ function openVoices(){
     <div class="v3labs">${PICK.map((v,i)=>`<div class="v3lab" data-l="${i}"><b>${v.name}</b><small>${v.desc}</small></div>`).join("")}</div>
     <div class="vdots">${PICK.map((v,i)=>`<i data-d="${i}"></i>`).join("")}</div>
     <button class="v3say" data-a="say" id="v3say"></button></div>
+   ${window.adrrexDesktop?.ttsClone?`<div class="st-h vh">Vlastní hlasy (jen na tomto PC)</div><div class="st-sec">${VOICES.filter(v=>v.clone).map(v=>`<button class="st-row link" data-cl="${v.id}"><span>${v.name}</span><i class="val">${VSET.voice===v.id?"Zapnuto":"Vybrat"}</i></button>`).join("")}<div class="st-row col"><small class="tnote" style="margin:0">Hlas běží přímo na tvém počítači. Poprvé se stáhne asi 1 GB a příprava může trvat několik minut.</small></div></div>`:""}
    <div class="st-sec"><button class="st-row link" data-a="lang"><span>Jazyk hlasu <em class="beta">Beta</em></span><i class="val">${nm(LANGS,VSET.lang)} ⇅</i></button></div>
    <div class="st-sec"><button class="st-row link" data-a="speed"><span>Rychlost</span><i class="val">${nm(SPEEDS,VSET.speed)} ⇅</i></button></div>
    <div class="st-h vh">Diktování</div>
@@ -3051,7 +3052,7 @@ function openVoices(){
   stage.addEventListener("pointerup",endSw);stage.addEventListener("pointercancel",()=>{sx=null});
   const key=e=>{if(!p.isConnected)return;if(e.key==="ArrowLeft"&&tgt>0)pick(tgt-1);if(e.key==="ArrowRight"&&tgt<1)pick(tgt+1)};addEventListener("keydown",key);const close=()=>{alive=false;removeEventListener("keydown",key);cancelAnimationFrame(raf);tok++;stopSpeak?.();try{gl?.dispose()}catch{}p.classList.add("out");setTimeout(()=>p.remove(),320)};
   const cycle=(arr,k,el)=>{const i=arr.findIndex(x=>String(x[0])===String(VSET[k]));VSET[k]=arr[(i+1)%arr.length][0];save();el.querySelector(".val").textContent=nm(arr,VSET[k])+" ⇅";say()};
-  p.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){pick(+d.dataset.d);return}const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  p.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){pick(+d.dataset.d);return}const b=e.target.closest("button");if(!b)return;if(b.dataset.cl){const on=VSET.voice===b.dataset.cl;VSET.voice=on?"adrrex":b.dataset.cl;save();p.querySelectorAll("[data-cl]").forEach(x=>x.querySelector(".val").textContent=VSET.voice===x.dataset.cl?"Zapnuto":"Vybrat");if(!on)speakText(b.dataset.cl==="c_robot"?"Ahoj, já jsem Robot.":"Ahoj, tady Adrrex.");return}const a=b.dataset.a;
     if(a==="x")close();if(a==="say")say();if(a==="prev"&&tgt>0)pick(tgt-1);if(a==="next"&&tgt<1)pick(tgt+1);if(a==="lang")cycle(LANGS,"lang",b);if(a==="speed")cycle(SPEEDS,"speed",b);
     if(a==="dict"){const o=[["auto","Automaticky"],...LANGS];const i=o.findIndex(x=>x[0]===VSET.dict);VSET.dict=o[(i+1)%o.length][0];save();b.querySelector(".val").textContent=o.find(x=>x[0]===VSET.dict)[1]+" ›"}
     if(a==="sys"){const vs=speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2)===VSET.lang.slice(0,2));const names=["",...vs.map(v=>v.name)];
@@ -3117,12 +3118,21 @@ const VOICES=[
   {id:"turbo",name:"Turbo",desc:"Rychlý a nabuzený",emoji:"⚡",pitch:1.25,rate:1.45},
   {id:"veverka",name:"Veverka",desc:"Vysoký a vtipný",emoji:"🐿️",pitch:1.9,rate:1.3},
   {id:"sepot",name:"Šepot",desc:"Tichý a tajemný",emoji:"🌙",pitch:.9,rate:.85,volume:.45},
-  {id:"device",name:"Hlas zařízení",desc:"Výchozí hlas telefonu",emoji:"📱",pitch:1,rate:1,device:true}];
+  {id:"device",name:"Hlas zařízení",desc:"Výchozí hlas telefonu",emoji:"📱",pitch:1,rate:1,device:true},
+  {id:"c_adrrex",name:"Adrrex (tvůj hlas)",desc:"Naklonovaný hlas, jen na PC",pitch:1,rate:1,clone:"adrrex",play:1},
+  {id:"c_robot",name:"Robot (tvůj hlas)",desc:"Robotický hlas, jen na PC",pitch:1,rate:1,clone:"robot",play:.85}];
 let VSET={voice:"adrrex",sys:"",lang:"cs-CZ",speed:1,dict:"auto"};try{VSET={...VSET,...JSON.parse(localStorage.getItem("adrrex-voice")||"{}")}}catch{}
 const curVoice=()=>VOICES.find(v=>v.id===VSET.voice)||VOICES[0];
 function pickVoice(){const vs=speechSynthesis.getVoices(),L=VSET.lang.slice(0,2);return vs.find(v=>v.name===VSET.sys)||vs.find(v=>v.lang.startsWith(L)&&/google/i.test(v.name))||vs.find(v=>v.lang.startsWith(L))||null}
-function stopSpeak(){try{speechSynthesis.cancel()}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.stopSpeak?.()}catch{}try{TALK.off()}catch{}document.querySelector(".spill")?.remove();document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
+function stopSpeak(){try{window.__cloneAud?.pause();window.__cloneAud=null;window.__cloneTok=(window.__cloneTok||0)+1}catch{}try{speechSynthesis.cancel()}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.stopSpeak?.()}catch{}try{TALK.off()}catch{}document.querySelector(".spill")?.remove();document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
 function speakText(text,m,btn){return new Promise(res=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;
+  {const V=curVoice();if(V.clone&&window.adrrexDesktop?.ttsClone){stopSpeak();const my=window.__cloneTok;speaking=m||"live";if(btn)btn.textContent="⏹ Zastavit";
+    const end=()=>{clearInterval(iv);try{TALK.off()}catch{}if(btn)btn.textContent="🔊 Přečíst";if(window.__cloneTok===my)speaking=null;res()};let iv=0;
+    try{window.adrrexDesktop.onTtsProgress?.(p=>{if(p?.label&&!p.done)toast(p.label+"…")})}catch{}
+    window.adrrexDesktop.ttsClone({voice:V.clone,text:String(text).slice(0,4000)}).then(r=>{if(window.__cloneTok!==my)return end();
+      if(!r?.wav){toast("Vlastní hlas nejde: "+(r?.error||"chyba")+" Čtu běžným hlasem.");VSET.voice="adrrex";const back=speakText(text,m,btn);VSET.voice=V.id;return back.then(end)}
+      const a=new Audio("data:audio/wav;base64,"+r.wav);a.preservesPitch=false;a.playbackRate=(V.play||1)*(+VSET.speed||1);window.__cloneAud=a;TALK.on();iv=setInterval(()=>{bumpLevel(.45+Math.random()*.5);window.__ttsTick?.()},230);
+      a.onended=a.onerror=end;a.play().catch(end)}).catch(end);return}}
   if(NATIVE&&D?.speak){stopSpeak();const clean=text.replace(/```[\s\S]*?```/g," (kód) ").replace(/[*_#>`|]/g," ").slice(0,4000);speaking=m||"live";TALK.on();if(btn)btn.textContent="⏹ Zastavit";
     const iv=setInterval(()=>{bumpLevel(.45+Math.random()*.5);window.__ttsTick?.()},230);
     D.speak({text:clean,lang:VSET.lang||"cs-CZ",rate:+VSET.speed||1}).catch(()=>{}).finally(()=>{clearInterval(iv);TALK.off();if(btn)btn.textContent="🔊 Přečíst";speaking=null;res()});return}
