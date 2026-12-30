@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dilna">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Půjčené věci</title>
+<link rel="stylesheet" href="https://adaml2014.github.io/adrrexai/ui/adrrex-ui.css"><script src="https://adaml2014.github.io/adrrexai/ui/adrrex-ui.js"></script>
+<style>.late .lead{color:var(--bad)}</style>
+</head>
+<body>
+<div class="ax-app">
+  <header class="ax-bar">
+    <div><h1>Půjčené věci</h1><p class="ax-muted" id="date"></p></div>
+    <input class="ax-input" id="search" type="search" placeholder="Hledat jméno nebo věc" aria-label="Hledat">
+  </header>
+  <div class="ax-split">
+    <main>
+      <form class="ax-panel" id="form"><div class="ax-form">
+        <div class="ax-field wide"><label for="what">Co</label><input id="what" maxlength="60" required autocomplete="off"></div>
+        <div class="ax-field"><label for="who">Komu</label><input id="who" list="people" maxlength="40" required autocomplete="off"><datalist id="people"></datalist></div>
+        <div class="ax-field"><label for="due">Vrátit do</label><input id="due" type="date" required></div>
+        <button class="ax-btn primary" id="submit">Půjčit</button>
+      </div></form>
+      <div class="ax-tabs" id="tabs"></div>
+      <ul class="ax-list" id="list"></ul>
+      <div id="empty"></div>
+    </main>
+    <aside>
+      <section class="ax-panel accent"><div class="ax-stat"><b id="big"></b><span id="bigText"></span></div><ul class="ax-sum" id="sum"></ul></section>
+    </aside>
+  </div>
+</div>
+<script>
+const db=store("pujcene-veci",{items:[]}),state={...db.load(),tab:"out",query:"",editing:null};
+/* každá změna jde tudy: uprav stav, ulož, překresli */
+function commit(change){change();db.save({items:state.items});render()}
+const daysTo=s=>Math.round((new Date(s+"T12:00")-new Date(isoDay()+"T12:00"))/864e5);
+function dueText(x){const n=daysTo(x.due);if(x.back)return"vráceno";if(n<0)return`${-n} ${plural(n,"den","dny","dní")} po termínu`;return n===0?"vrátit dnes":n===1?"vrátit zítra":`zbývá ${n} ${plural(n,"den","dny","dní")}`}
+function row(x){return el("li","ax-item"+(x.back?" done":daysTo(x.due)<0?" late":""),[
+  el("div","lead",shortDay(x.due)),
+  el("div","main",[el("b","",x.what),el("small","",`${x.who}, ${dueText(x)}`)]),
+  el("div","side",[btn(x.back?"Znovu půjčit":"Vráceno",()=>commit(()=>{x.back=!x.back})),iconBtn("edit","Upravit: "+x.what,()=>edit(x)),iconBtn("trash","Smazat: "+x.what,()=>remove(x),"danger")])])}
+function render(){
+  const out=state.items.filter(x=>!x.back),late=out.filter(x=>daysTo(x.due)<0).length,q=state.query.toLocaleLowerCase("cs");
+  $("date").textContent=dayText();
+  tabs("tabs",[["out",`Půjčené (${out.length})`],["back",`Vrácené (${state.items.length-out.length})`]],state.tab,k=>{state.tab=k;render()});
+  const list=state.items.filter(x=>x.back===(state.tab==="back")&&(x.what+" "+x.who).toLocaleLowerCase("cs").includes(q)).sort((a,b)=>a.due.localeCompare(b.due));
+  $("list").replaceChildren(...list.map(row));
+  empty("empty",!list.length,q?"Nic jsme nenašli":state.tab==="back"?"Zatím nic vráceného":"Všechno máš doma",q?"Zkus jiné jméno nebo název věci.":state.tab==="back"?"Až ti někdo něco vrátí, najdeš to tady.":"Nahoře zapiš první půjčenou věc.");
+  $("big").textContent=late||out.length;$("bigText").textContent=late?plural(late,"věc je po termínu","věci jsou po termínu","věcí je po termínu"):plural(out.length,"věc je půjčená","věci jsou půjčené","věcí je půjčených");
+  const people={};out.forEach(x=>people[x.who]=(people[x.who]||0)+1);
+  sum("sum",Object.entries(people).sort((a,b)=>b[1]-a[1]));
+  $("people").replaceChildren(...[...new Set(state.items.map(x=>x.who))].map(n=>el("option","",null,{value:n})));
+  $("submit").textContent=state.editing?"Uložit změny":"Půjčit"}
+function edit(x){state.editing=x.id;$("what").value=x.what;$("who").value=x.who;$("due").value=x.due;render();$("what").focus()}
+function remove(x){const i=state.items.indexOf(x);if(state.editing===x.id){state.editing=null;resetForm()}commit(()=>state.items.splice(i,1));toast(`${x.what}: smazáno`,()=>commit(()=>state.items.splice(i,0,x)))}
+function resetForm(){$("form").reset();const d=new Date();d.setDate(d.getDate()+14);$("due").value=isoDay(d)}
+$("form").onsubmit=e=>{e.preventDefault();const what=$("what").value.trim(),who=$("who").value.trim(),due=$("due").value;
+  if(!what||!who){(what?$("who"):$("what")).focus();return}
+  commit(()=>{const x=state.items.find(i=>i.id===state.editing);if(x)Object.assign(x,{what,who,due});else state.items.push({id:uid(),what,who,due,back:false});state.editing=null;state.tab="out"});
+  resetForm();$("what").focus()};
+$("search").oninput=e=>{state.query=e.target.value.trim();render()};
+resetForm();render();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* AdrrexUI 1.1 · designová sada AdrrexStudia pro weby a appky z AdrrexAI
+/* AdrrexUI 1.2 · designová sada AdrrexStudia pro weby a appky z AdrrexAI
    Použití: <html lang="cs" data-theme="pole|dilna|more|tisk|noc|hriste|pekarna"> */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..800&family=Hanken+Grotesk:wght@400..800&family=Instrument+Sans:wght@400..700&family=Libre+Franklin:wght@400..700&family=Newsreader:opsz,wght@6..72,400..700&family=Nunito:wght@400..900&family=Young+Serif&display=swap");
 :root{--bg:#e9f1f4;--surface:#fff;--sunken:#dbe7ec;--text:#0c2a35;--muted:#4b6670;--line:#c3d5dc;--accent:#0a647d;--on-accent:#fff;--mark:#ffd166;--good:#1c7a4a;--bad:#b3261e;--head:"Hanken Grotesk",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--hw:750;--ht:-.025em;--r:10px;--rc:10px}
@@ -34,6 +34,7 @@ small,.ax-muted{color:var(--muted);font-size:.9rem}[hidden]{display:none!importa
 .ax-panel.accent{background:var(--accent);color:var(--on-accent)}.ax-panel.accent :is(small,.ax-muted,.ax-stat span){color:inherit;opacity:.85}
 .ax-panel.sunken{background:var(--sunken)}
 [data-theme=tisk] .ax-panel:not(.accent,.sunken){border-top:3px solid var(--text);padding-inline:0}[data-theme=hriste] .ax-panel{border:2.5px solid var(--line)}
+.ax-panel.accent .ax-btn:not(.primary){color:inherit;background:color-mix(in srgb,currentColor 16%,transparent)!important}.ax-panel.accent .ax-btn.primary{background:var(--mark);color:#1b1605}.ax-panel.accent .ax-progress{background:color-mix(in srgb,currentColor 28%,transparent)}.ax-panel.accent .ax-progress>i{background:var(--mark)}.ax-panel.accent .ax-field :is(input,select){color:var(--text)}
 /* tlačítka */
 .ax-btn{appearance:none;border:0;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--rc);background:var(--sunken);color:var(--text);font:650 1rem/1.2 var(--body);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .12s ease-out,filter .15s}
 .ax-panel .ax-btn:not(.primary,.quiet,.danger){background:color-mix(in srgb,var(--text) 9%,transparent)}
@@ -53,7 +54,8 @@ small,.ax-muted{color:var(--muted);font-size:.9rem}[hidden]{display:none!importa
 .ax-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem 1rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}.ax-item:first-child{border-top:0}
 .ax-item .lead{display:flex;gap:.6rem;font:var(--nw,var(--hw)) 1.3rem/1 var(--num,var(--head));font-variant-numeric:tabular-nums;min-width:3.6rem;white-space:nowrap}.ax-item .main{display:grid;min-width:0;overflow-wrap:anywhere}.ax-item .main b{font-weight:650;font-size:1.05rem}.ax-item .side{display:flex;gap:.25rem;align-items:center}
 .ax-item.done .main b{text-decoration:line-through;text-decoration-thickness:1.5px}.ax-item.done :is(.main,.lead){opacity:.62}
-@media(max-width:480px){.ax-item{grid-template-columns:auto minmax(0,1fr)}.ax-item .side{grid-column:1/-1;justify-content:flex-end}.ax-item .side .ax-btn:first-child:not(.icon){flex:1}}
+.ax-item:not(:has(>.lead)){grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:480px){.ax-item,.ax-item:not(:has(>.lead)){grid-template-columns:auto minmax(0,1fr)}.ax-item:not(:has(>.lead)) .main{grid-column:1/-1}.ax-item .side{grid-column:1/-1;justify-content:flex-end}.ax-item .side .ax-btn:first-child:not(.icon){flex:1}}
 .ax-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ax-table :is(th,td){padding:.7rem .75rem;text-align:left;border-bottom:1px solid var(--line)}.ax-table th{font-weight:650;font-size:.9rem;color:var(--muted)}.ax-table .num{text-align:right}.ax-scroll{overflow-x:auto}
 /* údaje */
 .ax-stat{display:grid;gap:.15rem}.ax-stat b{font:var(--nw,var(--hw)) clamp(2.6rem,2rem + 2.4vw,4rem)/1 var(--num,var(--head));letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ax-stat span{color:var(--muted)}
@@ -64,6 +66,7 @@ small,.ax-muted{color:var(--muted);font-size:.9rem}[hidden]{display:none!importa
 @media(max-width:640px){.ax-week[data-day] td{display:none}.ax-week[data-day="0"] td:nth-child(2),.ax-week[data-day="1"] td:nth-child(3),.ax-week[data-day="2"] td:nth-child(4),.ax-week[data-day="3"] td:nth-child(5),.ax-week[data-day="4"] td:nth-child(6){display:table-cell}.ax-week[data-day] thead{display:none}}@media(min-width:641px){.ax-dayonly{display:none!important}}
 .ax-tag{display:inline-block;padding:.12rem .5rem;border-radius:6px;background:var(--mark);color:#1b1605;font-size:.85rem;font-weight:650}
 .ax-progress{height:10px;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent);overflow:hidden}.ax-progress>i{display:block;height:100%;width:var(--v,0%);background:var(--accent);border-radius:inherit;transition:width .25s ease-out}
+progress{appearance:none;width:100%;height:10px;border:0;border-radius:99px;overflow:hidden;background:color-mix(in srgb,currentColor 18%,transparent)}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.ax-panel.accent progress::-webkit-progress-value{background:var(--mark)}.ax-panel.accent progress::-moz-progress-bar{background:var(--mark)}
 .ax-tabs{display:flex;gap:.25rem;overflow-x:auto}.ax-tabs button{appearance:none;border:0;background:none;color:var(--muted);font:650 1rem var(--body);min-height:44px;padding:.4rem .9rem;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}.ax-tabs button[aria-selected=true],.ax-tabs button[aria-pressed=true]{color:var(--text);border-color:var(--accent)}
 .ax-empty{display:grid;justify-items:start;gap:.5rem;padding:1.75rem 0;color:var(--muted)}.ax-empty b{color:var(--text);font-size:1.1rem}
 dialog.ax-dialog{border:0;border-radius:var(--r);padding:1.5rem;width:min(460px,100% - 2rem);background:var(--surface);color:var(--text)}dialog.ax-dialog .ax-row.between{flex-wrap:nowrap}dialog.ax-dialog .ax-row .ax-row{flex-wrap:nowrap;gap:.25rem}dialog.ax-dialog .ax-btn.danger{padding-inline:.6rem;margin-left:-.6rem}dialog.ax-dialog::backdrop{background:rgba(8,12,18,.55)}

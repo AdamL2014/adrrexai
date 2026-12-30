@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="pekarna">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hlína, keramická dílna v Táboře</title><meta name="description" content="Kurzy točení na kruhu pro začátečníky v Táboře.">
+<link rel="stylesheet" href="https://adaml2014.github.io/adrrexai/ui/adrrex-ui.css">
+<style>
+.brand{font:var(--hw) 1.5rem/1 var(--head);color:inherit;text-decoration:none}
+.ax-hero.big{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;width:min(300px,70%)}
+@media(min-width:860px){.ax-hero.big{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}}
+.ax-hero.big>div{display:grid;gap:1.25rem;justify-items:start}
+.steps{counter-reset:s;list-style:none;display:grid;gap:1.5rem}.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:.25rem 1rem}.steps li::before{content:counter(s);font:var(--hw) 2.4rem/1 var(--head);color:var(--accent);grid-row:span 2}
+</style>
+</head>
+<body>
+<div class="ax-app">
+  <nav class="ax-bar" aria-label="Hlavní"><a class="brand" href="#top">Hlína</a><div class="ax-row"><a class="ax-btn quiet" href="#kurzy">Kurzy</a><a class="ax-btn quiet" href="#kde">Kde jsme</a><a class="ax-btn" href="#prihlaska">Přihlásit se</a></div></nav>
+  <header class="ax-hero big" id="top">
+    <div><h1>Za jedno odpoledne vytočíš svůj první hrnek</h1><p>Kurzy na hrnčířském kruhu pro úplné začátečníky. Hlínu, zástěru i vypálení máš v ceně.</p><a class="ax-btn primary" href="#prihlaska">Vybrat termín</a></div>
+    <svg class="art" viewBox="0 0 200 180" fill="none" aria-hidden="true"><ellipse cx="100" cy="160" rx="88" ry="14" fill="var(--on-accent)" opacity=".16"/><path d="M50 52c0 58 8 92 22 100h56c14-8 22-42 22-100z" fill="var(--mark)"/><ellipse cx="100" cy="52" rx="50" ry="13" fill="var(--on-accent)"/><path d="M149 70c30-6 34 48-9 52" stroke="var(--mark)" stroke-width="11"/><path d="M53 88c30 9 64 9 94 0M57 112c28 8 58 8 86 0" stroke="var(--accent)" stroke-width="4" opacity=".55"/></svg>
+  </header>
+  <section class="ax-section ax-duo" id="kurzy"><div><h2>Vyber si podle času</h2><p class="ax-muted">Ve skupině je nejvýš šest lidí, takže na každého zbyde kruh i lektor.</p></div>
+    <div class="ax-scroll"><table class="ax-table"><thead><tr><th>Kurz</th><th>Délka</th><th class="num">Cena</th></tr></thead><tbody><tr><td>První hrnek</td><td>3 hodiny</td><td class="num">[cena] Kč</td></tr><tr><td>Víkend na kruhu</td><td>2 dny</td><td class="num">[cena] Kč</td></tr><tr><td>Rodič a dítě</td><td>2 hodiny</td><td class="num">[cena] Kč</td></tr></tbody></table></div></section>
+  <section class="ax-section"><h2>Co tě čeká</h2><ol class="steps ax-grid"><li><b>Vystředíš hlínu</b><span class="ax-muted">Nejtěžší chvíle celého dne. Lektor ti povede ruce.</span></li><li><b>Vytáhneš stěny</b><span class="ax-muted">Z kopce hlíny se stane hrnek, klidně trochu křivý.</span></li><li><b>Vrátíš se pro hotový</b><span class="ax-muted">Vysušíme ho, naglazujeme a vypálíme.</span></li></ol></section>
+  <section class="ax-section ax-duo" id="prihlaska"><div><h2>Přihláška</h2><p class="ax-muted">Termín ti potvrdíme e-mailem. Platí se až na místě.</p></div>
+    <form class="ax-panel" id="form"><div class="ax-form">
+      <div class="ax-field wide"><label for="name">Jméno</label><input id="name" autocomplete="name" required></div><div class="ax-field wide"><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" required></div>
+      <div class="ax-field wide"><label for="course">Kurz</label><select id="course"><option>První hrnek</option><option>Víkend na kruhu</option><option>Rodič a dítě</option></select></div><div class="ax-field"><label for="day">Kdy</label><input id="day" type="date" required></div><div class="ax-field"><label for="count">Kolik lidí</label><input id="count" type="number" min="1" max="6" value="1" required></div>
+    </div><button class="ax-btn primary">Připravit e-mail s přihláškou</button><p id="done" role="status" hidden></p></form></section>
+  <section class="ax-section ax-duo" id="kde"><div><h2>Kde nás najdeš</h2></div><div><p>[doplň adresu], Tábor<br>[doplň otevírací dobu]</p><p><a href="tel:">[doplň telefon]</a></p></div></section>
+</div>
+<script>
+const MAIL="[doplň e-mail]",$=id=>document.getElementById(id);
+{const d=new Date();d.setDate(d.getDate()+1);$("day").min=$("day").value=d.toISOString().slice(0,10)}
+/* web nemá server: formulář otevře hotový e-mail, nic nepředstírá */
+$("form").addEventListener("submit",e=>{e.preventDefault();const day=new Date($("day").value+"T12:00").toLocaleDateString("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
+  const text=`Dobrý den,\nchci se přihlásit na kurz ${$("course").value}, ${day}, počet lidí: ${$("count").value}.\n${$("name").value}, ${$("mail").value}`;
+  $("done").hidden=false;
+  if(!MAIL.includes("@")){$("done").textContent="Web zatím nemá vyplněný e-mail dílny, přihlášku proto nejde odeslat.";return}
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent("Přihláška na kurz")}&body=${encodeURIComponent(text)}`;$("done").textContent="Otevřel se ti e-mail s přihláškou. Stačí ho odeslat."});
+</script>
+</body>
+</html>
