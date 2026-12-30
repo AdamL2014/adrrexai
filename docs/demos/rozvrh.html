@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="pole">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Můj rozvrh</title>
+<link rel="stylesheet" href="https://adaml2014.github.io/adrrexai/ui/adrrex-ui.css">
+<style>
+.ax-dialog form{display:grid;gap:1rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.times{display:grid;gap:.5rem;max-height:52vh;overflow:auto;padding:2px}.times>div{display:grid;grid-template-columns:2rem 1fr 1fr;gap:.6rem;align-items:center}
+.next{display:grid;gap:.2rem;padding-top:.9rem;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.next b{font-size:1.1rem}
+.ax-stat b.word{font-size:clamp(1.9rem,1.5rem + 1.6vw,2.6rem);line-height:1.05;overflow-wrap:anywhere}
+@media print{aside,.ax-bar .ax-row,.ax-tabs{display:none!important}.ax-split{display:block}}
+</style>
+</head>
+<body>
+<div class="ax-app">
+  <header class="ax-bar">
+    <div><h1>Můj rozvrh</h1><p id="date" class="ax-muted"></p></div>
+    <div class="ax-row"><button class="ax-btn" id="openTimes"><i class="ax-i" data-i="clock"></i>Časy hodin</button><button class="ax-btn" id="print"><i class="ax-i" data-i="download"></i>Vytisknout</button></div>
+  </header>
+  <div class="ax-split">
+    <main>
+      <div class="ax-tabs ax-dayonly" id="tabs" aria-label="Den"></div>
+      <div class="ax-week" id="week"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+    </main>
+    <aside>
+      <section class="ax-panel accent" aria-live="polite">
+        <div class="ax-stat"><b class="word" id="nowBig"></b><span id="nowSub"></span></div>
+        <div class="ax-progress" id="barBox" style="background:rgba(255,255,255,.28)"><i id="bar" style="background:var(--mark)"></i></div>
+        <div class="next" id="nextBox"><small>Potom</small><b id="nextBig"></b><small id="nextSub"></small></div>
+      </section>
+      <section class="ax-panel"><h2>Hodin za týden</h2><ul class="ax-sum" id="sum"></ul><p class="ax-muted" id="sumEmpty">Klepni na políčko v rozvrhu a přidej první hodinu.</p></section>
+    </aside>
+  </div>
+</div>
+
+<dialog class="ax-dialog" id="dlg" aria-labelledby="dlgT"><form method="dialog" id="form">
+  <h2 id="dlgT"></h2>
+  <div class="ax-field"><label for="subj">Předmět</label><input id="subj" list="known" maxlength="40" required autocomplete="off"><datalist id="known"></datalist></div>
+  <div class="pair"><div class="ax-field"><label for="room">Učebna</label><input id="room" maxlength="12" autocomplete="off"></div><div class="ax-field"><label for="teach">Učitel</label><input id="teach" maxlength="30" autocomplete="off"></div></div>
+  <div class="ax-field"><label for="note">Poznámka</label><input id="note" maxlength="80" placeholder="třeba: vzít cvičky"></div>
+  <div class="ax-row between"><button type="button" class="ax-btn danger" id="del"><i class="ax-i" data-i="trash"></i>Smazat</button><span class="ax-row"><button type="button" class="ax-btn quiet" data-close>Zrušit</button><button class="ax-btn primary" id="ok">Uložit</button></span></div>
+</form></dialog>
+
+<dialog class="ax-dialog" id="tdlg" aria-labelledby="tT"><form method="dialog" id="tform">
+  <h2 id="tT">Kdy začínají a končí hodiny</h2><div class="times" id="times"></div><p class="ax-error" id="terr" hidden></p>
+  <div class="ax-row between"><button type="button" class="ax-btn quiet" data-close>Zrušit</button><button class="ax-btn primary">Uložit časy</button></div>
+</form></dialog>
+
+<script>
+const DAYS=["Pondělí","Úterý","Středa","Čtvrtek","Pátek"],SHORT=["Po","Út","St","Čt","Pá"],KEY="adrrex-rozvrh";
+const TIMES=[["07:00","07:45"],["08:00","08:45"],["08:55","09:40"],["10:00","10:45"],["10:55","11:40"],["11:50","12:35"],["12:45","13:30"],["13:40","14:25"],["14:35","15:20"]];
+const COL=["#2f7dd1","#d9822b","#2c8f57","#b1438c","#7a62c9","#c2463a","#1c8f94","#a08a10","#5a6b7b","#6d9a1f","#d0567c","#3d4fb8"];
+const $=id=>document.getElementById(id);
+const isTime=t=>typeof t==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t),min=t=>+t.slice(0,2)*60+ +t.slice(3);
+const state={cells:{},times:TIMES.map(t=>[...t]),day:Math.min(4,(new Date().getDay()+6)%7),edit:null};
+
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
+  for(const [k,c] of Object.entries(d.cells||{}))if(/^[0-4]-[0-8]$/.test(k)&&c&&typeof c.s==="string"&&c.s)state.cells[k]={s:c.s,r:String(c.r||""),t:String(c.t||""),n:String(c.n||"")};
+  if(Array.isArray(d.times)&&d.times.length===9&&d.times.every(t=>Array.isArray(t)&&isTime(t[0])&&isTime(t[1])))state.times=d.times}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({cells:state.cells,times:state.times}))}catch{toast("Rozvrh se nepodařilo uložit")}}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const icon=n=>{const i=el("i","ax-i");i.dataset.i=n;return i};
+const norm=s=>s.trim().toLocaleLowerCase("cs");
+function subjects(){const m=new Map();for(const c of Object.values(state.cells)){const k=norm(c.s);m.has(k)?m.get(k).n++:m.set(k,{name:c.s,n:1})}return m}
+function colorOf(s){const k=[...subjects().keys()].sort((a,b)=>a.localeCompare(b,"cs")).indexOf(norm(s));return COL[k%COL.length]}
+const clock=()=>{const d=new Date();return{day:(d.getDay()+6)%7,m:d.getHours()*60+d.getMinutes()}};
+const word=(n,a,b,c)=>n+" "+(n===1?a:n>1&&n<5?b:c);
+
+/* co je teď a co potom */
+function status(){const {day,m}=clock(),at=(d,h)=>state.cells[d+"-"+h];let cur=null,next=null;
+  if(day<5)for(let h=0;h<9;h++){if(!at(day,h))continue;const [a,b]=state.times[h].map(min);if(m>=a&&m<b)cur={d:day,h};else if(m<a&&!next)next={d:day,h}}
+  for(let i=1;i<=7&&!next;i++){const d=(day+i)%7;if(d>4)continue;for(let h=0;h<9;h++)if(at(d,h)){next={d,h,later:i};break}}
+  return{cur,next,day,m}}
+function render(){
+  $("date").textContent=new Date().toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long"});
+  const {cur,next,day,m}=status(),any=Object.keys(state.cells).length>0;
+  $("tabs").replaceChildren(...SHORT.map((d,i)=>{const b=el("button","",d);b.type="button";b.setAttribute("aria-pressed",i===state.day);b.setAttribute("aria-label",DAYS[i]);b.onclick=()=>{state.day=i;render()};return b}));
+  $("week").dataset.day=state.day;
+  const corner=el("th");corner.append(el("span","ax-muted",""));$("head").replaceChildren(corner,...DAYS.map((d,i)=>{const t=el("th",i===day?"today":"",d);t.scope="col";return t}));
+  /* prázdnou nultou a poslední hodiny ukaž jen, když je potřeba */
+  $("body").replaceChildren(...state.times.map(([a,b],h)=>{const tr=el("tr"),th=el("th");th.scope="row";th.append(el("b","",h+"."),el("small","ax-muted",a.replace(/^0/,"")+"–"+b.replace(/^0/,"")));tr.append(th);
+    for(let d=0;d<5;d++){const c=state.cells[d+"-"+h],td=el("td"),bt=el("button","ax-slot");bt.type="button";
+      if(c){bt.classList.add("full");bt.style.setProperty("--c",colorOf(c.s));bt.append(el("b","",c.s));const s=[c.r,c.t].filter(Boolean).join(" · ");if(s)bt.append(el("small","",s));if(c.n)bt.append(el("small","",c.n));if(cur&&cur.d===d&&cur.h===h)bt.classList.add("now")}
+      else{bt.append(icon("plus"));bt.setAttribute("aria-label",`Přidat hodinu: ${DAYS[d]}, ${h}. hodina`)}
+      bt.onclick=()=>openCell(d,h);td.append(bt);tr.append(td)}return tr}));
+  const info=x=>{const c=state.cells[x.d+"-"+x.h];return[c,[c.r&&"učebna "+c.r,c.t].filter(Boolean).join(", ")]};
+  $("barBox").hidden=!cur;$("nextBox").hidden=true;
+  if(cur){const [c,s]=info(cur),[a,b]=state.times[cur.h].map(min);$("nowBig").textContent=c.s;$("nowSub").textContent=`Ještě ${word(b-m,"minuta","minuty","minut")}${s?", "+s:""}`;$("bar").style.width=(m-a)/(b-a)*100+"%"}
+  else if(!any){$("nowBig").textContent="Prázdný rozvrh";$("nowSub").textContent="Začni třeba pondělní první hodinou."}
+  else if(next&&!next.later){const [c,s]=info(next),w=min(state.times[next.h][0])-m;$("nowBig").textContent=c.s;$("nowSub").textContent=(w<60?`Začíná za ${word(w,"minutu","minuty","minut")}`:`Začíná v ${state.times[next.h][0].replace(/^0/,"")}`)+(s?", "+s:"")}
+  else{$("nowBig").textContent="Dneska volno";$("nowSub").textContent=day<5&&Object.keys(state.cells).some(k=>k[0]==day)?"Poslední hodina už skončila.":"Žádná hodina v rozvrhu."}
+  const n2=cur||(next&&next.later)?next:null;if(n2){const [c,s]=info(n2);$("nextBox").hidden=false;$("nextBig").textContent=c.s;$("nextSub").textContent=(n2.later?(n2.later===1?"zítra":DAYS[n2.d].toLocaleLowerCase("cs"))+" ":"")+"v "+state.times[n2.h][0].replace(/^0/,"")+(s?", "+s:"")}
+  const list=[...subjects().values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,"cs"));$("sumEmpty").hidden=list.length>0;
+  $("sum").replaceChildren(...list.map(x=>{const li=el("li");li.append(el("span","",x.name),el("b","",x.n));return li}));
+  $("known").replaceChildren(...list.map(x=>{const o=el("option");o.value=x.name;return o}))}
+
+function openCell(d,h){const c=state.cells[d+"-"+h];state.edit=d+"-"+h;$("dlgT").textContent=`${DAYS[d]}, ${h}. hodina`;$("subj").value=c?.s||"";$("room").value=c?.r||"";$("teach").value=c?.t||"";$("note").value=c?.n||"";$("del").style.visibility=c?"visible":"hidden";$("dlg").showModal();$("subj").focus()}
+/* známý předmět doplní učebnu a učitele */
+$("subj").addEventListener("change",()=>{const o=Object.values(state.cells).find(c=>norm(c.s)===norm($("subj").value));if(o){$("subj").value=o.s;if(!$("room").value)$("room").value=o.r;if(!$("teach").value)$("teach").value=o.t}});
+/* doplněný údaj jde rovnou přepsat */
+["room","teach"].forEach(i=>$(i).addEventListener("focus",e=>e.target.select()));
+$("form").addEventListener("submit",e=>{const s=$("subj").value.trim();if(!s){e.preventDefault();$("subj").focus();return}state.cells[state.edit]={s,r:$("room").value.trim(),t:$("teach").value.trim(),n:$("note").value.trim()};save();render()});
+$("del").onclick=()=>{const k=state.edit,c=state.cells[k];delete state.cells[k];save();render();$("dlg").close();toast(`${c.s}: hodina smazaná`,()=>{state.cells[k]=c;save();render()})};
+$("openTimes").onclick=()=>{$("terr").hidden=true;$("times").replaceChildren(...state.times.map((t,h)=>{const r=el("div");r.append(el("b","",h+"."),...t.map((v,i)=>{const n=el("input","ax-input");n.type="time";n.required=true;n.value=v;n.setAttribute("aria-label",`${h}. hodina, ${i?"konec":"začátek"}`);return n}));return r}));$("tdlg").showModal()};
+$("tform").addEventListener("submit",e=>{const v=[...$("times").querySelectorAll("input")].map(i=>i.value),t=state.times.map((_,h)=>[v[h*2],v[h*2+1]]);
+  const bad=t.findIndex((x,h)=>!isTime(x[0])||!isTime(x[1])||min(x[1])<=min(x[0])||(h&&min(x[0])<min(t[h-1][1])));
+  if(bad>=0){e.preventDefault();$("terr").hidden=false;$("terr").textContent=`${bad}. hodina: konec musí být po začátku a hodiny se nesmí překrývat.`;return}state.times=t;save();render()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+$("print").onclick=()=>window.print();
+let tt;function toast(text,undo){document.querySelector(".ax-toast")?.remove();clearTimeout(tt);const t=el("div","ax-toast");t.setAttribute("role","status");t.append(el("span","",text));if(undo){const b=el("button","","Vrátit");b.onclick=()=>{undo();t.remove()};t.append(b)}document.body.append(t);tt=setTimeout(()=>t.remove(),6000)}
+load();render();setInterval(()=>{if(!document.querySelector("dialog[open]"))render()},20000);
+</script>
+</body>
+</html>
