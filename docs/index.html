@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798671902";</script>
+<script>window.ADX_BUILD="1798672111";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -5784,6 +5784,8 @@ const AXFIX=r=>{r=String(r||"");if(!r.includes("adrrex-ui.css"))return r;return 
  const T=["pole","dilna","more","tisk","noc","hriste","pekarna"],A={skola:"more",urad:"more",finance:"more",cestovani:"more",sport:"dilna",priroda:"pole",zahrada:"pole",zdravi:"pole",hudba:"noc",hry:"noc",dark:"noc",tmavy:"noc",deti:"hriste",kviz:"hriste",jidlo:"pekarna",kavarna:"pekarna",remeslo:"pekarna",kultura:"tisk"};
  h=h.replace(/<html([^>]*)>/i,(x,at)=>{const g=at.match(/data-theme=["']([^"']*)["']/i),k=(g?g[1]:"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(),v=T.includes(k)?k:A[k]||"more";return g?x.replace(g[0],`data-theme="${v}"`):`<html${at} data-theme="${v}">`});
  h=h.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi,(x,o,c,e)=>o+c.replace(/([^{};@]*\.ax-[^{}@]*)\{([^{}]*)\}/g,(y,sel,d)=>{if(!sel.split(",").every(q=>/^\s*[\w\s>]*\.ax-[\w-]+(\.[\w-]+)*(\s*>\s*\w+)?\s*$/.test(q)))return y;const k=d.split(";").filter(v=>/^\s*(--[\w-]+\s*:|display\s*:\s*none)/.test(v)).join(";");return k?sel+"{"+k+"}":""})+e);
+ h=h.replace(/(<script>)([\s\S]*?)(<\/script>)/gi,(x,o,c,e)=>o+c.replace(/([A-Za-z_$][\w$]*)\+\+(?=[A-Za-z_$(])/g,"$1+")+e); /* s++i.amount je vždy překlep */
+ if(!/Kč|peníz|peněz|penez|částk|castka|cena|ceny|kapesn|utrat|útrat|rozpočet|výdaj|plat[bi]/i.test(h.replace(/<!--[\s\S]*?-->/g,"")))h=h.replace(/\bkc\(/g,"num("); /* koruny u kilogramů */
  return a+h+z})};
 /* ===== Neomezený tarif = prémiová aplikace ===== */
 (()=>{const st=()=>{const on=typeof UNL==="function"&&UNL();document.documentElement.classList.toggle("premium",!!on);
