@@ -2217,6 +2217,18 @@ html:not(.light):not(.sk-senior) #modes button svg{flex-shrink:0}
 @media (prefers-reduced-motion:reduce){#space{display:none}}
 
 nav.tabs:has(#velinTab) button{padding-left:14px;padding-right:14px}
+body:has(.settings,.sheet) :is(#agSideTab,#agTab){visibility:hidden}#velinTab{display:none}html.velin-on #velinTab{display:flex}html:not(.velin-on) nav.tabs:has(#velinTab) button{padding-left:22px;padding-right:22px}
+.beta{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;line-height:1.4;vertical-align:2px;color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.cx-h{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px}.cx-h b{font-size:15px}.cx-h button{color:var(--blue);font:600 14px Inter,sans-serif;padding:8px 0 8px 12px}
+.cx-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cx-t{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border-radius:18px;border:1px solid rgba(127,140,170,.18);background:rgba(127,140,170,.07);color:inherit;font:600 12px Inter,sans-serif;min-width:0;transition:transform .14s ease-out,background .15s}.cx-t:active{transform:scale(.97)}.cx-t span{max-width:100%;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-l{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.25);font:700 19px Inter,sans-serif;color:#1b2333;font-style:normal}.cx-l img{width:28px;height:28px;object-fit:contain;display:block}.cx-l.big{width:68px;height:68px;border-radius:18px}.cx-l.big img{width:44px;height:44px}
+.cx-t.on::after,.cx-r .cx-ok::before{content:"";width:9px;height:9px;border-radius:50%;background:#2fbf71}.cx-t.on::after{position:absolute;top:9px;right:9px}
+.cx-list{display:grid;gap:2px}.cx-r{display:flex;align-items:center;gap:13px;width:100%;padding:10px 4px;border-radius:14px;color:inherit;font:inherit;text-align:left}.cx-r:active{background:rgba(127,140,170,.12)}.cx-r>div{flex:1;min-width:0}.cx-r b{display:block;font-size:15.5px}.cx-r small{display:block;font-size:13px;opacity:.68;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-r .cx-ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2fbf71}.cx-r>svg{width:18px;height:18px;opacity:.45;flex:none}
+.cx-lab{margin:14px 4px 4px;font-size:13px;font-weight:600;opacity:.65}.cx-q{flex:none;width:100%;box-sizing:border-box;height:44px;border-radius:14px;padding:0 14px;border:1px solid rgba(127,140,170,.28);background:rgba(127,140,170,.1);color:inherit;font:inherit}
+.cx-d{display:flex;align-items:center;gap:16px}.cx-d h3{margin:0;font-size:22px;letter-spacing:-.02em}.cx-d p{margin:3px 0 0;opacity:.7;font-size:14.5px}.cx-ex{display:grid;gap:8px}.cx-ex button{padding:12px 14px;border-radius:14px;border:1px solid rgba(127,140,170,.2);background:rgba(127,140,170,.07);color:inherit;font:inherit;font-size:14.5px;text-align:left}.cx-ex button:disabled{opacity:.6}
+.cx-go{width:100%;height:50px;border-radius:16px;background:var(--blue);color:#fff;font:600 16px Inter,sans-serif;transition:transform .14s ease-out}.cx-go:active{transform:scale(.98)}.cx-go:disabled{opacity:.6}.cx-go.off{background:rgba(127,140,170,.16);color:inherit}.cx-n{margin:0;font-size:13px;line-height:1.5;opacity:.65}.cx-e{margin:0;font-size:14px;color:#ff8d8d}html.light .cx-e{color:#b42318}
+.cx-l+*{min-width:0}.cx-t:focus-visible,.cx-r:focus-visible,.cx-go:focus-visible,.cx-ex button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vl-seg{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}.vl-seg button{height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);font-weight:600;font-size:13px}.vl-seg button.on{background:var(--acc,#3e91ff);color:#06101f;border-color:transparent}
 .vl-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5fe39a}.vl-live:before{content:"";width:7px;height:7px;border-radius:4px;background:#5fe39a;animation:vlP 1.6s ease-in-out infinite}@keyframes vlP{50%{opacity:.3}}
 .vl-ban{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + var(--safe-t,0px));z-index:60;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(255,180,77,.16);border:1px solid rgba(255,180,77,.45);color:#ffd18a;backdrop-filter:blur(12px)}
@@ -2375,7 +2387,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798672111";</script>
+<script>window.ADX_BUILD="1798672744";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3201,6 +3213,7 @@ $("#liveBtn").onclick=()=>{
 
 let PREF={accent:"#3e91ff",motion:"full",font:16,length:"auto",mode:"chat",memory:true};
 try{PREF={...PREF,...JSON.parse(localStorage.getItem("adrrex-prefs")||"{}")}}catch{}
+function applyVelin(){document.documentElement.classList.toggle("velin-on",PREF.velin===true)}applyVelin();
 function applyPrefs(){const r=document.documentElement;r.style.setProperty("--blue",PREF.accent);r.style.fontSize=PREF.font+"px";document.body.style.fontSize=PREF.font+"px";
   document.body.classList.toggle("motion-soft",PREF.motion==="soft");document.body.classList.toggle("motion-off",PREF.motion==="off")}
 function savePrefs(){try{localStorage.setItem("adrrex-prefs",JSON.stringify(PREF))}catch{}applyPrefs()}
@@ -3396,6 +3409,9 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
      <div class="st-row"><span>${ico("book")}Prezentace k vysvětlení</span><button class="tgl${PREF.pres!==false?" on":""}" data-t="pres" aria-label="Přepnout"></button></div>
      <div class="st-row"><span>${ico("box")}Enter odešle zprávu</span><button class="tgl${PREF.enter!==false?" on":""}" data-t="enter" aria-label="Přepnout"></button></div></div>
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("core")}Parťák</div><div class="st-row"><span>${ico("core")}Smajlík se prochází po obrazovce</span><button class="tgl${PREF.walk!==false?" on":""}" data-t="walk" aria-label="Přepnout"></button></div></div>
+   <div class="st-sec" style="--i:2"><div class="st-h">${ico("bolt")}Nové funkce</div>
+     <div class="st-row"><div style="min-width:0">Velín<em class="beta" style="font-style:normal">Beta</em><small style="display:block;opacity:.65;font-size:13px;line-height:1.4;margin-top:3px">Pro učitele: přehled, na co se třída během hodiny ptá. Žáci vždy vidí upozornění.</small></div><button class="tgl${PREF.velin===true?" on":""}" data-t="velin" role="switch" aria-label="Zapnout Velín"></button></div>
+     <button class="st-row link" data-a="conn"><span>${ico("globe")}Konektory</span><i>›</i></button></div>
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("book")}Škola</div><button class="st-row link" data-a="classes"><span>${ico("book")}Třídy – připojit / vytvořit</span><i>›</i></button>${user?.id==="d3d4f2fb-440a-47aa-891d-bddc8161fa33"?`<button class="st-row link" data-a="admin"><span>${ico("lock")}Admin · žádosti škol</span><i>›</i></button>`:""}<button class="st-row link" data-a="role"><span>${ico("core")}Kdo jsem (role)</span><i>›</i></button></div>
    <div class="st-sec" style="--i:2"><div class="st-h">${ico("lock")}Soukromí</div>${window.Capacitor?.isNativePlatform?.()?`<div class="st-row"><span>${ico("lock")}Zámek otiskem prstu</span><button class="tgl${PREF.bio?" on":""}" data-t="bio" aria-label="Přepnout"></button></div>`:""}
      <button class="st-row link danger" data-a="clear"><span>${ico("box")}Smazat všechny chaty</span><i>›</i></button>
@@ -3414,14 +3430,14 @@ function openSettings(){if(document.querySelector(".settings"))return;document.q
     if(b.dataset.skin){PREF.skin=b.dataset.skin;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));savePrefs();applyTheme();return}
     if(b.dataset.font){PREF.font=b.dataset.font;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));savePrefs();applyFont();return}
     if(b.dataset.hat){PREF.hat=b.dataset.hat;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));savePrefs();applyHat();MASCOT?.say?.("Sluší mi to?");return}
-    if(b.dataset.t){const k=b.dataset.t;PREF[k]=!((k==="autoread"||k==="bio")?PREF[k]:PREF[k]!==false);b.classList.toggle("on",!!PREF[k]);savePrefs();if(k==="bio"){PREF.bio=!!b.classList.contains("on");savePrefs();try{window.Capacitor?.Plugins?.AdrrexDevice?.setLock?.({on:PREF.bio}).then(r=>{if(PREF.bio&&r&&r.available===false)toast("V telefonu nemáš nastavený otisk ani zámek obrazovky");else toast(PREF.bio?"🔒 Zámek zapnut":"Zámek vypnut")})}catch{}}if(k==="modeHide"){try{window.adrrexDesktop?.buddyCfg?.({modeHide:PREF.modeHide!==false,name:PREF.buddy||"Parťák"})}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.setHiddenApps?.({pkgs:PREF.hiddenApps||[],modeHide:PREF.modeHide!==false,name:PREF.buddy||"Parťák"})}catch{}}if(k==="walk"){try{window.Capacitor?.Plugins?.AdrrexDevice?.setWalk?.({on:PREF.walk})}catch{}try{window.adrrexDesktop?.buddyWalk?.(PREF.walk)}catch{}}return}
+    if(b.dataset.t){const k=b.dataset.t;PREF[k]=!((k==="autoread"||k==="bio"||k==="velin")?PREF[k]:PREF[k]!==false);b.classList.toggle("on",!!PREF[k]);savePrefs();if(k==="velin"){applyVelin();toast(PREF.velin?"Velín najdeš dole v liště":"Velín je vypnutý")}if(k==="bio"){PREF.bio=!!b.classList.contains("on");savePrefs();try{window.Capacitor?.Plugins?.AdrrexDevice?.setLock?.({on:PREF.bio}).then(r=>{if(PREF.bio&&r&&r.available===false)toast("V telefonu nemáš nastavený otisk ani zámek obrazovky");else toast(PREF.bio?"🔒 Zámek zapnut":"Zámek vypnut")})}catch{}}if(k==="modeHide"){try{window.adrrexDesktop?.buddyCfg?.({modeHide:PREF.modeHide!==false,name:PREF.buddy||"Parťák"})}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.setHiddenApps?.({pkgs:PREF.hiddenApps||[],modeHide:PREF.modeHide!==false,name:PREF.buddy||"Parťák"})}catch{}}if(k==="walk"){try{window.Capacitor?.Plugins?.AdrrexDevice?.setWalk?.({on:PREF.walk})}catch{}try{window.adrrexDesktop?.buddyWalk?.(PREF.walk)}catch{}}return}
     if(b.dataset.acc){PREF.accent=b.dataset.acc;p.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===b));savePrefs();return}
     const sg=b.closest(".seg[data-p]");if(sg&&b.dataset.v){const k=sg.dataset.p;PREF[k]=b.dataset.v;sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));savePrefs();
       if(k==="length")syncLengthSkill().then(()=>toast("Uloženo"));if(k==="mode"){mode=PREF.mode;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode));if(!$("#msgs .m"))renderEmpty()}return}
     const a=b.dataset.a;
     if(a==="x")close();
     if(a==="voice")openVoices();
-    if(a==="plans")openPlans();
+    if(a==="plans")openPlans();if(a==="conn"){close();setTimeout(openConnectors,330)}
     if(a==="theme"){PREF.theme=PREF.theme==="light"?"dark":"light";b.classList.toggle("on",PREF.theme==="light");const row=b.closest(".st-row");row.querySelector(".thlbl").textContent=PREF.theme==="light"?"Světlý režim":"Tmavý režim";row.querySelector("span .svgi").outerHTML=ico(PREF.theme==="light"?"sun":"moon");savePrefs();applyTheme()}
     if(a==="lang"){close();setTimeout(()=>openLangPicker(),320)}
     if(a==="tour"){close();setTimeout(()=>startTour(true),350)}
@@ -4016,7 +4032,7 @@ $("#addBtn").onclick=()=>{
   const render=q=>{const L=Object.entries(NODE_TYPES).filter(([k,t])=>k!=="core"&&(t.label+t.sub).toLowerCase().includes(q.toLowerCase()));
     const row=([k,t])=>`<button class="item" data-k="${k}"><div class="ic" style="--c:${t.color}">${ico(t.icon)}</div><div><div class="t">${t.label}${t.conn?' <span class="cbadge">Konektor</span>':""}</div><div class="s">${t.sub}</div></div></button>`;
     const C=L.filter(([,t])=>t.conn),B=L.filter(([,t])=>!t.conn);
-    sh.querySelector("#lst").innerHTML=(C.length?`<div class="lsec">🔌 Konektory <small>napojení na aplikace a služby</small></div>`+C.map(row).join(""):"")+(B.length?`<div class="lsec">🧩 Bloky <small>schopnosti a znalosti AI</small></div>`+B.map(row).join(""):"")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
+    sh.querySelector("#lst").innerHTML=(C.length?`<div class="lsec">Konektory <small>napojení na aplikace a služby</small></div>`+C.map(row).join(""):"")+(B.length?`<div class="lsec">Bloky <small>schopnosti a znalosti AI</small></div>`+B.map(row).join(""):"")||'<div style="padding:14px;color:var(--muted)">Nic nenalezeno, zkus „Vlastní blok“</div>'};
   render("");sh.querySelector("#q").oninput=e=>render(e.target.value);
   sh.querySelector("#lst").onclick=async e=>{const b=e.target.closest(".item");if(!b)return;close();
     const r=mv.getBoundingClientRect(),c=toWorld(r.left+r.width/2,r.top+r.height/2),ang=Math.random()*Math.PI*2;
@@ -4890,8 +4906,8 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   ...(nat?[["ph","Vzhled telefonu","Hlasitost, zamykací obrazovka, Good Lock, světýlka","#f59e0b","#ef4444",'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>']]:[]),
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
- const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="ved"?window.openVideoEditor():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><section id="cxTop"></section><div class="cx-h" style="margin-bottom:0"><b>Tvoření a pomocníci</b></div><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
+ sh.classList.add("tl-sheet");cxStrip(sh.querySelector("#cxTop"));sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="ved"?window.openVideoEditor():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 
@@ -4948,6 +4964,46 @@ async function autoTool(w,reply){const m=reply.match(/```adrrex-nastroj\s*([\s\S
  if(tl.readOnly)return run();
  card.innerHTML=`AI chce v <b>${sv.name}</b> použít <b>${tl.name}</b><pre style="white-space:pre-wrap;font-size:12px;opacity:.75;margin:6px 0">${JSON.stringify(c.args||{},null,1).replace(/</g,"&lt;").slice(0,600)}</pre><button class="btn" style="height:34px">Povolit</button> <button class="btn btn-plain" style="height:34px">Zamítnout</button>`;
  const [ok,no]=card.querySelectorAll("button");ok.onclick=run;no.onclick=()=>{card.textContent="Zamítnuto."}}
+/* ===== Konektory: katalog, detail, připojení ===== */
+const CX=[["notion","Notion","notion.com","Stránky, poznámky a databáze",["Najdi v Notionu moje poznámky k projektu","Vytvoř v Notionu stránku s plánem na týden"]],
+ ["todoist","Todoist","todoist.com","Úkoly a připomínky",["Co mám dneska za úkoly v Todoistu?","Přidej do Todoistu úkol na zítra"]],
+ ["miro","Miro","miro.com","Tabule a diagramy",["Shrň, co je na mojí tabuli v Miru"]],
+ ["airtable","Airtable","airtable.com","Tabulky a databáze",["Vypiš moje tabulky v Airtable"]],
+ ["linear","Linear","linear.app","Úkoly a projekty",["Které úkoly mám v Linearu otevřené?"]],
+ ["clickup","ClickUp","clickup.com","Úkoly a dokumenty",["Co mám v ClickUpu tento týden?"]],
+ ["monday","monday.com","monday.com","Týmové nástěnky",["Shrň stav mojí nástěnky v monday.com"]],
+ ["netlify","Netlify","netlify.com","Weby a jejich nasazení",["Jaké weby mám na Netlify?"]],
+ ["supabase","Supabase","supabase.com","Databáze a přihlašování",["Jaké tabulky má můj projekt v Supabase?"]],
+ ["cloudflare","Cloudflare","cloudflare.com","Weby, domény a servery",["Jaké servery mám na Cloudflare?"]],
+ ["webflow","Webflow","webflow.com","Tvorba webů",["Vypiš moje weby ve Webflow"]],
+ ["wix","Wix","wix.com","Weby a obchody",["Jaké weby mám na Wixu?"]],
+ ["sentry","Sentry","sentry.io","Chyby v aplikacích",["Jaké nové chyby hlásí Sentry?"]]].map(([id,name,dom,desc,ex])=>({id,name,dom,desc,ex}));
+let CX_ON=new Set(),CX_OWN=[];
+/* logo bere přímo z ikony webu dané služby; když se nenačte, ukáže se písmeno */
+const cxLogo=(c,big)=>`<i class="cx-l${big?" big":""}" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.dom)}&sz=128" alt="" data-l="${esc((c.name||"?")[0].toUpperCase())}" onerror="this.parentNode.textContent=this.dataset.l"></i>`;
+const CX_ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+async function cxLoad(){if(!user)return false;const L=await connApi("/list");CX_ON=new Set(L.catalog.filter(c=>c.connected).map(c=>c.id));
+ CX_OWN=L.custom.map(c=>({id:c.id,name:c.name,dom:(()=>{try{return new URL(c.url).hostname}catch{return""}})(),desc:"Vlastní konektor",ex:[],own:true}));CX_OWN.forEach(c=>CX_ON.add(c.id));return true}
+const cxAll=()=>[...CX,...CX_OWN];
+/* sledování návratu z přihlášení, dokud je okno otevřené */
+function cxWatch(sh,draw){const go=async()=>{if(!sh.isConnected){window.removeEventListener("focus",go);return}try{await cxLoad();draw()}catch{}};window.__connRefresh=()=>{CONN_TOOLS=null;go()};window.addEventListener("focus",go);go()}
+function cxStrip(box){const sh=box.closest(".sheet");const draw=()=>{const A=cxAll(),on=A.filter(c=>CX_ON.has(c.id)),L=[...on,...A.filter(c=>!CX_ON.has(c.id))].slice(0,8);
+  box.innerHTML=`<div class="cx-h"><b>Konektory</b><button type="button" data-all>${on.length?`Všechny · připojeno ${on.length}`:"Zobrazit všechny"}</button></div><div class="cx-strip">${L.map(c=>`<button type="button" class="cx-t${CX_ON.has(c.id)?" on":""}" data-c="${esc(c.id)}" aria-label="${esc(c.name)}${CX_ON.has(c.id)?", připojeno":""}">${cxLogo(c)}<span>${esc(c.name)}</span></button>`).join("")}</div>`;
+  box.querySelector("[data-all]").onclick=()=>openConnectors();box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>openConnector(b.dataset.c))};draw();cxWatch(sh,draw)}
+function openConnectors(){const {sh}=sheet(`<h3 class="rl-h">Konektory</h3><p class="cx-n" style="font-size:14.5px">Připoj aplikace, které používáš. AdrrexAI v nich pak v režimu Agent hledá a pracuje za tebe.</p><input class="cx-q" type="search" placeholder="Hledat konektor" aria-label="Hledat konektor"><div id="cxL"></div><div><div class="cx-lab" style="margin-top:0">Vlastní konektor</div><form id="cxF" style="display:flex;gap:8px"><input class="cx-q" name="u" type="url" placeholder="https://… (adresa MCP serveru)" aria-label="Adresa MCP serveru" required style="flex:1;min-width:0"><button class="btn btn-primary" style="height:44px;padding:0 18px;font-size:15px;border-radius:14px">Přidat</button></form></div>`);
+ const Q=sh.querySelector(".cx-q"),B=sh.querySelector("#cxL");const row=c=>`<button type="button" class="cx-r" data-c="${esc(c.id)}">${cxLogo(c)}<div><b>${esc(c.name)}</b><small>${esc(c.desc)}</small></div>${CX_ON.has(c.id)?'<span class="cx-ok">Připojeno</span>':""}${CX_ARR}</button>`;
+ const draw=()=>{const q=Q.value.trim().toLocaleLowerCase("cs"),A=cxAll().filter(c=>(c.name+" "+c.desc).toLocaleLowerCase("cs").includes(q)),on=A.filter(c=>CX_ON.has(c.id)),off=A.filter(c=>!CX_ON.has(c.id));
+  B.innerHTML=(on.length?`<div class="cx-lab" style="margin-top:0">Připojené</div><div class="cx-list">${on.map(row).join("")}</div>`:"")+(off.length?`<div class="cx-lab"${on.length?"":' style="margin-top:0"'}>Dostupné</div><div class="cx-list">${off.map(row).join("")}</div>`:"")||`<p class="cx-n" style="padding:10px 4px">Takový konektor tu není. Můžeš přidat vlastní.</p>`;
+  B.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>openConnector(b.dataset.c,true))};
+ Q.oninput=draw;draw();cxWatch(sh,draw);
+ sh.querySelector("#cxF").onsubmit=async e=>{e.preventDefault();const u=e.target.u.value.trim();if(!/^https:\/\//.test(u))return toast("Adresa musí začínat https://");const b=e.target.querySelector("button");b.disabled=true;try{const {url}=await connApi("/start",{url:u});connOpen(url)}catch(x){toast(x.message)}b.disabled=false}}
+function openConnector(id,back){const c=cxAll().find(x=>x.id===id);if(!c)return;const {sh,close}=sheet(`<div class="cx-d">${cxLogo(c,true)}<div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p></div></div>${c.ex.length?`<div><div class="cx-lab" style="margin-top:0">Vyzkoušej potom napsat</div><div class="cx-ex">${c.ex.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div></div>`:""}<p class="cx-e" role="alert" hidden></p><button type="button" class="cx-go"></button><p class="cx-n">Přihlásíš se přímo na stránce ${esc(c.name)}, tvoje heslo AdrrexAI nikdy neuvidí. Než v aplikaci něco změní, zeptá se tě. Odpojit ji můžeš kdykoliv.</p>`);
+ const G=sh.querySelector(".cx-go"),E=sh.querySelector(".cx-e");let wait=false;const err=m=>{E.textContent=m||"";E.hidden=!m};
+ const draw=()=>{const on=CX_ON.has(id);if(on)wait=false;G.disabled=false;G.classList.toggle("off",on);G.textContent=on?"Odpojit "+c.name:wait?"Otevřít přihlášení znovu":"Připojit "+c.name;sh.querySelectorAll(".cx-ex button").forEach(b=>b.disabled=!on)};
+ sh.querySelectorAll(".cx-ex button").forEach(b=>b.onclick=()=>{close();setTab("chat");mode="agent";document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode));input.value=b.textContent;input.dispatchEvent(new Event("input",{bubbles:true}));input.focus()});
+ G.onclick=async()=>{err("");if(!user)return err("Nejdřív se přihlas do AdrrexAI.");G.disabled=true;const on=CX_ON.has(id);G.textContent=on?"Odpojuju…":"Otevírám přihlášení…";
+  try{if(on){await connApi("/disconnect",{id});CONN_TOOLS=null;CX_ON.delete(id);if(c.own){CX_OWN=CX_OWN.filter(x=>x.id!==id);close();return openConnectors()}toast(c.name+" je odpojený")}else{const {url}=await connApi("/start",{id});connOpen(url);wait=true}}catch(x){err("Nepovedlo se: "+x.message)}draw()};
+ draw();cxWatch(sh,draw)}
 /* ===== Velín (krok 1: Škola) ===== */
 (()=>{let tmr=null,ban=null,myLive=null,myChk=0;
  const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -4960,22 +5016,12 @@ async function autoTool(w,reply){const m=reply.match(/```adrrex-nastroj\s*([\s\S
  window.__velinStudent=async q=>{const L=await studentLive();if(!L)return;try{await sb.from("class_live").upsert({class_id:L.id,user_id:user.id,nick:L.nick||(user.email||"").split("@")[0],activity:String(q).replace(/\s+/g," ").slice(0,140),updated_at:new Date().toISOString()})}catch{}};
  setTimeout(()=>studentLive(),4000);setInterval(()=>{myChk=0;studentLive()},120e3);
  async function openVelin(){if(!user){toast("Nejdřív se přihlas");return}
-  const {sh,close}=sheet(`<div class="sh-h"><h3>Velín</h3></div><div class="vl-seg"><button class="on" data-v="skola">Škola</button><button data-v="obchod">Obchod</button><button data-v="firma">Firma</button><button data-v="vlastni">+ Vlastní</button></div><div id="vlBody"></div>
-   <div class="st-sec"><div class="st-h">Konektory</div><div id="vlConn"><div class="st-row"><span>Načítám…</span></div></div></div>`);
-  const CB=sh.querySelector("#vlConn");const drawConn=async()=>{try{const L=await connApi("/list");const all=[...L.catalog,...L.custom.map(c=>({...c,desc:c.url}))];
-   CB.innerHTML=all.map(c=>`<div class="st-row"><span><b style="display:block">${esc(c.name)}</b><small style="opacity:.7">${esc(c.desc)}</small></span><button class="btn${c.connected?" btn-plain":""}" style="height:32px" data-k="${c.id}" data-on="${c.connected?1:0}">${c.connected?"Odpojit":"Připojit"}</button></div>`).join("")+
-    `<div class="st-row"><input class="inp" id="vlUrl" placeholder="Vlastní MCP adresa (https://…)" style="flex:1;min-width:0"><button class="btn btn-plain" style="height:32px" id="vlAdd">Přidat</button></div><small style="display:block;opacity:.6;padding:6px 2px">Přihlášení proběhne přímo u služby. AdrrexAI nikdy nevidí tvoje heslo. Použití najdeš v režimu Agent.</small>`;
-   CB.querySelectorAll("[data-k]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{if(b.dataset.on==="1"){await connApi("/disconnect",{id:b.dataset.k});CONN_TOOLS=null;drawConn()}else{const {url}=await connApi("/start",{id:b.dataset.k});connOpen(url);b.textContent="Čekám na přihlášení…"}}catch(e){toast(e.message);b.disabled=false}});
-   CB.querySelector("#vlAdd").onclick=async()=>{const u=CB.querySelector("#vlUrl").value.trim();if(!/^https:\/\//.test(u)){toast("Adresa musí začínat https://");return}try{const {url}=await connApi("/start",{url:u});connOpen(url)}catch(e){toast(e.message)}};
-  }catch(e){CB.innerHTML=`<div class="st-row"><span>Konektory se nenačetly: ${esc(e.message)}</span></div>`}};
-  window.__connRefresh=()=>{if(sh.isConnected)drawConn()};const vf=()=>{if(sh.isConnected)drawConn();else window.removeEventListener("focus",vf)};window.addEventListener("focus",vf);drawConn();
+  const {sh,close}=sheet(`<div class="sh-h"><h3>Velín<em class="beta" style="font-style:normal">Beta</em></h3></div><div id="vlBody"></div>`);
   const B=sh.querySelector("#vlBody");let cls=[],cur=null;
   const stop=()=>{clearInterval(tmr);tmr=null};new MutationObserver((m,o)=>{if(!sh.isConnected){stop();o.disconnect()}}).observe(document.body,{childList:true});
-  sh.querySelector(".vl-seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;sh.querySelectorAll(".vl-seg button").forEach(x=>x.classList.toggle("on",x===b));stop();
-   if(b.dataset.v==="skola")return skola();B.innerHTML=`<div class="st-sec"><div class="st-row"><span>${b.dataset.v==="vlastni"?"Vlastní velín si poskládáš z konektorů":"Šablona "+esc(b.textContent)+" (pokladny, rozpočty, kamery)"}<small style="display:block;opacity:.65">Potřebuje konektory, které přidám v dalším kroku.</small></span><i>Brzy</i></div></div>`};
   async function skola(){B.innerHTML=`<div class="st-sec"><div class="st-row"><span>Načítám třídy…</span></div></div>`;
    const {data}=await sb.from("classes").select("id,name,live_until").eq("owner",user.id).order("created_at");cls=data||[];
-   if(!cls.length){B.innerHTML=`<div class="st-sec"><div class="st-row"><span>Nemáš žádnou vlastní třídu.<small style="display:block;opacity:.65">Třídu založí učitel se školním účtem AdrrexAI. Žáci se připojí kódem.</small></span></div></div>`;return}
+   if(!cls.length){B.innerHTML=`<div class="st-sec"><div class="st-row"><div>Zatím nemáš vlastní třídu<small style="display:block;opacity:.65;font-size:13px;line-height:1.45;margin:4px 0 14px">Třídu založí učitel se školním účtem AdrrexAI. Žáci se připojí kódem a během hodiny vždy vidí upozornění.</small><button class="cx-go" type="button" data-a="classes">Otevřít třídy</button></div></div></div>`;return}
    cur=cur&&cls.find(c=>c.id===cur.id)||cls[0];draw()}
   async function draw(){const live=cur.live_until&&new Date(cur.live_until)>new Date();
    const [{data:mem},{data:act}]=await Promise.all([sb.from("class_members").select("user_id,nick").eq("class_id",cur.id),live?sb.from("class_live").select("user_id,nick,activity,updated_at").eq("class_id",cur.id).order("updated_at",{ascending:false}):Promise.resolve({data:[]})]);
