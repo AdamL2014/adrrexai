@@ -2375,7 +2375,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798383418";</script>
+<script>window.ADX_BUILD="1798666416";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2913,12 +2913,12 @@ async function addFiles(list){for(const f of [...list]){if(ATT.length>=4){toast(
   const mime=f.type==="audio/x-wav"?"audio/wav":f.type;
   if(/^(audio|video)\//.test(mime)&&window.adrMusic){const p=window.adrMusic(f).catch(()=>"");(window.__music=window.__music||[]).push(p)}
   if(TXT.test(f.name)||/^text\//.test(f.type)){if(f.size>400000){toast(f.name+": textový soubor je moc velký (max 400 kB)");continue}{const tx=await f.text();ATT.push({name:f.name,size:f.size,text:tx,hash:await FMAP.hash(tx)})}}
-  else if(BIN.test(mime)&&/^video\//.test(mime)&&f.size>10e6&&f.size<=400e6&&window.adrVideoDigest){
-    if(ATT.length>3){toast("Na velké video potřebuju 2 místa v přílohách");break}
-    toast("🎬 Velké video: beru snímky v čase a zvuk…");
+  else if(BIN.test(mime)&&/^video\//.test(mime)&&f.size<=400e6&&window.adrVideoDigest){
+    if(ATT.length>2){toast("Na video potřebuju 2 místa v přílohách");break}
+    toast("Připravuji video: snímky a zvuk…");
     try{const d=await window.adrVideoDigest(f,t=>{});ATT.push({name:d.sheet.name,size:f.size,mime:"image/jpeg",data:d.sheet.data,hash:await FMAP.hash(d.sheet.data),prev:d.sheet.prev});
       if(d.wav)ATT.push({name:d.wav.name,size:d.wav.size,mime:d.wav.mime,data:d.wav.data,hash:await FMAP.hash(d.wav.data)});else toast("Video nemá čitelný zvuk – uvidím jen obraz")}
-    catch(e){toast(f.name+": "+(e.message||"video se nepovedlo zpracovat"))}}
+    catch(e){if(f.size>14e6)toast(f.name+": "+(e.message||"video se nepovedlo zpracovat"));else{const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});ATT.push({name:f.name,size:f.size,mime,data,hash:await FMAP.hash(data),prev:null,vprev:URL.createObjectURL(f)})}}}
   else if(BIN.test(mime)){if(f.size>14e6){toast(f.name+": max 14 MB");continue}
     const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
     ATT.push({name:f.name,size:f.size,mime,data,hash:await FMAP.hash(data),prev:/^image\//.test(mime)?URL.createObjectURL(f):null,vprev:/^video\//.test(mime)?URL.createObjectURL(f):null})}
@@ -3223,10 +3223,10 @@ function credits(){if(UNL())return{d:"",left:"∞",unl:true};let c={d:"",left:CR
 function useCredit(n=1){if(UNL())return;const c=credits();c.left=Math.max(0,Math.round((c.left-n)*10)/10);try{localStorage.setItem("adrrex-cr",JSON.stringify(c))}catch{}document.querySelectorAll(".crnum").forEach(e=>e.textContent=c.left)}
 const PLANS=[
  {id:"free",name:"Start",price:"0 Kč",per:"měsíc",cr:"100 kreditů denně",col:"#7fe9ff",f:["Chat, Code, Work a Agent","Multiverse a vlastní bloky","Hlas a Live","Sdílení chatů"],cur:true},
- {id:"mini",name:"Mini",price:"50 Kč",per:"měsíc",cr:"400 kreditů denně",col:"#6be3a8",f:["Vše ze Startu","Víc zpráv každý den","Delší paměť"]},
- {id:"plus",name:"Plus",price:"200 Kč",per:"měsíc",cr:"1 500 kreditů denně",col:"#b86bff",f:["Vše z Mini","Rychlejší odpovědi","Přednostní Agent","Víc robotů a integrací"],hot:true},
- {id:"pro",name:"Pro",price:"720 Kč",per:"měsíc",cr:"5 000 kreditů denně",col:"#ffb86b",f:["Vše z Plus","Nejsilnější AI","Code bez limitů","Video a obrázky ve Studiu","Ovládání PC"]},
- {id:"unl",name:"Neomezený",price:"1 000 Kč",per:"měsíc",cr:"Bez limitu kreditů",col:"#ff6b9a",f:["Vše z Pro","Žádné denní limity","Podpora přímo od tvůrce","Nové funkce jako první"]}];
+ {id:"mini",name:"Mini",price:"29 Kč",per:"měsíc",cr:"400 kreditů denně",col:"#6be3a8",f:["Vše ze Startu","Víc zpráv každý den","Delší paměť"]},
+ {id:"plus",name:"Plus",price:"99 Kč",per:"měsíc",cr:"1 500 kreditů denně",col:"#b86bff",f:["Vše z Mini","Rychlejší odpovědi","Přednostní Agent","Víc robotů a integrací"],hot:true},
+ {id:"pro",name:"Pro",price:"199 Kč",per:"měsíc",cr:"5 000 kreditů denně",col:"#ffb86b",f:["Vše z Plus","Nejsilnější AI","Code bez limitů","Video a obrázky ve Studiu","Ovládání PC"]},
+ {id:"unl",name:"Neomezený",price:"299 Kč",per:"měsíc",cr:"Bez limitu kreditů",col:"#ff6b9a",f:["Vše z Pro","Žádné denní limity","Podpora přímo od tvůrce","Nové funkce jako první"]}];
 function openPlans(){const c=credits();const p=document.createElement("div");p.className="settings plans";
   p.innerHTML=`<div class="st-top"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Tarif a kredity</h2></div>
   <div class="st-body">
@@ -5598,7 +5598,7 @@ async function openEars(){if(!navigator.mediaDevices?.getUserMedia||!window.Medi
 window.openEars=openEars;
 
 /* ===== Ovládej PC: AI se dívá na obrazovku a sama kliká a píše (jen aplikace pro Windows) ===== */
-function openPcAgent(){if(planRank()<3)return toast("Ovládání PC je od tarifu Pro (720 Kč).");const D=window.adrrexDesktop;if(!D?.pcAgent)return toast(D?"Aktualizuj AdrrexAI pro PC na verzi 2.2.0.":"Ovládání PC funguje jen v aplikaci AdrrexAI pro Windows.");
+function openPcAgent(){if(planRank()<3)return toast("Ovládání PC je od tarifu Pro (199 Kč).");const D=window.adrrexDesktop;if(!D?.pcAgent)return toast(D?"Aktualizuj AdrrexAI pro PC na verzi 2.2.0.":"Ovládání PC funguje jen v aplikaci AdrrexAI pro Windows.");
  const {sh,close}=sheet(`<h3 class="rl-h">Ovládej PC</h3><p class="rl-p">Napiš, co má AdrrexAI na tvém PC udělat. Okno se schová a AI bude sama klikat a psát. Nahoře uvidíš panel s tím, co právě dělá. <b>Klávesa Esc ji kdykoli zastaví.</b> Hesla, bankovnictví ani placení nedělá a před odesláním nebo smazáním se zeptá.</p><textarea id="pcG" rows="3" maxlength="600" placeholder="Např. Otevři Malování a nakresli kolečko" style="width:100%;box-sizing:border-box;border-radius:14px;padding:10px 12px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.25);color:inherit;font:inherit;resize:vertical"></textarea><div class="ex-list"><button class="ex-row" id="pcGo"><span><b>Spustit</b><small>Max 25 kroků</small></span></button></div><div id="pcLog" class="av-box" hidden></div>`);
  const L=sh.querySelector("#pcLog");D.onPcAgent?.(p=>{L.hidden=false;L.textContent=p.text});
  sh.querySelector("#pcGo").onclick=async()=>{const goal=sh.querySelector("#pcG").value.trim();if(goal.length<4)return toast("Napiš, co mám udělat.");
@@ -5660,7 +5660,7 @@ window.openWatch=openWatch;
     else if(r.error){localStorage.removeItem("adx_pair");clearInterval(timer)}}catch{}};
   window.appPairLogin=async()=>{const r=await call({action:"start"});if(!r.code)throw new Error(r.error||"server neodpověděl");
    localStorage.setItem("adx_pair",JSON.stringify({code:r.code,secret:r.secret,until:Date.now()+9*60000}));
-   const e=document.getElementById("authErr");if(e)e.textContent="Dokonči přihlášení v prohlížeči a pak se vrať sem.";
+   const e=document.getElementById("authErr");if(e)e.textContent="V prohlížeči potvrď kód "+r.code+" a pak se vrať sem.";
    const u="https://adaml2014.github.io/adrrexai/?pair="+r.code;if(window.Capacitor?.isNativePlatform?.())await CAP.Plugins.AppLauncher.openUrl({url:u});else window.open(u,"_blank");
    clearInterval(timer);timer=setInterval(poll,2500)};
   window.addEventListener("focus",()=>poll());if(isNative)try{CAP.Plugins.App.addListener("appStateChange",s=>{if(s.isActive)poll()});CAP.Plugins.App.addListener("appUrlOpen",()=>setTimeout(poll,300))}catch{}
@@ -5675,12 +5675,88 @@ window.openWatch=openWatch;
   const and=/Android/i.test(navigator.userAgent),url=and?"intent://auth?paired=1#Intent;scheme=adrrexai;package=cz.adrrexstudio.adrrexai;S.browser_fallback_url="+encodeURIComponent("https://adaml2014.github.io/adrrexai/")+";end":"adrrexai://auth?paired=1";
   o.querySelector("#adxOpen").href=url;if(and)setTimeout(()=>{location.href=url},500);else{o.querySelector("#adxOpen").textContent="Hotovo, tohle okno můžeš zavřít";o.querySelector("#adxOpen").removeAttribute("href")}};
  const claim=async(session)=>{let c;try{c=JSON.parse(localStorage.getItem("adx_pair_claim")||"null")}catch{}if(!c||!session)return;
-  if(Date.now()>c.until){localStorage.removeItem("adx_pair_claim");return}localStorage.removeItem("adx_pair_claim");
+  if(Date.now()>c.until){localStorage.removeItem("adx_pair_claim");return}localStorage.removeItem("adx_pair_claim");if(!await window.adxPairAsk(c.code,"aplikaci AdrrexAI"))return;
   try{const r=await fetch(FN,{method:"POST",headers:{...H,authorization:"Bearer "+session.access_token},body:JSON.stringify({action:"claim",code:c.code})});const j=await r.json();
    if(j.ok)done();else toast(j.error||"Propojení s aplikací se nepovedlo")}catch{toast("Propojení s aplikací se nepovedlo")}};
  sb.auth.getSession().then(({data})=>{if(data?.session)claim(data.session);
   else if(localStorage.getItem("adx_pair_claim")&&q){try{sessionStorage.setItem("adx_weblogin","1")}catch{}sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:"https://adaml2014.github.io/adrrexai/"}})}});
  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session)setTimeout(()=>claim(session),200)});
+})();
+
+/* ===== Přidat zařízení + přihlášení počítače mobilem přes QR kód ===== */
+(()=>{const FN=SB_URL+"/functions/v1/watch",BASE="https://adaml2014.github.io/adrrexai/",H={"content-type":"application/json",apikey:SB_KEY};
+ const call=async(b,t)=>{const r=await fetch(FN,{method:"POST",headers:t?{...H,authorization:"Bearer "+t}:H,body:JSON.stringify(b)});return r.json()};
+ const load=(f,g)=>window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>{const s=document.createElement("script");s.src=BASE+"vendor/"+f;s.onload=()=>ok(window[g]);s.onerror=()=>no(new Error("Nejde se připojit k internetu."));document.head.append(s)});
+ const sp=c=>c.slice(0,3)+" "+c.slice(3);
+ const S=(p,w=26)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const I={pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/>',watch:'<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l.7-4h4.6l.7 4M9 17l.7 4h4.6l.7-4M12 10v2.2l1.4.8"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',qr:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM14 8h2M8 14v2"/>',go:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+ const css=document.createElement("style");css.textContent=`
+.adx h3{margin:0 0 4px;font-size:20px}.adx .ad-p{opacity:.7;font-size:13.5px;line-height:1.5;margin:0 0 14px}
+.ad-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ad-c{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:18px;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.16);text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .16s ease-out,background .16s}.ad-c:active{transform:scale(.97)}.ad-c>i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}.ad-c b{font-size:15.5px;display:block}.ad-c small{opacity:.65;font-size:12.5px;line-height:1.35}
+.ad-l{display:flex;flex-direction:column;gap:8px}.ad-l button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:16px;background:rgba(127,127,127,.12);color:inherit;font:inherit;text-align:left;border:0;cursor:pointer;min-height:56px}.ad-l button>span{flex:1;min-width:0}.ad-l b{display:block;font-size:15px}.ad-l small{opacity:.65;font-size:12.5px}.ad-l em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:9px;background:rgba(52,211,153,.18);color:#34d399;white-space:nowrap}.ad-l em.n{background:rgba(127,127,127,.2);color:inherit;opacity:.75}
+.ad-s{counter-reset:s;list-style:none;margin:14px 0;padding:0}.ad-s li{white-space:normal;overflow-wrap:anywhere;counter-increment:s;position:relative;padding:0 0 16px 42px;line-height:1.5;font-size:14.5px}.ad-s li:before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(79,155,255,.2);color:#6faeff}.ad-s li:not(:last-child):after{content:"";position:absolute;left:13.5px;top:30px;bottom:4px;width:1px;background:rgba(127,127,127,.35)}
+.ad-b{width:100%;min-height:50px;border:0;border-radius:15px;font:700 15.5px Inter,system-ui;cursor:pointer;color:#fff;background:linear-gradient(90deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px}.ad-b.g{background:rgba(127,127,127,.18);color:inherit}.ad-b:active{transform:scale(.98)}.ad-n{font-size:12.5px;opacity:.7;line-height:1.5;margin:10px 0 0}
+.qrm{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:20px;background:rgba(3,6,12,.82);backdrop-filter:blur(10px);color:#eef3ff;font-family:Inter,system-ui}.qrm .bx{width:100%;max-width:400px;max-height:94vh;overflow:auto;background:#10141d;border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:24px;text-align:center;box-sizing:border-box}.qrm h2{margin:0 0 6px;font-size:21px}.qrm p{margin:0 0 16px;opacity:.72;font-size:14px;line-height:1.5}.qrm .q{width:min(240px,70vw);aspect-ratio:1;margin:0 auto 14px;background:#fff;border-radius:20px;padding:14px;box-sizing:border-box;display:grid;place-items:center;color:#111}.qrm .q svg{width:100%;height:100%;display:block}.qrm .cd{font:800 30px "JetBrains Mono",monospace;letter-spacing:.12em;margin:2px 0 14px}.qrm .qst{min-height:20px;font-size:13.5px;opacity:.85}
+.qrv{position:relative;width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#000;margin-bottom:12px}.qrv video{width:100%;height:100%;object-fit:cover}.qrv:after{content:"";position:absolute;inset:16%;border:3px solid #6faeff;border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.qrbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:inherit;font-weight:700;font-size:15px;width:100%;margin-top:10px;cursor:pointer}html.light .qrbtn,html.sk-senior .qrbtn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.14)}`;document.head.append(css);
+ const modal=h=>{const d=document.createElement("div");d.className="qrm";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML='<div class="bx">'+h+"</div>";document.body.append(d);return d};
+ const tok=async()=>(await sb.auth.getSession()).data?.session?.access_token||null;
+
+ /* ---- nepřihlášený počítač: ukáže QR a čeká ---- */
+ async function showQR(){let alive=true,tm=0;const d=modal('<h2>Přihlásit mobilem</h2><p>V mobilu otevři AdrrexAI, dej <b>Přidat zařízení → Počítač</b> a namiř foťák sem.</p><div class="q">Načítám…</div><div class="cd"></div><div class="qst" role="status"></div><button class="ad-b g" data-x>Zavřít</button>');
+  const q=s=>d.querySelector(s),stop=()=>{alive=false;clearTimeout(tm);d.remove()};q("[data-x]").onclick=stop;
+  const round=async()=>{try{const [lib,r]=await Promise.all([load("qrcode.js","qrcode"),call({action:"start"})]);if(!alive)return;if(!r.code)throw new Error(r.error||"Server neodpověděl.");
+    const k=lib(0,"M");k.addData(BASE+"?pc="+r.code);k.make();q(".q").innerHTML=k.createSvgTag({cellSize:4,margin:0,scalable:true});q(".cd").textContent=sp(r.code);q(".qst").textContent="Čekám na potvrzení v mobilu…";
+    const until=Date.now()+9*6e4;const poll=async()=>{if(!alive)return;if(Date.now()>until){q(".qst").textContent="Obnovuji kód…";return round()}
+     try{const p=await call({action:"poll",code:r.code,secret:r.secret});if(!alive)return;
+      if(p.token_hash){const {error}=await sb.auth.verifyOtp({type:"magiclink",token_hash:p.token_hash});if(error)throw Object.assign(new Error("Přihlášení se nepovedlo: "+error.message),{end:1});alive=false;q(".q").innerHTML=S(I.ok,110);q(".cd").textContent="";q(".qst").textContent="Přihlášeno";setTimeout(()=>location.replace(location.pathname),700);return}
+      if(p.error)return round()}catch(e){if(e.end){q(".qst").textContent=e.message;return}}
+     tm=setTimeout(poll,2000)};tm=setTimeout(poll,2000)}catch(e){if(alive){q(".q").textContent="Kód se nenačetl";q(".qst").textContent=e.message||"Zkus to znovu.";tm=setTimeout(round,5000)}}};round()}
+ window.adxShowQR=showQR;
+
+ /* ---- přihlášený mobil: potvrzení ---- */
+ window.adxPairAsk=(code,what="počítač")=>new Promise(res=>{const d=modal(`<h2>Přihlásit ${what}?</h2><p>Na obrazovce toho zařízení musí být stejný kód:</p><div class="cd">${sp(code)}</div><p>Potvrď jen zařízení, které máš <b>před sebou</b>. Získá přístup k tvému účtu. Kód od někoho cizího nikdy nepotvrzuj.</p><button class="ad-b" data-y>Ano, přihlásit</button><button class="ad-b g" data-x>Zrušit</button>`);
+  d.querySelector("[data-y]").onclick=()=>{d.remove();res(true)};d.querySelector("[data-x]").onclick=()=>{d.remove();res(false)}});
+ async function confirmPair(code){const t=await tok();if(!t){toast("Nejdřív se v mobilu přihlas");return}
+  if(!await window.adxPairAsk(code))return;try{const r=await call({action:"claim",code},t);toast(r.ok?"Počítač je přihlášený":(r.error||"Nepovedlo se").replace(/Na hodinkách.*/,"Načti nový QR kód."))}catch{toast("Nejde se připojit k internetu")}}
+ const parse=s=>{s=String(s||"");const m=s.startsWith(BASE)&&s.match(/[?&]pc=(\d{6})\b/);return m?m[1]:null};
+ window.adxParsePair=parse;
+
+ /* ---- skener ---- */
+ async function scan(){let on=true,st=null;const d=modal('<h2>Naskenuj QR kód</h2><p>Najdeš ho na počítači pod tlačítkem „Přihlásit mobilem“.</p><div class="qrv"><video playsinline muted></video></div><div class="qst" role="status">Zapínám foťák…</div><button class="ad-b g" data-m>Zadat kód ručně</button><button class="ad-b g" data-x>Zavřít</button>');
+  const v=d.querySelector("video"),s=d.querySelector(".qst"),stop=()=>{on=false;st?.getTracks().forEach(t=>t.stop());d.remove()};d.querySelector("[data-x]").onclick=stop;d.querySelector("[data-m]").onclick=()=>{stop();manual()};
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}},audio:false});if(!on){st.getTracks().forEach(t=>t.stop());return}v.srcObject=st;await v.play();s.textContent="Namiř na QR kód";
+   let bd=null;try{if("BarcodeDetector" in window&&(await BarcodeDetector.getSupportedFormats()).includes("qr_code"))bd=new BarcodeDetector({formats:["qr_code"]})}catch{}
+   const js=bd?null:await load("jsQR.js","jsQR"),c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
+   const step=async()=>{if(!on)return;let tx="";try{if(bd)tx=(await bd.detect(v))[0]?.rawValue||"";else{const k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight,1));c.width=v.videoWidth*k|0;c.height=v.videoHeight*k|0;if(c.width){x.drawImage(v,0,0,c.width,c.height);const im=x.getImageData(0,0,c.width,c.height);tx=js(im.data,c.width,c.height)?.data||""}}}catch{}
+    if(!on)return;const code=parse(tx);if(code){try{navigator.vibrate?.(40)}catch{}stop();return confirmPair(code)}if(tx)s.textContent="Tohle není kód od AdrrexAI";setTimeout(step,160)};step()
+  }catch(e){s.textContent=/NotAllowed|Permission/i.test(e.name+e.message)?"Foťák není povolený. Povol ho v nastavení, nebo zadej kód ručně.":"Foťák nejde zapnout. Zadej kód ručně."}}
+ function manual(){const d=modal('<h2>Kód z počítače</h2><p>Opiš 6 číslic, které vidíš pod QR kódem.</p><input inputmode="numeric" maxlength="7" autocomplete="one-time-code" aria-label="Šestimístný kód" placeholder="123 456" style="width:100%;box-sizing:border-box;font-size:28px;letter-spacing:.18em;text-align:center;padding:14px;border-radius:15px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit"><div class="qst" role="status" style="margin-top:8px"></div><button class="ad-b" data-y>Pokračovat</button><button class="ad-b g" data-x>Zavřít</button>');const i=d.querySelector("input");i.focus();
+  d.querySelector("[data-x]").onclick=()=>d.remove();d.querySelector("[data-y]").onclick=()=>{const c=i.value.replace(/\D/g,"");if(c.length!==6){d.querySelector(".qst").textContent="Kód má 6 číslic.";return}d.remove();confirmPair(c)}}
+
+ /* ---- průvodce ---- */
+ const G={
+  win:{t:"Windows 10 a 11",s:["Na počítači otevři <b>adaml2014.github.io/adrrexai</b>, nebo spusť aplikaci AdrrexAI pro PC.","Pod přihlášením klikni na <b>Přihlásit mobilem (QR)</b>.","Tady klepni na <b>Naskenovat QR kód</b> a namiř foťák na obrazovku.","Zkontroluj, že kód sedí, a potvrď. Počítač se přihlásí sám."],b:[["Naskenovat QR kód",scan],["Zadat kód ručně",manual,1]]},
+  lin:{t:"Linux nebo Mac",s:["Na počítači otevři v prohlížeči <b>adaml2014.github.io/adrrexai</b>.","Klikni na <b>Přihlásit mobilem (QR)</b>.","Tady klepni na <b>Naskenovat QR kód</b> a potvrď."],b:[["Naskenovat QR kód",scan],["Zadat kód ručně",manual,1]]},
+  and:{t:"Telefon nebo tablet s Androidem",s:["Na druhém telefonu otevři AdrrexAI, nebo v prohlížeči <b>adaml2014.github.io/adrrexai</b>.","Klepni na <b>Přihlásit mobilem (QR)</b>. Ukáže se kód.","Tímhle telefonem ho naskenuj a potvrď."],b:[["Naskenovat QR kód",scan],["Zadat kód ručně",manual,1]]},
+  ios:{t:"iPhone nebo iPad",s:["V Safari otevři <b>adaml2014.github.io/adrrexai</b>.","Klepni na <b>Přihlásit mobilem (QR)</b> a tímhle telefonem kód naskenuj.","V Safari dej <b>Sdílet → Přidat na plochu</b>. AdrrexAI pak máš jako aplikaci."],b:[["Naskenovat QR kód",scan],["Zadat kód ručně",manual,1]]},
+  bip:{t:"Amazfit Bip Max",s:["V telefonu měj aplikaci <b>Zepp</b> a v ní připojené hodinky.","Nainstaluj do hodinek mini program <b>AdrrexAI</b>. Zatím je to testovací verze, instaluje se QR kódem od AdrrexStudia.","Tady klepni na <b>Vytvořit klíč</b> a zkopíruj ho.","V Zepp otevři <b>Bip Max → AdrrexAI → Nastavení</b> a klíč vlož.","Na hodinkách otevři AdrrexAI, klepni na mikrofon a mluv."],b:[["Vytvořit klíč",()=>window.__watchKey?.()]],n:"Zepp musí v telefonu běžet, hodinky přes něj jdou na internet."},
+  wear:{t:"Hodinky s Wear OS",s:["Na hodinkách (Galaxy Watch, Pixel Watch a další) otevři <b>AdrrexAI</b>.","Ukáže se <b>6místný kód</b>.","Tady klepni na <b>Zadat kód z hodinek</b> a opiš ho."],b:[["Zadat kód z hodinek",()=>window.openWatch()]]},
+  no:{t:"Jiné hodinky",s:null,p:"Apple Watch, Xiaomi Smart Band ani ostatní modely Amazfit zatím AdrrexAI neumí. Oznámení z telefonu na nich ale chodí normálně."}};
+ const guide=k=>{const g=G[k],{sh,close}=sheet(`<div class="adx"><h3>${g.t}</h3>${g.p?`<p class="ad-p">${g.p}</p>`:""}${g.s?`<ol class="ad-s">${g.s.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${(g.b||[]).map((b,i)=>`<button class="ad-b${b[2]?" g":""}" data-i="${i}">${i===0&&/QR/.test(b[0])?S(I.qr,20):""}${b[0]}</button>`).join("")}${g.n?`<p class="ad-n">${g.n}</p>`:""}</div>`);
+  sh.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{close();setTimeout(g.b[+b.dataset.i][1],250)})};
+ const list=(t,p,rows)=>{const {sh,close}=sheet(`<div class="adx"><h3>${t}</h3><p class="ad-p">${p}</p><div class="ad-l">${rows.map(r=>`<button data-k="${r[0]}">${S(I[r[1]])}<span><b>${r[2]}</b><small>${r[3]}</small></span>${r[4]?`<em class="${r[5]||""}">${r[4]}</em>`:S(I.go,18)}</button>`).join("")}</div></div>`);sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{close();setTimeout(()=>guide(b.dataset.k),250)})};
+ window.openAddDevice=async()=>{if(!await tok())return toast("Nejdřív se přihlas");
+  const {sh,close}=sheet(`<div class="adx"><h3>Přidat zařízení</h3><p class="ad-p">Co chceš připojit ke svému účtu?</p><div class="ad-g">${[["pc","Počítač","Windows, Linux, Mac","#4f9bff"],["phone","Telefon a tablet","Android, iPhone, iPad","#34d399"],["watch","Hodinky","Amazfit, Wear OS","#a78bfa"],["qr","Mám QR kód","Rovnou ho naskenuj","#fbbf24"]].map(x=>`<button class="ad-c" style="--c:${x[3]}" data-k="${x[0]}"><i>${S(I[x[0]])}</i><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div></div>`);
+  const go={pc:()=>list("Počítač","Jaký máš systém?",[["win","pc","Windows 10 a 11","Aplikace nebo prohlížeč"],["lin","web","Linux nebo Mac","V prohlížeči"]]),phone:()=>list("Telefon a tablet","Vyber typ.",[["and","phone","Android","Samsung, Xiaomi, Pixel…"],["ios","phone","iPhone a iPad","Přes Safari"]]),watch:()=>list("Hodinky","Které máš na ruce?",[["bip","watch","Amazfit Bip Max","Mluvíš a čteš odpověď","Test"],["wear","watch","Wear OS","Galaxy Watch, Pixel Watch…"],["no","watch","Jiné hodinky","Apple Watch, Xiaomi, Garmin…","Zatím ne","n"]]),qr:scan};
+  sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{close();setTimeout(go[b.dataset.k],250)})};
+
+ /* tlačítko na přihlašovací stránce */
+ {const a=document.getElementById("discordBtn");if(a){const b=document.createElement("button");b.type="button";b.className="qrbtn";b.id="qrLogin";b.innerHTML=S(I.qr,21)+"<span>Přihlásit mobilem (QR)</span>";b.onclick=showQR;a.insertAdjacentElement("afterend",b)}}
+ /* kód načtený obyčejným foťákem otevře web s ?pc=… */
+ {const c=parse(BASE+location.search);if(c){try{sessionStorage.setItem("adx_pc",JSON.stringify({c,t:Date.now()+9*6e4}))}catch{}history.replaceState(null,"",location.pathname)}
+  const run=()=>{let p;try{p=JSON.parse(sessionStorage.getItem("adx_pc")||"null")}catch{}if(!p)return;sessionStorage.removeItem("adx_pc");if(Date.now()<p.t)confirmPair(p.c)};
+  sb.auth.getSession().then(({data})=>{if(data?.session)run()});sb.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s)setTimeout(run,300)})}
 })();
 
 /* ===== Neomezený tarif = prémiová aplikace ===== */
@@ -6104,7 +6180,7 @@ window.adrMusic=async(file)=>{const AC=window.AudioContext||window.webkitAudioCo
  const fr=SR/HOP,mean=flux.reduce((a,b)=>a+b,0)/frames;for(let i=0;i<frames;i++)flux[i]=Math.max(0,flux[i]-mean);
  let best=0,bl=0,ac0=0;for(let i=0;i<frames;i++)ac0+=flux[i]*flux[i];
  for(let bpm=60;bpm<=200;bpm+=.5){const lag=fr*60/bpm,l=Math.round(lag);let a=0;for(let i=0;i+l<frames;i++)a+=flux[i]*flux[i+l];const w=a*Math.exp(-.5*Math.pow(Math.log2(bpm/120)/1.1,2));if(w>best){best=w;bl=bpm}}
- let bpm=bl;while(bpm<75)bpm*=2;while(bpm>175)bpm/=2;const reg=ac0?Math.min(1,best/ac0*1.6):0;
+ let bpm=bl||120;while(bpm<75)bpm*=2;while(bpm>175)bpm/=2;const reg=ac0?Math.min(1,best/ac0*1.6):0;
  // Tónina: Krumhanslovy profily
  const MAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],MIN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17],NM=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
  const cor=(p,r)=>{let s=0,a=0,b=0;const mc=chroma.reduce((u,v)=>u+v,0)/12,mp=p.reduce((u,v)=>u+v,0)/12;for(let i=0;i<12;i++){const c=chroma[(i+r)%12]-mc,q=p[i]-mp;s+=c*q;a+=c*c;b+=q*q}return s/Math.sqrt(a*b||1)};
@@ -6116,7 +6192,7 @@ window.adrMusic=async(file)=>{const AC=window.AudioContext||window.webkitAudioCo
  const drops=[];for(let i=1;i<lv.length;i++)if(lv[i]>lv[i-1]*1.8&&lv[i]/mx>.5)drops.push(mm(i*5));
  const tot=bass+mid+high||1,b=bass/tot,h=high/tot,cen=cent/frames;
  const tone=[b>.55?"hodně výrazné basy":b>.35?"plné basy":"slabší basy",h>.12?"jasné výšky (činely, hi-hat)":"tlumené výšky",cen>1500?"světlý, ostrý zvuk":cen<700?"tmavý, měkký zvuk":"vyvážený zvuk"];
- return`[Rozbor hudby ze souboru ${file.name} (spočítáno v zařízení ze zvuku, nejde o přepis): délka ${mm(ab.duration)}${ab.duration>240?" (rozebráno prvních 4 min)":""}, tempo asi ${Math.round(bpm)} BPM (${reg>.5?"výrazný pravidelný rytmus":reg>.25?"znatelný rytmus":"volný nebo nevýrazný rytmus"}), pravděpodobná tónina ${key} (odhad), zvuk: ${tone.join(", ")}. Průběh hlasitosti: ${parts.slice(0,14).join(" → ")}${drops.length?". Výrazné nástupy (drop/refrén): "+drops.slice(0,6).join(", "):""}. Nástroje, žánr a zpěv odhaduj opatrně a řekni, že jde o odhad z rozboru.]`};
+ return`[Rozbor hudby ze souboru ${file.name} (spočítáno v zařízení ze zvuku, nejde o přepis): délka ${mm(ab.duration)}${ab.duration>240?" (rozebráno prvních 4 min)":""}, tempo ${bl?"asi "+Math.round(bpm)+" BPM":"neurčeno"} (${reg>.5?"výrazný pravidelný rytmus":reg>.25?"znatelný rytmus":"volný nebo nevýrazný rytmus"}), pravděpodobná tónina ${key} (odhad), zvuk: ${tone.join(", ")}. Průběh hlasitosti: ${parts.slice(0,14).join(" → ")}${drops.length?". Výrazné nástupy (drop/refrén): "+drops.slice(0,6).join(", "):""}. Nástroje, žánr a zpěv odhaduj opatrně a řekni, že jde o odhad z rozboru.]`};
 /* ===== Hluboký výzkum: přepínač (platí pro jednu další zprávu) ===== */
 (function(){const b=document.getElementById("resBtn");if(!b)return;window.__research=false;b.onclick=()=>{window.__research=!window.__research;b.classList.toggle("on",window.__research);toast(window.__research?"Hluboký výzkum zapnutý: další zpráva se prohledá z více zdrojů":"Hluboký výzkum vypnutý")}})();
 
@@ -6353,6 +6429,7 @@ Když by se hodil nový podagent, navrhni ho JEDNÍM blokem (uživatel ho musí 
     const others=devs.filter(d=>d.id!==m.id);if(tgt!=="all"&&!others.some(d=>d.id===tgt))tgt="all";
     const online=d=>Date.now()-new Date(d.last_seen)<150000;
     root.innerHTML=`<div class="dv-s">Vidíš jen ty. Vše je pod tvým účtem AdrrexAI a po 24 hodinách se smaže.</div>
+    <button class="ad-b" data-add style="margin:0 0 12px">Přidat zařízení</button>
     <div class="dv-r"><div class="dv-ic">${svg(m.kind)}</div><div class="dv-i"><b>Tohle zařízení</b><small>${esc(m.name)}</small></div><span class="dv-on">online</span></div>
     ${others.map(d=>`<div class="dv-r"><div class="dv-ic">${svg(d.kind)}</div><div class="dv-i"><b>${esc(d.name)}</b><small>${online(d)?"Teď aktivní":"Naposledy "+ago(d.last_seen)}</small></div><span class="dv-on ${online(d)?"":"off"}">${online(d)?"online":"offline"}</span></div>`).join("")||'<div class="dv-note">Zatím tu není žádné další zařízení. Přihlas se do AdrrexAI na dalším zařízení a objeví se tady.</div>'}
     <div class="dv-tg"><label>Fotky a soubory<input type="checkbox" data-c="files" ${c.files?"checked":""}></label><label>Schránka<input type="checkbox" data-c="clip" ${c.clip?"checked":""}></label><label>Oznámit, že je hotovo<input type="checkbox" data-n="notifyDone" ${PREF.notifyDone!==false?"checked":""}></label><label>Oznámení i na ostatní zařízení<input type="checkbox" data-n="notifyAll" ${PREF.notifyAll!==false?"checked":""}></label><label class="dis">Chat<small>brzy</small></label><label class="dis">Vzhled agentů<small>brzy</small></label></div>
@@ -6364,6 +6441,7 @@ Když by se hodil nový podagent, navrhni ho JEDNÍM blokem (uživatel ho musí 
     root.querySelectorAll("[data-ph]").forEach(async el=>{const {data}=await cl().storage.from("transfer").createSignedUrl(el.dataset.ph,300);if(data?.signedUrl)el.style.backgroundImage=`url("${data.signedUrl}")`});
     const run=async fn=>{if(busy)return;busy=true;try{await fn()}catch(e){toast("Odeslání selhalo: "+(e.message||e))}busy=false;draw()};
     root.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-add"))return window.openAddDevice();
       if(b.dataset.t){tgt=b.dataset.t;return draw()}
       if(b.hasAttribute("data-f"))return root.querySelector("[data-fi]").click();
       if(b.hasAttribute("data-cam"))return root.querySelector("[data-ci]").click();
