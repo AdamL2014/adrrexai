@@ -1,7 +1,12 @@
 /* AdrrexUI 1.2 · pomocné funkce AdrrexStudia. Vkládej do <head> hned za adrrex-ui.css. */
 (()=>{const W=window;
 /* $("id") i $("#id") i $(".trida") */
-W.$=(s,root)=>{s=String(s).trim();if(/^[\w-]+$/.test(s)){const e=document.getElementById(s);if(e&&(!root||root.contains(e)))return e}return(root||document).querySelector(s)};
+const ghost={};   // chybějící prvek nesmí shodit celou appku: vrátí se neviditelný náhradník a do konzole jde varování
+W.$=(s,root)=>{if(s instanceof Node)return s;s=String(s).trim();if(typeof root==="string")root=$(root);const id=s.replace(/^#/,"");let e=null;
+ if(/^[\w-]+$/.test(id)){e=document.getElementById(id);if(e&&root&&!root.contains(e))e=null}
+ if(!e)try{e=(root||document).querySelector(s)}catch{}
+ if(!e&&root?.matches){try{if(root.matches(s))e=root}catch{}}
+ if(!e){console.warn("AdrrexUI: prvek "+s+" na stránce není");e=ghost[s]||(ghost[s]=document.createElement("input"))}return e};
 W.$$=(s,root)=>[...(root||document).querySelectorAll(s)];
 /* el("li","ax-item","text" | prvek | [prvky], {onclick, id, "aria-label", dataset}) */
 W.el=(tag,cls,kids,props)=>{const e=document.createElement(tag);if(cls)e.className=cls;const add=k=>{if(k==null||k===false)return;Array.isArray(k)?k.forEach(add):e.append(k instanceof Node?k:String(k))};add(kids);
@@ -21,10 +26,10 @@ W.plural=(n,one,few,many)=>{const a=Math.abs(n);return a===1?one:Number.isIntege
 W.num=n=>Number(n).toLocaleString("cs-CZ");W.kc=n=>num(n)+" Kč";
 W.isoDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 W.dayText=(d=new Date())=>(typeof d==="string"?new Date(d.length===10?d+"T12:00":d):d).toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"long"});
-W.shortDay=d=>{d=typeof d==="string"?new Date(d.length===10?d+"T12:00":d):d;return`${d.getDate()}. ${d.getMonth()+1}.`};
+W.shortDay=d=>{if(!d)return"";d=typeof d==="string"?new Date(d.length===10?d+"T12:00":d):d;return`${d.getDate()}. ${d.getMonth()+1}.`};
 W.uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 /* const db=store("klic",{items:[]}); db.load() vrátí data, db.save(data) uloží */
-W.store=(key,def)=>({load(){const c=structuredClone(def);try{const d=JSON.parse(localStorage.getItem(key)||"null");if(d&&typeof d==="object"&&Array.isArray(d)===Array.isArray(def)){if(Array.isArray(def))return d;for(const k in def)if(k in d&&typeof d[k]===typeof def[k]&&Array.isArray(d[k])===Array.isArray(def[k]))c[k]=d[k]}}catch{}return c},save(d){try{localStorage.setItem(key,JSON.stringify(d));return true}catch{toast("Nepodařilo se uložit");return false}}});
+W.store=(key,def)=>({load(){const c=structuredClone(def);try{const d=JSON.parse(localStorage.getItem(key)||"null");if(d&&typeof d==="object"&&Array.isArray(d)===Array.isArray(def)){if(Array.isArray(def))return d;for(const k in def)if(k in d&&typeof d[k]===typeof def[k]&&Array.isArray(d[k])===Array.isArray(def[k]))c[k]=d[k]}}catch{}return c},save(d){try{localStorage.setItem(key,JSON.stringify(d));return true}catch{if(!W.__axNoStore){W.__axNoStore=1;console.info("AdrrexUI: v náhledu se data neukládají, po stažení nebo zveřejnění ano")}return false}}});
 let timer;W.toast=(text,undo)=>{$$(".ax-toast").forEach(t=>t.remove());clearTimeout(timer);const t=el("div","ax-toast",[el("span","",text),typeof undo==="function"&&el("button","","Vrátit",{type:"button",onclick:()=>{undo();t.remove()}})],{role:"status"});document.body.append(t);timer=setTimeout(()=>t.remove(),6000)};
 document.addEventListener("click",e=>{const c=e.target.closest?.("[data-close]");if(c)c.closest("dialog")?.close();else if(e.target.matches?.("dialog.ax-dialog"))e.target.close()});
 })();
