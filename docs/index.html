@@ -2404,7 +2404,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798726482";</script>
+<script>window.ADX_BUILD="1798726588";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -7127,12 +7127,12 @@ async function openRobotLab(){if(document.querySelector(".rlab"))return;const p=
 window.openRobotLab=openRobotLab;
 /* seznam hlasů: každý má jméno, stav a vlastní tlačítko */
 const HLSEZ=[["adrrex","Můj hlas (Adrrex)","Ahoj, já jsem Adrrex. Tak co dneska podnikneme?","radost"],/*D*/["dedek","Dědek z obchoďáku","Co tady děláte, mládeži? Tohle není hřiště, tohle je obchoďák!","klid"],["device","Hlas telefonu","Ahoj, já jsem hlas zařízení.",""]];
-window.hlasKarta=async function(host,vyber){const box=document.createElement("div");box.className="hlk";host.append(box);let be="",tx="";const ulozV=()=>{try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}};
+window.hlasKarta=async function(host,vyber){const box=document.createElement("div");box.className="hlk";host.append(box);let be="",tx="",kolik=0;const ulozV=()=>{try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}};
   const kr=()=>{const ted=VSET.voice;box.innerHTML='<div class="st-h vh">Vyber si hlas</div><div class="st-sec">'+HLSEZ.map(([id,n])=>{const kl=id!=="device",ma=!kl||HL.st[id],on=ted===id;return`<div class="hlr${on?" on":""}"><button class="hlr-m" data-v="${id}" aria-pressed="${on}"><i></i><span><b>${n}</b><small>${be===id?tx:on&&ma?"Tímhle hlasem teď mluvím":ma?(kl?"Staženo v zařízení":"Běžný hlas zařízení"):"Stáhne se jednou, 32 MB"}</small></span></button>${kl&&ma?`<button class="hlr-d" data-del="${id}" aria-label="Smazat ${n}">Smazat</button>`:""}<button class="hlr-b" data-v="${id}">${ma?"Přehrát":"Stáhnout"}</button></div>`}).join("")+"</div>"};
   kr();HL.zjisti().then(kr);
-  box.onclick=async e=>{const d=e.target.closest("[data-del]"),b=e.target.closest("[data-v]");if(be)return;if(d){await(await HL.mod()).smaz(d.dataset.del);HL.st[d.dataset.del]=false;toast("Hlas je smazaný ze zařízení");return kr()}if(!b)return;const [id,,veta,nal]=HLSEZ.find(x=>x[0]===b.dataset.v),pred=VSET.voice;be=id;tx="Připravuju…";stopSpeak();
+  box.onclick=async e=>{const d=e.target.closest("[data-del]"),b=e.target.closest("[data-v]");if(be&&tx!=="Mluvím…")return;const my=++kolik;if(d){await(await HL.mod()).smaz(d.dataset.del);HL.st[d.dataset.del]=false;toast("Hlas je smazaný ze zařízení");return kr()}if(!b)return;const [id,,veta,nal]=HLSEZ.find(x=>x[0]===b.dataset.v),pred=VSET.voice;be=id;tx="Připravuju…";stopSpeak();
     try{if(id==="device"){VSET.voice=id;ulozV();vyber?.(id);tx="Mluvím…";kr();await speakText(veta)}else{const H=await HL.mod();H.audio();kr();await HL.priprav(p=>{tx="Stahuju "+Math.round(p*100)+" %";const q=box.querySelector(`.hlr-m[data-v="${id}"] small`);if(q)q.textContent=tx},id);VSET.voice=id;VSET.sys="";ulozV();vyber?.(id);tx="Mluvím…";kr();await H.rekni(veta,{nalada:nal,rychlost:+VSET.speed||1,onHlas:l=>bumpLevel(l)})}}
-    catch(x){VSET.voice=pred;ulozV();vyber?.(pred);toast(x.message||"Hlas se nepovedlo připravit")}be="";kr()}};
+    catch(x){if(my!==kolik)return;VSET.voice=pred;ulozV();vyber?.(pred);toast(x.message||"Hlas se nepovedlo připravit")}if(my!==kolik)return;be="";kr()}};
 /* vybraný a stažený hlas se připraví dopředu, aby první věta nečekala */
 document.addEventListener("click",()=>{const id=HL.id();if(HL.chci()&&HL.st[id]&&!HL.hotov()&&user&&HL._p!==id){HL._p=id;setTimeout(()=>{if(HL.id()===id)HL.priprav().catch(()=>{HL._p=""})},1500)}},{passive:true});
 }
