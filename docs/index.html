@@ -2402,7 +2402,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798717785";</script>
+<script>window.ADX_BUILD="1798717872";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -7116,7 +7116,7 @@ async function openRobotLab(){if(document.querySelector(".rlab"))return;const p=
   sel.onchange=()=>{if(sel.value==="new"){sel.value=ROBO.cil;konec();setTimeout(async()=>{await connectModule("robot").catch(()=>{});const n=[...nodes.values()].find(x=>x.data.type==="robot");setTimeout(()=>{setTab("mv");n&&openRobot(n)},2000)},300);return}ROBO.cil=sel.value;st.textContent=sel.value==="sim"?"Ovládáš virtuálního robota":"Ovládáš skutečného robota. Pohyb nejdřív potvrdíš."}}
 window.openRobotLab=openRobotLab;
 /* stažení hlasu */
-window.hlasKarta=hlasKarta;async function hlasKarta(host){if("32".startsWith("__"))return;const box=document.createElement("div");box.className="st-sec hlk";host.append(box);const vel="32";const kr=async()=>{const s=HL.hotov()?"ok":HL.stazen?"stazen":"ne";box.innerHTML=`<div class="st-row col"><b>Hlas Adrrex přímo v zařízení</b><small class="tnote" style="margin:4px 0 0">${s==="ne"?`Jednou se stáhne ${vel} MB (nejlíp na Wi-Fi). Pak mluví i bez internetu a nic se nikam neposílá.`:"Staženo. Mluví přímo v tomhle zařízení."}</small></div><button class="st-row link" data-h="${s==="ne"?"get":"try"}"><span>${s==="ne"?"Stáhnout hlas Adrrex":"Vyzkoušet"}</span><i class="val">›</i></button>${s==="ne"?"":'<button class="st-row link" data-h="del"><span>Smazat ze zařízení</span><i class="val">›</i></button>'}`};await kr();
+window.hlasKarta=hlasKarta;async function hlasKarta(host){if("32".startsWith("__"))return;const box=document.createElement("div");box.className="st-sec hlk";host.append(box);const vel="32";const kr=async()=>{const s=HL.hotov()?"ok":HL.stazen?"stazen":"ne";box.innerHTML=`<div class="st-row col"><b>Hlas Adrrex přímo v zařízení</b><small class="tnote" style="margin:4px 0 0">${s==="ne"?`Jednou se stáhne ${vel} MB (nejlíp na Wi-Fi). Řeč se pak počítá přímo tady a text se kvůli ní nikam neposílá.`:"Staženo. Mluví přímo v tomhle zařízení."}</small></div><button class="st-row link" data-h="${s==="ne"?"get":"try"}"><span>${s==="ne"?"Stáhnout hlas Adrrex":"Vyzkoušet"}</span><i class="val">›</i></button>${s==="ne"?"":'<button class="st-row link" data-h="del"><span>Smazat ze zařízení</span><i class="val">›</i></button>'}`};await kr();
   box.onclick=async e=>{const b=e.target.closest("[data-h]");if(!b||box._b)return;box._b=1;const sp=b.querySelector("span");try{const H=await HL.mod();if(b.dataset.h==="del"){await H.smaz();HL.stazen=false;toast("Hlas je smazaný")}else{H.audio();sp.textContent="Připravuju…";await HL.priprav(p=>sp.textContent="Stahuju "+Math.round(p*100)+" %");VSET.voice="adrrex";VSET.sys="";try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}sp.textContent="Mluvím…";await H.rekni("Ahoj, já jsem Adrrex. Tak co dneska podnikneme?",{nalada:"radost",rychlost:+VSET.speed||1})}}catch(x){toast(x.message||"Hlas se nepovedlo připravit")}box._b=0;kr()}}
 document.addEventListener("click",()=>{if(HL.stazen&&!HL.hotov()&&HL.chci()&&user&&!HL._p){HL._p=1;setTimeout(()=>HL.priprav().catch(()=>{HL._p=0}),1500)}},{passive:true});
 }
