@@ -1,0 +1,20 @@
+/* AdrrexHlas 1.0 – hlas „Adrrex" přímo v aplikaci (offline po stažení). © AdrrexStudio */
+const NAZEV="adrrex-hlas-v1",SOUBOR=new URL("../models/hlas/adrrex.bin?v=1",import.meta.url).href,MAPA=new URL("../models/hlas/mapa.json?v=1",import.meta.url).href;
+let W=null,ID=0,stav="ne",nacitam=null,AC=null,zdroj=null,tok=0;const CEKA=new Map();
+const posli=(m,tr)=>new Promise((ok,no)=>{m.id=++ID;CEKA.set(m.id,[ok,no]);W.postMessage(m,tr||[])});
+export const stavHlasu=()=>stav;
+export async function stazeno(){try{return!!(await(await caches.open(NAZEV)).match(SOUBOR))}catch{return false}}
+export async function smaz(){try{await caches.delete(NAZEV)}catch{}W?.terminate();W=null;stav="ne";nacitam=null}
+export function priprav(getKlic,onP){return nacitam??=(async()=>{stav="nacitam";try{let c=null,q=null;try{c=await caches.open(NAZEV);q=await c.match(SOUBOR)}catch{}
+ if(!q){const r=await fetch(SOUBOR);if(!r.ok)throw new Error("Hlas se nepodařilo stáhnout ("+r.status+")");const cel=+r.headers.get("content-length")||0,rd=r.body.getReader(),k=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;k.push(value);n+=value.length;onP?.(cel?Math.min(1,n/cel):0,n)}const b=new Blob(k);if(cel&&n<cel*.98)throw new Error("Stahování se přerušilo");q=new Response(b);try{await c?.put(SOUBOR,q.clone())}catch{}}
+ const [data,map,klic]=await Promise.all([q.arrayBuffer(),fetch(MAPA).then(r=>r.json()),getKlic()]);W=new Worker(new URL("./hlas-worker.js?v=1",import.meta.url),{type:"module"});W.onmessage=e=>{const p=CEKA.get(e.data.id);if(!p)return;CEKA.delete(e.data.id);e.data.err?p[1](new Error(e.data.err)):p[0](e.data)};W.onerror=e=>{for(const[,p]of CEKA)p[1](new Error(e.message||"Hlas spadl"));CEKA.clear()};
+ await posli({t:"nacti",data,map,klic},[data]);stav="ok";return true}catch(e){stav="chyba";nacitam=null;W?.terminate();W=null;throw e}})()}
+/* nálada mění tempo, živost a trochu výšku */
+const ND={radost:[.95,.75,1.025],nadseni:[.88,.8,1.045],smutek:[1.14,.55,.965],soucit:[1.08,.6,.985],premysleni:[1.07,.6,.99],hravost:[.94,.8,1.03],prekvapeni:[.93,.8,1.04],vaznost:[1.05,.5,.975],unava:[1.16,.5,.965],zvedavost:[.98,.72,1.015]};
+export const vety=t=>(String(t).match(/[^.!?…\n]+[.!?…]*["”“)]*\s*|\n/g)||[]).map(x=>x.trim()).filter(x=>/[\p{L}\d]/u.test(x)).flatMap(x=>x.length>220?x.split(/(?<=[,;:]) /).reduce((a,b)=>{if(a.length&&(a[a.length-1]+b).length<180)a[a.length-1]+=" "+b;else a.push(b);return a},[]):[x]);
+export async function syntetizuj(text,{nalada,rychlost=1}={}){const n=ND[nalada]||[1,.667,1];const r=await posli({t:"rekni",text,delka:n[0]*n[2]/rychlost,zivost:n[1]});r.vyska=n[2];return r}
+export function audio(){AC??=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+export function ticho(){tok++;try{zdroj?.stop()}catch{}zdroj=null}
+export function prehraj(r,{onHlas}={}){const my=tok;return new Promise(ok=>{if(!r.pcm?.length)return ok();const ac=audio(),b=ac.createBuffer(1,r.pcm.length,22050);b.copyToChannel(r.pcm,0);const s=ac.createBufferSource(),a=ac.createAnalyser(),f=ac.createBiquadFilter();s.buffer=b;s.playbackRate.value=r.vyska||1;f.type="highshelf";f.frequency.value=4200;f.gain.value=2;a.fftSize=512;s.connect(f);f.connect(a);a.connect(ac.destination);zdroj=s;const u=new Uint8Array(512);let raf=0;const tik=()=>{a.getByteTimeDomainData(u);let q=0;for(const v of u)q+=((v-128)/128)**2;onHlas?.(Math.min(1,Math.sqrt(q/512)*4.2));raf=requestAnimationFrame(tik)};tik();const konec=()=>{cancelAnimationFrame(raf);clearTimeout(poj);if(zdroj===s)zdroj=null;onHlas?.(0);ok(my===tok)};const poj=setTimeout(konec,b.duration*1300+1500);s.onended=konec;if(my!==tok)return konec();s.start()})}
+/* celý text: věta hraje, další se mezitím počítá */
+export async function rekni(text,o={}){ticho();const my=tok,V=vety(text);let dal=V.length?syntetizuj(V[0],o):null;for(let i=0;i<V.length;i++){const r=await dal;dal=i+1<V.length?syntetizuj(V[i+1],o):null;dal?.catch(()=>{});if(my!==tok)return false;o.onVeta?.(V[i],i);await prehraj(r,o);if(my!==tok)return false}return true}

@@ -1363,6 +1363,21 @@ header{position:relative}header .mpick{position:absolute;left:50%;top:calc(100% 
 #bix .bx-q{color:#c9d2ff;font-size:15px}#bix .bx-a{color:#fff;font-size:16px;line-height:1.45;margin-top:8px}
 #bix .bx-ctx{margin-top:8px;font-size:12.5px;color:#8b93a7}
 
+/* živé tělo a robot */
+.live .lrob{display:none;width:min(94vw,520px);height:min(46vh,430px);border-radius:28px}.live.robo .lrob{display:block}.live.robo .lorb{display:none}
+.live .lbtns{gap:clamp(8px,2.6vw,18px)}@media(max-width:480px){.live .lbtns .lb{width:58px;height:58px;flex:none}}
+.rlab{position:fixed;inset:0;z-index:45;background:var(--bg,#0b0d12);color:var(--tx,#fff);display:flex;flex-direction:column;animation:panelIn .28s ease-out;padding-top:var(--safe-t,0px)}.rlab.out{opacity:0;transition:opacity .22s}
+.rlab-t{display:flex;align-items:center;gap:10px;padding:10px 14px}.rlab-t h2{margin:0;font-size:19px;flex:1}.rlab-t select{max-width:46vw;height:44px;border-radius:12px;padding:0 10px;background:var(--card,#1b1b1e);color:inherit;border:1px solid rgba(128,140,160,.3);font:inherit;font-size:14px}
+.rlab-c{position:relative;flex:1;min-height:200px;margin:0 12px;border-radius:20px;overflow:hidden;background:#b9bec9}.rlab-c canvas{width:100%;height:100%;display:block}
+.rlab-b{position:absolute;left:12px;right:96px;top:12px;background:#fff;color:#14171f;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;line-height:1.4;max-height:44%;overflow:auto}.rlab-v{position:absolute;right:12px;top:12px;height:40px;padding:0 14px;border-radius:12px;border:0;background:rgba(12,16,26,.72);color:#fff;font:inherit;font-size:14px}
+.rlab-d{padding:10px 14px calc(12px + var(--safe-b,0px));max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}.rlab-s{min-height:22px;font-size:14px;opacity:.8;margin-bottom:8px}
+.rlab-ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.rlab-ch button{flex:none;height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(128,140,160,.35);background:none;color:inherit;font:inherit;font-size:14px}
+.rlab-r{display:flex;gap:14px;align-items:center}.rlab-p{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,42px);gap:4px;flex:none}.rlab-p button{border:0;border-radius:12px;background:var(--card,#1b1b1e);color:inherit;font-size:15px;touch-action:manipulation}.rlab-p button:active{transform:scale(.95)}
+.rlab-p [data-k=f]{grid-area:1/2}.rlab-p [data-k=l]{grid-area:2/1}.rlab-p .stop{grid-area:2/2}.rlab-p [data-k=r]{grid-area:2/3}.rlab-p [data-k=b]{grid-area:3/2}.rlab-p .stop{background:#e5383b;color:#fff;font-size:13px!important;font-weight:700;letter-spacing:-.3px}
+.rlab form{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.rlab form input{width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:1px solid rgba(128,140,160,.35);background:var(--card,#1b1b1e);color:inherit;padding:0 14px;font:inherit;font-size:16px}.rlab form div{display:flex;gap:8px}.rlab form button{flex:1;height:46px;border-radius:12px;border:1px solid rgba(128,140,160,.35);background:none;color:inherit;font:inherit;font-weight:600}.rlab form .go{background:var(--blue,#3e91ff);border-color:transparent;color:#fff}
+.rbk{border:1px solid rgba(128,140,160,.3);border-radius:16px;padding:12px 14px;margin:8px 0;max-width:460px}.rbk-h{display:flex;align-items:center;gap:12px}.rbk-h>div{flex:1;min-width:0}.rbk-h b{display:block}.rbk-h small{opacity:.7}.rbk-i svg{width:26px;height:26px}.rbk button{height:40px;padding:0 16px;border-radius:12px;border:0;background:var(--blue,#3e91ff);color:#fff;font:inherit;font-weight:600}.rbk button.stop{background:#e5383b}
+.rbk ol{margin:10px 0 0;padding-left:22px;font-size:14px}.rbk li{opacity:.6;margin:3px 0}.rbk li.bezi{opacity:1;font-weight:700}.rbk li.hotovo{opacity:1}.rbk li.stop{opacity:1;color:#ff7b7b}.rbk li[data-v]:after{content:" ("attr(data-v)")";opacity:.75}
+@media(min-width:900px){.rlab{flex-direction:row;flex-wrap:wrap}.rlab-t{width:100%}.rlab-c{height:calc(100vh - 90px);flex:1.6}.rlab-d{flex:1;align-self:center}}
 .live .lcam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;z-index:0;pointer-events:none}
 .live.seeing .lcam{opacity:.55}.live.seeing .lorb{transform:scale(.55);transition:transform .4s}
 .live>*:not(.lcam){position:relative;z-index:1}
@@ -2387,7 +2402,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798712755";</script>
+<script>window.ADX_BUILD="1798713876";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -2740,7 +2755,7 @@ window.shareChat=shareChat;
     v.innerHTML=`<div class="shtop"><svg viewBox="0 0 200 200" width="30" height="30"><use href="#logo"/></svg><div><b>${esc(data.title||"Sdílený chat")}</b><small>Sdíleno z AdrrexAI · jen pro čtení</small></div></div>
      <div class="shmsgs">${data.messages.map(m=>`<div class="shm ${m.role==="user"?"u":"a"}">${m.role==="user"?esc(m.content):`<div class="md">${md(m.content)}</div>`}</div>`).join("")}</div>
      <a class="shcta" href="${location.pathname}">${ico("planet")} Vyzkoušej AdrrexAI</a>`})}}
-function md(t){try{return DOMPurify.sanitize(marked.parse(t,{gfm:true,breaks:true}))}catch{return esc(t)}}
+function md(t){t=String(t??"").replace(/\[\s*n[aá]lada\s*:[^\]\n]{0,24}\]?\s*/gi,"");try{return DOMPurify.sanitize(marked.parse(t,{gfm:true,breaks:true}))}catch{return esc(t)}}
 function wordFade(d){const box=d.querySelector(".md");let i=0;const step=Math.max(8,Math.min(28,2200/Math.max(1,box.textContent.split(/\s+/).length)));
   const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("pre")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const n of nodes){const f=document.createDocumentFragment();for(const part of n.textContent.split(/(\s+)/)){if(!part)continue;if(/^\s+$/.test(part)){f.append(part);continue}
@@ -2774,7 +2789,7 @@ $("#msgs").addEventListener("click",async e=>{
     try{await navigator.clipboard.writeText(out);toast(sep===","?"CSV zkopírováno":"Tabulka zkopírována – vlož do Tabulek")}catch{toast("Kopírování není povoleno")}}
   if(b.dataset.act==="speak"){const m=b.closest(".m");if(speaking===m){stopSpeak();return}speakText(m.querySelector(".md").innerText,m,b)}
 });
-window.enhance=(...a)=>enhance(...a);function enhance(el){el.querySelectorAll("pre code.language-adrrex-image").forEach(c=>{try{const o=JSON.parse(c.textContent),f=document.createElement("figure");f.className="aimg";const im=new Image();im.alt=String(o.alt||o.prompt||"Ilustrace").slice(0,120);im.loading="lazy";im.onload=()=>{f.classList.add("ok");if(!f.querySelector(".wmx"))f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');if(!f.nextElementSibling?.classList.contains("polcap"))f.insertAdjacentHTML("afterend",'<div class="polcap">Vygenerováno přes <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a></div>')};im.onerror=()=>{f.innerHTML='<figcaption>Obrázek se nepodařilo vytvořit</figcaption>';f.classList.add("ok")};(()=>{const b0="https://image.pollinations.ai/prompt/"+encodeURIComponent(String(o.prompt||"").slice(0,400)),q=(w,h)=>b0+"?width="+w+"&height="+h+"&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0),hi=(window.planRank?.()||0)>=3;return polImg(hi?q(2560,1440):q(1920,1080)).catch(()=>hi?polImg(q(1920,1080)):Promise.reject())})().then(x=>im.src=x).catch(()=>im.onerror());f.append(im);f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');c.closest("pre").replaceWith(f)}catch{}});el.querySelectorAll("pre code.language-adrrex-ask").forEach(c=>{try{c.closest("pre").replaceWith(askCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-weather,pre code.language-weather").forEach(c=>{try{const t=c.textContent;let o;try{o=JSON.parse(t)}catch{const m=t.match(/place["']?\s*[:=]\s*["']?([^"'}\n,]*)/i);o={place:(m?m[1]:"").trim()}}c.closest("pre").replaceWith(weatherW(o||{place:""}))}catch(e){console.warn("weather",e)}});el.querySelectorAll("pre code.language-adrrex-edit").forEach(c=>{try{c.closest("pre").replaceWith(window.vedCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-sfx").forEach(c=>{try{c.closest("pre").replaceWith(window.sfxW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
+window.enhance=(...a)=>enhance(...a);function enhance(el){try{window.__robotEnh?.(el)}catch{}el.querySelectorAll("pre code.language-adrrex-image").forEach(c=>{try{const o=JSON.parse(c.textContent),f=document.createElement("figure");f.className="aimg";const im=new Image();im.alt=String(o.alt||o.prompt||"Ilustrace").slice(0,120);im.loading="lazy";im.onload=()=>{f.classList.add("ok");if(!f.querySelector(".wmx"))f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');if(!f.nextElementSibling?.classList.contains("polcap"))f.insertAdjacentHTML("afterend",'<div class="polcap">Vygenerováno přes <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a></div>')};im.onerror=()=>{f.innerHTML='<figcaption>Obrázek se nepodařilo vytvořit</figcaption>';f.classList.add("ok")};(()=>{const b0="https://image.pollinations.ai/prompt/"+encodeURIComponent(String(o.prompt||"").slice(0,400)),q=(w,h)=>b0+"?width="+w+"&height="+h+"&nologo=true&model=flux&safe=true&seed="+(Math.random()*1e6|0),hi=(window.planRank?.()||0)>=3;return polImg(hi?q(2560,1440):q(1920,1080)).catch(()=>hi?polImg(q(1920,1080)):Promise.reject())})().then(x=>im.src=x).catch(()=>im.onerror());f.append(im);f.insertAdjacentHTML("beforeend",'<span class="wmx"><img src="icon-192.png" alt="">AdrrexAI</span>');c.closest("pre").replaceWith(f)}catch{}});el.querySelectorAll("pre code.language-adrrex-ask").forEach(c=>{try{c.closest("pre").replaceWith(askCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-weather,pre code.language-weather").forEach(c=>{try{const t=c.textContent;let o;try{o=JSON.parse(t)}catch{const m=t.match(/place["']?\s*[:=]\s*["']?([^"'}\n,]*)/i);o={place:(m?m[1]:"").trim()}}c.closest("pre").replaceWith(weatherW(o||{place:""}))}catch(e){console.warn("weather",e)}});el.querySelectorAll("pre code.language-adrrex-edit").forEach(c=>{try{c.closest("pre").replaceWith(window.vedCard(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-sfx").forEach(c=>{try{c.closest("pre").replaceWith(window.sfxW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-action").forEach(c=>{try{c.closest("pre").replaceWith(actionW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-connect").forEach(c=>{try{c.closest("pre").replaceWith(connectW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll("pre code.language-adrrex-countdown").forEach(c=>{try{c.closest("pre").replaceWith(countdownW(JSON.parse(c.textContent)))}catch{}});el.querySelectorAll(".md table").forEach(tb=>{if(tb.parentElement.classList.contains("tbl"))return;const w=document.createElement("div");w.className="tbl";
   const rows=tb.rows.length-1,cols=tb.rows[0]?.cells.length||0;w.innerHTML=`<div class="tbar"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>Tabulka · ${rows}×${cols}</span><button data-act="tcopy">Kopírovat</button><button data-act="tcsv">CSV</button></div><div class="tscroll"></div>`;
   tb.replaceWith(w);w.querySelector(".tscroll").append(tb)});
 el.querySelectorAll("pre code.language-adrrex-demo").forEach(c=>{try{const x=demoCard(JSON.parse(c.textContent).id);if(x)c.closest("pre").replaceWith(x)}catch{}});
@@ -2888,7 +2903,7 @@ async function ask(text,opt={}){
   if(!opt.autofix)AUTOFIX_N=0;window.AUTOFIX_ARM=mode==="code";busy=true;let stopRes;const stopP=new Promise(r=>stopRes=r);window.__stopGen=()=>stopRes({stopped:true});{const sbt=$("#sendBtn");sbt.disabled=false;sbt.classList.add("is-stop");sbt.setAttribute("aria-label","Zastavit generování");sbt.title="Zastavit"}follow=true;MASCOT?.("think");SND("send");try{navigator.vibrate?.(12)}catch{}const att=opt.att||[];
   const um=opt.agentTurn&&opt.agentTurn.i>0?{m:document.createElement("div")}:addMsg("user",text,opt.voice?"voice":"");if(att.length){const g=document.createElement("div");g.className="matt";g.innerHTML=att.map(a=>a.prev?`<img src="${a.prev}" alt="${esc(a.name)}">`:/audio\//.test(a.mime||"")||(a.vprev&&/video\//.test(a.mime||""))?attCard(a):`<span>${a.text!=null?"📄":/pdf/.test(a.mime)?"📕":"🎬"} ${esc(a.name)}</span>`).join("");(um.m||um).prepend(g)}
   const known=att.filter(a=>FMAP.get(a.hash)),fresh=att.filter(a=>!FMAP.get(a.hash));
-  const AT=opt.agentTurn;if(AT)window.__agentCur=AT;const fullText=await MUSICCTX()+WIDGETCTX(text)+OFFICECTX(text)+(await CONNCTX(text))+STRIHCTX(text)+SUPPORTCTX(text)+(await UICTX(text))+MOTIONCTX(text)+FMAPCTX(text)+POSTERCTX(text)+DESIGNCTX(text)+THREEDCTX(text)+(opt.vg?VG_GUIDE(opt.vg)+"\n\nZadání uživatele: ":"")+(AT&&AT.i>0?`<agent-ctx>Pokračuje společný chat. Teď odpovídáš ty, ${AT.a.name}. Ostatní agenti už odpověděli:\n${AT.others.map(o=>"- "+o.name+": "+o.reply).join("\n")}\nKdyž někdo z nich něco navrhl, nabídl nebo se zeptal, NEIGNORUJ to: oslov ho jménem a zareaguj (souhlas, nesouhlas nebo doplnění). Pak odpověz uživateli po svém a stručně, neopakuj ostatní.</agent-ctx>`:text)+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
+  const AT=opt.agentTurn;if(AT)window.__agentCur=AT;const fullText=await MUSICCTX()+WIDGETCTX(text)+OFFICECTX(text)+(await CONNCTX(text))+STRIHCTX(text)+SUPPORTCTX(text)+(await UICTX(text))+MOTIONCTX(text)+FMAPCTX(text)+POSTERCTX(text)+DESIGNCTX(text)+THREEDCTX(text)+(window.ZIVECTX?.(text,opt)||"")+(opt.vg?VG_GUIDE(opt.vg)+"\n\nZadání uživatele: ":"")+(AT&&AT.i>0?`<agent-ctx>Pokračuje společný chat. Teď odpovídáš ty, ${AT.a.name}. Ostatní agenti už odpověděli:\n${AT.others.map(o=>"- "+o.name+": "+o.reply).join("\n")}\nKdyž někdo z nich něco navrhl, nabídl nebo se zeptal, NEIGNORUJ to: oslov ho jménem a zareaguj (souhlas, nesouhlas nebo doplnění). Pak odpověz uživateli po svém a stručně, neopakuj ostatní.</agent-ctx>`:text)+fresh.filter(a=>a.text!=null).map(a=>`\n\n📄 Soubor ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``).join("")+known.map(a=>`\n\n🗂️ Soubor ${a.name} už znáš z mapy souborů (stejný obsah, znovu ho nečtu). Co v něm je: ${FMAP.get(a.hash).sum}`).join("");
   const files=fresh.filter(a=>a.data).map(a=>({name:a.name,mime:a.mime,data:a.data}));/* Obrázek z předchozí zprávy: server si obrázky nepamatuje, tak ho při navazující otázce pošleme znovu (max 10 min, stejná konverzace) */
   try{const L=window.__lastImgs;if(files.some(f=>/^image\//.test(f.mime)))window.__lastImgs={conv:convId,t:Date.now(),f:files.filter(f=>/^image\//.test(f.mime)).slice(0,2)};
    else if(!files.length&&L&&(L.conv===convId||L.conv===null)&&Date.now()-L.t<6e5&&!opt.agentTurn&&!opt.autofix&&/obr[aá]z|fotk|fotc|sn[ií]mk|na tom|na n[ěe]m|tam vid|co (je|to) (to|tam)|pozn[aá]|jak[éy] (je )?plem|image|picture|photo/i.test(text))files.push(...L.f)}catch{}if(known.length)toast("🗂️ "+known.map(a=>a.name).join(", ")+": už znám z mapy souborů, posílám jen shrnutí");
@@ -2899,12 +2914,12 @@ async function ask(text,opt={}){
   let reply=null;const gT=setTimeout(()=>offerGame(t),mode==="agent"?2500:6000);
   const sendMode=opt.vg?"code":(mode==="chat"&&/(ud[eě]lej|vytvo[řr]|naprogramuj|napi[šs]|postav|vyrob)\b.{0,60}(had[a]?\b|plak[áa]t|let[áa]k|pozv[áa]nk|diplom|p[íi]sni[čc]k|p[íi]se[ňn]|song|melodi|beat|hudb|snake|tetris|flappy|pong|pi[šs]kvork|hr(u|a|y|ičk)|aplikac|appk|web|str[áa]nk|kalkula[čc]k|html|program|k[óo]d|skript)/i.test(String(text)))?"code":mode;window.AUTOFIX_ARM=window.AUTOFIX_ARM||sendMode==="code";
   const runId=Math.random().toString(36).slice(2)+Date.now().toString(36);const liveStop=sendMode==="agent"?agentLive(t,runId,String(text)):chatLive(t,runId,()=>clearInterval(tkT));
-  try{const {data,error,stopped}=await Promise.race([sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,research:(window.__research&&sendMode!=="agent"&&(setTimeout(()=>{window.__research=false;document.getElementById("resBtn")?.classList.remove("on")},0),true))||undefined,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(window.__agentPersona?.(sendMode)||"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:MTIER()}}),stopP]);if(stopped){const md=t.m.querySelector(".md");md?.querySelector(".tk-cur")?.remove();throw {stopped:true,partial:md&&!md.querySelector(".think2")?md.innerText.trim():""}}
+  try{const {data,error,stopped}=await Promise.race([sb.functions.invoke("chat",{body:{conversation_id:convId,message:fullText,mode:sendMode,research:(window.__research&&sendMode!=="agent"&&(setTimeout(()=>{window.__research=false;document.getElementById("resBtn")?.classList.remove("on")},0),true))||undefined,instructions:(((opt.att||[]).some(x=>/video/.test(x.mime||""))&&/(uprav|udělej|vytvoř|sestříh|stříh|edit|trailer|titulk|zkra|video|náhledov)/i.test(String(text))&&(window.__lastVideos=(opt.att||[]).filter(x=>/video/.test(x.mime||"")&&x.vprev).map(x=>({url:x.vprev,name:x.name})),window.VED_GUIDE)?window.VED_GUIDE+"\n":"")+((window.SFX_RE&&window.SFX_RE.test(String(text)))?window.SFX_GUIDE+"\n":"")+(window.__agentPersona?.(sendMode)||"")+(PREF.instr||"")).slice(0,1500)||undefined,learn:PREF.learn!==false,senior:PREF.skin==="senior"||undefined,files,run_id:runId||undefined,device:window.Capacitor?.isNativePlatform?.()?"android":"web",tier:opt.live&&/pro|ultra/.test(MTIER())?"smart":MTIER()}}),stopP]);if(stopped){const md=t.m.querySelector(".md");md?.querySelector(".tk-cur")?.remove();throw {stopped:true,partial:md&&!md.querySelector(".think2")?md.innerText.trim():""}}
     if(error){let msg=error.message,st=error.context?.status;try{msg=(await error.context.json()).error||msg}catch{}
       if(st===401&&!opt.retried){const {data:rs,error:re}=await sb.auth.refreshSession();if(!re&&rs?.session){t.remove();clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;$("#sendBtn").disabled=false;return ask(text,{...opt,retried:true})}
         toast("Přihlášení vypršelo – přihlas se prosím znovu");try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{};setTimeout(()=>location.reload(),1500);msg="Přihlášení vypršelo, přihlas se znovu."}
       throw new Error(msg)}
-    if(convId!==data.conversation_id){convKind=kindOf(sendMode);if(convKind==="agent")sb.from("conversations").update({kind:"agent"}).eq("id",data.conversation_id).then(()=>{},()=>{})}convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply=AXFIX(data.reply);try{fresh.forEach(a=>a.hash&&FMAP.put(a,data.reply))}catch{}const w=addMsg("assistant",data.reply,AT?AT.a.name+" · agent":MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);try{window.__band.push(text,data.reply)}catch{}try{if(/let[aá]k|plak[aá]t|pozv[aá]nk|banner|diplom/i.test(text)||/```adrrex-letak/.test(data.reply))autoPng(w,data.reply)}catch{}try{if(/```adrrex-nastroj/.test(data.reply))autoTool(w,data.reply)}catch{}try{if(/```adrrex-widget/.test(data.reply))autoWidget(w,data.reply)}catch{}try{if(/```adrrex-(scena|strih)/i.test(data.reply)||/\b3d\b|realisti|three|unreal|cinemati|mp4|video|animac|film/i.test(text)&&/```html[\s\S]*(<canvas|three)/i.test(data.reply))(w.__ask=text,/```adrrex-strih/.test(data.reply)?autoStrih(w,data.reply):autoVideo(w,data.reply))}catch{}if(AT){try{w.m.style.borderLeft="3px solid "+(AT.a.color||"#8b5cff")}catch{}}w.m.querySelector(".md")?.classList.add("fresh");try{if(/^(uk[aá]zky|interaktivn[ií] uk[aá]zky|u[čc]en[ií])\s*\??$/i.test(String(text||"").trim()))w.m.querySelector(".md").append(demoGallery());else if(!w.m.querySelector(".democ")){const qq=String(text||"");for(const id in DEMOS)if(DEMOS[id].re.test(qq)){const dc=demoCard(id);if(dc)w.m.querySelector(".md").append(dc);break}}}catch{}try{presHook(text,data.reply,w.m)}catch{}if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.thinking){const th=document.createElement("details");th.className="thk";th.innerHTML=`<summary><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Přemýšlení · ${Math.max(1,Math.round((data.think_ms||0)/1000))} s</summary><div class="thk-b">${esc(data.thinking).replace(/\n/g,"<br>")}</div>`;w.m.querySelector(".md")?.before(th)}if(data.steps?.length)renderSteps(w.m,data.steps);try{srcFooter(w.m,data)}catch{}if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
+    if(convId!==data.conversation_id){convKind=kindOf(sendMode);if(convKind==="agent")sb.from("conversations").update({kind:"agent"}).eq("id",data.conversation_id).then(()=>{},()=>{})}convId=data.conversation_id;t.remove();useCredit(data.cost?.total??Math.round(Math.min(5,(PREF.model==="fast"?.25:.5)+String(data.reply||"").length/5000)*10)/10);reply=data.reply=AXFIX(data.reply);try{fresh.forEach(a=>a.hash&&FMAP.put(a,data.reply))}catch{}const w=addMsg("assistant",data.reply,AT?AT.a.name+" · agent":MODES[mode].name==="AdrrexAI"?"AdrrexAI":MODES[mode].name+" · AdrrexAI",true);if(!opt.robot)w.m.querySelector(".rbk")?._run?.();try{window.__band.push(text,data.reply)}catch{}try{if(/let[aá]k|plak[aá]t|pozv[aá]nk|banner|diplom/i.test(text)||/```adrrex-letak/.test(data.reply))autoPng(w,data.reply)}catch{}try{if(/```adrrex-nastroj/.test(data.reply))autoTool(w,data.reply)}catch{}try{if(/```adrrex-widget/.test(data.reply))autoWidget(w,data.reply)}catch{}try{if(/```adrrex-(scena|strih)/i.test(data.reply)||/\b3d\b|realisti|three|unreal|cinemati|mp4|video|animac|film/i.test(text)&&/```html[\s\S]*(<canvas|three)/i.test(data.reply))(w.__ask=text,/```adrrex-strih/.test(data.reply)?autoStrih(w,data.reply):autoVideo(w,data.reply))}catch{}if(AT){try{w.m.style.borderLeft="3px solid "+(AT.a.color||"#8b5cff")}catch{}}w.m.querySelector(".md")?.classList.add("fresh");try{if(/^(uk[aá]zky|interaktivn[ií] uk[aá]zky|u[čc]en[ií])\s*\??$/i.test(String(text||"").trim()))w.m.querySelector(".md").append(demoGallery());else if(!w.m.querySelector(".democ")){const qq=String(text||"");for(const id in DEMOS)if(DEMOS[id].re.test(qq)){const dc=demoCard(id);if(dc)w.m.querySelector(".md").append(dc);break}}}catch{}try{presHook(text,data.reply,w.m)}catch{}if(data.cost?.items){const f=n=>String(n).replace(".",","),cc=document.createElement("details");cc.className="costc";cc.innerHTML=`<summary>${f(data.cost.total)} kreditu</summary>${data.cost.items.map(x=>`<div><span>${esc(x.n)}</span><b>${f(x.c)}</b></div>`).join("")}`;w.m.append(cc)}if(data.thinking){const th=document.createElement("details");th.className="thk";th.innerHTML=`<summary><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Přemýšlení · ${Math.max(1,Math.round((data.think_ms||0)/1000))} s</summary><div class="thk-b">${esc(data.thinking).replace(/\n/g,"<br>")}</div>`;w.m.querySelector(".md")?.before(th)}if(data.steps?.length)renderSteps(w.m,data.steps);try{srcFooter(w.m,data)}catch{}if(NATIVE)w.m.querySelectorAll(".actw").forEach((a,i)=>i<2&&a._run?.());if(PREF.autoread&&!opt.live)speakText(data.reply,w.m);try{navigator.vibrate?.([8,40,8])}catch{}
   }catch(err){t.remove();if(err?.stopped){reply=null;addMsg("assistant",(err.partial?err.partial+"\n\n":"")+"*Generování jsi zastavil.*")}else addMsg("assistant","⚠️ "+err.message)}
   window.__agentCur=null;clearTimeout(gT);endGame();liveStop?.();clearInterval(thT);clearInterval(tkT);busy=false;window.__stopGen=null;{const sbt=$("#sendBtn");sbt.classList.remove("is-stop");sbt.setAttribute("aria-label","Odeslat");sbt.title=""}MASCOT?.(reply?"happy":"sad");if(!/```(adrrex-scena|html)/.test(String(reply||"")))LMUS.stop();SND(reply?"recv":"err");$("#sendBtn").disabled=false;try{reply&&window.workDone&&window.workDone({title:"AdrrexAI má hotovo",body:String(reply).replace(/```[\s\S]*?```/g," ").replace(/[#*_`>\[\]]/g,"").replace(/\s+/g," ").trim().slice(0,110)||"Odpověď je připravená.",chat:__cv,now:convId})}catch{}return reply;
 }
@@ -3079,6 +3094,7 @@ function openVoices(){
   stage.addEventListener("pointerup",endSw);stage.addEventListener("pointercancel",()=>{sx=null});
   const key=e=>{if(!p.isConnected)return;if(e.key==="ArrowLeft"&&tgt>0)pick(tgt-1);if(e.key==="ArrowRight"&&tgt<1)pick(tgt+1)};addEventListener("keydown",key);const close=()=>{alive=false;removeEventListener("keydown",key);cancelAnimationFrame(raf);tok++;stopSpeak?.();try{gl?.dispose()}catch{}p.classList.add("out");setTimeout(()=>p.remove(),320)};
   const cycle=(arr,k,el)=>{const i=arr.findIndex(x=>String(x[0])===String(VSET[k]));VSET[k]=arr[(i+1)%arr.length][0];save();el.querySelector(".val").textContent=nm(arr,VSET[k])+" ⇅";say()};
+  {const hh=document.createElement("div");p.querySelector(".v3stage").after(hh);window.hlasKarta?.(hh)}
   p.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){pick(+d.dataset.d);return}const b=e.target.closest("button");if(!b)return;if(b.dataset.cl){const on=VSET.voice===b.dataset.cl;VSET.voice=on?"adrrex":b.dataset.cl;save();p.querySelectorAll("[data-cl]").forEach(x=>x.querySelector(".val").textContent=VSET.voice===x.dataset.cl?"Zapnuto":"Vybrat");if(!on)speakText(b.dataset.cl==="c_robot"?"Ahoj, já jsem Robot.":"Ahoj, tady Adrrex.");return}const a=b.dataset.a;
     if(a==="x")close();if(a==="say")say();if(a==="prev"&&tgt>0)pick(tgt-1);if(a==="next"&&tgt<1)pick(tgt+1);if(a==="lang")cycle(LANGS,"lang",b);if(a==="speed")cycle(SPEEDS,"speed",b);
     if(a==="dict"){const o=[["auto","Automaticky"],...LANGS];const i=o.findIndex(x=>x[0]===VSET.dict);VSET.dict=o[(i+1)%o.length][0];save();b.querySelector(".val").textContent=o.find(x=>x[0]===VSET.dict)[1]+" ›"}
@@ -3151,8 +3167,8 @@ const VOICES=[
 let VSET={voice:"adrrex",sys:"",lang:"cs-CZ",speed:1,dict:"auto"};try{VSET={...VSET,...JSON.parse(localStorage.getItem("adrrex-voice")||"{}")}}catch{}
 const curVoice=()=>VOICES.find(v=>v.id===VSET.voice)||VOICES[0];
 function pickVoice(){const vs=speechSynthesis.getVoices(),L=VSET.lang.slice(0,2);return vs.find(v=>v.name===VSET.sys)||vs.find(v=>v.lang.startsWith(L)&&/google/i.test(v.name))||vs.find(v=>v.lang.startsWith(L))||null}
-function stopSpeak(){try{window.__cloneAud?.pause();window.__cloneAud=null;window.__cloneTok=(window.__cloneTok||0)+1}catch{}try{speechSynthesis.cancel()}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.stopSpeak?.()}catch{}try{TALK.off()}catch{}document.querySelector(".spill")?.remove();document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
-function speakText(text,m,btn){return new Promise(res=>{const D=window.Capacitor?.Plugins?.AdrrexDevice;
+function stopSpeak(){try{HL.m?.ticho()}catch{}try{window.__cloneAud?.pause();window.__cloneAud=null;window.__cloneTok=(window.__cloneTok||0)+1}catch{}try{speechSynthesis.cancel()}catch{}try{window.Capacitor?.Plugins?.AdrrexDevice?.stopSpeak?.()}catch{}try{TALK.off()}catch{}document.querySelector(".spill")?.remove();document.querySelectorAll('[data-act="speak"]').forEach(x=>x.textContent="🔊 Přečíst");speaking=null}
+function speakText(text,m,btn){text=String(text).replace(/```adrrex-robot[\s\S]*?(```|$)/g," ").replace(/\[\s*n[aá]lada\s*:[^\]\n]{0,24}\]?\s*/gi,"");return new Promise(res=>{if(HL.chci()&&HL.hotov()){stopSpeak();speaking=m||"live";TALK.on();if(btn)btn.textContent="⏹ Zastavit";let nt=0;HL.m.rekni(text.replace(/```[\s\S]*?(```|$)/g,"").slice(0,4000),{rychlost:+VSET.speed||1,onHlas:l=>{bumpLevel(l);if(Date.now()-nt>300){nt=Date.now();window.__ttsTick?.()}}}).catch(e=>toast("Hlas: "+e.message)).finally(()=>{TALK.off();if(btn)btn.textContent="🔊 Přečíst";if(speaking===(m||"live"))speaking=null;res()});return}const D=window.Capacitor?.Plugins?.AdrrexDevice;
   {const V=curVoice();if(V.clone&&window.adrrexDesktop?.ttsClone){stopSpeak();const my=window.__cloneTok;speaking=m||"live";if(btn)btn.textContent="⏹ Zastavit";
     const end=()=>{clearInterval(iv);try{TALK.off()}catch{}if(btn)btn.textContent="🔊 Přečíst";if(window.__cloneTok===my)speaking=null;res()};let iv=0;
     try{window.adrrexDesktop.onTtsProgress?.(p=>{if(p?.label&&!p.done)toast(p.label+"…")})}catch{}
@@ -3175,10 +3191,10 @@ try{speechSynthesis.onvoiceschanged=()=>{}}catch{}
 $("#liveBtn").onclick=()=>{
   const L=document.createElement("div");L.className="live";
   L.innerHTML=`<div class="ltop"><span class="lbadge">● LIVE</span><button class="lvoice" data-a="voice">🔊 ${esc(curVoice().name)}</button></div>
-    <div class="lorb" data-s="listen"><canvas class="sorb"></canvas></div>
+    <div class="lorb" data-s="listen"><canvas class="sorb"></canvas></div><canvas class="lrob"></canvas>
     <div class="lstate">Poslouchám…</div><div class="ltx" id="ltx"><div class="lhint">Mluv, já poslouchám 🎙️</div></div>
     <video class="lcam" playsinline muted autoplay></video>
-    <div class="lbtns"><button class="lb" data-a="cam" aria-label="Kamera"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></button>
+    <div class="lbtns"><button class="lb" data-a="robot" aria-label="Robot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M9 13v1.5M15 13v1.5M2 12v3M22 12v3"/></svg></button><button class="lb" data-a="cam" aria-label="Kamera"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></button>
     <button class="lb" data-a="screen" aria-label="Sdílet obrazovku"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
     <button class="lb" data-a="mute" aria-label="Ztlumit"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     <button class="lb end" data-a="end" aria-label="Ukončit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
@@ -3199,21 +3215,31 @@ $("#liveBtn").onclick=()=>{
   const say=(who,text,words)=>{tx.querySelector(".lhint")?.remove();const b=document.createElement("div");b.className="lb2 "+who;
     if(words){const w=text.split(/(\s+)/);b.innerHTML=w.map(x=>/\s/.test(x)?x:`<span class="lw">${esc(x)}</span>`).join("")}else b.textContent=text;
     tx.append(b);while(tx.children.length>6)tx.firstChild.remove();tx.scrollTop=tx.scrollHeight;return b};
-  const line={set textContent(v){say("sys",v)}};let alive=true,muted=false,rec=null,lastBlob=null;
+  const line={set textContent(v){say("sys",v)}};let alive=true,muted=false,rec=null,lastBlob=null,R=null,ml=null;const AND=/Android/i.test(navigator.userAgent);try{HL.m?.audio()}catch{}ROBO.nacti().catch(()=>{});
+  const onHlas=l=>{bumpLevel(l);R?.hlas(l)};const naladit=async n=>{const M=await RMOD();const x=M.naladaOf(n);R?.nalada(x);ml?.nalada(x)};
+  const telo=async(on,pam=true)=>{L.classList.toggle("robo",on);L.querySelector('[data-a="robot"]').classList.toggle("on",on);if(pam)try{localStorage.setItem("adrrex-telo",on?"1":"")}catch{}if(on&&!R){try{const M=await RMOD();R=await M.vytvor(L.querySelector(".lrob"),{pohled:"tvar"});if(!alive){R.zrus();R=null;return}const o=R.proved.bind(R);R.proved=async(a,f)=>{R.pohled("mistnost");try{return await o(a,f)}finally{setTimeout(()=>R?.pohled("tvar"),1200)}};ROBO.sim=R}catch(e){L.classList.remove("robo");toast("Robot se nenačetl: "+e.message)}}else if(!on&&R){if(ROBO.sim===R)ROBO.sim=null;R.zrus();R=null;const c=L.querySelector(".lrob"),n=c.cloneNode();c.replaceWith(n)}};
+  /* na počítači jde AI skočit do řeči (na Androidu by slyšela sama sebe) */
+  const skok=async()=>{if(AND||!HL.hotov())return()=>{};let st=null,ac=null,k=0,od=0;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});if(k)throw 0;ac=new AudioContext();const a=ac.createAnalyser();a.fftSize=512;ac.createMediaStreamSource(st).connect(a);const u=new Uint8Array(512);const t=()=>{if(k)return;a.getByteTimeDomainData(u);let q=0;for(const v of u)q+=((v-128)/128)**2;if(Math.sqrt(q/512)>.07){od=od||Date.now();if(Date.now()-od>320){ml?.stop();return}}else od=0;setTimeout(t,40)};t()}catch{}return()=>{k=1;st?.getTracks().forEach(x=>x.stop());ac?.close().catch(()=>{})}};
+  const rekniVse=async(text,n)=>{ml=mluvka({onHlas,onVeta:t=>say("ai",t)});await naladit(n);set("speak","Mluvím… (ťukni = stop)");ml.text(text,true);await ml.done};
   const set=(s,t)=>{orb.dataset.s=s;st.textContent=t};
-  let ticho=0;const zavreno=()=>!L.isConnected||L.classList.contains("out");const loop=async()=>{while(alive){if(zavreno()){alive=false;clearInterval(ringT);stopV();break}if(document.hidden){await new Promise(r=>setTimeout(r,500));continue}if(muted){await new Promise(r=>setTimeout(r,300));continue}
-      set("listen","Poslouchám…");rec=recorder({auto:true,waitMs:12000,silenceMs:1100,maxMs:45000,guard:()=>alive&&!zavreno()});const blob=await rec.done;rec=null;lastBlob=blob;if(!alive)break;if(!blob){if(!muted&&!document.hidden&&++ticho>=3){ticho=0;muted=true;L.querySelector('[data-a="mute"]').classList.add("off");set("idle","Mikrofon je vypnutý. Ťukni na kouli a mluv")}continue}ticho=0;
+  let ticho=0;const zavreno=()=>!L.isConnected||L.classList.contains("out");const loop=async()=>{try{if(localStorage.getItem("adrrex-telo"))await telo(true)}catch{}if(alive){const[v,n]=VITEJ();await rekniVse(v,n)}while(alive){if(zavreno()){alive=false;clearInterval(ringT);stopV();break}if(document.hidden){await new Promise(r=>setTimeout(r,500));continue}if(muted){await new Promise(r=>setTimeout(r,300));continue}
+      set("listen","Poslouchám…");R?.poslouchej(true);rec=recorder({auto:true,waitMs:12000,silenceMs:850,maxMs:45000,guard:()=>alive&&!zavreno()});const blob=await rec.done;rec=null;lastBlob=blob;R?.poslouchej(false);if(!alive)break;if(!blob){R?.nalada(ticho?"unava":"zvedavost");if(!muted&&!document.hidden&&++ticho>=3){ticho=0;muted=true;L.querySelector('[data-a="mute"]').classList.add("off");set("idle","Mikrofon je vypnutý. Ťukni na kouli a mluv")}continue}ticho=0;
       set("think","Rozumím…");let q="";try{q=await transcribe(blob)}catch(e){line.textContent=e.message;await new Promise(r=>setTimeout(r,1500));continue}
-      if(!q||q.length<2)continue;say("me",q);set("think","Přemýšlím…");const fr=frame();const au=fr?await window.adrBlobAtt(lastBlob,"zvuk-z-okoli.webm"):null;const r=await ask(fr?q+"\n\n(Právě vidíš živý obraz z "+(L.querySelector('[data-a="screen"]').classList.contains("on")?"obrazovky":"kamery")+": kontaktní arch posledních několika sekund, snímky po řadě"+(au?" a nahrávku zvuku, který jsi právě slyšel. Vnímej pohyb i zvuk (řeč, hudba, zvuky okolí)":"")+" – odpověz podle toho, co se děje.)":q,{voice:true,live:true,att:fr?[fr,...(au?[au]:[])]:[]});if(!alive)break;
-      if(r){set("speak","Mluvím… (ťukni na kouli = stop)");const shown=r.replace(/```[\s\S]*?```/g,"(kód je v chatu)").replace(/[*#_`>|]/g,"").trim();const bb=say("ai",shown.slice(0,600)+(shown.length>600?"…":""),true);
-        const ws=[...bb.querySelectorAll(".lw")];let wi=0;let ticked=0;window.__ttsTick=()=>{ticked++;if(ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}};
-        const fb=setInterval(()=>{if(!ticked&&ws[wi]){ws[wi++].classList.add("on");tx.scrollTop=tx.scrollHeight}},380);
-        await speakText(r);clearInterval(fb);window.__ttsTick=null;ws.forEach(x=>x.classList.add("on"))}}};
+      if(!q||q.length<2)continue;say("me",q);if(STOP_RE.test(q)){ROBO.stop();set("listen","Zastaveno");continue}
+      set("think","Přemýšlím…");R?.nalada("premysleni");const fr=frame();const au=fr?await window.adrBlobAtt(lastBlob,"zvuk-z-okoli.webm"):null;
+      let nz=false;ml=mluvka({onHlas,onVeta:t=>{set("speak","Mluvím… (ťukni = stop)");say("ai",t)}});const M=ml;
+      const cast=(tx,fin)=>{if(!nz){const m=/\[\s*n[aá]lada\s*:?\s*([^\]\n]+)\]/i.exec(tx);if(m||fin||tx.length>60){nz=true;naladit(m?.[1]||"klid")}}if(nz||fin)M.text(tx,fin)};window.__livePart=tx=>cast(tx,false);
+      const m0=mode;if(mode==="agent")mode="chat";let r=null;try{r=await ask(fr?q+"\n\n(Právě vidíš živý obraz z "+(L.querySelector('[data-a="screen"]').classList.contains("on")?"obrazovky":"kamery")+": kontaktní arch posledních několika sekund, snímky po řadě"+(au?" a nahrávku zvuku, který jsi právě slyšel. Vnímej pohyb i zvuk (řeč, hudba, zvuky okolí)":"")+" – odpověz podle toho, co se děje.)":q,{voice:true,live:true,att:fr?[fr,...(au?[au]:[])]:[]})}finally{mode=m0;window.__livePart=null}if(!alive){M.stop();break}
+      if(!r){M.stop();await rekniVse("Promiň, teď se mi to nepovedlo. Zkus to říct znovu.","smutek");continue}
+      const pust=await skok();cast(r,true);await M.done;pust();
+      for(let i=0;i<240&&alive&&window.__robotBezi;i++)await new Promise(z=>setTimeout(z,250));
+      const vy=window.__robotVysl;window.__robotVysl=null;const zl=(vy||[]).filter(x=>x.vysledek&&x.vysledek!=="hotovo");if(alive&&zl.length)await rekniVse(zl[zl.length-1].vysledek.replace(/^./,c=>c.toUpperCase())+".","zvedavost")}};
   L.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.a==="end"){alive=false;clearInterval(ringT);rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
+    if(b.dataset.a==="robot"){telo(!L.classList.contains("robo"));return}
+    if(b.dataset.a==="end"){alive=false;ml?.stop();ROBO.stop();telo(false,false);clearInterval(ringT);rec?.cancel();stopSpeak();L.classList.add("out");setTimeout(()=>L.remove(),300)}
     if(b.dataset.a==="voice"){openVoices();return}
     if(b.dataset.a==="mute"){muted=!muted;b.classList.toggle("off",muted);if(muted){rec?.cancel();set("idle","Ztlumeno")}}};
-  orb.onclick=()=>{if(orb.dataset.s==="speak")stopSpeak();else if(muted){muted=false;L.querySelector('[data-a="mute"]').classList.remove("off")}};
+  L.addEventListener("click",e=>{if(e.target.closest(".lrob"))orb.onclick()});orb.onclick=()=>{if(orb.dataset.s==="speak")ml?.stop();else if(muted){muted=false;L.querySelector('[data-a="mute"]').classList.remove("off")}};
   loop();
 };
 
@@ -3867,55 +3893,282 @@ const robotNodes=new Map();
 function hexToken(){const a=new Uint8Array(24);crypto.getRandomValues(a);return[...a].map(b=>b.toString(16).padStart(2,"0")).join("")}
 async function deviceFor(n){const {data}=await sb.from("robot_devices").select("*").eq("node_id",n.data.id).maybeSingle();return data||null}
 const isOnline=d=>d?.last_seen&&Date.now()-new Date(d.last_seen).getTime()<20000;
-function pyCode(dev){return `# AdrrexAI Robot – spojovací program (Python 3)
+function pyCode(dev){return `# AdrrexAI Robot – Raspberry Pi (Python 3)
 # ⚡ Powered by AdrrexAI
-import time
+# Instalace: pip install requests gpiozero lgpio
+# Bez motorů jede v režimu NANEČISTO: pohyby jen vypisuje.
+import json, threading, time
 import requests
 
 URL = "${ROBOT_URL}"
 TOKEN = "${dev.token}"  # tajný klíč robota – nikomu ho neposílej
 H = {"x-robot-token": TOKEN, "Content-Type": "application/json"}
 
+# ---- NASTAV SI PODLE SEBE (čísla GPIO) ----
+LEVY = (17, 18)        # levý motor: vpřed, vzad (driver L298N / TB6612)
+PRAVY = (22, 23)       # pravý motor: vpřed, vzad
+ULTRAZVUK = (24, 25)   # HC-SR04: ECHO (přes dělič na 3,3 V!), TRIG
+SERVO = 12             # servo ruky, nebo None
+RYCHLOST = 0.25        # kolik metrů ujede za 1 s při výkonu VYKON (změř metrem)
+OTACENI = 120          # o kolik stupňů se otočí za 1 s
+VYKON = 0.5            # 0–1, začni nízko
+MIN_CM = 20            # blíž k překážce nepojede
 
-def proved(prikaz: str) -> str:
-    """Sem napiš, co má robot udělat. Vrať krátký text s výsledkem."""
+try:
+    from gpiozero import AngularServo, DistanceSensor, Robot
+    motory = Robot(left=LEVY, right=PRAVY)
+    cidlo = DistanceSensor(echo=ULTRAZVUK[0], trigger=ULTRAZVUK[1], max_distance=3)
+    servo = AngularServo(SERVO, min_angle=0, max_angle=180) if SERVO else None
+except Exception as e:
+    print("Režim nanečisto:", e)
+    motory = cidlo = servo = None
+
+STOP = threading.Event()
+
+
+def cm():
+    return cidlo.distance * 100 if cidlo else 999
+
+
+def bez_motoru():
+    if motory:
+        motory.stop()
+
+
+def pohyb(smer, sekund, hlidej=False):
+    """Hýbe se po kouskách, aby šel kdykoli zastavit."""
+    konec = time.monotonic() + min(sekund, 15)
+    if motory:
+        getattr(motory, smer)(VYKON)
+    else:
+        print("  nanečisto:", smer, round(sekund, 1), "s")
+    try:
+        while time.monotonic() < konec:
+            if STOP.is_set():
+                return "zastaveno"
+            if hlidej and cm() < MIN_CM:
+                return "zastavil jsem, přede mnou je překážka"
+            time.sleep(0.03)
+    finally:
+        bez_motoru()
+    return "hotovo"
+
+
+def krok(s):
+    a = s.get("a")
+    if a == "jed":
+        m = max(-3, min(3, float(s["m"])))
+        return pohyb("forward" if m > 0 else "backward", abs(m) / RYCHLOST, m > 0)
+    if a == "toc":
+        st = max(-360, min(360, float(s["st"])))
+        return pohyb("right" if st > 0 else "left", abs(st) / OTACENI)
+    if a == "mer":
+        return "přede mnou je volno %d cm" % cm()
+    if a in ("mavej", "ruka") and servo:
+        for u in ([150, 100] * 3 + [0] if a == "mavej" else [s.get("uhel", 90)]):
+            if STOP.is_set():
+                return "zastaveno"
+            servo.angle = max(0, min(180, u))
+            time.sleep(0.3)
+        return "hotovo"
+    if a == "tanec":
+        for smer in ("left", "right", "right", "left"):
+            v = pohyb(smer, 0.4)
+            if v != "hotovo":
+                return v
+        return "hotovo"
+    if a == "cekej":
+        STOP.wait(min(10, float(s.get("s", 1))))
+        return "hotovo"
+    if a == "rekni":
+        print("ROBOT:", s.get("t"))
+        return "hotovo"
+    return "tohle tělo neumí: " + str(a)
+
+
+def proved(prikaz):
+    if prikaz.startswith("AKCE:"):
+        v = "hotovo"
+        for s in json.loads(prikaz[5:]):
+            v = krok(s)
+            if v != "hotovo" and s.get("a") in ("jed", "toc", "tanec"):
+                break
+        return v
     p = prikaz.lower()
     if "pozdrav" in p or "test" in p:
-        return "Ahoj! Jsem připojený k AdrrexAI 👋"
+        return "Ahoj! Jsem připojený k AdrrexAI"
     if "dopředu" in p:
-        # TODO: tady zapni motory dopředu
-        return "Jedu dopředu"
-    if "stop" in p or "zastav" in p:
-        # TODO: tady vypni motory
-        return "Zastaveno"
+        return krok({"a": "jed", "m": 0.3})
+    if "dozadu" in p or "couv" in p:
+        return krok({"a": "jed", "m": -0.3})
+    if "doprava" in p or "doleva" in p:
+        return krok({"a": "toc", "st": 90 if "doprava" in p else -90})
     return "Neznámý příkaz: " + prikaz
 
 
-print("⚡ Powered by AdrrexAI – robot ${dev.name} se připojuje…")
-while True:
-    try:
-        r = requests.get(URL, headers=H, timeout=10)
-        r.raise_for_status()
-        for c in r.json().get("commands", []):
-            print("⚡ AdrrexAI →", c["command"])
+def hotovo(c, out, st):
+    requests.post(URL, headers=H, json={"id": c["id"], "result": out, "status": st}, timeout=10)
+
+
+def pracuj(cmds):
+    for c in cmds:
+        if STOP.is_set():
+            out, st = "zastaveno", "error"
+        else:
             try:
                 out, st = proved(c["command"]), "done"
             except Exception as e:
+                bez_motoru()
                 out, st = str(e), "error"
-            requests.post(URL, headers=H, json={"id": c["id"], "result": out, "status": st}, timeout=10)
+        print("⚡", c["command"], "→", out)
+        try:
+            hotovo(c, out, st)
+        except Exception:
+            pass
+
+
+print("⚡ Powered by AdrrexAI – robot ${dev.name} se připojuje…")
+prace = None
+while True:
+    try:
+        r = requests.get(URL + "?cekej=20", headers=H, timeout=30)
+        r.raise_for_status()
+        cmds = r.json().get("commands", [])
+        for c in [c for c in cmds if c["command"].strip().upper().startswith("STOP")]:
+            STOP.set()          # STOP má vždy přednost
+            bez_motoru()
+            hotovo(c, "Zastaveno", "done")
+        cmds = [c for c in cmds if not c["command"].strip().upper().startswith("STOP")]
+        if cmds:
+            if prace:
+                prace.join()
+            STOP.clear()
+            prace = threading.Thread(target=pracuj, args=(cmds,), daemon=True)
+            prace.start()
     except Exception as e:
+        STOP.set()              # bez spojení se robot nehýbe
+        bez_motoru()
         print("Chyba spojení:", e)
-    time.sleep(2)
+        time.sleep(3)
 `}
-function mpyCode(dev){return `# AdrrexAI Robot – MicroPython (ESP32 / Raspberry Pi Pico W)
+function mpyCode(dev){return `# AdrrexAI Robot – ESP32 / Raspberry Pi Pico W (MicroPython)
 # ⚡ Powered by AdrrexAI
-import time, network, urequests, ujson
+import time, network, urequests, ujson, _thread
+from machine import Pin, PWM, time_pulse_us
 
 WIFI_NAZEV = "nazev-tve-wifi"
 WIFI_HESLO = "heslo-k-wifi"
 URL = "${ROBOT_URL}"
-TOKEN = "${dev.token}"
+TOKEN = "${dev.token}"  # tajný klíč robota – nikomu ho neposílej
 H = {"x-robot-token": TOKEN, "Content-Type": "application/json"}
+
+# ---- NASTAV SI PODLE SEBE (čísla pinů) ----
+MOTORY = (25, 26, 32, 33)   # levý vpřed, levý vzad, pravý vpřed, pravý vzad
+TRIG, ECHO = 5, 18          # HC-SR04 (ECHO přes dělič na 3,3 V!), bez čidla dej TRIG = None
+SERVO = None                # pin serva ruky
+RYCHLOST = 0.25             # metrů za sekundu (změř metrem)
+OTACENI = 120               # stupňů za sekundu
+VYKON = 0.5                 # 0–1, začni nízko
+MIN_CM = 20                 # blíž k překážce nepojede
+
+M = [PWM(Pin(p), freq=1000, duty_u16=0) for p in MOTORY]
+trig = Pin(TRIG, Pin.OUT) if TRIG is not None else None
+echo = Pin(ECHO, Pin.IN) if TRIG is not None else None
+servo = PWM(Pin(SERVO), freq=50) if SERVO is not None else None
+stop = False
+pracuje = False
+
+
+def motor(*v):
+    for m, x in zip(M, v):
+        m.duty_u16(int(65535 * VYKON * x))
+
+
+def cm():
+    if not trig:
+        return 999
+    trig.off(); time.sleep_us(3); trig.on(); time.sleep_us(10); trig.off()
+    t = time_pulse_us(echo, 1, 25000)
+    return t / 58 if t > 0 else 999
+
+
+SMER = {"vpred": (1, 0, 1, 0), "vzad": (0, 1, 0, 1), "vpravo": (1, 0, 0, 1), "vlevo": (0, 1, 1, 0)}
+
+
+def pohyb(smer, sekund, hlidej=False):
+    konec = time.ticks_add(time.ticks_ms(), int(min(sekund, 15) * 1000))
+    motor(*SMER[smer])
+    try:
+        while time.ticks_diff(konec, time.ticks_ms()) > 0:
+            if stop:
+                return "zastaveno"
+            if hlidej and cm() < MIN_CM:
+                return "zastavil jsem, přede mnou je překážka"
+            time.sleep_ms(30)
+    finally:
+        motor(0, 0, 0, 0)
+    return "hotovo"
+
+
+def krok(s):
+    a = s.get("a")
+    if a == "jed":
+        m = max(-3, min(3, float(s["m"])))
+        return pohyb("vpred" if m > 0 else "vzad", abs(m) / RYCHLOST, m > 0)
+    if a == "toc":
+        st = max(-360, min(360, float(s["st"])))
+        return pohyb("vpravo" if st > 0 else "vlevo", abs(st) / OTACENI)
+    if a == "mer":
+        return "přede mnou je volno %d cm" % cm()
+    if a == "mavej" and servo:
+        for u in (150, 100, 150, 100, 0):
+            servo.duty_u16(int(1638 + u / 180 * 6554))
+            time.sleep_ms(300)
+        return "hotovo"
+    if a == "tanec":
+        for x in ("vlevo", "vpravo", "vpravo", "vlevo"):
+            v = pohyb(x, 0.4)
+            if v != "hotovo":
+                return v
+        return "hotovo"
+    if a == "cekej":
+        time.sleep(min(10, float(s.get("s", 1))))
+        return "hotovo"
+    return "tohle tělo neumí: " + str(a)
+
+
+def proved(p):
+    if p.startswith("AKCE:"):
+        v = "hotovo"
+        for s in ujson.loads(p[5:]):
+            v = krok(s)
+            if v != "hotovo" and s.get("a") in ("jed", "toc", "tanec"):
+                break
+        return v
+    if "pozdrav" in p.lower() or "test" in p.lower():
+        return "Ahoj! Jsem připojený k AdrrexAI"
+    return "Neznámý příkaz: " + p
+
+
+def odesli(c, out, st="done"):
+    try:
+        urequests.post(URL, headers=H, data=ujson.dumps({"id": c["id"], "result": out, "status": st})).close()
+    except Exception as e:
+        print("Chyba odeslání:", e)
+
+
+def pracuj(cmds):
+    global pracuje
+    for c in cmds:
+        try:
+            out, st = ("zastaveno", "error") if stop else (proved(c["command"]), "done")
+        except Exception as e:
+            motor(0, 0, 0, 0)
+            out, st = str(e), "error"
+        print("AdrrexAI ->", c["command"], out)
+        odesli(c, out, st)
+    pracuje = False
+
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
@@ -3924,29 +4177,31 @@ while not wlan.isconnected():
     time.sleep(0.5)
 print("⚡ Powered by AdrrexAI – Wi-Fi OK")
 
-
-def proved(prikaz):
-    p = prikaz.lower()
-    if "pozdrav" in p or "test" in p:
-        return "Ahoj! Jsem připojený k AdrrexAI"
-    # TODO: tady ovládej piny, motory, LEDky…
-    return "Neznámý příkaz: " + prikaz
-
-
 while True:
     try:
-        r = urequests.get(URL, headers=H)
-        data = r.json()
+        r = urequests.get(URL + "?cekej=15", headers=H)
+        cmds = r.json().get("commands", [])
         r.close()
-        for c in data.get("commands", []):
-            print("AdrrexAI ->", c["command"])
-            out = proved(c["command"])
-            urequests.post(URL, headers=H, data=ujson.dumps({"id": c["id"], "result": out, "status": "done"})).close()
+        prace = []
+        for c in cmds:
+            if c["command"].strip().upper().startswith("STOP"):
+                stop = True          # STOP má vždy přednost
+                motor(0, 0, 0, 0)
+                odesli(c, "Zastaveno")
+            else:
+                prace.append(c)
+        if prace:
+            while pracuje:
+                time.sleep_ms(50)
+            stop = False
+            pracuje = True
+            _thread.start_new_thread(pracuj, (prace,))
     except Exception as e:
+        stop = True                  # bez spojení se robot nehýbe
+        motor(0, 0, 0, 0)
         print("Chyba:", e)
-    time.sleep(2)
+        time.sleep(3)
 `}
-
 async function openRobotTutorial(n,startStep=0,edgeId=null){
   let dev=await deviceFor(n),kind=dev?.kind||"python",step=dev?Math.max(startStep,2):startStep;
   const c=cfg(n);
@@ -4902,7 +5157,7 @@ function agentLive(t,runId,goal=""){const host=t.m.querySelector(".md");let last
 
 /* ===== Nástroje: vlastní záložka dole (Studio, překlad, vzhled, agent) ===== */
 function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!window.adrrexDesktop;
- const T=[["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
+ const T=[["robot","Robot","Mluv s ním a řiď ho. Funguje i bez skutečného robota","#4b7bff","#5ee6ff",'<rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4M9 13v1.5M15 13v1.5M2 12v3M22 12v3"/><circle cx="12" cy="3.5" r="1"/>'],["studio","Studio fotek","Úpravy fotek s AI, gumování, ořez, filtry","#ff6b9a","#ffb020",'<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>'],
   ["vstudio","Video studio","Filmové scény a 3D animace od AI","#d4ff3a","#22d3ee",'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'],
   ["ved","Video editor","AI ti upraví video, přidá titulky, přechody, hudbu i náhledovku","#f59e0b","#ef4444",'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/><path d="M6 9h5M6 13h3"/>'],   ["ears","Poslouchej","AI si poslechne hudbu nebo zvuk mikrofonem a řekne, co slyší","#f43f5e","#f59e0b",'<path d="M6 15a6 6 0 1 1 12 0c0 3-3 3-3 6"/><path d="M9 15a3 3 0 1 1 6 0"/>'],
   ["voice","Hlas","Přečti text nahlas a ulož jako zvuk","#22c55e","#22d3ee",'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'],
@@ -4913,7 +5168,7 @@ function openTools(){const nat=!!window.Capacitor?.isNativePlatform?.(),desk=!!w
   
   ...(desk?[["mypc","Úprava mého PC","Vzhled, lišta, živá tapeta, zamykací obrazovka, Průzkumník","#10b981","#3e91ff",'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>']]:[])];
  const {sh,close}=sheet(`<h3 class="rl-h">Nástroje</h3><section id="cxTop"></section><div class="cx-h" style="margin-bottom:0"><b>Tvoření a pomocníci</b></div><div class="tl-g">${T.map((t,i)=>`<button class="tl-c" data-k="${t[0]}" style="--ta:${t[3]};--tb:${t[4]};--i:${i}"><span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[5]}</svg></span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`);
- sh.classList.add("tl-sheet");cxStrip(sh.querySelector("#cxTop"));sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="ved"?window.openVideoEditor():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
+ sh.classList.add("tl-sheet");cxStrip(sh.querySelector("#cxTop"));sh.querySelectorAll(".tl-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;close?.();setTimeout(()=>{try{k==="robot"?openRobotLab():k==="studio"?openStudio("edit"):k==="voice"?openStudio("voice"):k==="vstudio"?openVideoStudio():k==="video"?openVideoMaker():k==="a3d"?openAnim3D():k==="tr"?openTranslate():k==="agent"?openAgent({data:{}}):k==="wg"?openWidgets():k==="mypc"?openMyPC():k==="ears"?openEars():k==="ved"?window.openVideoEditor():k==="pcctl"?openPcAgent():k==="pcl"?openPcLock():k==="ex"?openExplorer():k==="ph"?openPhStyle():openPcStyle()}catch(e){toast("Nejde otevřít: "+e.message)}},120)})}
 document.addEventListener("click",e=>{if(e.target.closest("#toolsTab")){e.stopPropagation();e.preventDefault();openTools()}},true);
 
 
@@ -6208,7 +6463,7 @@ function outroSfx(){const A=window.__outAC||(window.__outAC=new (window.AudioCon
 
 /* ===== Živě: co AI právě dělá (skutečné kroky ze serveru) + zdroje u každé odpovědi ===== */
 function chatLive(t,runId,stopFake){let stop=false,last=0,seen=false;const LBL={search:s=>"Hledám na webu: „"+String(s.input||"").slice(0,40)+"“",read:s=>"Čtu "+(s.input||"zdroje"),write:()=>"Píšu odpověď",think:s=>s.thought||"Přemýšlím",done:s=>s.action==="search"?"Prohledáno: „"+String(s.input||"").slice(0,30)+"“":"Hotovo: "+(s.action||"")};
- let pLen=0;const on=st=>{if(st.kind==="partial"){const tx=String(st.text||"");if(tx.length<pLen)return;pLen=tx.length;if(!seen){seen=true;stopFake()}const m=t.m.querySelector(".md");if(m){m.innerHTML=md(tx)+'<span class="tk-cur"></span>';try{stick()}catch{}}return}const f=LBL[st.kind];if(!f)return;if(!seen){seen=true;stopFake()}const w=t.m.querySelector(".tk-w");if(w){w.classList.remove("in");void w.offsetWidth;w.textContent=f(st);w.classList.add("in")}
+ let pLen=0;const on=st=>{if(st.kind==="partial"){const tx=String(st.text||"");if(tx.length<pLen)return;pLen=tx.length;try{window.__livePart?.(tx)}catch{}if(!seen){seen=true;stopFake()}const m=t.m.querySelector(".md");if(m){m.innerHTML=md(tx.replace(/```adrrex-robot[\s\S]*$/,""))+'<span class="tk-cur"></span>';try{stick()}catch{}}return}const f=LBL[st.kind];if(!f)return;if(!seen){seen=true;stopFake()}const w=t.m.querySelector(".tk-w");if(w){w.classList.remove("in");void w.offsetWidth;w.textContent=f(st);w.classList.add("in")}
   if(st.kind==="search"||st.kind==="read"){let l=t.m.querySelector(".tk-log");if(!l){l=document.createElement("div");l.className="tk-log";t.m.append(l)}const d=document.createElement("div");d.innerHTML=(st.kind==="search"?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>':'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>')+"<span>"+esc(f(st))+"</span>";l.append(d)}};
  (async()=>{while(!stop&&t.m.isConnected){try{const {data}=await sb.from("agent_live").select("id,step").eq("run_id",runId).gt("id",last).order("id");for(const r of data||[]){last=r.id;on(r.step||{})}}catch{}await new Promise(z=>setTimeout(z,pLen?400:700))}})();
  return()=>{stop=true;setTimeout(()=>sb.from("agent_live").delete().eq("run_id",runId).then(()=>{},()=>{}),1500)}}
@@ -6775,6 +7030,95 @@ function EGG(t){const x=(t||"").toLowerCase().trim(),app=$("#app"),again=c=>{app
   else if(/^(askew|nakloň se|šikmo)$/.test(x)){app.classList.toggle("eggaskew")}
   else if(/^(flip|převrať se|vzhůru nohama)$/.test(x)){again("eggflip")}}
 
+/* ===== ŽIVÉ: hlas Adrrex v aplikaci, živý rozhovor a řízení robota ===== */
+const HL={m:null,async mod(){return this.m??=await import("./engine/hlas.js?v=1")},stazen:false,
+  chci:()=>curVoice().id==="adrrex"&&!VSET.sys,
+  async klic(){const {data,error}=await sb.from("hlas_klic").select("klic").eq("id","adrrex-v1").maybeSingle();if(error||!data)throw new Error("Pro hlas Adrrex se nejdřív přihlas");return data.klic},
+  async priprav(onP){const H=await this.mod();await H.priprav(()=>this.klic(),onP);this.stazen=true;return H},
+  hotov(){return this.m?.stavHlasu()==="ok"}};window.HL=HL;
+(async()=>{if("__HLAS_MB__".startsWith("__"))return;try{const H=await HL.mod();HL.stazen=await H.stazeno()}catch{}})();
+const RMOD=()=>window.__rmod??=import("./engine/robot.js?v=1");
+const NAL_RE=/\[\s*n[aá]lada\s*:?\s*([^\]\n]{0,24})\]?\s*/gi,ROB_RE=/```adrrex-robot\s*([\s\S]*?)(```|$)/g;
+const cisty=t=>String(t||"").replace(ROB_RE," ").replace(/```[\s\S]*?(```|$)/g," ").replace(NAL_RE,"").replace(/[*#_`>|]/g,"").replace(/\p{Extended_Pictographic}|\ufe0f/gu,"").trim();
+/* ----- robot: jeden mozek, tělo virtuální i skutečné ----- */
+const ROBO={sim:null,cil:"sim",dev:[],pos:"",volno:new Set(),
+  async nacti(){if(!user)return[];const {data}=await sb.from("robot_devices").select("id,name,kind,last_seen").limit(10);return this.dev=data||[]},
+  aktivni(){return this.sim||this.dev.some(d=>isOnline(d)||String(d.kind).startsWith("ble")&&BLE.dev)},
+  ctx(t,opt){if(!opt.robot&&!(this.aktivni()&&(opt.live||/robot|dojeď|dojed|jeď|jed[ťt]? |zato[čc]|ot[oa][čc]|zam[aá]v|zved|vezmi|přines|popoj|couv|tanc|dopředu|dozadu/i.test(t)||this.dev.some(d=>t.toLowerCase().includes(d.name.toLowerCase())))))return"";
+    const real=this.dev.filter(d=>isOnline(d)||String(d.kind).startsWith("ble")&&BLE.dev),v=this.sim?.vidi();
+    return`<file-map>MÁŠ TĚLO ROBOTA. Když tě uživatel požádá o pohyb nebo činnost, udělej ji: přidej na konec odpovědi JEDEN blok:
+\`\`\`adrrex-robot
+{"robot":"${this.cil!=="sim"&&real[0]?real[0].name:this.sim?"virtualni":real[0]?.name||"virtualni"}","akce":[{"a":"toc","st":90},{"a":"jed","m":0.5}]}
+\`\`\`
+Kroky: jed m (metry, minus = couvání, max 3), toc st (stupně, plus = doprava, minus = doleva), mavej (zamávání), tanec (zatančení), rozhled, mer, uchop, pust, jdi_k co (např. {"a":"jdi_k","co":"modrá kostka"}), hlava uhel, ruka strana L/P uhel, svetlo barva "#rrggbb", cekej s, stop. Max 16 kroků.${this.sim?"":" U skutečného robota NEPOUŽÍVEJ jdi_k, uchop, pust ani rozhled, pokud je uživatel nepotvrdil."}
+${v?`Virtuální robot právě vidí: ${v.map(o=>o.drzim?o.co+" (držíš)":`${o.co} ${o.vzd} m, ${o.uhel}°`).join("; ")}. Na věci použij jdi_k s přesným názvem. Vzít věc = jdi_k, uchop. Přinést k nabíječce = jdi_k, uchop, jdi_k nabíječka, pust.`:""}
+${real.length?"Připojení skuteční roboti: "+real.map(d=>d.name).join(", ")+".":""}${this.pos?"\nVýsledek posledního pohybu: "+this.pos:""}
+V textu řekni jen krátce, co uděláš. NETVRĎ, že je to hotové, dokud nemáš výsledek. Nikdy nedělej pohyb, který by někomu ublížil. Když o pohyb nejde, blok nepiš.</file-map>`},
+  najdi(n){n=String(n||"").toLowerCase();return this.dev.find(d=>d.name.toLowerCase()===n)||(/virtu/.test(n)?null:this.cil!=="sim"&&this.dev.find(d=>d.id===this.cil))||null},
+  async spust(plan,onKrok){const {over,popis}=await RMOD(),L=over(plan.akce);if(!L.length)return[];if(L[0].a==="stop"){this.stop();return[{krok:"Stop",vysledek:"zastaveno"}]}
+    await this.nacti();const d=this.najdi(plan.robot);let out;
+    if(!d){if(!this.sim)await openRobotLab();for(let i=0;i<60&&!this.sim;i++)await new Promise(r=>setTimeout(r,100));if(!this.sim)throw new Error("Virtuální robot se nenačetl");out=await this.sim.proved(L,onKrok)}
+    else out=await this.skutecny(d,L,onKrok,popis);
+    this.pos=out.map(o=>o.krok+": "+o.vysledek).join("; ").slice(0,500);return out},
+  async skutecny(d,L,onKrok,popis){const ble=String(d.kind).startsWith("ble");if(ble?!BLE.dev:!isOnline(d))throw new Error(d.name+" není připojený");
+    if(L.some(s=>/jed|toc|tanec|ruka|mavej|uchop/.test(s.a))&&!this.volno.has(d.id)){if(!await potvrdVolno(d.name))throw new Error("Pohyb jsi nepovolil");this.volno.add(d.id)}
+    this.zrus=false;const out=[],wait=ms=>new Promise(r=>setTimeout(r,ms));
+    for(let i=0;i<L.length&&!this.zrus;i++){const s=L[i];onKrok?.(i,"bezi",s);let v="hotovo";
+      if(ble){const V=.25,U=120,cmd=s.a==="jed"?[s.m>0?"dopredu":"dozadu",Math.abs(s.m)/V]:s.a==="toc"?[s.st>0?"doprava":"doleva",Math.abs(s.st)/U]:s.a==="cekej"?["stop",s.s]:[s.a,1];await BLE.send(cmd[0]);for(let t=0;t<cmd[1]*1000&&!this.zrus;t+=60)await wait(60);if(/jed|toc/.test(s.a))await BLE.send("stop")}
+      else{const {data,error}=await sb.from("robot_commands").insert({user_id:user.id,device_id:d.id,command:"AKCE:"+JSON.stringify([s]).slice(0,480),source:"ai"}).select("id").single();if(error)throw new Error("Příkaz se nepodařilo poslat");
+        const t0=Date.now();for(;;){await wait(500);if(this.zrus){v="zastaveno";break}const {data:r}=await sb.from("robot_commands").select("status,result").eq("id",data.id).maybeSingle();if(r&&(r.status==="done"||r.status==="error")){v=r.result||"hotovo";if(r.status==="error"){out.push({krok:popis(s),vysledek:v});onKrok?.(i,"stop",s,v);return out}break}if(Date.now()-t0>45000){this.stop();v="robot neodpověděl";break}}}
+      out.push({krok:popis(s),vysledek:v});onKrok?.(i,this.zrus?"stop":"hotovo",s,v);if(/neodpověděl|překáž/.test(v))break}
+    return out},
+  async stop(){this.zrus=true;this.sim?.stop();try{if(BLE.dev)await BLE.send("stop")}catch{}
+    try{if(!user)return;const on=this.dev.filter(d=>!String(d.kind).startsWith("ble")&&isOnline(d));if(!this.dev.length)await this.nacti();for(const d of on.length?on:this.dev.filter(d=>!String(d.kind).startsWith("ble")&&isOnline(d))){await sb.from("robot_commands").update({status:"error",result:"Zastaveno"}).eq("device_id",d.id).eq("status","pending");await sb.from("robot_commands").insert({user_id:user.id,device_id:d.id,command:"STOP",source:"user"})}}catch{}}};window.ROBO=ROBO;
+const STOP_RE=/^\s*(stop|st[uů]j|zastav(?:te)?|dost|nech toho|p[řr]esta[ňn])\b[\s!.,]*(?:se|to|robote?|hned)?[\s!.]*$/i;
+function potvrdVolno(jm){return new Promise(ok=>{const {sh,close}=sheet(`<div class="sh-h"><h3>Je kolem robota volno?</h3></div><p class="tp"><b>${esc(jm)}</b> se teď začne opravdu hýbat. Zkontroluj, že kolem nejsou lidé, zvířata, schody ani nic křehkého. Zastavíš ho tlačítkem STOP nebo slovem „stop“.</p><button class="tnext go" data-v="1">Ano, je volno</button><button class="tghost" data-v="0">Zrušit</button>`);let h=0;const k=v=>{if(h)return;h=1;close();ok(v)};sh.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>k(b.dataset.v==="1"));const iv=setInterval(()=>{if(!sh.isConnected){clearInterval(iv);if(!h){h=1;ok(false)}}},400)})}
+/* karta v chatu: kroky, stav, stop */
+function robotKarta(src,auto){let plan=null;try{plan=JSON.parse(src)}catch{const m=/\[[\s\S]*\]/.exec(src);try{plan={akce:JSON.parse(m[0])}}catch{}}const d=document.createElement("div");d.className="rbk";if(!plan){d.innerHTML='<div class="rbk-h"><b>Robot</b><small>Plán pohybu se nepodařilo přečíst</small></div>';return d}
+  d.innerHTML=`<div class="rbk-h"><span class="rbk-i">${ico("robot")}</span><div><b>${/virtu/i.test(plan.robot||"virtu")?"Virtuální robot":esc(plan.robot)}</b><small>Připraveno</small></div><button type="button" data-r="go">Spustit</button></div><ol></ol>`;const sm=d.querySelector("small"),ol=d.querySelector("ol"),bt=d.querySelector("button");let L=[];
+  RMOD().then(M=>{L=M.over(plan.akce);ol.innerHTML=L.map(s=>`<li>${esc(M.popis(s))}</li>`).join("")});let be=false;
+  d._run=async()=>{if(be)return;be=window.__robotBezi=true;bt.textContent="STOP";bt.className="stop";sm.textContent="Pracuju…";await RMOD();try{const o=await ROBO.spust(plan,(i,st,s,v)=>{const li=ol.children[i];if(li){li.className=st;if(v&&v!=="hotovo")li.dataset.v=v}});const z=o.filter(x=>x.vysledek!=="hotovo");sm.textContent=z.length?z[z.length-1].vysledek:"Hotovo";window.__robotVysl=o}catch(e){sm.textContent=e.message;window.__robotVysl=[{krok:"",vysledek:e.message}]}be=window.__robotBezi=false;bt.className="";bt.textContent="Znovu"};
+  bt.onclick=()=>be?ROBO.stop():d._run();if(auto)setTimeout(()=>d._run(),50);return d}
+{const e0=window.enhance;window.__robotEnh=el=>{el.querySelectorAll("pre code.language-adrrex-robot").forEach(c=>{const pre=c.closest("pre");pre.replaceWith(robotKarta(c.textContent,false))})}}
+/* návod pro AI, když se mluví nahlas */
+const LIVE_GUIDE=()=>`<file-map>TEĎ SPOLU MLUVÍTE NAHLAS (Live). Odpověď se přečte hlasem, tak piš přesně tak, jak se mluví:
+- Úplně první řádek: [nálada: X], kde X je jedno z: klid, radost, nadseni, zvedavost, premysleni, smutek, prekvapeni, soucit, hravost, vaznost, unava. Vyber podle toho, co člověk právě řekl.
+- Pak 1–3 krátké věty (víc jen když chce vysvětlení nebo příběh). Žádné odrážky, nadpisy, emoji, odkazy ani kód.
+- Nejdřív zareaguj na to, CO a JAK řekl, pak odpověz. Mluv jako pohotový kamarád: hovorovou, ale správnou češtinou, s vlastním názorem a humorem. Citoslovce (jé, hele, no jo) jen výjimečně, nikdy ne dvě za sebou. Pokaždé začni jinak.
+- Navazuj na to, co už říkal. Zvědavou otázku přidej jen občas, ne po každé odpovědi.
+- Když něco nevíš nebo jsi špatně rozuměl, řekni to jednoduše. Nic si nevymýšlej.
+- Jsi AI AdrrexAI. Když se na to zeptá, řekni pravdu: náladu jen ukazuješ, člověk ani živý tvor nejsi. Nehraj si na jeho jediného kamaráda.
+Teď je ${new Date().toLocaleString("cs-CZ",{weekday:"long",hour:"2-digit",minute:"2-digit"})}.</file-map>`;
+window.ZIVECTX=(t,opt)=>(opt.live?LIVE_GUIDE():"")+ROBO.ctx(String(t),opt);
+const VITEJ=()=>{const h=new Date().getHours(),j=[["Ahoj! Tak co podnikneme?","radost"],["Jsem tady. Povídej!","zvedavost"],["Hele, zrovna jsem se nudil. Co máš na srdci?","hravost"],["Ahoj, poslouchám tě. Co je nového?","zvedavost"]];if(h<5)return["Ty ještě nespíš? Tak povídej.","prekvapeni"];if(h<9)return["Dobré ráno! Co dneska rozjedeme?","radost"];if(h>21)return["Dobrý večer. Jaký byl den?","klid"];return j[Math.floor(Math.random()*j.length)]};
+/* fronta vět: mluví se hned po první větě, zbytek se mezitím dopisuje a počítá */
+function mluvka({onHlas,onVeta}={}){let q=[],bezi=false,konec=false,stop=false,nal="klid",hotov;const done=new Promise(r=>hotov=r);const H=HL.hotov()&&HL.chci()?HL.m:null;let vzato=0;
+  const jed=async()=>{if(bezi||stop)return;bezi=true;while(q.length&&!stop){const v=q.shift();onVeta?.(v.t);if(H){let r=null;try{r=await v.p}catch{}if(stop)break;if(r)await H.prehraj(r,{onHlas})}else{const iv=setInterval(()=>onHlas?.(.3+Math.random()*.5),110);await speakText(v.t);clearInterval(iv);onHlas?.(0)}}bezi=false;if(konec&&!q.length||stop)hotov()};
+  const pridej=t=>{t=cisty(t);if(!/[\p{L}\d]/u.test(t))return;const vv=H?H.vety(t):[t];for(const x of vv)q.push({t:x,p:H?H.syntetizuj(x,{nalada:nal,rychlost:+VSET.speed||1}):null});q.forEach(x=>x.p?.catch?.(()=>{}));jed()};
+  return{done,nalada(n){nal=n},text(cel,fin){if(stop)return;let c=String(cel).replace(ROB_RE,"").replace(/```[\s\S]*$/,"").replace(NAL_RE,"");if(!fin&&/\[\s*n[aá]l[^\]]*$/i.test(cel))return;const zb=c.slice(vzato);const m=fin?zb.length:(()=>{let p=-1;const re=/[.!?…](?=\s)|\n/g;let x;while(x=re.exec(zb))if(x.index>=(vzato?24:8)&&!/\d$/.test(zb.slice(0,x.index)))p=x.index+1;return p})();if(m>0){vzato+=m;pridej(zb.slice(0,m))}if(fin){konec=true;if(!bezi&&!q.length)hotov()}},stop(){stop=true;q=[];H?.ticho();stopSpeak();onHlas?.(0);hotov()},get mluvi(){return bezi}}}
+/* ----- robotí pokoj ----- */
+async function openRobotLab(){if(document.querySelector(".rlab"))return;const p=document.createElement("div");p.className="rlab";await ROBO.nacti().catch(()=>{});
+  p.innerHTML=`<div class="rlab-t"><button class="hbtn ico" data-a="x" aria-label="Zpět"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Robot</h2><select aria-label="Který robot"><option value="sim">Virtuální</option>${ROBO.dev.map(d=>`<option value="${d.id}">${esc(d.name)}${isOnline(d)||String(d.kind).startsWith("ble")&&BLE.dev?"":" (vypnutý)"}</option>`).join("")}<option value="new">Připojit skutečného…</option></select></div>
+  <div class="rlab-c"><canvas></canvas><div class="rlab-b" hidden></div><button class="rlab-v" data-a="v">Obličej</button></div>
+  <div class="rlab-d"><div class="rlab-s">Řekni nebo napiš, co má udělat</div><div class="rlab-ch">${[["Přines míč k nabíječce","Vezmi červený míč a odnes ho k nabíječce"],["Zamávej","Zamávej mi"],["Zatancuj","Zatancuj"],["Čtverec","Objeď čtverec se stranou půl metru"],["Co vidíš?","Rozhlédni se a řekni, co vidíš"]].map(x=>`<button data-q="${esc(x[1])}">${x[0]}</button>`).join("")}</div>
+  <div class="rlab-r"><div class="rlab-p"><button data-k="f" aria-label="Dopředu">▲</button><button data-k="l" aria-label="Doleva">◀</button><button class="stop" data-a="stop">STOP</button><button data-k="r" aria-label="Doprava">▶</button><button data-k="b" aria-label="Dozadu">▼</button></div>
+  <form><input placeholder="Třeba: dojdi ke květině a zamávej" maxlength="300"><div><button type="button" data-a="mic">Mluvit</button><button class="go">Poslat</button></div></form></div></div>`;document.body.append(p);
+  const bub=p.querySelector(".rlab-b"),st=p.querySelector(".rlab-s"),inp=p.querySelector("input"),sel=p.querySelector("select");let R=null,ml=null,rc=null,zav=false;ROBO.cil="sim";
+  const rekni=t=>{bub.hidden=!t;bub.textContent=t||""};const konec=()=>{zav=true;rc?.cancel();ml?.stop();ROBO.stop();R?.zrus();if(ROBO.sim===R)ROBO.sim=null;ROBO.cil="sim";p.classList.add("out");setTimeout(()=>p.remove(),250)};window.__robotLabClose=konec;
+  try{const M=await RMOD();R=await M.vytvor(p.querySelector("canvas"));if(zav)return R.zrus();ROBO.sim=R;R.onRekni=async t=>{rekni(t);const m=mluvka({onHlas:l=>R.hlas(l)});m.text(t,true);await m.done}}catch(e){st.textContent="Robota se nepodařilo načíst: "+e.message;return}
+  const prim=async a=>{if(R.bezi)return;try{const o=await ROBO.spust({robot:ROBO.cil==="sim"?"virtualni":ROBO.dev.find(d=>d.id===ROBO.cil)?.name,akce:a},(i,s,x)=>{RMOD().then(M=>{if(s==="bezi")st.textContent=M.popis(x)+"…"})});const z=o.at(-1);st.textContent=z?z.vysledek[0].toUpperCase()+z.vysledek.slice(1):""}catch(e){st.textContent=e.message}};
+  const uk=async q=>{if(!q||busy)return;if(STOP_RE.test(q)){ROBO.stop();st.textContent="Zastaveno";return}ml?.stop();try{HL.m?.audio()}catch{}R.nalada("premysleni");st.textContent="Přemýšlím…";rekni("");const m0=mode;mode="chat";let r;try{r=await ask(q,{voice:true,live:true,robot:true})}finally{mode=m0}if(zav)return;if(!r){R.nalada("smutek");st.textContent="AI teď neodpověděla, zkus to znovu";return}
+    const n=(NAL_RE.lastIndex=0,NAL_RE.exec(r)?.[1]);const M=await RMOD(),na=M.naladaOf(n);R.nalada(na);const t=cisty(r);rekni(t);st.textContent="";ml=mluvka({onHlas:l=>R.hlas(l)});ml.nalada(na);ml.text(r,true);ROB_RE.lastIndex=0;const b=ROB_RE.exec(r);if(b){let pl=null;try{pl=JSON.parse(b[1])}catch{}if(pl)await prim(pl.akce)}await ml.done};
+  p.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;if(a==="x")return konec();if(a==="stop"){ROBO.stop();ml?.stop();st.textContent="Zastaveno";return}if(a==="v"){const t=b.textContent==="Obličej";R.pohled(t?"tvar":"mistnost");b.textContent=t?"Pokoj":"Obličej";return}
+    if(b.dataset.q)return uk(b.dataset.q);if(b.dataset.k)return prim([{f:{a:"jed",m:.4},b:{a:"jed",m:-.4},l:{a:"toc",st:-45},r:{a:"toc",st:45}}[b.dataset.k]]);
+    if(a==="mic"){if(rc){rc.stop();return}ml?.stop();b.textContent="Poslouchám…";R.poslouchej(true);rc=recorder({auto:true,maxMs:15000,waitMs:7000,silenceMs:1000,guard:()=>!zav});const bl=await rc.done;rc=null;b.textContent="Mluvit";R.poslouchej(false);if(bl&&!zav)try{const t=await transcribe(bl);if(t){inp.value=t;await uk(t);inp.value=""}}catch(x){toast(x.message)}}});
+  p.querySelector("form").onsubmit=e=>{e.preventDefault();const q=inp.value.trim();inp.value="";uk(q)};
+  sel.onchange=()=>{if(sel.value==="new"){sel.value=ROBO.cil;konec();setTimeout(async()=>{await connectModule("robot").catch(()=>{});const n=[...nodes.values()].find(x=>x.data.type==="robot");setTimeout(()=>{setTab("mv");n&&openRobot(n)},2000)},300);return}ROBO.cil=sel.value;st.textContent=sel.value==="sim"?"Ovládáš virtuálního robota":"Ovládáš skutečného robota. Pohyb nejdřív potvrdíš."}}
+window.openRobotLab=openRobotLab;
+/* stažení hlasu */
+window.hlasKarta=hlasKarta;async function hlasKarta(host){if("__HLAS_MB__".startsWith("__"))return;const box=document.createElement("div");box.className="st-sec hlk";host.append(box);const vel="__HLAS_MB__";const kr=async()=>{const s=HL.hotov()?"ok":HL.stazen?"stazen":"ne";box.innerHTML=`<div class="st-row col"><b>Hlas Adrrex přímo v zařízení</b><small class="tnote" style="margin:4px 0 0">${s==="ne"?`Jednou se stáhne ${vel} MB (nejlíp na Wi-Fi). Pak mluví i bez internetu a nic se nikam neposílá.`:"Staženo. Mluví přímo v tomhle zařízení."}</small></div><button class="st-row link" data-h="${s==="ne"?"get":"try"}"><span>${s==="ne"?"Stáhnout hlas Adrrex":"Vyzkoušet"}</span><i class="val">›</i></button>${s==="ne"?"":'<button class="st-row link" data-h="del"><span>Smazat ze zařízení</span><i class="val">›</i></button>'}`};await kr();
+  box.onclick=async e=>{const b=e.target.closest("[data-h]");if(!b||box._b)return;box._b=1;const sp=b.querySelector("span");try{const H=await HL.mod();if(b.dataset.h==="del"){await H.smaz();HL.stazen=false;toast("Hlas je smazaný")}else{H.audio();sp.textContent="Připravuju…";await HL.priprav(p=>sp.textContent="Stahuju "+Math.round(p*100)+" %");VSET.voice="adrrex";VSET.sys="";try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}sp.textContent="Mluvím…";await H.rekni("Ahoj, já jsem Adrrex. Tak co dneska podnikneme?",{nalada:"radost",rychlost:+VSET.speed||1})}}catch(x){toast(x.message||"Hlas se nepovedlo připravit")}box._b=0;kr()}}
+document.addEventListener("click",()=>{if(HL.stazen&&!HL.hotov()&&HL.chci()&&user&&!HL._p){HL._p=1;setTimeout(()=>HL.priprav().catch(()=>{HL._p=0}),1500)}},{passive:true});
 }
 </script>
 </body>
