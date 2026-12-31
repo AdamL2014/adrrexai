@@ -2404,7 +2404,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798741446";</script>
+<script>window.ADX_BUILD="1798741703";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -7095,8 +7095,8 @@ window.ZIVECTX=async(t,opt)=>{if((opt.live||opt.robot||/robot|dojeď|jeď|zato[�
 const VITEJ=()=>{const h=new Date().getHours(),j=[["Ahoj! Tak co podnikneme?","radost"],["Jsem tady. Povídej!","zvedavost"],["Hele, zrovna jsem se nudil. Co máš na srdci?","hravost"],["Ahoj, poslouchám tě. Co je nového?","zvedavost"]];if(h<5)return["Ty ještě nespíš? Tak povídej.","prekvapeni"];if(h<9)return["Dobré ráno! Co dneska rozjedeme?","radost"];if(h>21)return["Dobrý večer. Jaký byl den?","klid"];return j[Math.floor(Math.random()*j.length)]};
 /* fronta vět: mluví se hned po první větě, zbytek se mezitím dopisuje a počítá */
 function mluvka({onHlas,onVeta}={}){let q=[],bezi=false,konec=false,stop=false,nal="klid",hotov;const done=new Promise(r=>hotov=r);const H=HL.hotov()&&HL.chci()?HL.m:null;let vzato=0;
-  const jed=async()=>{if(bezi||stop)return;bezi=true;while(q.length&&!stop){const v=q.shift();onVeta?.(v.t);if(H){let r=null;try{r=await v.p()}catch(e){if(!stop)HL.spadl(e)}if(stop)break;q.slice(0,2).forEach(x=>x.p?.());if(r)await H.prehraj(r,{onHlas});else await speakText(v.t)}else{const iv=setInterval(()=>onHlas?.(.3+Math.random()*.5),110);await speakText(v.t);clearInterval(iv);onHlas?.(0)}}bezi=false;if(konec&&!q.length||stop)hotov()};
-  const pridej=t=>{t=cisty(t);if(!/[\p{L}\d]/u.test(t))return;const vv=H?H.vety(t):[t];for(const x of vv){let p=null;const n=nal;q.push({t:x,p:H?()=>{if(!p){p=H.syntetizuj(x,{nalada:n,rychlost:+VSET.speed||1});p.catch(()=>{})}return p}:null})}q.slice(0,2).forEach(x=>x.p?.());jed()};
+  const jed=async()=>{if(bezi||stop)return;bezi=true;while(q.length&&!stop){const v=q.shift();onVeta?.(v.t);if(H){let r=null;try{r=await v.p()}catch(e){if(!stop)HL.spadl(e)}if(stop)break;q.slice(0,3).forEach(x=>x.p?.());if(r)await H.prehraj(r,{onHlas});else await speakText(v.t)}else{const iv=setInterval(()=>onHlas?.(.3+Math.random()*.5),110);await speakText(v.t);clearInterval(iv);onHlas?.(0)}}bezi=false;if(konec&&!q.length||stop)hotov()};
+  const pridej=t=>{t=cisty(t);if(!/[\p{L}\d]/u.test(t))return;const vv=H?H.vety(t):[t];for(const x of vv){let p=null;const n=nal;q.push({t:x,p:H?()=>{if(!p){p=H.syntetizuj(x,{nalada:n,rychlost:+VSET.speed||1});p.catch(()=>{})}return p}:null})}q.slice(0,3).forEach(x=>x.p?.());jed()};
   return{done,nalada(n){nal=n},text(cel,fin){if(stop)return;let c=String(cel).replace(ROB_RE,"").replace(/```[\s\S]*$/,"").replace(NAL_RE,"");if(!fin&&/\[\s*n[aá]l[^\]]*$/i.test(cel))return;const zb=c.slice(vzato);const m=fin?zb.length:(()=>{let p=-1;const re=/[.!?…](?=\s)|\n/g;let x;while(x=re.exec(zb))if(x.index>=(vzato?24:8)&&!/\d$/.test(zb.slice(0,x.index)))p=x.index+1;return p})();if(m>0){vzato+=m;pridej(zb.slice(0,m))}if(fin){konec=true;if(!bezi&&!q.length)hotov()}},stop(){stop=true;q=[];H?.ticho();stopSpeak();onHlas?.(0);hotov()},get mluvi(){return bezi}}}
 /* ----- ovládání skutečného robota ----- */
 async function pripojRobota(){try{await connectModule("robot")}catch{}const n=[...nodes.values()].find(x=>x.data.type==="robot");if(n){setTab("mv");setTimeout(()=>openRobot(n),1500)}else toast("Připojení se neotevřelo, zkus Multiverse → Robot")}
