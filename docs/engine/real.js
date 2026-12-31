@@ -9,13 +9,13 @@ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);re
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
 `;
 export function real(X){
- const {THREE,s,cam,r,CFG,TIME,PRESET,NIGHT,LDIR,A,R,FL,sky,clouds,water,hide,tick}=X,V=THREE.Vector3,Q={};
+ const {THREE,s,cam,r,CFG,TIME,PRESET,NIGHT,LDIR,A,R,FL,sky,clouds,water,hide,tick}=X,V=THREE.Vector3,Q={exp:X.exp};
  const EXP=X.exp,MIST=A.has("mlha")||A.has("mlha_husta")||TIME==="mlha",STORM=TIME==="bourka"||A.has("dest")||A.has("zatazeno"),WET=A.has("dest");
- if(!NIGHT){X.sun.intensity=Math.max(PRESET.li,({den:3.1,rano:2,zapad:1.9,cervanky:1.25,mlha:1}[TIME]||.8)*(WET||A.has("zatazeno")?.4:1)/EXP);X.sun.color.set(PRESET.light).lerp(new THREE.Color("#fff"),TIME==="den"?.2:.38)}
+ if(!NIGHT){X.sun.intensity=Math.max(PRESET.li,({den:3.1,rano:2.5,zapad:2.5,cervanky:1.6,mlha:1}[TIME]||.8)*(WET||A.has("zatazeno")?.4:1)/EXP);X.sun.color.set(PRESET.light).lerp(new THREE.Color("#fff"),TIME==="den"?.2:.38)}
  cam.far=2600;cam.updateProjectionMatrix();
  /* ---------- 1. ROZPTYL SVĚTLA V ATMOSFÉŘE ---------- */
  const el=NIGHT&&TIME==="noc"?.9:TIME==="modra"?-.045:null,SD=X.SUN.clone();if(TIME==="noc")SD.copy(LDIR);if(TIME==="modra"){SD.y=-.055;SD.normalize()}
- const gain=(TIME==="noc"?.05:TIME==="modra"?5.5:TIME==="cervanky"?1.7:TIME==="zapad"||TIME==="rano"?1.25:STORM?.24:1)*.44/EXP;
+ const gain=(TIME==="noc"?.05:TIME==="modra"?5.5:TIME==="cervanky"?1.45:TIME==="zapad"||TIME==="rano"?(STORM?.75:.82):STORM?(TIME==="bourka"?.24:.4):1)*.44/EXP;
  const ATM=`
  const vec3 SDIR=${V3(SD.toArray())};const float RE=6360e3,RA=6440e3;const vec3 BR=vec3(5.8e-6,13.5e-6,33.1e-6);const float BM=${F((STORM?5:MIST?14:TIME==="zapad"||TIME==="cervanky"||TIME==="rano"?6.5:2.6)*1e-6*1e6)}*1e-6;
  vec2 sph(vec3 o,vec3 d,float R){float b=dot(o,d),c=dot(o,o)-R*R,h=b*b-c;if(h<0.)return vec2(1e9,-1e9);h=sqrt(h);return vec2(-b-h,-b+h);}
@@ -94,7 +94,7 @@ export function real(X){
     ${ice?"float sp=step(.9975,h21(floor(p.xz*160.)))*smoothstep(22.,3.,length(p-cameraPosition));gR=mix(gR,.12,sp);":""}
     ${WET?`float pd=smoothstep(.43,.36,fb(p.xz*.42+31.))*smoothstep(.94,.985,N.y);col*=mix(.6,.32,pd);gR=mix(gR*.55,.035,pd);n=normalize(mix(n,vec3(0.,1.,0.),pd));`:""}
     gN=n;}
-   `+q.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>\n surf(diffuseColor.rgb);").replace("#include <roughnessmap_fragment>","float roughnessFactor=gR;").replace("#include <normal_fragment_maps>","normal=normalize((viewMatrix*vec4(gN,0.)).xyz);")};return m};
+   `+q.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>\n surf(diffuseColor.rgb);").replace("#include <roughnessmap_fragment>","float roughnessFactor=gR;").replace("#include <lights_fragment_end>",`#include <lights_fragment_end>\n {float sl=max(reflectedLight.directSpecular.r,max(reflectedLight.directSpecular.g,reflectedLight.directSpecular.b));reflectedLight.directSpecular*=1./(1.+sl*${F(EXP/.3)});}`).replace("#include <normal_fragment_maps>","normal=normalize((viewMatrix*vec4(gN,0.)).xyz);")};return m};
  /* ---------- 4. VLNY: Gerstnerovy vlny, odraz oblohy, prosvítání hřebenů a pěna ---------- */
  Q.more=ostrov=>{const pob=ostrov==="pobrezi";if(pob)ostrov=false;if(water)water.visible=false;const sea=Math.max(.15,CFG.sea??1),W=[];for(let i=0;i<14;i++){const L=46*Math.pow(.72,i),a=(pob?1.5708:.62)+(R()-.5)*(i<4?.7:1.9);W.push([Math.cos(a),Math.sin(a),6.2832/L,L*.0125*sea*(i<2?1.05:.9),Math.sqrt(9.81*6.2832/L)*(.95+R()*.1),R()*6.28])}
   const G=new THREE.PlaneGeometry(2,2,380,380);G.rotateX(-Math.PI/2);const p=G.attributes.position,w=t=>Math.sign(t)*(Math.abs(t)*62+Math.pow(Math.abs(t),3)*1300);for(let i=0;i<p.count;i++)p.setXYZ(i,w(p.getX(i)),0,w(p.getZ(i)));
@@ -117,7 +117,7 @@ export function real(X){
  if(!(MIST&&!STORM)){const S=64,dat=new Uint8Array(S*S*S*2),pts=[4,8,16].map(n=>Float32Array.from({length:n*n*n*3},()=>R())),wor=(q,x,y,z)=>{const n=[4,8,16][q],P=pts[q];x*=n;y*=n;z*=n;const X0=x|0,Y0=y|0,Z0=z|0;let m=9;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let c=-1;c<2;c++){const i=(X0+a+n)%n,j=(Y0+b+n)%n,k=(Z0+c+n)%n,o=(k*n*n+j*n+i)*3,dx=X0+a+P[o]-x,dy=Y0+b+P[o+1]-y,dz=Z0+c+P[o+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<m)m=d}return 1-Math.min(1,Math.sqrt(m))};
   let i=0;for(let z=0;z<S;z++)for(let y=0;y<S;y++)for(let x=0;x<S;x++){const a=wor(0,x/S,y/S,z/S),b=wor(1,x/S,y/S,z/S),c=wor(2,x/S,y/S,z/S);dat[i++]=Math.min(255,(a*.62+b*.28+c*.1)*255);dat[i++]=Math.min(255,(b*.55+c*.45)*255)}
   const t3=new THREE.Data3DTexture(dat,S,S,S);t3.format=THREE.RGFormat;t3.type=THREE.UnsignedByteType;t3.minFilter=t3.magFilter=THREE.LinearFilter;t3.wrapS=t3.wrapT=t3.wrapR=THREE.RepeatWrapping;t3.unpackAlignment=1;t3.needsUpdate=true;
-  const cov=A.has("zatazeno")||TIME==="bourka"?.74:STORM?.68:{den:.47,rano:.46,zapad:.5,cervanky:.54,modra:.48,noc:.36}[TIME]??.47,LCOL=(()=>{const c=new THREE.Color(PRESET.light).toArray(),k=(NIGHT?(TIME==="noc"?.3:.35):STORM?.3:1.9)/EXP;return c.map(v=>v*k)})(),AMB=Q.amb.map(v=>v*(STORM?.7:NIGHT?1:.8));
+  const cov=A.has("zatazeno")||TIME==="bourka"?.74:STORM?.68:{den:.47,rano:.46,zapad:.5,cervanky:.54,modra:.48,noc:.36}[TIME]??.47,LCOL=(()=>{const c=new THREE.Color(PRESET.light).toArray(),k=(NIGHT?(TIME==="noc"?.3:.35):STORM?.3:TIME==="den"?1.9:1.25)/EXP;return c.map(v=>v*k)})(),AMB=Q.amb.map(v=>v*(STORM?.7:NIGHT?1:.8));
   const u={n:{value:t3},t:{value:0},ip:{value:new THREE.Matrix4()},cw:{value:new THREE.Matrix4()},cp:{value:new V()},fl:FL,j:{value:0},st:{value:44}};
   const pass=fsq(`precision highp sampler3D;uniform sampler3D n;uniform float t,fl,j,st;uniform mat4 ip,cw;uniform vec3 cp;const float B=620.,Tp=${F(STORM?1900:1500)};
    float den(vec3 p,bool hq){float h=(p.y-B)/(Tp-B);if(h<0.||h>1.)return 0.;vec3 q=p+vec3(t*14.,0.,t*6.);float a=texture(n,q/vec3(5200.,3600.,5200.)).r,b=texture(n,q/1650.+.37).r;float s=a*.68+b*.32;float g=smoothstep(0.,.13,h)*smoothstep(1.,${STORM?".75":".3"},h);s=s*mix(.72,1.,g)-(1.-${F(cov)})*1.0;s=clamp(s*g*4.2,0.,1.);if(hq&&s>0.)s=clamp(s-(1.-texture(n,q/430.+vec3(0.,t*.004,0.)).g)*.42*(1.-s*.55),0.,1.);return s;}
