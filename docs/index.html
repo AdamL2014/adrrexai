@@ -2404,7 +2404,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798726588";</script>
+<script>window.ADX_BUILD="1798740177";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -3086,11 +3086,11 @@ function openVoices(){
   document.body.append(p);
   const cv=p.querySelector("#v3c"),stage=p.querySelector("#v3st"),labs=[...p.querySelectorAll(".v3lab")],dots=[...p.querySelectorAll(".vdots i")],sayB=p.querySelector("#v3say");
   const PMAX=PICK.length-1;let tgt=Math.max(0,PICK.findIndex(x=>x.id===VSET.voice)),sw=Math.min(1,tgt),spk=0,spkOn=false,tok=0,tt=0,alive=true,raf=0,gl=null;
-  const ar=[...p.querySelectorAll(".v3ar")];const ui=()=>{ar[0].disabled=tgt===0;ar[1].disabled=tgt===PMAX;const chybi=HL.ID.includes(PICK[tgt].id)&&!HL.hotov(PICK[tgt].id)&&!HL.st[PICK[tgt].id];sayB.textContent=chybi?"Stáhnout tenhle hlas":"▶ „"+PICK[tgt].say+"“";p.classList.toggle("fb2",tgt>0);
+  const ar=[...p.querySelectorAll(".v3ar")];const ui=()=>{ar[0].disabled=tgt===0;ar[1].disabled=tgt===PMAX;const chybi=!HL.MOB&&HL.ID.includes(PICK[tgt].id)&&!HL.hotov(PICK[tgt].id)&&!HL.st[PICK[tgt].id];sayB.textContent=chybi?"Stáhnout tenhle hlas":"▶ „"+PICK[tgt].say+"“";p.classList.toggle("fb2",tgt>0);
     dots.forEach((d,i)=>{d.classList.toggle("on",i===tgt)});labs.forEach((l,i)=>{const o=i===tgt?1:0;l.style.opacity=o;l.style.transform=`translateX(${i===tgt?0:(i<tgt?-50:50)}px)`})};
   ui();
-  const say=()=>{const id=PICK[tgt].id;if(HL.ID.includes(id)&&!HL.hotov(id)){if(HL.st[id]||say.ano){say.ano=0;p.querySelector(`.hlr-b[data-v="${id}"]`)?.click()}return}const my=++tok;spkOn=true;p.classList.add("talk");speakText(PICK[tgt].say).then(()=>{if(my===tok){spkOn=false;p.classList.remove("talk")}})};
-  const pick=i=>{if(i===tgt)return say();tgt=i;VSET.voice=PICK[i].id;save();ui();try{navigator.vibrate?.(8)}catch{}say()};
+  const say=()=>{const id=PICK[tgt].id;if(HL.MOB&&HL.ID.includes(id)){toast("Tenhle hlas je na mobilu vypnutý, aby telefon nehřál");return}if(HL.ID.includes(id)&&!HL.hotov(id)){if(HL.st[id]||say.ano){say.ano=0;p.querySelector(`.hlr-b[data-v="${id}"]`)?.click()}return}const my=++tok;spkOn=true;p.classList.add("talk");speakText(PICK[tgt].say).then(()=>{if(my===tok){spkOn=false;p.classList.remove("talk")}})};
+  const pick=i=>{if(i===tgt)return say();tgt=i;if(!(HL.MOB&&HL.ID.includes(PICK[i].id))){VSET.voice=PICK[i].id;save()}ui();try{navigator.vibrate?.(8)}catch{}say()};
   let sx=null;stage.addEventListener("pointerdown",e=>{sx=e.clientX});
   const endSw=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)pick(dx<0?Math.min(PMAX,tgt+1):Math.max(0,tgt-1))};
   stage.addEventListener("pointerup",endSw);stage.addEventListener("pointercancel",()=>{sx=null});
@@ -7035,11 +7035,13 @@ function EGG(t){const x=(t||"").toLowerCase().trim(),app=$("#app"),again=c=>{app
 
 /* ===== ŽIVÉ: hlas Adrrex v aplikaci, živý rozhovor a řízení robota ===== */
 const HL={m:null,async mod(){return this.m??=await import("./engine/hlas.js?v=2")},
-  ID:["adrrex","dedek"],st:{},id:()=>curVoice().id,chci(){return this.ID.includes(this.id())&&!VSET.sys},
+  ID:["adrrex","dedek"],st:{},id:()=>curVoice().id,MOB:/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),chci(){return!this.MOB&&this.ID.includes(this.id())&&!VSET.sys},
   async klic(){const {data,error}=await sb.from("hlas_klic").select("klic").eq("id","adrrex-v1").maybeSingle();if(error||!data)throw new Error("Pro tenhle hlas se nejdřív přihlas");return data.klic},
   async priprav(onP,id=this.id()){const H=await this.mod();await H.priprav(id,()=>this.klic(),onP);this.st[id]=true;return H},
   hotov(id=this.id()){return this.m?.stavHlasu(id)==="ok"}};window.HL=HL;
-HL.zjisti=async()=>{try{const H=await HL.mod();for(const i of HL.ID)HL.st[i]=await H.stazeno(i)}catch{}};HL.zjisti();
+/* na mobilu se hlas nepočítá (hřál by), stažené modely se uklidí */
+if(HL.MOB){try{caches.delete("adrrex-hlas-v1")}catch{}if(HL.ID.includes(VSET.voice)){VSET.voice="device";try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}}}
+HL.zjisti=async()=>{if(HL.MOB)return;try{const H=await HL.mod();for(const i of HL.ID)HL.st[i]=await H.stazeno(i)}catch{}};HL.zjisti();
 const RMOD=()=>window.__rmod??=import("./engine/robot.js?v=2");
 const NAL_RE=/\[\s*n[aá]lada\s*:?\s*([^\]\n]{0,24})\]?\s*/gi,ROB_RE=/```adrrex-robot\s*([\s\S]*?)(```|$)/g;
 const cisty=t=>String(t||"").replace(ROB_RE," ").replace(/```[\s\S]*?(```|$)/g," ").replace(NAL_RE,"").replace(/[*#_`>|]/g,"").replace(/\p{Extended_Pictographic}|\ufe0f/gu,"").trim();
@@ -7128,7 +7130,7 @@ window.openRobotLab=openRobotLab;
 /* seznam hlasů: každý má jméno, stav a vlastní tlačítko */
 const HLSEZ=[["adrrex","Můj hlas (Adrrex)","Ahoj, já jsem Adrrex. Tak co dneska podnikneme?","radost"],/*D*/["dedek","Dědek z obchoďáku","Co tady děláte, mládeži? Tohle není hřiště, tohle je obchoďák!","klid"],["device","Hlas telefonu","Ahoj, já jsem hlas zařízení.",""]];
 window.hlasKarta=async function(host,vyber){const box=document.createElement("div");box.className="hlk";host.append(box);let be="",tx="",kolik=0;const ulozV=()=>{try{localStorage.setItem("adrrex-voice",JSON.stringify(VSET))}catch{}};
-  const kr=()=>{const ted=VSET.voice;box.innerHTML='<div class="st-h vh">Vyber si hlas</div><div class="st-sec">'+HLSEZ.map(([id,n])=>{const kl=id!=="device",ma=!kl||HL.st[id],on=ted===id;return`<div class="hlr${on?" on":""}"><button class="hlr-m" data-v="${id}" aria-pressed="${on}"><i></i><span><b>${n}</b><small>${be===id?tx:on&&ma?"Tímhle hlasem teď mluvím":ma?(kl?"Staženo v zařízení":"Běžný hlas zařízení"):"Stáhne se jednou, 32 MB"}</small></span></button>${kl&&ma?`<button class="hlr-d" data-del="${id}" aria-label="Smazat ${n}">Smazat</button>`:""}<button class="hlr-b" data-v="${id}">${ma?"Přehrát":"Stáhnout"}</button></div>`}).join("")+"</div>"};
+  const kr=()=>{const ted=VSET.voice;box.innerHTML='<div class="st-h vh">Vyber si hlas</div><div class="st-sec">'+HLSEZ.map(([id,n])=>{const kl=id!=="device",ma=!kl||HL.st[id],on=ted===id;if(kl&&HL.MOB)return`<div class="hlr"><button class="hlr-m" data-mob disabled style="opacity:.55"><i></i><span><b>${n}</b><small>Na mobilu vypnuto, aby nehřál. Funguje na počítači.</small></span></button></div>`;return`<div class="hlr${on?" on":""}"><button class="hlr-m" data-v="${id}" aria-pressed="${on}"><i></i><span><b>${n}</b><small>${be===id?tx:on&&ma?"Tímhle hlasem teď mluvím":ma?(kl?"Staženo v zařízení":"Běžný hlas zařízení"):"Stáhne se jednou, 32 MB"}</small></span></button>${kl&&ma?`<button class="hlr-d" data-del="${id}" aria-label="Smazat ${n}">Smazat</button>`:""}<button class="hlr-b" data-v="${id}">${ma?"Přehrát":"Stáhnout"}</button></div>`}).join("")+"</div>"};
   kr();HL.zjisti().then(kr);
   box.onclick=async e=>{const d=e.target.closest("[data-del]"),b=e.target.closest("[data-v]");if(be&&tx!=="Mluvím…")return;const my=++kolik;if(d){await(await HL.mod()).smaz(d.dataset.del);HL.st[d.dataset.del]=false;toast("Hlas je smazaný ze zařízení");return kr()}if(!b)return;const [id,,veta,nal]=HLSEZ.find(x=>x[0]===b.dataset.v),pred=VSET.voice;be=id;tx="Připravuju…";stopSpeak();
     try{if(id==="device"){VSET.voice=id;ulozV();vyber?.(id);tx="Mluvím…";kr();await speakText(veta)}else{const H=await HL.mod();H.audio();kr();await HL.priprav(p=>{tx="Stahuju "+Math.round(p*100)+" %";const q=box.querySelector(`.hlr-m[data-v="${id}"] small`);if(q)q.textContent=tx},id);VSET.voice=id;VSET.sys="";ulozV();vyber?.(id);tx="Mluvím…";kr();await H.rekni(veta,{nalada:nal,rychlost:+VSET.speed||1,onHlas:l=>bumpLevel(l)})}}
