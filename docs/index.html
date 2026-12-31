@@ -2404,7 +2404,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798741703";</script>
+<script>window.ADX_BUILD="1798742089";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -7034,7 +7034,7 @@ function EGG(t){const x=(t||"").toLowerCase().trim(),app=$("#app"),again=c=>{app
   else if(/^(flip|převrať se|vzhůru nohama)$/.test(x)){again("eggflip")}}
 
 /* ===== ŽIVÉ: hlas Adrrex v aplikaci, živý rozhovor a řízení robota ===== */
-const HL={m:null,ID:["adrrex","dedek"],off:0,id:()=>curVoice().id,async mod(){this.m??=await import("./engine/hlas.js?v=3");this.m.nastav(async()=>{try{return(await sb.auth.getSession()).data?.session?.access_token||null}catch{return null}},this.ID.includes(this.id())?this.id():"adrrex");return this.m},
+const HL={m:null,ID:["adrrex","dedek"],off:0,id:()=>curVoice().id,async mod(){this.m??=await import("./engine/hlas.js?v=4");this.m.nastav(async()=>{try{return(await sb.auth.getSession()).data?.session?.access_token||null}catch{return null}},this.ID.includes(this.id())?this.id():"adrrex");return this.m},
   chci(){return this.ID.includes(this.id())&&!VSET.sys&&!!user&&Date.now()>this.off},hotov(){if(this.m)this.mod();return!!this.m},
   /* server neodpovídá: chvíli čte hlas zařízení */
   spadl(e){this.off=Date.now()+60000;toast((e?.message||"Hlas teď neodpověděl")+". Čtu hlasem zařízení.")}};window.HL=HL;HL.mod().catch(()=>{});
