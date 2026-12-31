@@ -1,6 +1,7 @@
 /* AdrrexKino 1.0 – filmová vrstva nad three.js: prostředí, atmosféra, střih záběrů, barvy, zvuk a plynulé natáčení videa.
    © AdrrexStudio. mp4-muxer (MIT) se načítá jen při natáčení. */
 import {real} from "./real.js?v=2";
+import {LOGO} from "./logo.js?v=1";
 import {srst,zmerKrok,jeZvire} from "./zver.js?v=1";
 const MOBIL=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 export const TIMES={
@@ -193,7 +194,7 @@ export function kino(X){
  const st=STYLY[String((CFG.styl==="film"||!CFG.styl)&&CFG.real&&!NIGHT&&TIME!=="bourka"?"real":CFG.styl||(TIME==="noc"||TIME==="bourka"?"chladny":"film")).toLowerCase()]||STYLY.film,f3=a=>`vec3(${a.map(v=>v.toFixed(4)).join()})`,wide=CFG.format!=="plne";
  /* stejný vodoznak jako u fotek: logo planety a nápis AdrrexAI */
  const VZ=(()=>{const c=document.createElement("canvas");c.width=640;c.height=128;const x=c.getContext("2d"),t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;const kresli=lg=>{const u=79,lw=107;x.clearRect(0,0,640,128);x.font="700 "+u+"px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif";const tw=x.measureText("AdrrexAI").width,X0=632-tw;x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=14;x.fillStyle="#fff";x.textBaseline="middle";x.fillText("AdrrexAI",X0,66);if(lg)x.drawImage(lg,X0-lw-u*.3,64-lw/2,lw,lw);t.needsUpdate=true};kresli();
-  K.vz=fetch(new URL("../icon-192.png?vz=1",import.meta.url)).then(r=>r.blob()).then(createImageBitmap).then(kresli).catch(e=>console.warn("Vodoznak:",e));return t})();
+  K.vz=new Promise(ok=>{const im=new Image();im.onload=()=>{kresli(im);ok(true)};im.onerror=()=>ok(false);im.src=LOGO});return t})();
  K.grade={uniforms:{tDiffuse:{value:null},time:{value:0},fade:{value:1},asp:{value:16/9},wm:{value:VZ}},vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
   fragmentShader:`uniform sampler2D tDiffuse;uniform sampler2D wm;uniform float time,fade,asp;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+time)*43758.5453);}void main(){vec2 q=vUv-.5;float d2=dot(q,q);vec2 o=q*d2*.006;vec3 c=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);
    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,${st[2].toFixed(3)});c=mix(c,c*c*(3.-2.*c),${st[3].toFixed(3)});c*=mix(vec3(1.),${f3(st[1])},smoothstep(.1,.9,l));c+=${f3(st[0])}*(1.-smoothstep(0.,.45,l));
