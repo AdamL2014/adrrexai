@@ -1,0 +1,3 @@
+compiler.wasm, rt.js: překladač javac sestavený projektem TeaVM (https://teavm.org, Apache License 2.0; javac: OpenJDK, GPLv2 + Classpath Exception, zdroj https://github.com/konsoletyper/teavm-javac)
+java21.bin: jen podpisy veřejných tříd Javy 21 (bez kódu metod)
+paper.bin: jen podpisy Paper API 1.21.11 a jeho knihoven (bez kódu metod), zdroj https://github.com/PaperMC/Paper
