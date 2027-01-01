@@ -12,6 +12,8 @@ PRAVIDLA (Paper 1.21.11, Java 21):
 - Čísla a texty, které se dají chtít měnit, dej do config.yml s českými komentáři a na začátku onEnable zavolej saveDefaultConfig(). V configu neměň typy. MiniMessage text v YAML dej do uvozovek.
 - Ověř, že odesílatel příkazu je hráč, že argument je číslo, že cílový hráč je online. Přeplněný inventář: věci navíc vyhoď k nohám.
 - Jen Paper API a Java. Žádné jiné knihovny (Vault, ProtocolLib, NMS, net.minecraft). Žádné skryté rozdávání op, žádné spouštění programů ani stahování kódu.
+- Nepřidávej nic, co není v plánu (žádné ukázkové posluchače ani nepoužité třídy a importy). Každou pomocnou třídu napiš jen jednou, ve vlastním souboru.
+- PlayerInteractEvent: pokračuj jen když event.getHand() == EquipmentSlot.HAND. Blesk: world.strikeLightning(misto).
 - Hotová, hratelná věc: zvuk, částice nebo zpráva při každé důležité akci, chybové zprávy pro hráče. Rozděl kód do 2–6 přehledných tříd.
 FORMÁT ODPOVĚDI: jen soubory, nic jiného. Každý soubor začíná řádkem
 === soubor: cesta ===
@@ -54,6 +56,11 @@ PRAVIDLA (datapack pro Minecraft Java 1.21.11):
 - Příkazy v .mcfunction bez lomítka, komentáře #. Předměty přes komponenty: give @s minecraft:diamond_sword[custom_name={"text":"Meč","color":"gold","italic":false},enchantments={"minecraft:sharpness":5}] 1. Text je SNBT/JSON objekt, ne řetězec v řetězci.
 - Recept: {"type":"minecraft:crafting_shaped","pattern":["DDD"],"key":{"D":"minecraft:diamond"},"result":{"id":"minecraft:…","count":1,"components":{…}}} (přísada je rovnou řetězec).
 - Atributy bez generic.: minecraft:max_health, minecraft:movement_speed. Scoreboard založ v load funkci. V tick funkci dělej co nejméně.
+- Textové komponenty v datech bloků a entit jsou také objekty: setblock ~ ~ ~ minecraft:chest{LootTable:"ns:darky",CustomName:{"text":"Dárek"}}. Truhlu dávej vedle hráče (~1 ~ ~), ne na něj.
+- Náhodný hráč jen jednou: execute as @r at @s run function ns:darek. Časování: schedule function ns:smycka 300s replace, nebo počítadlo v tick.
+- Úspěch za vyrobení: "trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"ns:recept"}. display: {"icon":{"id":"minecraft:…"},"title":{…},"description":{…},"background":"minecraft:block/stone","frame":"task"} bez parent.
+- Loot table: {"type":"minecraft:chest","pools":[{"rolls":{"type":"minecraft:uniform","min":3,"max":6},"entries":[{"type":"minecraft:item","name":"minecraft:diamond","weight":2,"functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":3}}]}]}]}
+- V mcfunction se proměnné v textu píšou přes {"selector":"@s"} nebo {"score":{"name":"@s","objective":"…"}}.
 - data/… musí být platné soubory JSON. Texty pro hráče česky.
 FORMÁT ODPOVĚDI: jen soubory, nic jiného. Každý soubor začíná řádkem
 === soubor: cesta ===

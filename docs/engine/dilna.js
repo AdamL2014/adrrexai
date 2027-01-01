@@ -1,3 +1,4 @@
+import{nacti,kontrolaD}from"./datapack.js?v=1";
 /* AdrrexAI dílna na Minecraft: plán → kód → skutečný překlad javac → oprava chyb → hotový .jar nebo datapack .zip */
 const Z=new URL("./java/",import.meta.url).href;
 export const jsonZ=t=>{try{return JSON.parse((String(t).match(/\{[\s\S]*\}/)||[""])[0])}catch{return null}};
@@ -26,12 +27,19 @@ const PRAV=`PRAVIDLA (Paper 1.21.11, Java 21):
 - Čísla a texty, které se dají chtít měnit, dej do config.yml s českými komentáři a na začátku onEnable zavolej saveDefaultConfig(). V configu neměň typy. MiniMessage text v YAML dej do uvozovek.
 - Ověř, že odesílatel příkazu je hráč, že argument je číslo, že cílový hráč je online. Přeplněný inventář: věci navíc vyhoď k nohám.
 - Jen Paper API a Java. Žádné jiné knihovny (Vault, ProtocolLib, NMS, net.minecraft). Žádné skryté rozdávání op, žádné spouštění programů ani stahování kódu.
+- Nepřidávej nic, co není v plánu (žádné ukázkové posluchače ani nepoužité třídy a importy). Každou pomocnou třídu napiš jen jednou, ve vlastním souboru.
+- PlayerInteractEvent: pokračuj jen když event.getHand() == EquipmentSlot.HAND. Blesk: world.strikeLightning(misto).
 - Hotová, hratelná věc: zvuk, částice nebo zpráva při každé důležité akci, chybové zprávy pro hráče. Rozděl kód do 2–6 přehledných tříd.`;
 const PRAVD=`PRAVIDLA (datapack pro Minecraft Java 1.21.11):
 - Složky v jednotném čísle: data/<ns>/function/*.mcfunction, data/<ns>/recipe/*.json, data/<ns>/advancement/*.json, data/<ns>/loot_table/…, data/<ns>/predicate/…, data/<ns>/item_modifier/…, data/minecraft/tags/function/load.json a tick.json ({"values":["ns:nacti"]}). <ns> malými písmeny bez diakritiky. pack.mcmeta nepiš, doplní ho dílna.
 - Příkazy v .mcfunction bez lomítka, komentáře #. Předměty přes komponenty: give @s minecraft:diamond_sword[custom_name={"text":"Meč","color":"gold","italic":false},enchantments={"minecraft:sharpness":5}] 1. Text je SNBT/JSON objekt, ne řetězec v řetězci.
 - Recept: {"type":"minecraft:crafting_shaped","pattern":["DDD"],"key":{"D":"minecraft:diamond"},"result":{"id":"minecraft:…","count":1,"components":{…}}} (přísada je rovnou řetězec).
 - Atributy bez generic.: minecraft:max_health, minecraft:movement_speed. Scoreboard založ v load funkci. V tick funkci dělej co nejméně.
+- Textové komponenty v datech bloků a entit jsou také objekty: setblock ~ ~ ~ minecraft:chest{LootTable:"ns:darky",CustomName:{"text":"Dárek"}}. Truhlu dávej vedle hráče (~1 ~ ~), ne na něj.
+- Náhodný hráč jen jednou: execute as @r at @s run function ns:darek. Časování: schedule function ns:smycka 300s replace, nebo počítadlo v tick.
+- Úspěch za vyrobení: "trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"ns:recept"}. display: {"icon":{"id":"minecraft:…"},"title":{…},"description":{…},"background":"minecraft:block/stone","frame":"task"} bez parent.
+- Loot table: {"type":"minecraft:chest","pools":[{"rolls":{"type":"minecraft:uniform","min":3,"max":6},"entries":[{"type":"minecraft:item","name":"minecraft:diamond","weight":2,"functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":3}}]}]}]}
+- V mcfunction se proměnné v textu píšou přes {"selector":"@s"} nebo {"score":{"name":"@s","objective":"…"}}.
 - data/… musí být platné soubory JSON. Texty pro hráče česky.`;
 const PRIKL=`=== soubor: src/main/java/cz/adrrex/ukazka/Ukazka.java ===
 package cz.adrrex.ukazka;
@@ -84,12 +92,6 @@ export function kontrola(S,J){const ch=[],kod=Object.entries(S).filter(([c])=>c.
  if(/setOp\(\s*true/.test(vse)&&!/\bop\b|opr[aá]vn/i.test(JSON.stringify(J)))ch.push("Plugin rozdává op, i když to zadání nechce. Odstraň to.");
  if(/[^\w](ChatColor\.|"[^"\n]*§)/.test(vse))ch.push("Místo ChatColor a § použij sendRichMessage nebo Component.");
  return ch}
-const KOREN="advancement attribute ban banlist bossbar clear clone damage data datapack debug defaultgamemode deop dialog difficulty effect enchant execute experience fetchprofile fill fillbiome forceload function gamemode gamerule give help item jfr kick kill list locate loot me msg op pardon particle perf place playsound publish random recipe reload return ride rotate save-all save-off save-on say schedule scoreboard seed setblock setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound stopwatch summon swing tag team teammsg teleport tell tellraw test tick time title tm tp transfer trigger version w waypoint weather whitelist worldborder xp".split(" ");
-export function kontrolaD(S){const ch=[];for(const c of Object.keys(S)){if(c==="pack.mcmeta"){delete S[c];continue}let n=c.replace(/^.*?(data\/)/,"$1").replace(/^(data\/[^/]+\/)(functions|recipes|advancements|loot_tables|predicates|item_modifiers|structures)\//,(m,a,b)=>a+b.slice(0,-1)+"/").replace(/^(data\/[^/]+\/tags\/)(functions|items|blocks|entity_types)\//,(m,a,b)=>a+b.slice(0,-1)+"/");if(n!==c){S[n]=S[c];delete S[c]}}
- const F=new Set(Object.keys(S).filter(c=>/\/function\/.*\.mcfunction$/.test(c)).map(c=>{const m=c.match(/^data\/([^/]+)\/function\/(.*)\.mcfunction$/);return m[1]+":"+m[2]}));
- for(const[c,t]of Object.entries(S)){if(!c.startsWith("data/"))delete S[c];else if(c!==c.toLowerCase())ch.push(c+": cesta musí být malými písmeny.");else if(c.endsWith(".json")){try{const j=JSON.parse(t);if(/tags\/function\//.test(c))for(const f of j.values||[])if(typeof f==="string"&&f[0]!=="#"&&!F.has(f))ch.push(c+": funkce "+f+" neexistuje.")}catch(e){ch.push(c+": neplatný JSON ("+e.message.slice(0,120)+").")}}
-  else if(c.endsWith(".mcfunction"))t.replace(/\\\n\s*/g," ").split("\n").forEach((l,i)=>{l=l.trim();if(!l||l[0]==="#")return;const r=l.replace(/^\$/,"").split(/\s/)[0];if(l[0]==="/")ch.push(`${c} řádek ${i+1}: příkaz nesmí začínat lomítkem.`);else if(!KOREN.includes(r.replace(/^minecraft:/,"")))ch.push(`${c} řádek ${i+1}: příkaz „${r}“ neexistuje.`);for(const m of l.matchAll(/\bfunction ([a-z0-9_.-]+:[a-z0-9_./-]+)/g))if(!F.has(m[1]))ch.push(`${c} řádek ${i+1}: funkce ${m[1]} neexistuje.`)})}
- if(!Object.keys(S).length)ch.push("V odpovědi nejsou žádné soubory v data/.");return ch}
 /* zip */
 const TC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
 const crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=TC[(c^b[i])&255]^(c>>>8);return~c>>>0};
@@ -102,7 +104,7 @@ function vlakno(){const u=URL.createObjectURL(new Blob([`import ${JSON.stringify
 /* zprávy poslané dřív, než se modul načte, drží prohlížeč ve frontě, proto není potřeba čekat */
 const chyby=ch=>ch.map(d=>typeof d==="string"?"- "+d:`- ${d.s.split("/").pop()} řádek ${d.r}: ${d.t.replace(/\n\s*/g," ")}${d.kod?"\n  kód: "+d.kod:""}${d.rada?"\n  API: "+d.rada:""}`).join("\n").slice(0,9000);
 const zad=(ask,J)=>`ZADÁNÍ UŽIVATELE: ${ask}\nPLÁN: ${JSON.stringify(J)}`;
-export async function sestav(S,J,V,stav){if(J.typ==="datapack"){const ch=kontrolaD(S);return{ok:!ch.length,ch,S}}
+export async function sestav(S,J,V,stav){if(J.typ==="datapack"){await nacti();const ch=kontrolaD(S);return{ok:!ch.length,ch,S}}
  const ch=kontrola(S,J),r=await V.posli({soubory:java(S)},stav);for(const[c,t]of Object.entries(r.soubory||{}))S["src/main/java/"+c]=t;return{ok:r.ok&&!ch.length,prelozeno:r.ok,ch:[...r.chyby,...ch],tridy:r.tridy,S}}
 export async function zabal(S,J,tridy){const n=bez(J.nazev).replace(/[^\w-]/g,"")||"Plugin";if(J.typ==="datapack")return{jmeno:n+".zip",blob:await zip({"pack.mcmeta":JSON.stringify({pack:{description:String(J.popis||n).slice(0,120),min_format:[94,1],max_format:[94,1]}},null,2),...S})};
  const o={"META-INF/MANIFEST.MF":"Manifest-Version: 1.0\r\nCreated-By: AdrrexAI\r\n\r\n"};for(const[c,t]of Object.entries(S))if(c.startsWith("src/main/resources/"))o[c.slice(19)]=t;Object.assign(o,tridy);return{jmeno:n+".jar",blob:await zip(o,"application/java-archive")}}
