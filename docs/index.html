@@ -2284,14 +2284,14 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
  ui.querySelector("button").onclick=()=>{try{window.AdrrexRing&&AdrrexRing.close()}catch(e){}};
  (function rep(){var c={};try{c=JSON.parse((window.AdrrexRing&&AdrrexRing.creds&&AdrrexRing.creds())||"{}")}catch(e){}if(!c.id||!c.secret)return;
   var post=function(o){o.device_id=c.id;o.secret=c.secret;return fetch(c.url+"/functions/v1/findphone",{method:"POST",headers:{"Content-Type":"application/json",apikey:c.key},body:JSON.stringify(o)}).then(function(r){return r.json()}).catch(function(){return{}})};
-  var loc=function(){try{navigator.geolocation.getCurrentPosition(function(p){post({action:"report",lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)})},function(){},{enableHighAccuracy:true,timeout:20000,maximumAge:30000})}catch(e){}};
+  var nC='',nL='';var loc=function(){try{navigator.geolocation.getCurrentPosition(function(p){post({action:"report",lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)});nL=''},function(e){nL=e&&e.code===1?'poloha-nepovolena':'poloha-nejde'},{enableHighAccuracy:true,timeout:20000,maximumAge:30000})}catch(e){}};
   loc();setInterval(loc,30000);
   var st=null,vid=null,cv=document.createElement("canvas"),tm=null,badge=document.createElement("div");badge.id="ringCam";badge.textContent="● Kamera je zapnutá – vidí ji majitel na počítači";
   var bs=document.createElement("style");bs.textContent='#ringCam{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483200;padding:8px 14px;border-radius:999px;background:rgba(255,59,48,.18);border:1px solid rgba(255,59,48,.55);color:#ffd7d4;font:600 13px Sora,system-ui;white-space:nowrap;animation:rgP 1.6s ease-in-out infinite}';document.head.appendChild(bs);
-  var on=function(){if(st)return;navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:640}},audio:false}).then(function(s){st=s;vid=document.createElement("video");vid.muted=true;vid.playsInline=true;vid.srcObject=s;vid.play();document.body.appendChild(badge);
-    tm=setInterval(function(){if(!vid.videoWidth)return;var w=480,h=Math.round(w*vid.videoHeight/vid.videoWidth);cv.width=w;cv.height=h;cv.getContext("2d").drawImage(vid,0,0,w,h);post({action:"report",photo:cv.toDataURL("image/jpeg",.6)})},2000)}).catch(function(){})};
+  var ceka=false,on=function(){if(st||ceka)return;if(!navigator.mediaDevices){nC='kamera-nejde';return}ceka=true;navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:640}},audio:false}).then(function(s){ceka=false;nC='';st=s;s.getVideoTracks()[0].onended=function(){off()};vid=document.createElement("video");vid.muted=true;vid.playsInline=true;vid.srcObject=s;vid.play();document.body.appendChild(badge);
+    var foti=false;tm=setInterval(function(){if(!vid.videoWidth||foti)return;foti=true;var w=480,h=Math.round(w*vid.videoHeight/vid.videoWidth);cv.width=w;cv.height=h;cv.getContext("2d").drawImage(vid,0,0,w,h);post({action:"report",photo:cv.toDataURL("image/jpeg",.6)}).then(function(){foti=false})},1200)}).catch(function(e){ceka=false;nC=e&&(e.name==="NotAllowedError"||e.name==="SecurityError")?"kamera-nepovolena":e&&e.name==="NotReadableError"?"kamera-obsazena":"kamera-nejde"})};
   var off=function(){if(!st)return;clearInterval(tm);st.getTracks().forEach(function(t){t.stop()});st=null;badge.remove()};
-  setInterval(function(){post({action:"cmd"}).then(function(r){r&&r.camera?on():off()})},3000)})();
+  var cmd=function(){post({action:"cmd",note:[nC,nL].filter(Boolean).join(",")}).then(function(r){if(r&&typeof r.camera==="boolean")r.camera?on():off()})};cmd();setInterval(cmd,3000)})();
  const put=()=>{if(document.body){document.body.appendChild(ui)}else setTimeout(put,30)};put();
  })();</script>
 
@@ -2404,7 +2404,7 @@ try{var pf=JSON.parse(localStorage.getItem("adrrex-prefs")||"{}");var LK=false;t
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.ADX_BUILD="1798787567";</script>
+<script>window.ADX_BUILD="1798804273";</script>
 <script>
 {
 const SB_URL="https://bhctohcxewromvhvbyyt.supabase.co";
@@ -4534,7 +4534,7 @@ function weatherW(o){const d=document.createElement("div");d.className="wthr";d.
 
 /* ===== Automatická aktualizace: když je na webu nová verze, appka se sama obnoví ===== */
 (()=>{let cur=null;const chk=async()=>{try{const v=(await (await fetch("version.txt?t="+Date.now(),{cache:"no-store"})).text()).trim();if(!v)return;if(cur===null){cur=/^\d+$/.test(window.ADX_BUILD||"")?window.ADX_BUILD:v;if(cur===v)return}
-  if(v!==cur&&!document.querySelector(".live,.sheet,#authForm:focus-within")&&!(document.getElementById("input")?.value)){toast("Nová verze AdrrexAI – aktualizuji…");setTimeout(()=>location.replace(location.pathname+"?"+(window.__tvRing?"ring=1&":"")+"v="+encodeURIComponent(v)),900)}}catch{}};
+  if(v!==cur&&!window.__tvRing&&!document.querySelector(".live,.sheet,#authForm:focus-within")&&!(document.getElementById("input")?.value)){toast("Nová verze AdrrexAI – aktualizuji…");setTimeout(()=>location.replace(location.pathname+"?"+(window.__tvRing?"ring=1&":"")+"v="+encodeURIComponent(v)),900)}}catch{}};
   chk();setInterval(chk,5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
 
 /* ===== Aktualizace APK: stáhne a nainstaluje novou verzi ===== */
@@ -6236,22 +6236,26 @@ async function findChat(text){const box=document.getElementById("msgs");const ca
  try{const {data,error}=await sb.functions.invoke("findphone",{body:{action:"ring"}});let msg=data?.error;if(error){try{msg=(await error.context.json()).error}catch{}}
   if(msg){card.querySelector("b").textContent="Telefon jsem neprozvonil";card.querySelector("small").textContent=msg;card.classList.add("err");return}
   card.querySelector("b").textContent="Prozvonil jsem "+(data.phones>1?data.phones+" telefony":"telefon");
-  card.querySelector("small").textContent=data.online?"Telefon je online, do 15 s zazvoní a na displeji se ukáže AdrrexAI.":"Telefon teď není online. Zazvoní, jakmile se připojí k internetu (do 2 minut).";findWatch(card)}
+  card.querySelector("small").textContent=data.online?"Zazvoní do pár sekund. Když má telefon zhasnutý displej, může to trvat až minutu a půl.":"Telefon teď není online. Zazvoní, když se připojí k internetu do 5 minut.";findWatch(card)}
  catch{card.querySelector("b").textContent="Nejde se připojit k internetu";card.classList.add("err")}}
 async function toggleFindCam(b){const P=window.Capacitor?.Plugins?.AdrrexDevice;if(!P?.findCam)return toast("Funguje jen v aplikaci v telefonu (verze 5.3 a novější)");
  try{const r=await P.findCam({on:!PREF.findCam});PREF.findCam=!!r.on;savePrefs();b.classList.toggle("on",PREF.findCam);
   if(PREF.findCam)setTimeout(async()=>{const q=await P.findCamState();toast(q.camera&&q.location?"Zapnuto: kamera i poloha":!q.camera&&!q.location?"Zapnuto – ještě povol kameru a polohu":q.camera?"Zapnuto – ještě povol polohu":"Zapnuto – ještě povol kameru")},2500);else toast("Kamera a poloha při prozvonění vypnuté")}catch(e){toast("Nepovedlo se: "+(e.message||e))}}
 window.toggleFindCam=toggleFindCam;
-function findWatch(card){const ex=document.createElement("div");ex.className="fc-x";ex.innerHTML='<div class="fc-loc"><small>Čekám na polohu telefonu…</small></div><div class="fc-cam"></div><button type="button" class="fc-btn">Zapnout kameru</button>';card.append(ex);
- const btn=ex.querySelector(".fc-btn"),L=ex.querySelector(".fc-loc"),C=ex.querySelector(".fc-cam");let cam=false,t0=Date.now(),lastLoc="",lastPh="";
- btn.onclick=async()=>{btn.disabled=true;cam=!cam;try{await sb.functions.invoke("findphone",{body:{action:"camera",on:cam}})}catch{}btn.textContent=cam?"Vypnout kameru":"Zapnout kameru";btn.classList.toggle("on",cam);if(cam&&!lastPh)C.innerHTML='<small>Zapínám kameru v telefonu… (do pár sekund)</small>';if(!cam)C.innerHTML="";btn.disabled=false};
- const tick=async()=>{if(!card.isConnected||Date.now()-t0>600000){if(cam)sb.functions.invoke("findphone",{body:{action:"camera",on:false}}).catch(()=>{});return}
-  try{const {data}=await sb.functions.invoke("findphone",{body:{action:"status"}});const d=(data?.devices||[]).find(x=>x.loc||x.photo)||(data?.devices||[])[0];
-   if(d?.loc){const k=d.loc.created_at;if(k!==lastLoc){lastLoc=k;const {lat,lon,acc}=d.loc,dl=.004+Math.min(.05,(acc||50)/111000*2);
-     L.innerHTML=`<b>📍 Telefon je tady</b><small>Přesnost asi ±${Math.round(acc||0)} m · ${new Date(k).toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}</small><iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-dl},${lat-dl},${lon+dl},${lat+dl}&layer=mapnik&marker=${lat},${lon}"></iframe><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener">Otevřít v Mapách Google</a>`}}
-   else if(Date.now()-t0>45000&&!lastLoc)L.innerHTML='<small>Poloha nepřišla. V telefonu zapni Nastavení → Kamera a poloha při prozvonění a povol polohu.</small>';
-   if(cam&&d?.photo&&d.photo.created_at!==lastPh){lastPh=d.photo.created_at;C.innerHTML=`<img alt="Pohled z kamery telefonu" src="${d.photo.photo}"><small>Kamera telefonu · ${new Date(lastPh).toLocaleTimeString("cs-CZ")}</small>`}}catch{}
-  setTimeout(tick,cam?2000:4000)};tick()}
+function findWatch(card){const ex=document.createElement("div");ex.className="fc-x";ex.innerHTML='<div class="fc-st" role="status"><small>Čekám, až telefon zazvoní…</small></div><div class="fc-loc"></div><div class="fc-cam"></div><button type="button" class="fc-btn">Zapnout kameru</button>';card.append(ex);
+ const btn=ex.querySelector(".fc-btn"),T=ex.querySelector(".fc-st small"),L=ex.querySelector(".fc-loc"),C=ex.querySelector(".fc-cam");let cam=false,t0=Date.now(),lastLoc="",lastPh="",bezi=0;const rekni=(el,t)=>{if(el.dataset.t!==t){el.dataset.t=t;el.innerHTML=t?"<small>"+t+"</small>":""}};
+ const zavolej=async b=>{const {data,error}=await sb.functions.invoke("findphone",{body:b});if(error||data?.error)throw new Error(data?.error||"server");return data};
+ btn.onclick=async()=>{btn.disabled=true;const chci=!cam||btn.dataset.znovu==="1";try{const r=await zavolej({action:"camera",on:chci});cam=chci;t0=Date.now();lastPh="";C.innerHTML="";C.dataset.t="";if(cam)rekni(C,r.again?"Obrazovka na telefonu je zavřená. Telefon znovu zazvoní a pak se zapne kamera.":"Zapínám kameru v telefonu…");btn.dataset.znovu="";btn.textContent=cam?"Vypnout kameru":"Zapnout kameru";btn.classList.toggle("on",cam)}catch{toast("Kameru se nepovedlo přepnout, zkus to znovu")}btn.disabled=false;if(!bezi)tick()};
+ const tick=async()=>{bezi=1;if(!card.isConnected||Date.now()-t0>600000){bezi=0;if(cam){cam=false;btn.textContent="Zapnout kameru";btn.classList.remove("on");sb.functions.invoke("findphone",{body:{action:"camera",on:false}}).catch(()=>{})}T.textContent="Sledování skončilo po 10 minutách.";return}
+  try{const data=await zavolej({action:"status"}),D=data.devices||[],d=D.find(x=>x.screen)||D.find(x=>x.loc||x.photo)||D[0],n=String(d?.note||"");
+   if(d){T.textContent=d.screen?"Telefon zvoní a je spojený.":d.waiting?"Čekám, až telefon zazvoní…":d.opened?"Zvonění je na telefonu zavřené.":"Telefon povel převzal, otevírá obrazovku…";
+    if(d.loc){const k=d.loc.created_at;if(k!==lastLoc){lastLoc=k;const {lat,lon,acc}=d.loc,dl=.004+Math.min(.05,(acc||50)/111000*2);L.dataset.t="";
+     L.innerHTML=`<b>Telefon je tady</b><small>Přesnost asi ±${Math.round(acc||0)} m · ${new Date(k).toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})}</small><iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-dl},${lat-dl},${lon+dl},${lat+dl}&layer=mapnik&marker=${lat},${lon}"></iframe><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" rel="noopener">Otevřít v Mapách Google</a>`}}
+    else if(!lastLoc)rekni(L,/poloha-nepovolena/.test(n)?"Poloha není v telefonu povolená. Zapni tam Nastavení → Kamera a poloha při prozvonění.":/poloha-nejde/.test(n)?"Telefon svoji polohu teď nezná (třeba má vypnutou GPS).":d.screen?"Zjišťuju polohu…":"");
+    if(cam){if(d.photo&&new Date(d.photo.created_at).getTime()>Date.now()-60000){if(d.photo.created_at!==lastPh){lastPh=d.photo.created_at;C.dataset.t="";C.innerHTML=`<img alt="Pohled z kamery telefonu" src="${d.photo.photo}"><small>Kamera telefonu · ${new Date(lastPh).toLocaleTimeString("cs-CZ")}</small>`}}
+     else if(/kamera-nepovolena/.test(n))rekni(C,"Kamera není v telefonu povolená. Zapni tam Nastavení → Kamera a poloha při prozvonění a povol kameru.");else if(/kamera-obsazena/.test(n))rekni(C,"Kameru v telefonu právě používá jiná aplikace.");else if(/kamera-nejde/.test(n))rekni(C,"Kamera v telefonu se nezapnula.");else if(d.screen)rekni(C,"Zapínám kameru v telefonu…");else if(!d.waiting&&d.opened)rekni(C,"Zvonění je na telefonu zavřené, proto kamera nejde.");
+     const z=!d.screen&&!d.waiting&&d.opened;btn.dataset.znovu=z?"1":"";btn.textContent=z?"Otevřít kameru znovu":"Vypnout kameru"}}}catch{T.textContent="Server teď neodpovídá, zkouším to dál…"}
+  setTimeout(tick,cam?1500:3000)};tick()}
 window.FIND_RE=FIND_RE;window.findChat=findChat;
 
 /* ===== AdrrexAI Video editor: AI upraví video sama, člověk může všechno doladit ===== */
