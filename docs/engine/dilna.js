@@ -114,7 +114,7 @@ export async function vyrob({ask,J,stare,ai,stav=()=>{},kola=4}){J.typ=J.typ==="
  try{if(V)V.posli({api:[]}).catch(()=>{});/* překladač se načítá už během psaní */
   stav(stare?"Upravuju kód…":"Píšu kód…",12);
   const sys=(dp?"Jsi expert na Minecraft datapacky.\n"+PRAVD:"Jsi expert na Paper pluginy v Javě.\n"+PRAV)+"\n"+TAH+(dp?"":"\nUKÁZKA STYLU:\n"+PRIKL);
-  const pis=async(u,max=12000)=>soubory(await ai("adrrexai-zenith",[{role:"system",content:sys},{role:"user",content:u}],max));
+  const pis=async(u,max=12000)=>soubory(await ai("zenith",[{role:"system",content:sys},{role:"user",content:u}],max));
   let S=stare?{...stare,...await pis(zad(ask,J)+"\n\nSOUČASNÉ SOUBORY:\n"+vypis(stare)+"\n\nProveď změnu. Vrať jen soubory, které se mění nebo přibývají, vždy celé.")}:await pis(zad(ask,J)+"\n\nNapiš celý "+(dp?"datapack":"plugin")+".");
   if(!Object.keys(S).length)throw new Error("AI neposlala žádné soubory");
   let r,rev=0;for(let k=0;k<=kola;k++){stav(k?"Překládám znovu…":dp?"Kontroluju soubory…":"Překládám Javu…",45+k*9);r=await sestav(S,J,V,s=>s==="nacitam"&&stav("Načítám překladač…",45));
