@@ -1,72 +1,3 @@
-@@@b_liska.prompt
-Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
-
-STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, žádné HTML):
-Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
-mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
-
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
- kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
-hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
-const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
-const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
-const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
-const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
-vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
-const m=mec({delka,cepel:{sirka,tvar:"rovny|listovy|zahnuty",mat,runy:"#…"},zastita:{tvar:"rovna|kridla|kruh",sirka,mat,drahokam:"#…"},jilec:{delka,mat},hlavice:{typ:"koule|disk|krystal",r,mat}})  kotvy: spicka, zastita, jilec, hlavice, cepel(t)
-KOSTRA UŽ MÁ oči, uši, čumák, tlamu, tlapy, drápy, kopyta, ocas, hlavu, ruce, kola, světla, zrcátka, okna, dveře, komín. NIKDY je nepřidávej podruhé, jen nastav jejich parametry.
-PŘILEPENÍ NA POVRCH (používej místo počítání p): každému dílu, skupině i napis můžeš dát na:["shora|zepredu|zezadu|zleva|zprava",u,v] = aplikace najde povrch modelu z toho směru a díl na něj přisadí kolmo. u (do stran) a v (nahoru, u shora dopředu) jsou -1…1 v rámci modelu, 0,0 = střed. Osa y dílu míří ven z povrchu. Příklad: napis({t:"POLICIE",na:["zleva",0,-.05],s:[1.1,.24],barva:"#1749a8"}); skupina({n:"maják",na:["shora",0,-.05]},()=>{kvadr({p:[0,.05,0],s:[1.2,.1,.25],mat:…})});
-Paprsky, lopatky, zuby kola: kruh(16,u=>skupina({rot:[u,0,0]},()=>{kvadr({p:[0,1.7,0],…})})) uvnitř skupiny s p = střed kola.
-obtisk(dil,{n,mat,oblast:{p,s,zrcadlo} nebo {osa:"x",tvar:[[z,y],…]}}) = barevný panel přesně podle povrchu dílu: závodní pruhy, spáry, okna, světla, znaky
-
-A) ORGANICKÉ TVARY (zvířata, lidi, draci, ovoce, kmeny, skály, hlína) = hmota. Tvary uvnitř se SLIJÍ do jednoho hladkého těla:
-hmota("telo",{mat:mat("srst","#c8632a"),k:.05,srst:{delka:.03}},h=>{ ... })   // k = jak moc se tvary slévají (cca 3–6 % velikosti); srst jen u chlupatých, delka v metrech; detail:1.4 = jemnější síť
- h.elipsoid([x,y,z],[rx,ry,rz],o)  h.koule(p,r,o)  h.kapsle(a,b,r1,r2,o) (kužel se zaoblením: nohy, čumák, prsty, rohy)  h.krivka([[x,y,z],…],[r1,r2,…],o) (ocas, krk, nohy s klouby, chapadla)  h.kvadr(p,[sx,sy,sz],{r,…})  h.torus(p,R,r,o)
- o = {barva:"#…",k:.02,rot:[…],zrcadlo:true,srst:.3 (násobek délky: čumák .1, nohy .25, ocas 1.6),ubrat:true (vykrojí: tlama, oční důlek, nozdry),barvi:true (jen přebarví oblast, nepřidá hmotu)}
- h.barvy((x,y,z,n)=>"#…" | ["#…",0–1] | null)  // vzor na povrchu: břicho, ponožky, pruhy, skvrny; n = normála
- h.sum(velikost,hustota)  // drobné nerovnosti (skála, kůra)
-oko({p,r,duhovka:"#…",smer:[x,y,z],zornice:"kulata|svisla|vodorovna",velikost:.6–.95,zrcadlo:true})  // hotové oko s odleskem, samo dosedne na povrch hlavy. velikost .9 = zvíře (skoro žádné bělmo), .6 = člověk
-
-B) PŘESNÉ TVARY (auta, stroje, zbraně do her, nábytek, budovy, roboti). Každý díl má n:"jméno", p:[x,y,z] = STŘED dílu, mat:
-kvadr({n,p,s:[šířka x,výška y,hloubka z],r:zaoblení,mat})  koule({n,p,r nebo s:[…],cast:.5 = polokoule,mat})
-valec({n,p,r,r2,v:délka,osa:"x|y|z",dutina:vnitřní poloměr,mat}) nebo valec({n,a:[…],b:[…],r,r2,mat})  torus({n,p,R,r,osa,mat})
-rotace({n,p,osa,profil:[[poloměr,výška],…],hladke:true,mat}) = vše kulaté ze soustruhu: váza, láhev, rukojeť, věž, tryska, sloup, kupole
-prurezy({n,osa:"z",rezy:[{t:poloha na ose,w:šířka,h:výška,x:posun,y:posun,e:2 elipsa – 8 hranaté,zuz:0–.6 zúžení nahoře},…],konec:0–1 zaoblení konců,mat}) = hladce spojí řezy: karoserie, kapota, trup lodi a letadla, křídla (osa:"x"), čepel, helma, boty. Dej 4–9 řezů. ostre:true = rovné přechody
-vytah({n,p,osa:"z",tvar:[[x,y],…] nebo SVG cesta,diry:[…],hloubka,hrana,hladke,mat}) = vytažený obrys (osa:"x": tvar je [z,y], osa:"y": tvar je [x,z]): ozubené kolo, štít, okenní rám, boční profil
-trubka({n,body:[[x,y,z],…],r nebo [r1,r2],mat})  kolo({p,r,w:šířka,paprsky:5,vzorek:24,mat,zrcadlo}) = hotové kolo s pneumatikou a ráfkem (osa x)
-napis({t:"TEXT",p,rot,s:[š,v],barva,pozadi})  odecti(dil,nastroj1,nastroj2…) = vyřízne díry (podběhy, okna, dveře)
-skupina({n,p,rot,scale,zrcadlo},()=>{…}) = díly uvnitř mají polohu vůči skupině  kruh(pocet,(uhel,i)=>{…})  nahoda(a,b)
-Obyčejný JS (for, const, funkce, sin, cos, PI) je povolený.
-
-Příklad živého tvaru (liška):
-const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
-
-Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
-
-PRAVIDLA KVALITY:
-- Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
-- Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
-- Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
-- 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
-- Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
-- Kód 25–120 řádků, celý a spustitelný. Žádné „…“, žádné vynechávky. Používej jen funkce ze stavebnice.
-
-ČTYŘNOŽEC: použij ctyrnozec() se skutečnými rozměry druhu. Jak je to stavěné: trup = 3 překryté elipsoidy (hrudník nejhlubší, břicho užší, zadek), lopatka a stehno jako ploché elipsoidy na boku trupu. Přední noha: loket dozadu, zápěstí, tlapka/kopyto dopředu. Zadní noha: koleno dopředu, hlezno výrazně dozadu, pak svisle dolů. Nohy u kořene silné, dole tenké. Hlava = lebka + líce + čenich (kratší než lebka u kočky, dlouhý u koně), spodní čelist zvlášť, uši s barevným vnitřkem (barvi:true). Chodidla v y=poloměr, všechny čtyři na zemi. Kopyta/drápy jako samostatné díly mat kost.
-PTÁK: použij ptak(). Jak má vypadat: vejčité tělo skloněné dozadu, hlava plynule navazuje, zobák = 2 díly (horní delší a zahnutý) mat kost, oko z boku hlavy. Složené křídlo = ploché elipsoidy na boku + 6–9 letek (ploché kapsle/vytah) ve vějíři dozadu. Ocasní pera do vějíře. Nohy tenké, 3 prsty dopředu a 1 dozadu, s drápy. mat peri.
-
-ZADÁNÍ UŽIVATELE: vymodeluj vlka
-PLÁN: Šedý vlk v kráčející póze, výška v kohoutku 0.8 m, trup 1.0 m, hustá srst šedá nahoře a světlá dole, delší čenich, špičaté uši, svěšený huňatý ocas, jantarové oči.
-BARVY: #6f6a63, #d8d0c2, #2c2a28
-STYL: realisticky
-
-Vrať JEN jeden blok ```js s celým kódem modelu.
 @@@b_drak.prompt
 Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
 
@@ -74,12 +5,14 @@ STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, ž�
 Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
 mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
 
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
+0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
+const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon,zuby:true},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
  kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
 hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
 const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
 const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
+K postavě: zbroj(b,{mat,lem,helma:"rytir|viking|prilba|astronaut" nebo false,chochol:"#…",plast:"#…"}) = celá plátová zbroj; jednotlivě helma(b,{typ,mat,lem,rohy,hledi}), plast(b,{mat}), stit({tvar:"rytirsky|kulaty",vyska,mat,lem,pruh:"#…" (kříž),znak:"písmeno",p,rot}); vRuce(b,"P","nahoru|dolu|vpred",()=>mec({…})) = dá věc do dlaně (úchop je v bodě 0,0,0)
+const b=robot({vyska,mohutnost:.6–1.8,telo:"hranate|kulate",hlava:"obrazovka|hranata|kopule",pohyb:"nohy|pasy|kolo",barvy:{telo,doplnek,tmava,svit},ruce:["klepeto","klepeto"] nebo "nic" (vlastní nástroj dej na kotvu),antena:true})  kotvy: hlava, temeno, hrud, zada, pas, trup (díl), ramenoL/P, loketL/P, rukaL/P
 const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
 const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
 vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
@@ -112,16 +45,15 @@ Příklad živého tvaru (liška):
 const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
 
 Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
+const b=postava({vyska:1.85,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("latka","#2b2e35"),boty:mat("kov","#8c939d"),rukavice:"#2a211b"},poza:{pr:.5,lokty:.9,ruce:.25,roz:.07}});
+zbroj(b,{mat:mat("kov","#9aa2ad"),lem:mat("zlato","#c9a24a"),helma:"rytir",chochol:"#a11d24",plast:"#8f1820"});
+vRuce(b,"P","nahoru",()=>mec({delka:1.1,zastita:{sirka:.24}}));
+stit({p:[b.rukaL[0]+.05,b.rukaL[1]+.05,b.rukaL[2]+.09],rot:[0,.5,0],vyska:.8,mat:mat("matny_lak","#8f1820"),pruh:"#e8c860"});
 
 PRAVIDLA KVALITY:
 - Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
 - Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
+- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Každý příkaz stojí sám za sebe (const a volání na nejvyšší úrovni, ne zabalené do jedné velké funkce): když jeden selže, zbytek se postaví. Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
 - Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
 - 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
 - Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
@@ -144,12 +76,14 @@ STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, ž�
 Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
 mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
 
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
+0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
+const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon,zuby:true},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
  kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
 hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
 const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
 const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
+K postavě: zbroj(b,{mat,lem,helma:"rytir|viking|prilba|astronaut" nebo false,chochol:"#…",plast:"#…"}) = celá plátová zbroj; jednotlivě helma(b,{typ,mat,lem,rohy,hledi}), plast(b,{mat}), stit({tvar:"rytirsky|kulaty",vyska,mat,lem,pruh:"#…" (kříž),znak:"písmeno",p,rot}); vRuce(b,"P","nahoru|dolu|vpred",()=>mec({…})) = dá věc do dlaně (úchop je v bodě 0,0,0)
+const b=robot({vyska,mohutnost:.6–1.8,telo:"hranate|kulate",hlava:"obrazovka|hranata|kopule",pohyb:"nohy|pasy|kolo",barvy:{telo,doplnek,tmava,svit},ruce:["klepeto","klepeto"] nebo "nic" (vlastní nástroj dej na kotvu),antena:true})  kotvy: hlava, temeno, hrud, zada, pas, trup (díl), ramenoL/P, loketL/P, rukaL/P
 const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
 const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
 vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
@@ -182,16 +116,15 @@ Příklad živého tvaru (liška):
 const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
 
 Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
+const b=postava({vyska:1.85,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("latka","#2b2e35"),boty:mat("kov","#8c939d"),rukavice:"#2a211b"},poza:{pr:.5,lokty:.9,ruce:.25,roz:.07}});
+zbroj(b,{mat:mat("kov","#9aa2ad"),lem:mat("zlato","#c9a24a"),helma:"rytir",chochol:"#a11d24",plast:"#8f1820"});
+vRuce(b,"P","nahoru",()=>mec({delka:1.1,zastita:{sirka:.24}}));
+stit({p:[b.rukaL[0]+.05,b.rukaL[1]+.05,b.rukaL[2]+.09],rot:[0,.5,0],vyska:.8,mat:mat("matny_lak","#8f1820"),pruh:"#e8c860"});
 
 PRAVIDLA KVALITY:
 - Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
 - Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
+- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Každý příkaz stojí sám za sebe (const a volání na nejvyšší úrovni, ne zabalené do jedné velké funkce): když jeden selže, zbytek se postaví. Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
 - Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
 - 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
 - Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
@@ -206,144 +139,6 @@ BARVY: #eef1f4, #1749a8, #14161b
 STYL: realisticky
 
 Vrať JEN jeden blok ```js s celým kódem modelu.
-@@@b_dum.prompt
-Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
-
-STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, žádné HTML):
-Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
-mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
-
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
- kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
-hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
-const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
-const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
-const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
-const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
-vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
-const m=mec({delka,cepel:{sirka,tvar:"rovny|listovy|zahnuty",mat,runy:"#…"},zastita:{tvar:"rovna|kridla|kruh",sirka,mat,drahokam:"#…"},jilec:{delka,mat},hlavice:{typ:"koule|disk|krystal",r,mat}})  kotvy: spicka, zastita, jilec, hlavice, cepel(t)
-KOSTRA UŽ MÁ oči, uši, čumák, tlamu, tlapy, drápy, kopyta, ocas, hlavu, ruce, kola, světla, zrcátka, okna, dveře, komín. NIKDY je nepřidávej podruhé, jen nastav jejich parametry.
-PŘILEPENÍ NA POVRCH (používej místo počítání p): každému dílu, skupině i napis můžeš dát na:["shora|zepredu|zezadu|zleva|zprava",u,v] = aplikace najde povrch modelu z toho směru a díl na něj přisadí kolmo. u (do stran) a v (nahoru, u shora dopředu) jsou -1…1 v rámci modelu, 0,0 = střed. Osa y dílu míří ven z povrchu. Příklad: napis({t:"POLICIE",na:["zleva",0,-.05],s:[1.1,.24],barva:"#1749a8"}); skupina({n:"maják",na:["shora",0,-.05]},()=>{kvadr({p:[0,.05,0],s:[1.2,.1,.25],mat:…})});
-Paprsky, lopatky, zuby kola: kruh(16,u=>skupina({rot:[u,0,0]},()=>{kvadr({p:[0,1.7,0],…})})) uvnitř skupiny s p = střed kola.
-obtisk(dil,{n,mat,oblast:{p,s,zrcadlo} nebo {osa:"x",tvar:[[z,y],…]}}) = barevný panel přesně podle povrchu dílu: závodní pruhy, spáry, okna, světla, znaky
-
-A) ORGANICKÉ TVARY (zvířata, lidi, draci, ovoce, kmeny, skály, hlína) = hmota. Tvary uvnitř se SLIJÍ do jednoho hladkého těla:
-hmota("telo",{mat:mat("srst","#c8632a"),k:.05,srst:{delka:.03}},h=>{ ... })   // k = jak moc se tvary slévají (cca 3–6 % velikosti); srst jen u chlupatých, delka v metrech; detail:1.4 = jemnější síť
- h.elipsoid([x,y,z],[rx,ry,rz],o)  h.koule(p,r,o)  h.kapsle(a,b,r1,r2,o) (kužel se zaoblením: nohy, čumák, prsty, rohy)  h.krivka([[x,y,z],…],[r1,r2,…],o) (ocas, krk, nohy s klouby, chapadla)  h.kvadr(p,[sx,sy,sz],{r,…})  h.torus(p,R,r,o)
- o = {barva:"#…",k:.02,rot:[…],zrcadlo:true,srst:.3 (násobek délky: čumák .1, nohy .25, ocas 1.6),ubrat:true (vykrojí: tlama, oční důlek, nozdry),barvi:true (jen přebarví oblast, nepřidá hmotu)}
- h.barvy((x,y,z,n)=>"#…" | ["#…",0–1] | null)  // vzor na povrchu: břicho, ponožky, pruhy, skvrny; n = normála
- h.sum(velikost,hustota)  // drobné nerovnosti (skála, kůra)
-oko({p,r,duhovka:"#…",smer:[x,y,z],zornice:"kulata|svisla|vodorovna",velikost:.6–.95,zrcadlo:true})  // hotové oko s odleskem, samo dosedne na povrch hlavy. velikost .9 = zvíře (skoro žádné bělmo), .6 = člověk
-
-B) PŘESNÉ TVARY (auta, stroje, zbraně do her, nábytek, budovy, roboti). Každý díl má n:"jméno", p:[x,y,z] = STŘED dílu, mat:
-kvadr({n,p,s:[šířka x,výška y,hloubka z],r:zaoblení,mat})  koule({n,p,r nebo s:[…],cast:.5 = polokoule,mat})
-valec({n,p,r,r2,v:délka,osa:"x|y|z",dutina:vnitřní poloměr,mat}) nebo valec({n,a:[…],b:[…],r,r2,mat})  torus({n,p,R,r,osa,mat})
-rotace({n,p,osa,profil:[[poloměr,výška],…],hladke:true,mat}) = vše kulaté ze soustruhu: váza, láhev, rukojeť, věž, tryska, sloup, kupole
-prurezy({n,osa:"z",rezy:[{t:poloha na ose,w:šířka,h:výška,x:posun,y:posun,e:2 elipsa – 8 hranaté,zuz:0–.6 zúžení nahoře},…],konec:0–1 zaoblení konců,mat}) = hladce spojí řezy: karoserie, kapota, trup lodi a letadla, křídla (osa:"x"), čepel, helma, boty. Dej 4–9 řezů. ostre:true = rovné přechody
-vytah({n,p,osa:"z",tvar:[[x,y],…] nebo SVG cesta,diry:[…],hloubka,hrana,hladke,mat}) = vytažený obrys (osa:"x": tvar je [z,y], osa:"y": tvar je [x,z]): ozubené kolo, štít, okenní rám, boční profil
-trubka({n,body:[[x,y,z],…],r nebo [r1,r2],mat})  kolo({p,r,w:šířka,paprsky:5,vzorek:24,mat,zrcadlo}) = hotové kolo s pneumatikou a ráfkem (osa x)
-napis({t:"TEXT",p,rot,s:[š,v],barva,pozadi})  odecti(dil,nastroj1,nastroj2…) = vyřízne díry (podběhy, okna, dveře)
-skupina({n,p,rot,scale,zrcadlo},()=>{…}) = díly uvnitř mají polohu vůči skupině  kruh(pocet,(uhel,i)=>{…})  nahoda(a,b)
-Obyčejný JS (for, const, funkce, sin, cos, PI) je povolený.
-
-Příklad živého tvaru (liška):
-const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
-
-Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
-
-PRAVIDLA KVALITY:
-- Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
-- Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
-- Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
-- 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
-- Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
-- Kód 25–120 řádků, celý a spustitelný. Žádné „…“, žádné vynechávky. Používej jen funkce ze stavebnice.
-
-BUDOVA: použij dum(), vez(), strom() a pak vlastní díly (kolo mlýna, balkon, lucerna, plot, sudy, studna). Jak je stavěná: základ širší než zdi, zdi mat cihla/kamen/omitka, okna = vyříznutý otvor (odecti) + rám + sklo + parapet, dveře s rámem, klikou a schody, střecha s přesahem .3 m mat taska, hřeben, komín, okap. Hrad: cimbuří v cyklu, střílny, kuželové střechy s korouhví, brána s mříží. Opakování dělej cyklem, každé patro má detaily.
-
-ZADÁNÍ UŽIVATELE: udělej 3D model starého kamenného mlýna s vodním kolem
-PLÁN: Dvoupodlažní mlýn 7 x 5 m, přízemí z kamene, patro dřevěné, šikmá tašková střecha s přesahem a komínem. Na pravém boku velké dřevěné vodní kolo o poloměru 1.9 m s 16 lopatkami na hřídeli. Okna s rámy a okenicemi, dveře se schody, lucerna, sudy a pytle u dveří.
-BARVY: #8b857a, #7a5230, #8c3f2b
-STYL: realisticky
-
-Vrať JEN jeden blok ```js s celým kódem modelu.
-@@@c_rytir.prompt
-Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
-
-STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, žádné HTML):
-Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
-mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
-
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
- kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
-hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
-const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
-const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
-const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
-const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
-vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
-const m=mec({delka,cepel:{sirka,tvar:"rovny|listovy|zahnuty",mat,runy:"#…"},zastita:{tvar:"rovna|kridla|kruh",sirka,mat,drahokam:"#…"},jilec:{delka,mat},hlavice:{typ:"koule|disk|krystal",r,mat}})  kotvy: spicka, zastita, jilec, hlavice, cepel(t)
-KOSTRA UŽ MÁ oči, uši, čumák, tlamu, tlapy, drápy, kopyta, ocas, hlavu, ruce, kola, světla, zrcátka, okna, dveře, komín. NIKDY je nepřidávej podruhé, jen nastav jejich parametry.
-PŘILEPENÍ NA POVRCH (používej místo počítání p): každému dílu, skupině i napis můžeš dát na:["shora|zepredu|zezadu|zleva|zprava",u,v] = aplikace najde povrch modelu z toho směru a díl na něj přisadí kolmo. u (do stran) a v (nahoru, u shora dopředu) jsou -1…1 v rámci modelu, 0,0 = střed. Osa y dílu míří ven z povrchu. Příklad: napis({t:"POLICIE",na:["zleva",0,-.05],s:[1.1,.24],barva:"#1749a8"}); skupina({n:"maják",na:["shora",0,-.05]},()=>{kvadr({p:[0,.05,0],s:[1.2,.1,.25],mat:…})});
-Paprsky, lopatky, zuby kola: kruh(16,u=>skupina({rot:[u,0,0]},()=>{kvadr({p:[0,1.7,0],…})})) uvnitř skupiny s p = střed kola.
-obtisk(dil,{n,mat,oblast:{p,s,zrcadlo} nebo {osa:"x",tvar:[[z,y],…]}}) = barevný panel přesně podle povrchu dílu: závodní pruhy, spáry, okna, světla, znaky
-
-A) ORGANICKÉ TVARY (zvířata, lidi, draci, ovoce, kmeny, skály, hlína) = hmota. Tvary uvnitř se SLIJÍ do jednoho hladkého těla:
-hmota("telo",{mat:mat("srst","#c8632a"),k:.05,srst:{delka:.03}},h=>{ ... })   // k = jak moc se tvary slévají (cca 3–6 % velikosti); srst jen u chlupatých, delka v metrech; detail:1.4 = jemnější síť
- h.elipsoid([x,y,z],[rx,ry,rz],o)  h.koule(p,r,o)  h.kapsle(a,b,r1,r2,o) (kužel se zaoblením: nohy, čumák, prsty, rohy)  h.krivka([[x,y,z],…],[r1,r2,…],o) (ocas, krk, nohy s klouby, chapadla)  h.kvadr(p,[sx,sy,sz],{r,…})  h.torus(p,R,r,o)
- o = {barva:"#…",k:.02,rot:[…],zrcadlo:true,srst:.3 (násobek délky: čumák .1, nohy .25, ocas 1.6),ubrat:true (vykrojí: tlama, oční důlek, nozdry),barvi:true (jen přebarví oblast, nepřidá hmotu)}
- h.barvy((x,y,z,n)=>"#…" | ["#…",0–1] | null)  // vzor na povrchu: břicho, ponožky, pruhy, skvrny; n = normála
- h.sum(velikost,hustota)  // drobné nerovnosti (skála, kůra)
-oko({p,r,duhovka:"#…",smer:[x,y,z],zornice:"kulata|svisla|vodorovna",velikost:.6–.95,zrcadlo:true})  // hotové oko s odleskem, samo dosedne na povrch hlavy. velikost .9 = zvíře (skoro žádné bělmo), .6 = člověk
-
-B) PŘESNÉ TVARY (auta, stroje, zbraně do her, nábytek, budovy, roboti). Každý díl má n:"jméno", p:[x,y,z] = STŘED dílu, mat:
-kvadr({n,p,s:[šířka x,výška y,hloubka z],r:zaoblení,mat})  koule({n,p,r nebo s:[…],cast:.5 = polokoule,mat})
-valec({n,p,r,r2,v:délka,osa:"x|y|z",dutina:vnitřní poloměr,mat}) nebo valec({n,a:[…],b:[…],r,r2,mat})  torus({n,p,R,r,osa,mat})
-rotace({n,p,osa,profil:[[poloměr,výška],…],hladke:true,mat}) = vše kulaté ze soustruhu: váza, láhev, rukojeť, věž, tryska, sloup, kupole
-prurezy({n,osa:"z",rezy:[{t:poloha na ose,w:šířka,h:výška,x:posun,y:posun,e:2 elipsa – 8 hranaté,zuz:0–.6 zúžení nahoře},…],konec:0–1 zaoblení konců,mat}) = hladce spojí řezy: karoserie, kapota, trup lodi a letadla, křídla (osa:"x"), čepel, helma, boty. Dej 4–9 řezů. ostre:true = rovné přechody
-vytah({n,p,osa:"z",tvar:[[x,y],…] nebo SVG cesta,diry:[…],hloubka,hrana,hladke,mat}) = vytažený obrys (osa:"x": tvar je [z,y], osa:"y": tvar je [x,z]): ozubené kolo, štít, okenní rám, boční profil
-trubka({n,body:[[x,y,z],…],r nebo [r1,r2],mat})  kolo({p,r,w:šířka,paprsky:5,vzorek:24,mat,zrcadlo}) = hotové kolo s pneumatikou a ráfkem (osa x)
-napis({t:"TEXT",p,rot,s:[š,v],barva,pozadi})  odecti(dil,nastroj1,nastroj2…) = vyřízne díry (podběhy, okna, dveře)
-skupina({n,p,rot,scale,zrcadlo},()=>{…}) = díly uvnitř mají polohu vůči skupině  kruh(pocet,(uhel,i)=>{…})  nahoda(a,b)
-Obyčejný JS (for, const, funkce, sin, cos, PI) je povolený.
-
-Příklad živého tvaru (liška):
-const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
-
-Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
-
-PRAVIDLA KVALITY:
-- Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
-- Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
-- Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
-- 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
-- Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
-- Kód 25–120 řádků, celý a spustitelný. Žádné „…“, žádné vynechávky. Používej jen funkce ze stavebnice.
-
-ČTYŘNOŽEC: použij ctyrnozec() se skutečnými rozměry druhu. Jak je to stavěné: trup = 3 překryté elipsoidy (hrudník nejhlubší, břicho užší, zadek), lopatka a stehno jako ploché elipsoidy na boku trupu. Přední noha: loket dozadu, zápěstí, tlapka/kopyto dopředu. Zadní noha: koleno dopředu, hlezno výrazně dozadu, pak svisle dolů. Nohy u kořene silné, dole tenké. Hlava = lebka + líce + čenich (kratší než lebka u kočky, dlouhý u koně), spodní čelist zvlášť, uši s barevným vnitřkem (barvi:true). Chodidla v y=poloměr, všechny čtyři na zemi. Kopyta/drápy jako samostatné díly mat kost.
-POSTAVA: použij postava() a pak 15–40 vlastních dílů na kotvy. Jak je stavěná: výška = 7,5 hlavy (stylizovaná 4–5). Rozkrok v polovině výšky, kolena ve čtvrtině, lokty u pasu, zápěstí u rozkroku, ramena široká 2 hlavy. Tělo jako hmota: hrudní koš, pás užší, pánev, krk, hlava = lebka + čelist. Obličej: oči v PŮLCE výšky hlavy, nos, rty, uši, obočí, vlasy jako samostatná hmota z pramenů. Ruce: dlaň + 5 prstů z kapslí. Oblečení jako samostatné, o kus větší hmoty (bunda, kalhoty, boty s podrážkou) + detaily (límec, pásek, přezka, kapsy, švy). Robot: panely z kvadr/prurezy se spárami, klouby z válců, hadice, píst, světla, šrouby.
-ZBRAŇ DO HRY: meč, dýka a katana = mec() a pak ozdoby (krystaly, řetízek, žíly). Sekera, štít, hůl, luk = postav sám. Pravidla: čepel z prurezy osa y (w šířka, h tloušťka .006–.012, e 2) se špičkou (poslední řez skoro nula), žlábek, záštita z prurezy/vytah, jílec z rotace s omotávkou (torusy v cyklu, mat kuze), hlavice, drahokam. Kov mat kov, zdobení zlato. Postav svisle na hlavici.
-
-ZADÁNÍ UŽIVATELE: udělej mi 3D model rytíře s mečem a štítem
-PLÁN: Statný rytíř výšky 1.85 m v hrdinském postoji, plátová zbroj z oceli se zlatými lemy: kyrys, náramenice, nátepníky, holenice, helma s hledím a červeným chocholem. Červený plášť na zádech. V pravé ruce meč hrotem dolů, na levé paži štít se znakem lva.
-BARVY: #9aa2ad, #c9a24a, #a11d24
-STYL: realisticky
-
-Vrať JEN jeden blok ```js s celým kódem modelu.
 @@@c_robot.prompt
 Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
 
@@ -351,12 +146,14 @@ STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, ž�
 Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
 mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
 
-0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot-humanoid, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
-const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
+0) KOSTRY = správná anatomie a konstrukce. Zvíře, drak, pták, člověk, robot, auto, dům, hrad, strom nebo meč začni VŽDY kostrou (nikdy netvoř tělo sám) a pak přidej jen to, co v ní chybí (u zvířat 0–10 dílů, u postav 10–35, u aut 5–20). Kostra vrátí kotevní body (pole [x,y,z]), na ně díly usazuj. Všechny parametry jsou nepovinné, měň je tak, aby tvor odpovídal druhu:
+const b=ctyrnozec({vyska:výška v kohoutku m,delka:trup m,hloubka:hrudník,sirka,sila:1 (tlustota nohou .7–2),nohy:"tlapy|kopyta|drapy",mat,srst:{delka:.03} (jen chlupatí),barvy:{bricho,nohy,cenich,spicka (konec ocasu),usi},vzor:(x,y,z,n)=>"#…"|null (pruhy, skvrny),krk:{delka,uhel:0–1.4 rad,r},hlava:{delka,sirka,cenich:.2 kočka – .65 kůň,uhel:-.2 sklon,zuby:true},usi:"spicate|kulate|svesle|dlouhe|strany|zadne",ucho:velikost,ocas:{typ:"tenky|hunaty|strapec|konsky|silny",delka,r,uhel:-1.2 dolů – 1 nahoru,zved},rohy:{typ:"kozi|byci|berani|jeleni|jednorozec",delka,barva},hriva:{typ:"konska|lvi",barva},oci:{barva,zornice:"kulata|svisla|vodorovna"},poza:"stoji|chuze|beh"},(h,b)=>{další tvary slité s tělem})
  kotvy b: hlava, temeno, cumak, tlama, lopatka, bok, ocas, hrbet(t) (0 temeno … 1 kořen ocasu … 2 špička)
 hreben(b,{pocet,vyska,typ:"trny|desky",od,do,mat})  kridla({typ:"blana|pera",koren:b.lopatka,rozpeti,zdvih:.5,mat,barva2})
 const b=ptak({vyska,sirka,sklon:0 vodorovně – 1.2 vzpřímeně,krk:délka (labuť, čáp),nohy:délka,mat:mat("peri","#…"),barvy:{bricho,hlava,kridla,letky,ocas,zobak,nohy},zobak:{typ:"rovny|hak|dlouhy",delka,sila},letici:true,rozpeti,oci:{barva},druh:"sova"})  kotvy: hlava, temeno, zobak, hrbet(t), rameno, ocas
 const b=postava({vyska,hlavy:7.4 dospělý – 4 kreslený,telo:"muz|zena|silak|hubeny",plet:"#…",oci:"#…",vlasy:{styl:"kratke|rozcuch|stredni|dlouhe|culik|zadne",barva},vousy:{delka:0–1,barva},helma:true (bez vlasů),obleceni:{vrch:mat,rukav:0–1,kalhoty:mat,nohavice:.3–1,boty:mat,rukavice:"#…",pasek,sukne:délka/výška,volnost:1–3},poza:"stoji|chuze|hrdina|boj" nebo {lr,pr,ln,pn (ruka/noha vpřed rad),lokty,ruce (od těla)}})  kotvy: hlava (střed), temeno, oblicej, hrud, zada, pas, ramenoL/P, rukaL/P (dlaň), kolenoL/P, nohaL/P. Hlava je vysoká vyska/hlavy. Brnění, plášť, batoh, helmu, zbraň přidej jako další díly na kotvy.
+K postavě: zbroj(b,{mat,lem,helma:"rytir|viking|prilba|astronaut" nebo false,chochol:"#…",plast:"#…"}) = celá plátová zbroj; jednotlivě helma(b,{typ,mat,lem,rohy,hledi}), plast(b,{mat}), stit({tvar:"rytirsky|kulaty",vyska,mat,lem,pruh:"#…" (kříž),znak:"písmeno",p,rot}); vRuce(b,"P","nahoru|dolu|vpred",()=>mec({…})) = dá věc do dlaně (úchop je v bodě 0,0,0)
+const b=robot({vyska,mohutnost:.6–1.8,telo:"hranate|kulate",hlava:"obrazovka|hranata|kopule",pohyb:"nohy|pasy|kolo",barvy:{telo,doplnek,tmava,svit},ruce:["klepeto","klepeto"] nebo "nic" (vlastní nástroj dej na kotvu),antena:true})  kotvy: hlava, temeno, hrud, zada, pas, trup (díl), ramenoL/P, loketL/P, rukaL/P
 const a=vozidlo({typ:"kupe|sport|sedan|hatch|suv|pickup|dodavka",delka,sirka,vyska,kolo:poloměr,svetla_vyska,lak:mat,strecha:mat,paprsky,disky:mat,svetla:"#…",zadni_svetla:"pas",kridlo:"male|velke",vyfuky:2})  kotvy: karoserie a kabina (díly pro obtisk/odecti), kapota, strecha, predek, zadek, bok
 const d=dum({sirka,hloubka,patra:[{v:2.8,mat,hrazdeni:true}],strecha:{typ:"sedlova|valbova|jehlan|plocha",v,presah,mat,komin:{x}|false},okna:{celo:2,bok:1,zad:2,sirka,vyska,okenice:"#…",sviti:true},dvere:{x,mat,schody:2}})  kotvy: rimsa a vyska (čísla y), patra, celo, zad, bokP, bokL, hreben. Jednotlivě i okno({p,rot,s:[š,v]}), dvere({p,rot}), strecha({p,sirka,hloubka,v,typ,mat})
 vez({p,r,vyska,mat,okna,strecha:{v,mat,vlajka:"#…"}}) bez strecha = cimbuří (hrad = víc věží + zdi z kvadr + brána)   strom({p,vyska,typ:"listnaty|jehlicnaty|palma|suchy",listi:"#…",kmen:mat})
@@ -389,16 +186,15 @@ Příklad živého tvaru (liška):
 const b=ctyrnozec({n:"liška",vyska:.4,delka:.5,hloubka:.17,sirka:.16,sila:.85,mat:mat("srst","#c8632a"),srst:{delka:.028},barvy:{bricho:"#f0e6d8",nohy:"#2a1a14",cenich:"#eadccb",spicka:"#f5efe6",usi:"#2a1a14"},krk:{delka:.16,uhel:.95},hlava:{delka:.2,sirka:.12,cenich:.5,uhel:-.12},usi:"spicate",ucho:.1,ocas:{typ:"hunaty",delka:.5,r:.055,uhel:-.35,zved:.3},oci:{barva:"#b5711d",zornice:"svisla"}});
 
 Úryvek přesného tvaru (auto):
-const b=postava({vyska:1.8,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("kuze","#3b2a1e"),boty:mat("kuze","#1e1612")},poza:"hrdina"});
-const ocel=mat("kov","#9aa2ad"),zl=mat("zlato","#c9a24a");
-skupina({n:"náramenice",p:b.ramenoL,rot:[0,0,-.35],zrcadlo:true},()=>{for(let i=0;i<3;i++)koule({n:"plát",p:[.03+i*.012,.03-i*.045,0],s:[.2-i*.015,.13,.21-i*.015],cast:.5,mat:ocel});torus({n:"lem",osa:"y",p:[.05,-.06,0],R:.088,r:.007,mat:zl})});
-hmota("kyrys",{mat:ocel,k:.03},h=>{h.elipsoid([0,b.hrud[1]-.01,0],[.185,.19,.145]);h.elipsoid([.07,b.hrud[1]+.03,.1],[.085,.075,.05],{zrcadlo:true});h.kvadr([0,b.hrud[1]-.26,0],[.6,.2,.6],{ubrat:true})});
-skupina({n:"meč",p:b.rukaP},()=>{/* rukojeť prochází dlaní, čepel pokračuje dolů nebo nahoru */});
+const b=postava({vyska:1.85,telo:"silak",plet:"#c98f6a",vlasy:{styl:"kratke",barva:"#2a1a12"},vousy:{delka:.3},obleceni:{vrch:mat("latka","#3a3f47"),kalhoty:mat("latka","#2b2e35"),boty:mat("kov","#8c939d"),rukavice:"#2a211b"},poza:{pr:.5,lokty:.9,ruce:.25,roz:.07}});
+zbroj(b,{mat:mat("kov","#9aa2ad"),lem:mat("zlato","#c9a24a"),helma:"rytir",chochol:"#a11d24",plast:"#8f1820"});
+vRuce(b,"P","nahoru",()=>mec({delka:1.1,zastita:{sirka:.24}}));
+stit({p:[b.rukaL[0]+.05,b.rukaL[1]+.05,b.rukaL[2]+.09],rot:[0,.5,0],vyska:.8,mat:mat("matny_lak","#8f1820"),pruh:"#e8c860"});
 
 PRAVIDLA KVALITY:
 - Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
 - Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
-- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
+- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Každý příkaz stojí sám za sebe (const a volání na nejvyšší úrovni, ne zabalené do jedné velké funkce): když jeden selže, zbytek se postaví. Cíl 30–90 dílů u strojů a budov, u živých věcí stačí dobře nastavená kostra + pár vlastních dílů. Opakované drobnosti dělej cyklem.
 - Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy kostrou, a když se žádná nehodí (ryba, had, hmyz, chobotnice), z jedné hmota (oči, drápy a ploutve zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
 - 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
 - Kotevní body jsou pole: b.hlava[1] je výška hlavy. Pomocné výpočty piš jako funkce.
