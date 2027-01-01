@@ -1,4 +1,4 @@
-@@@p_a.prompt
+@@@p_a2.prompt
 Jsi expert na Paper pluginy v Javě.
 PRAVIDLA (Paper 1.21.11, Java 21):
 - Cesty: src/main/java/cz/adrrex/<nazev malými>/*.java a src/main/resources/plugin.yml, config.yml. Jedna hlavní třída extends JavaPlugin s názvem podle pluginu, bez konstruktoru s parametry.
@@ -48,25 +48,626 @@ public final class Ukazka extends JavaPlugin {
 ZADÁNÍ UŽIVATELE: udělej mi plugin na kouzelnou hůlku co střílí blesky a obchod kde si ji koupíš za mince co dostaneš za zabití mobů
 PLÁN: {"typ":"plugin","nazev":"KouzelnaHulka","popis":"Mince za moby, obchod a hůlka s bleskem","funkce":["Za zabití nepřátelského moba dostane hráč 5 mincí, za ostatní zvířata 1","Mince se ukládají podle hráče a přežijí restart","/obchod otevře menu, kde jde koupit Blesková hůlka za 100 mincí","Pravé kliknutí hůlkou pošle blesk tam, kam se hráč dívá, do 40 bloků, čekání 3 s, zbývající čas v action baru","Po 50 použitích se hůlka rozbije, zbývající použití jsou v popisu předmětu"],"prikazy":[{"nazev":"obchod","pouziti":"/obchod","popis":"Otevře obchod","op":false},{"nazev":"mince","pouziti":"/mince [hráč]","popis":"Ukáže mince","op":false},{"nazev":"dejmince","pouziti":"/dejmince <hráč> <počet>","popis":"Přidá mince","op":true}],"nastaveni":["cena hůlky","mince za moby","čekání","počet použití"]}
 
-Napiš celý plugin.
-@@@p_b.prompt
-Jsi expert na Minecraft datapacky.
-PRAVIDLA (datapack pro Minecraft Java 1.21.11):
-- Složky v jednotném čísle: data/<ns>/function/*.mcfunction, data/<ns>/recipe/*.json, data/<ns>/advancement/*.json, data/<ns>/loot_table/…, data/<ns>/predicate/…, data/<ns>/item_modifier/…, data/minecraft/tags/function/load.json a tick.json ({"values":["ns:nacti"]}). <ns> malými písmeny bez diakritiky. pack.mcmeta nepiš, doplní ho dílna.
-- Příkazy v .mcfunction bez lomítka, komentáře #. Předměty přes komponenty: give @s minecraft:diamond_sword[custom_name={"text":"Meč","color":"gold","italic":false},enchantments={"minecraft:sharpness":5}] 1. Text je SNBT/JSON objekt, ne řetězec v řetězci.
-- Recept: {"type":"minecraft:crafting_shaped","pattern":["DDD"],"key":{"D":"minecraft:diamond"},"result":{"id":"minecraft:…","count":1,"components":{…}}} (přísada je rovnou řetězec).
-- Atributy bez generic.: minecraft:max_health, minecraft:movement_speed. Scoreboard založ v load funkci. V tick funkci dělej co nejméně.
-- Textové komponenty v datech bloků a entit jsou také objekty: setblock ~ ~ ~ minecraft:chest{LootTable:"ns:darky",CustomName:{"text":"Dárek"}}. Truhlu dávej vedle hráče (~1 ~ ~), ne na něj.
-- Náhodný hráč jen jednou: execute as @r at @s run function ns:darek. Časování: schedule function ns:smycka 300s replace, nebo počítadlo v tick.
-- Úspěch za vyrobení: "trigger":"minecraft:recipe_crafted","conditions":{"recipe_id":"ns:recept"}. display: {"icon":{"id":"minecraft:…"},"title":{…},"description":{…},"background":"minecraft:block/stone","frame":"task"} bez parent.
-- Loot table: {"type":"minecraft:chest","pools":[{"rolls":{"type":"minecraft:uniform","min":3,"max":6},"entries":[{"type":"minecraft:item","name":"minecraft:diamond","weight":2,"functions":[{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":3}}]}]}]}
-- V mcfunction se proměnné v textu píšou přes {"selector":"@s"} nebo {"score":{"name":"@s","objective":"…"}}.
-- data/… musí být platné soubory JSON. Texty pro hráče česky.
-FORMÁT ODPOVĚDI: jen soubory, nic jiného. Každý soubor začíná řádkem
-=== soubor: cesta ===
-a pod ním je celý obsah souboru bez ```. Nic nezkracuj, žádné „…“ ani TODO.
+SOUBORY:
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/KouzelnaHulka.java ===
+package cz.adrrex.kouzelnahulka;
 
-ZADÁNÍ UŽIVATELE: udělej datapack kde se dá vyrobit super krumpáč a každých 5 minut spadne dárek
-PLÁN: {"typ":"datapack","nazev":"Darky","popis":"Super krumpáč a dárky každých 5 minut","funkce":["Recept: 3 diamantové bloky nahoře a 2 tyčky = netheritový krumpáč jménem Super krumpáč s efektivitou 7 a štěstím 4","Každých 5 minut se u náhodného hráče objeví truhla s dárky z vlastní loot table a zpráva všem","Úspěch za vyrobení krumpáče"],"prikazy":[]}
+import cz.adrrex.kouzelnahulka.command.DejMinceCommand;
+import cz.adrrex.kouzelnahulka.command.MinceCommand;
+import cz.adrrex.kouzelnahulka.command.ObchodCommand;
+import cz.adrrex.kouzelnahulka.listener.MobKillListener;
+import cz.adrrex.kouzelnahulka.listener.ShopListener;
+import cz.adrrex.kouzelnahulka.listener.WandListener;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import org.bukkit.plugin.java.JavaPlugin;
 
-Napiš celý datapack.
+public final class KouzelnaHulka extends JavaPlugin {
+    private CoinStorage storage;
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+
+        storage = new CoinStorage(this);
+        storage.nacti();
+
+        getServer().getPluginManager().registerEvents(new MobKillListener(this, storage), this);
+        getServer().getPluginManager().registerEvents(new WandListener(this, storage), this);
+        getServer().getPluginManager().registerEvents(new ShopListener(this, storage), this);
+
+        var obchod = new ObchodCommand(this, storage);
+        getCommand("obchod").setExecutor(obchod);
+        getCommand("obchod").setTabCompleter(obchod);
+
+        var mince = new MinceCommand(this, storage);
+        getCommand("mince").setExecutor(mince);
+        getCommand("mince").setTabCompleter(mince);
+
+        var dejMince = new DejMinceCommand(this, storage);
+        getCommand("dejmince").setExecutor(dejMince);
+        getCommand("dejmince").setTabCompleter(dejMince);
+
+        // periodické ukládání každých 5 minut
+        getServer().getScheduler().runTaskTimer(this, storage::uloz, 20L * 300, 20L * 300);
+    }
+
+    @Override
+    public void onDisable() {
+        if (storage != null) storage.uloz();
+    }
+
+    public CoinStorage getStorage() {
+        return storage;
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/storage/CoinStorage.java ===
+package cz.adrrex.kouzelnahulka.storage;
+
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.plugin.Plugin;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class CoinStorage {
+    private final Plugin plugin;
+    private final File file;
+    private final Map<UUID, Integer> coins = new HashMap<>();
+
+    public CoinStorage(Plugin plugin) {
+        this.plugin = plugin;
+        this.file = new File(plugin.getDataFolder(), "coins.yml");
+    }
+
+    public void nacti() {
+        if (!file.exists()) return;
+        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
+        for (String key : cfg.getKeys(false)) {
+            try {
+                UUID uuid = UUID.fromString(key);
+                int amount = cfg.getInt(key, 0);
+                coins.put(uuid, amount);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+    }
+
+    public void uloz() {
+        YamlConfiguration cfg = new YamlConfiguration();
+        for (Map.Entry<UUID, Integer> e : coins.entrySet()) {
+            cfg.set(e.getKey().toString(), e.getValue());
+        }
+        try {
+            cfg.save(file);
+        } catch (IOException e) {
+            plugin.getLogger().severe("Nelze uložit data mincí: " + e.getMessage());
+        }
+    }
+
+    public int getCoins(UUID uuid) {
+        return coins.getOrDefault(uuid, 0);
+    }
+
+    public void setCoins(UUID uuid, int amount) {
+        if (amount <= 0) {
+            coins.remove(uuid);
+        } else {
+            coins.put(uuid, amount);
+        }
+    }
+
+    public void addCoins(UUID uuid, int amount) {
+        setCoins(uuid, getCoins(uuid) + amount);
+    }
+
+    public void removeCoins(UUID uuid, int amount) {
+        setCoins(uuid, Math.max(0, getCoins(uuid) - amount));
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/command/ObchodCommand.java ===
+package cz.adrrex.kouzelnahulka.command;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.menu.ShopMenu;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+
+import java.util.Collections;
+import java.util.List;
+
+public class ObchodCommand implements CommandExecutor, TabCompleter {
+    private final KouzelnaHulka plugin;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+
+    public ObchodCommand(KouzelnaHulka plugin, cz.adrrex.kouzelnahulka.storage.CoinStorage storage) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!(sender instanceof Player p)) {
+            sender.sendMessage(mm.deserialize("<red>Tento příkaz může použít jen hráč."));
+            return true;
+        }
+        p.openInventory(new ShopMenu(plugin).getInventory());
+        p.sendMessage(mm.deserialize("<green>Otevřel jsi obchod."));
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        return Collections.emptyList();
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/command/MinceCommand.java ===
+package cz.adrrex.kouzelnahulka.command;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+public class MinceCommand implements CommandExecutor, TabCompleter {
+    private final KouzelnaHulka plugin;
+    private final CoinStorage storage;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+
+    public MinceCommand(KouzelnaHulka plugin, CoinStorage storage) {
+        this.plugin = plugin;
+        this.storage = storage;
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        Player target;
+        if (args.length == 0) {
+            if (!(sender instanceof Player p)) {
+                sender.sendMessage(mm.deserialize("<red>Musíš zadat jméno hráče."));
+                return true;
+            }
+            target = p;
+        } else {
+            target = Bukkit.getPlayerExact(args[0]);
+            if (target == null) {
+                sender.sendMessage(mm.deserialize("<red>Hráč <yellow>" + args[0] + "</yellow> není online."));
+                return true;
+            }
+        }
+        int amount = storage.getCoins(target.getUniqueId());
+        sender.sendMessage(mm.deserialize("<green>Hráč <yellow>" + target.getName() + "</yellow> má <yellow>" + amount + "</yellow> mincí."));
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            List<String> names = new ArrayList<>();
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (p.getName().toLowerCase().startsWith(args[0].toLowerCase())) {
+                    names.add(p.getName());
+                }
+            }
+            return names;
+        }
+        return Collections.emptyList();
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/command/DejMinceCommand.java ===
+package cz.adrrex.kouzelnahulka.command;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class DejMinceCommand implements CommandExecutor, TabCompleter {
+    private final KouzelnaHulka plugin;
+    private final CoinStorage storage;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+
+    public DejMinceCommand(KouzelnaHulka plugin, CoinStorage storage) {
+        this.plugin = plugin;
+        this.storage = storage;
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!sender.hasPermission("kouzelnahulka.dejmince")) {
+            sender.sendMessage(mm.deserialize("<red>Nemáš oprávnění k tomuto příkazu."));
+            return true;
+        }
+        if (args.length != 2) {
+            sender.sendMessage(mm.deserialize("<red>Správné použití: /dejmince <hráč> <počet>"));
+            return true;
+        }
+        Player target = Bukkit.getPlayerExact(args[0]);
+        if (target == null) {
+            sender.sendMessage(mm.deserialize("<red>Hráč <yellow>" + args[0] + "</yellow> není online."));
+            return true;
+        }
+        int amount;
+        try {
+            amount = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            sender.sendMessage(mm.deserialize("<red>Počet musí být celé číslo."));
+            return true;
+        }
+        if (amount <= 0) {
+            sender.sendMessage(mm.deserialize("<red>Počet musí být kladný."));
+            return true;
+        }
+        storage.addCoins(target.getUniqueId(), amount);
+        sender.sendMessage(mm.deserialize("<green>Přidal jsi <yellow>" + amount + "</yellow> mincí hráči <yellow>" + target.getName() + "</yellow>."));
+        target.sendMessage(mm.deserialize("<green>Dostal jsi <yellow>" + amount + "</yellow> mincí od administrátora."));
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            List<String> names = new ArrayList<>();
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (p.getName().toLowerCase().startsWith(args[0].toLowerCase())) {
+                    names.add(p.getName());
+                }
+            }
+            return names;
+        }
+        if (args.length == 2) {
+            return Collections.singletonList("<počet>");
+        }
+        return Collections.emptyList();
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/listener/MobKillListener.java ===
+package cz.adrrex.kouzelnahulka.listener;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Monster;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.scheduler.BukkitRunnable;
+
+public class MobKillListener implements Listener {
+    private final KouzelnaHulka plugin;
+    private final CoinStorage storage;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+
+    public MobKillListener(KouzelnaHulka plugin, CoinStorage storage) {
+        this.plugin = plugin;
+        this.storage = storage;
+    }
+
+    @EventHandler
+    public void onEntityDeath(EntityDeathEvent e) {
+        LivingEntity entity = e.getEntity();
+        if (entity.getKiller() == null) return;
+        int reward = (entity instanceof Monster) ? plugin.getConfig().getInt("mince-za-hostile", 5)
+                : plugin.getConfig().getInt("mince-za-pasivni", 1);
+        if (reward <= 0) return;
+        var player = entity.getKiller();
+        storage.addCoins(player.getUniqueId(), reward);
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                player.sendMessage(mm.deserialize("<gold>+ " + reward + " mince za zabití " + entity.getName() + "!"));
+                player.playSound(player.getLocation(), "entity.experience_orb.pickup", 1f, 1f);
+            }
+        }.runTask(plugin);
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/listener/WandListener.java ===
+package cz.adrrex.kouzelnahulka.listener;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class WandListener implements Listener {
+    private final KouzelnaHulka plugin;
+    private final CoinStorage storage;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+    private final NamespacedKey wandKey;
+    private final NamespacedKey usesKey;
+    private final Map<UUID, Long> cooldowns = new HashMap<>();
+
+    public WandListener(KouzelnaHulka plugin, CoinStorage storage) {
+        this.plugin = plugin;
+        this.storage = storage;
+        this.wandKey = new NamespacedKey(plugin, "kouzelna_hulka_wand");
+        this.usesKey = new NamespacedKey(plugin, "kouzelna_hulka_uses");
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent e) {
+        if (e.getHand() != EquipmentSlot.HAND) return;
+        Player p = e.getPlayer();
+        ItemStack item = p.getInventory().getItemInMainHand();
+        if (item == null) return;
+        var meta = item.getItemMeta();
+        if (meta == null) return;
+        var pdc = meta.getPersistentDataContainer();
+        if (!pdc.has(wandKey, PersistentDataType.BYTE)) return;
+
+        // pravé kliknutí
+        if (!e.getAction().name().contains("RIGHT_CLICK")) return;
+
+        long now = System.currentTimeMillis();
+        long next = cooldowns.getOrDefault(p.getUniqueId(), 0L);
+        if (now < next) {
+            long remaining = (next - now) / 1000;
+            p.sendActionBar(mm.deserialize("<red>Počkáš ještě <yellow>" + remaining + "</yellow> s.</red>"));
+            return;
+        }
+
+        // najdi cíl
+        var target = p.getTargetBlockExact(plugin.getConfig().getInt("max-vzdalenost", 40));
+        if (target == null) {
+            p.sendMessage(mm.deserialize("<red>Nemáš před sebou žádný blok v dosahu.</red>"));
+            return;
+        }
+
+        // odečti jedno použití
+        int uses = pdc.getOrDefault(usesKey, PersistentDataType.INTEGER, plugin.getConfig().getInt("max-pouziti", 50));
+        uses--;
+        if (uses <= 0) {
+            p.getInventory().removeItem(item);
+            p.sendMessage(mm.deserialize("<red>Tvá Blesková hůlka se rozbila.</red>"));
+        } else {
+            pdc.set(usesKey, PersistentDataType.INTEGER, uses);
+            meta.editMeta(m -> {
+                m.displayName(Component.text("Blesková hůlka"));
+                m.lore(java.util.List.of(Component.text("Zbývá použití: " + uses)));
+            });
+            item.setItemMeta(meta);
+        }
+
+        // blesk
+        World w = p.getWorld();
+        w.strikeLightning(target.getLocation());
+        w.spawnParticle(Particle.DUST, target.getLocation().add(0, 1, 0), 20,
+                new Particle.DustOptions(org.bukkit.Color.YELLOW, 1f));
+        w.playSound(target.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1f, 1f);
+        p.sendMessage(mm.deserialize("<green>Udeřil jsi bleskem na <yellow>" + target.getX() + ", " + target.getY() + ", " + target.getZ() + "</yellow>."));
+
+        // nastavení cooldownu
+        int cooldownSec = plugin.getConfig().getInt("cooldown-sekund", 3);
+        cooldowns.put(p.getUniqueId(), now + cooldownSec * 1000L);
+        new BukkitRunnable() {
+            int ticks = cooldownSec * 20;
+
+            @Override
+            public void run() {
+                if (ticks <= 0) {
+                    p.sendActionBar(mm.deserialize("<green>Hůlka je připravena.</green>"));
+                    cancel();
+                    return;
+                }
+                int sec = ticks / 20;
+                p.sendActionBar(mm.deserialize("<yellow>Cooldown: " + sec + " s</yellow>"));
+                ticks--;
+            }
+        }.runTaskTimer(plugin, 0L, 1L);
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/listener/ShopListener.java ===
+package cz.adrrex.kouzelnahulka.listener;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import cz.adrrex.kouzelnahulka.menu.ShopMenu;
+import cz.adrrex.kouzelnahulka.storage.CoinStorage;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+
+public class ShopListener implements Listener {
+    private final KouzelnaHulka plugin;
+    private final CoinStorage storage;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+    private final NamespacedKey wandKey;
+
+    public ShopListener(KouzelnaHulka plugin, CoinStorage storage) {
+        this.plugin = plugin;
+        this.storage = storage;
+        this.wandKey = new NamespacedKey(plugin, "kouzelna_hulka_wand");
+    }
+
+    @EventHandler
+    public void onClick(InventoryClickEvent e) {
+        if (!(e.getInventory().getHolder() instanceof ShopMenu)) return;
+        e.setCancelled(true);
+        if (e.getCurrentItem() == null) return;
+        Player p = (Player) e.getWhoClicked();
+        ItemStack item = e.getCurrentItem();
+        if (!item.getItemMeta().getPersistentDataContainer().has(wandKey, PersistentDataType.BYTE)) return;
+
+        int price = plugin.getConfig().getInt("cena-hulky", 100);
+        int balance = storage.getCoins(p.getUniqueId());
+        if (balance < price) {
+            p.sendMessage(mm.deserialize("<red>Nemáš dostatek mincí. Potřebuješ <yellow>" + price + "</yellow> mincí.</red>"));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+            return;
+        }
+        storage.removeCoins(p.getUniqueId(), price);
+        p.getInventory().addItem(item.clone());
+        p.sendMessage(mm.deserialize("<green>Koupil jsi Bleskovou hůlku za <yellow>" + price + "</yellow> mincí.</green>"));
+        p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_YES, 1f, 1f);
+        p.closeInventory();
+    }
+
+    @EventHandler
+    public void onDrag(InventoryDragEvent e) {
+        if (e.getInventory().getHolder() instanceof ShopMenu) {
+            e.setCancelled(true);
+        }
+    }
+}
+
+=== soubor: src/main/java/cz/adrrex/kouzelnahulka/menu/ShopMenu.java ===
+package cz.adrrex.kouzelnahulka.menu;
+
+import cz.adrrex.kouzelnahulka.KouzelnaHulka;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Material;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+
+public class ShopMenu implements InventoryHolder {
+    private final Inventory inv;
+    private final MiniMessage mm = MiniMessage.miniMessage();
+
+    public ShopMenu(KouzelnaHulka plugin) {
+        inv = Bukkit.createInventory(this, 9, mm.deserialize("<gold>Obchod s kouzelnou hůlkou</gold>").asComponent());
+        ItemStack wand = createWand(plugin);
+        inv.setItem(4, wand);
+    }
+
+    private ItemStack createWand(KouzelnaHulka plugin) {
+        ItemStack stick = new ItemStack(Material.BLAZE_ROD);
+        ItemMeta meta = stick.getItemMeta();
+        meta.displayName(Component.text("Blesková hůlka"));
+        meta.lore(java.util.List.of(
+                Component.text("Použij pravé kliknutí k seslání blesku."),
+                Component.text("Počet použití: " + plugin.getConfig().getInt("max-pouziti", 50))
+        ));
+        NamespacedKey wandKey = new NamespacedKey(plugin, "kouzelna_hulka_wand");
+        NamespacedKey usesKey = new NamespacedKey(plugin, "kouzelna_hulka_uses");
+        var pdc = meta.getPersistentDataContainer();
+        pdc.set(wandKey, PersistentDataType.BYTE, (byte)1);
+        pdc.set(usesKey, PersistentDataType.INTEGER, plugin.getConfig().getInt("max-pouziti", 50));
+        stick.setItemMeta(meta);
+        return stick;
+    }
+
+    @Override
+    public Inventory getInventory() {
+        return inv;
+    }
+}
+
+=== soubor: src/main/resources/plugin.yml ===
+name: KouzelnaHulka
+version: '1.0'
+main: cz.adrrex.kouzelnahulka.KouzelnaHulka
+api-version: '1.21'
+description: Mince za moby, obchod a hůlka s bleskem
+commands:
+  obchod:
+    description: Otevře obchod s kouzelnou hůlkou
+    usage: /<command>
+    permission: kouzelnahulka.obchod
+    permission-message: Nemáš oprávnění k tomuto příkazu.
+  mince:
+    description: Zobrazí počet mincí hráče
+    usage: /<command> [hráč]
+    permission: kouzelnahulka.mince
+    permission-message: Nemáš oprávnění k tomuto příkazu.
+  dejmince:
+    description: Přidá mince hráči
+    usage: /<command> <hráč> <počet>
+    permission: kouzelnahulka.dejmince
+    permission-message: Nemáš oprávnění k tomuto příkazu.
+permissions:
+  kouzelnahulka.obchod:
+    default: true
+  kouzelnahulka.mince:
+    default: true
+  kouzelnahulka.dejmince:
+    default: op
+
+=== soubor: src/main/resources/config.yml ===
+# Cena Bleskové hůlky v mincích
+cena-hulky: 100
+
+# Kolik mincí získá hráč za zabití nepřátelského moba
+mince-za-hostile: 5
+
+# Kolik mincí získá hráč za zabití pasivního tvora
+mince-za-pasivni: 1
+
+# Maximální počet použití hůlky
+max-pouziti: 50
+
+# Maximální vzdálenost, na kterou může blesk zasáhnout (bloky)
+max-vzdalenost: 40
+
+# Cooldown mezi použitími hůlky (sekundy)
+cooldown-sekund: 3
+
+
+CHYBY (řádek „API:“ ukazuje, co v Paper API opravdu existuje):
+- WandListener.java řádek 77: cannot find symbol symbol:   method editMeta((m)->{ m.d[...])); }) location: variable meta of type org.bukkit.inventory.meta.ItemMeta
+  kód: meta.editMeta(m -> {
+  API: metoda editMeta patří třídě ItemStack (boolean editMeta(Consumer)). ItemMeta má: String getItemName(); void setItemName(String); String getDisplayName(); void setDisplayName(String); Component itemName(); void itemName(Component); int getMaxStackSize(); void setMaxStackSize(Integer); String getLocalizedName()
+
+Oprav je všechny. Vrať jen změněné soubory, vždy celé.
