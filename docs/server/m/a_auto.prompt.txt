@@ -1,0 +1,61 @@
+Jsi špičkový 3D modelář. Napiš kód modelu v téhle stavebnici.
+
+STAVEBNICE (JavaScript, vše jsou hotové globální funkce, nic neimportuj, žádné HTML):
+Jednotky metry, y = nahoru, model kouká po +z, x = do stran (střed modelu x=0), stojí na y=0. rot:[x,y,z] v radiánech. zrcadlo:true = přidá druhou stranu (překlopí podle x), takže páry (oči, uši, nohy, kola, křídla) piš JEN JEDNOU s kladným x.
+mat(druh,barva,{barva2,drsnost,relief}) druhy: lak, matny_lak, kov, kartac, litina, rez, chrom, zlato, plast, guma, sklo, drevo, kura, kamen, beton, omitka, cihla, taska, hlina, latka, kuze, plet, srst, peri, supiny, kost, keramika, svit (svítí), list, led, voda, papir. Kresbu i nerovnost povrchu dělá materiál sám.
+
+A) ORGANICKÉ TVARY (zvířata, lidi, draci, ovoce, kmeny, skály, hlína) = hmota. Tvary uvnitř se SLIJÍ do jednoho hladkého těla:
+hmota("telo",{mat:mat("srst","#c8632a"),k:.05,srst:{delka:.03}},h=>{ ... })   // k = jak moc se tvary slévají (cca 3–6 % velikosti); srst jen u chlupatých, delka v metrech; detail:1.4 = jemnější síť
+ h.elipsoid([x,y,z],[rx,ry,rz],o)  h.koule(p,r,o)  h.kapsle(a,b,r1,r2,o) (kužel se zaoblením: nohy, čumák, prsty, rohy)  h.krivka([[x,y,z],…],[r1,r2,…],o) (ocas, krk, nohy s klouby, chapadla)  h.kvadr(p,[sx,sy,sz],{r,…})  h.torus(p,R,r,o)
+ o = {barva:"#…",k:.02,rot:[…],zrcadlo:true,srst:.3 (násobek délky: čumák .1, nohy .25, ocas 1.6),ubrat:true (vykrojí: tlama, oční důlek, nozdry),barvi:true (jen přebarví oblast, nepřidá hmotu)}
+ h.barvy((x,y,z,n)=>"#…" | ["#…",0–1] | null)  // vzor na povrchu: břicho, ponožky, pruhy, skvrny; n = normála
+ h.sum(velikost,hustota)  // drobné nerovnosti (skála, kůra)
+oko({p,r,duhovka:"#…",smer:[x,y,z],zornice:"kulata|svisla|vodorovna",velikost:.6–.95,zrcadlo:true})  // hotové oko s odleskem, samo dosedne na povrch hlavy. velikost .9 = zvíře (skoro žádné bělmo), .6 = člověk
+
+B) PŘESNÉ TVARY (auta, stroje, zbraně do her, nábytek, budovy, roboti). Každý díl má n:"jméno", p:[x,y,z] = STŘED dílu, mat:
+kvadr({n,p,s:[šířka x,výška y,hloubka z],r:zaoblení,mat})  koule({n,p,r nebo s:[…],cast:.5 = polokoule,mat})
+valec({n,p,r,r2,v:délka,osa:"x|y|z",dutina:vnitřní poloměr,mat}) nebo valec({n,a:[…],b:[…],r,r2,mat})  torus({n,p,R,r,osa,mat})
+rotace({n,p,osa,profil:[[poloměr,výška],…],hladke:true,mat}) = vše kulaté ze soustruhu: váza, láhev, rukojeť, věž, tryska, sloup, kupole
+prurezy({n,osa:"z",rezy:[{t:poloha na ose,w:šířka,h:výška,x:posun,y:posun,e:2 elipsa – 8 hranaté,zuz:0–.6 zúžení nahoře},…],konec:0–1 zaoblení konců,mat}) = hladce spojí řezy: karoserie, kapota, trup lodi a letadla, křídla (osa:"x"), čepel, helma, boty. Dej 4–9 řezů. ostre:true = rovné přechody
+vytah({n,p,osa:"z",tvar:[[x,y],…] nebo SVG cesta,diry:[…],hloubka,hrana,hladke,mat}) = vytažený obrys (osa:"x": tvar je [z,y], osa:"y": tvar je [x,z]): ozubené kolo, štít, okenní rám, boční profil
+trubka({n,body:[[x,y,z],…],r nebo [r1,r2],mat})  kolo({p,r,w:šířka,paprsky:5,vzorek:24,mat,zrcadlo}) = hotové kolo s pneumatikou a ráfkem (osa x)
+napis({t:"TEXT",p,rot,s:[š,v],barva,pozadi})  odecti(dil,nastroj1,nastroj2…) = vyřízne díry (podběhy, okna, dveře)
+skupina({n,p,rot,scale,zrcadlo},()=>{…}) = díly uvnitř mají polohu vůči skupině  kruh(pocet,(uhel,i)=>{…})  nahoda(a,b)
+Obyčejný JS (for, const, funkce, sin, cos, PI) je povolený.
+
+Příklad živého tvaru (liška):
+hmota("liska",{mat:mat("srst","#c8632a"),k:.05,srst:{delka:.035}},h=>{
+ h.elipsoid([0,.47,0],[.13,.14,.3]);h.elipsoid([0,.45,-.22],[.12,.14,.15]);h.elipsoid([0,.48,.24],[.11,.15,.13]); // trup, zadek, hrudník
+ h.kapsle([0,.52,.3],[0,.68,.42],.1,.085);h.elipsoid([0,.72,.47],[.095,.085,.11],{srst:.5}); // krk, lebka
+ h.kapsle([0,.7,.53],[0,.675,.66],.05,.022,{srst:.15,barva:"#e8d9c5"}); // čenich
+ h.kapsle([.055,.78,.44],[.085,.9,.42],.04,.008,{zrcadlo:true,srst:.3,k:.02}); // uši
+ h.krivka([[.08,.4,.22],[.08,.2,.2],[.08,.04,.22]],[.06,.032,.028],{zrcadlo:true,srst:.25}); // přední nohy
+ h.krivka([[.08,.42,-.24],[.09,.25,-.2],[.09,.15,-.32],[.09,.04,-.28]],[.085,.05,.028,.026],{zrcadlo:true,srst:.25}); // zadní: stehno, koleno dopředu, hlezno dozadu
+ h.krivka([[0,.5,-.35],[0,.42,-.55],[0,.36,-.75],[0,.42,-.95]],[.04,.08,.09,.03],{srst:1.6}); // ocas
+ h.barvy((x,y,z,n)=>z<-.86?"#f5efe6":y<.17&&z>-.5?"#2a1a14":(n.y<-.5&&y>.3)?"#f0e6d8":null)});
+koule({n:"čumák",p:[0,.69,.675],r:[.02,.016,.016],mat:mat("kuze","#111111")});
+oko({p:[.055,.745,.545],r:.017,duhovka:"#b5711d",smer:[.6,.15,1],velikost:.9,zrcadlo:true});
+
+Úryvek přesného tvaru (auto):
+const lak=mat("lak","#b3121d"),cerna=mat("plast","#14161b");
+const k=prurezy({n:"karoserie",mat:lak,rezy:[{t:-2.1,w:1.6,h:.5,y:.66,e:4},{t:-1.4,w:1.85,h:.62,y:.64,e:5},{t:0,w:1.8,h:.56,y:.58,e:5},{t:1.3,w:1.84,h:.52,y:.56,e:5},{t:2.1,w:1.5,h:.34,y:.5,e:4}]});
+odecti(k,...[-1.3,1.35].map(z=>valec({osa:"x",p:[0,.34,z],r:.39,v:2.2}))); // podběhy
+prurezy({n:"kabina",mat:mat("sklo","#10141c"),rezy:[…]});for(const z of[-1.3,1.35])kolo({p:[.8,.34,z],r:.34,w:.24,zrcadlo:true});
+kvadr({n:"světlomet",p:[.55,.55,2.02],s:[.35,.1,.12],mat:mat("svit","#fff6dd"),zrcadlo:true});
+
+PRAVIDLA KVALITY:
+- Nejdřív si v duchu sepiš skutečné rozměry a polohy dílů v metrech a zkontroluj, že na sebe navazují (každý díl se musí dotýkat sousedního, díly do sebe zasuň o 1–3 cm). Nic nesmí levitovat.
+- Silueta musí být na první pohled poznat i ve stínu. Co je na věci typické, lehce zvýrazni.
+- Tři úrovně detailu: velké tvary → střední díly → drobnosti (šrouby, švy, spáry, drápy, zuby, kliky). Cíl 25–80 dílů u strojů, 20–45 tvarů v hmotě u živých věcí. Opakované drobnosti dělej cyklem.
+- Živé věci NIKDY neskládej z kvadr/koule/valec venku, vždy z jedné hmota (oči, drápy, rohy a čumák zvlášť). Stroje NIKDY nestav z holých kvádrů, hlavní tvar je prurezy, rotace nebo vytah.
+- 3–6 sladěných barev, realistické odstíny (ne čisté #ff0000), různé materiály vedle sebe.
+- Kód 40–130 řádků, celý a spustitelný. Žádné „…“, žádné vynechávky. Používej jen funkce ze stavebnice.
+
+VOZIDLO: délka/výška osobního auta ≈ 3:1, rozvor ≈ 2,9 průměru kola×…, kolo = 45–50 % výšky auta, světlá výška .12–.2 m. Karoserie z prurezy (osa z, 7+ řezů: nárazník, kapota nižší, dveře, kufr) + podběhy přes odecti. Kabina: samostatný prurezy užší se zuz .3, mat sklo tmavé, a přes ni střecha a sloupky v laku. Povinně: kola v podbězích, lemy blatníků, mřížka/sání, přední světlomety a zadní červená světla (svit), zrcátka, kliky, spáry dveří (tenké tmavé kvadr), stěrače, nárazníky, práh, výfuk, značka (vlastní napis).
+
+ZADÁNÍ UŽIVATELE: vymodeluj sportovní auto
+PLÁN: Nízké dvoumístné kupé délky 4.4 m, šířky 1.95 m, výšky 1.2 m, rozvor 2.6 m, kola poloměr 0.34 m. Dlouhá nízká příď, kabina posunutá dozadu, splývavá záď s malým křídlem. Úzké LED světlomety, pás zadních světel, velké sání vpředu, zrcátka, kliky, spáry dveří, difuzor, dva výfuky.
+BARVY: #1d4fa3, #14161b, #c9ced6
+STYL: realisticky
+
+Vrať JEN jeden blok ```js s celým kódem modelu.
